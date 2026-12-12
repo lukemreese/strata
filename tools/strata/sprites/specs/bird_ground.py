@@ -17,6 +17,18 @@ def arc(cx, cy, rx, ry, a0, a1, n=12):
              cy + ry * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)]
 
 
+def shag(rows, step=4.6, drop=3.0):
+    """Marks for loose, hanging feathers: short down-and-back strokes in staggered rows
+    of (y, x0, x1). `scallops` on a big bare-looking body reads as pebbled hide."""
+    out = []
+    for k, (y, x0, x1) in enumerate(rows):
+        x = x0 + (k % 2) * 2.0
+        while x < x1:
+            out.append(dict(pts=[(x, y), (x + 1.4, y + drop)], shade=-1, on="body"))
+            x += step
+    return out
+
+
 FAN = (20.0, -9.0, 13.0, 16.5)  # the turkey's display fan (frame 2): centre and radii
 
 SPECS = {
@@ -262,50 +274,54 @@ SPECS = {
     # tiny vestigial wings, massive legs with three stout toes (hallux reduced).
     # Footprints and beak mechanics point to a plant eater (Angst et al. 2014;
     # Tutken et al. 2024). Integument unknown: shaggy hair-like feathers (as in
-    # ratites) in dark grey-brown with a paler head is a reconstruction; the pale
-    # horn beak and grey scaly legs follow living ground birds. Shiny: a warmer,
+    # ratites) in dark grey-brown with a paler throat is a reconstruction; the pale
+    # horn beak and horn-yellow scaly legs follow living ground birds. Shiny: a warmer,
     # rufous-brown population.
+    # Blind test: grey legs, dotted scallops and a round wing lump made it a T-rex. Bare
+    # legs in another colour, hanging feathers and a pointed wing make it a bird. Keep the
+    # neck short and thick and the tarsi stout: slimmer ones score as an ostrich.
     "gastornis": dict(
         ramps={
             "outline": ramp("1e1a1a"),
             "body": ramp("3c3634", "5a5250", "7c7370", "9e9690"),
             "belly": ramp("847a70", "a89e92", "c8c0b2"),
             "beak": ramp("8a7e68", "b8ac90", "dcd2b8"),
-            "leg": ramp("4e4a48", "76706a", "9c968e"),
+            "leg": ramp("6a5638", "a08658", "c8b07c"),
             "white": ramp("ece8dc"),
         },
         front=0.82, back=0.86, icon=0.4,
         shiny={"body": dict(deg=18, sat=1.9, val=1.05), "belly": dict(deg=10, sat=1.4, val=1.0)},
         body=[(6.0, -1.0, 15.0, 12.0, 16), (-2.0, -3.0, 10.0, 10.5, 0), (15.0, 2.0, 9.0, 8.5, 12)],
         regions=[dict(ramp="belly", below=(7.0, 0.18), on="body"),
-                 dict(ramp="belly", ellipse=(-11.0, -13.0, 5.0, 4.0), on="head")],
-        neck=dict(pts=[(-5.0, -9.0), (-9.5, -17.0)], radii=[8.0, 6.2]),
-        head=[(-11.0, -21.5, 7.2, 6.4, 0)],
-        beak=dict(upper=dict(pts=[(-15.5, -22.0), (-20.0, -21.6), (-24.0, -19.0), (-25.8, -16.4)],
-                             radii=[4.8, 3.9, 2.3, 0.7]),
-                  lower=dict(pts=[(-15.5, -17.0), (-21.0, -16.4), (-24.2, -16.0)], radii=[3.0, 2.0, 0.8]),
-                  hinge=(-15.5, -18.0)),
-        eye=((-11.5, -23.2), 1.5, 0.9), iris=("beak", 2), eye_hi="white",
-        wing=dict(coverts=[(5.0, -4.0, 6.5, 4.0, 25)], root=(1.0, -6.0)),
-        tail=[[(19.0, -3.0), (27.0, -5.0), (27.5, -1.0), (22.0, 5.0)]],
+                 dict(ramp="belly", ellipse=(-10.5, -15.4, 4.6, 3.4), on="head")],
+        neck=dict(pts=[(-4.5, -7.0), (-8.0, -14.0), (-9.5, -21.0)], radii=[8.6, 6.8, 6.0]),
+        head=[(-11.0, -23.5, 7.2, 6.6, 0)],
+        beak=dict(upper=dict(pts=[(-15.5, -24.4), (-20.0, -24.0), (-24.4, -21.0), (-26.2, -17.6)],
+                             radii=[5.2, 4.5, 2.7, 0.7]),
+                  lower=dict(pts=[(-15.0, -18.2), (-21.0, -17.4), (-24.4, -17.0)], radii=[3.2, 2.3, 0.8]),
+                  hinge=(-15.0, -19.8)),
+        eye=((-9.4, -25.2), 1.5, 0.9), iris=("beak", 2), eye_hi="white",
+        wing=dict(coverts=[(6.0, -3.0, 6.0, 3.6, 30)],
+                  primaries=dict(pts=[(8.0, -2.0), (14.0, 4.5)], radii=[3.2, 0.8]), root=(1.0, -6.0)),
+        tail=[dict(poly=[(17.0, -5.0), (25.0, -3.0), (28.0, 2.0), (26.0, 3.0), (26.0, 6.0), (23.0, 5.5),
+                         (22.0, 9.0), (16.0, 6.0)], light=-0.2)],
         tail_root=(19.0, 0.0), tail_ramp="body",
         legs=[
-            dict(near=False, swing=-1, hip=(10.0, 7.0), ankle=(13.0, 18.0), foot=(10.0, 29.0),
-                 toes=[(3.5, 30.2), (5.0, 30.8)], tibia_r=(6.5, 3.2), tarsus_r=(2.4, 2.1), toe_r=1.2,
+            dict(near=False, swing=-1, hip=(10.0, 7.0), ankle=(13.5, 17.5), foot=(10.5, 28.0),
+                 toes=[(3.6, 29.4), (6.6, 30.4), (13.6, 29.8)], tibia_r=(6.5, 3.2), tarsus_r=(2.3, 2.1), toe_r=1.2,
                  tibia_ramp="body"),
-            dict(near=True, swing=1, hip=(2.0, 7.5), ankle=(5.0, 18.0), foot=(2.0, 29.0),
-                 toes=[(-5.0, 30.2), (-3.2, 30.8)], tibia_r=(6.8, 3.4), tarsus_r=(2.5, 2.2), toe_r=1.25,
+            dict(near=True, swing=1, hip=(2.0, 7.5), ankle=(5.5, 17.5), foot=(2.0, 28.0),
+                 toes=[(-5.4, 29.4), (-2.4, 30.6), (5.2, 30.0)], tibia_r=(7.0, 3.4), tarsus_r=(2.4, 2.2), toe_r=1.25,
                  tibia_ramp="body"),
         ],
-        head_turn=6, gape=14, neck_pivot=(-5.0, -9.0),
-        scallops=dict(ramps=("body",), rows=3, period=3, shift=1),
-        marks=[
-            dict(pts=[(-6.0, 8.0), (-5.5, 10.5)], shade=-1), dict(pts=[(-2.0, 10.0), (-1.5, 12.5)], shade=-1),
-            dict(pts=[(2.0, 11.5), (2.5, 13.5)], shade=-1), dict(pts=[(12.0, 11.0), (12.5, 13.0)], shade=-1),
-            dict(pts=[(-21.0, -21.5), (-17.5, -22.5)], shade=1, on="head"),   # culmen highlight
-            dict(pts=[(-17.0, -21.0)], color=("beak", 0), on="head"),          # nostril
+        head_turn=6, gape=14, neck_pivot=(-4.5, -7.0),
+        marks=shag([(-4.0, -6.0, 18.0), (-2.0, -6.0, 21.0), (2.0, -7.0, 22.0), (6.0, -6.0, 21.0), (9.0, -3.0, 18.0)]) + [
+            dict(pts=[(-21.0, -24.0), (-17.0, -25.2)], shade=1, on="head"),    # culmen highlight
+            dict(pts=[(-16.8, -23.0)], color=("beak", 0), on="head"),          # nostril
         ],
-        ow=dict(end_zoom=1.0), ow_end=dict(head_dy=8.0, body_w=1.15, head_w=1.45, beak_len=6.0, beak_w=3.6, wings=False),
+        # end-on: short stout legs and the deep beak, or it stands on two posts
+        ow=dict(end_zoom=1.12), ow_end=dict(head_dy=5.0, body_w=1.1, head_w=1.4, beak_len=9.5, beak_w=5.2, wings=False,
+                                            leg_len=0.55, leg_w=1.25, foot_w=1.4),
         body_k=0.3,
     ),
 }

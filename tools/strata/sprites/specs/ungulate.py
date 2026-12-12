@@ -149,21 +149,27 @@ SPECS = {
         },
         front=1.12, back=1.18, icon=0.54,
         shiny={"fur": dict(deg=4, sat=0.35, val=1.08)},
-        body=dict(L=19.0, top_s=-8.0, top_h=-8.0, chest=10.6, waist=8.6, hip=10.0, sag=0.2, k=0.28),
+        # hip, arm, head.dy, eye.dx from `local_model.py climb` (0.70 -> 0.81), reviewed by eye
+        body=dict(L=19.0, top_s=-8.0, top_h=-8.0, chest=10.6, waist=8.6, hip=9.05, sag=0.2, k=0.28),
         leg=dict(h=15.0, fr=(2.3, 1.5, 0.8, 0.9), hr=(2.7, 1.7, 0.85, 0.9), pas=1.9, slope=0.6, hoof=(1.8, 1.3),
-                 stifle=2.6, hock=2.4, far=(2.8, -2.6), arm=0.6),
+                 stifle=2.6, hock=2.4, far=(2.8, -2.6), arm=0.54),
         neck=dict(pts=[(0.5, 4.0), (-3.4, -2.0), (-5.0, -6.6)], r=[4.4, 3.3, 2.8]),
-        mane=dict(r=0.8, off=0.95, ramp="dark"),
-        head=dict(dx=-1.1, dy=-1.3, face=38.0, cr=3.2, ml=8.6, md=4.4, mt=2.4, drop=0.4, jaw=0.9),
+        # no mane: the short pronghorn mane drawn as a dark crest made it a horse in the
+        # local-model blind test (horse, pony, donkey); it is barely visible at 1x anyway
+        mane=None,
+        head=dict(dx=-1.1, dy=-1.35, face=38.0, cr=3.2, ml=8.6, md=4.4, mt=2.4, drop=0.4, jaw=0.9),
         ear=dict(h=3.8, w=2.3, lean=24.0, dx=0.5),
-        horns=[dict(base=(0.05 * 3.2, -0.8 * 3.2), pts=[(0, 0), (0.1, -3.0), (0.0, -5.4), (1.3, -6.8)],
-                    r=[1.15, 1.0, 0.75, 0.45], far=(-1.6, 0.2),
-                    end=[(0, 0), (0.2, -3.0), (0.0, -5.2), (-0.9, -6.4)], end_r=[1.0, 0.9, 0.7, 0.45], spread=0.3),
-               dict(base=(0.05 * 3.2, -0.8 * 3.2), pts=[(0.1, -2.8), (-1.4, -3.7)], r=[0.8, 0.45], far=(-1.6, 0.2),
-                    end=[(0.1, -2.6), (0.9, -3.3)], end_r=[0.7, 0.45], spread=0.3)],
-        eye=dict(dx=-0.7, dy=-0.7, r=1.3),
+        # taller, thinner sheaths hooked back at the tip, and a prong that points clearly
+        # forward: the shorter, thicker ones merged into one dark tuft at 1x
+        horns=[dict(base=(0.05 * 3.2, -0.8 * 3.2), pts=[(0, 0), (0.3, -3.6), (0.2, -6.6), (1.5, -8.2)],
+                    r=[0.95, 0.8, 0.6, 0.4], far=(-1.6, 0.2),
+                    end=[(0, 0), (0.2, -3.4), (0.0, -6.2), (-0.9, -7.6)], end_r=[0.9, 0.8, 0.6, 0.4], spread=0.3),
+               dict(base=(0.05 * 3.2, -0.8 * 3.2), pts=[(0.2, -3.4), (-2.2, -4.4)], r=[0.75, 0.4], far=(-1.6, 0.2),
+                    end=[(0.1, -3.2), (1.2, -4.0)], end_r=[0.7, 0.4], spread=0.3)],
+        eye=dict(dx=-0.76, dy=-0.7, r=1.3),
         tail=dict(len=4.5, a0=36.0, bend=4.0, r=(1.0, 1.3, 0.9), widest=0.4, dy=0.2),
         mouth=1.8, throat=99.0,
+        belly=(-1.0, 0.0),  # the white of the lower flanks comes a little higher than the default line
         marks=[dict(on="torso", kind="rump", e=(11.0, -2.0, 3.2, 4.6), ramp="pale"),
                tail_tip(0.0, "pale"),
                dict(on="neck", kind="stripes", period=99.0, width=1.6, x=(-10.6, -9.0), lean=0.55, ramp="pale"),
@@ -172,7 +178,7 @@ SPECS = {
                head_ell(1.6, 1.8, 1.4, 1.2, "dark"),          # cheek patch (bucks)
                head_ell(-2.0, 2.0, 3.4, 1.6, "pale", 6)],     # pale cheeks and jaw
         action=dict(tilt=14.0, neck=4.0, tail=-26.0, ear=-14.0),
-        ow_end=dict(head=1.8, legs=0.72, horn=0.75),
+        ow_end=dict(head=1.8, legs=0.72, horn=0.68),  # the taller horns must fit the 32 px frame
         ow_ramps=dict(rump="pale", rump_w=0.6, chest="pale", throat="pale"),
     ),
     # Poebrotherium, Brule Fm (~32 Ma), ~30 kg: an early camelid, gazelle-

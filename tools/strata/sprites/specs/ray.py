@@ -22,7 +22,9 @@ SPECS = {
         front=1.0, back=1.15, icon=0.5,
         shiny={"disc": dict(deg=-8, sat=0.45, val=0.72), "spot": dict(deg=0, sat=1.0, val=1.0)},
         disc_w=14.0, disc_l=12.5, snout=1.2, pelvic=1.0, tail=26.0, tail_r=2.2, spine=(0.3, 4.2),
-        spots=((-6, 4), (5, 6), (-9, -2), (8, -1), (-3, -6), (3, -3), (0, 7), (-10, 3), (10, 3),
-               (-5, -1), (6, -7), (-7, -8), (2, 2)),
+        # Few spots and a lower, more head-on bank: with 13 spots and the default view the
+        # disc read as a spiky ball (porcupine, hedgehog) in the local-model blind test.
+        spots=((-6, 4), (5, 6), (-9, -2), (8, -1), (0, 7), (6, -7)),
+        bank=-114, tilt=0.55,  # bank from `local_model.py climb` (blind test: miss -> stingray)
     ),
 }

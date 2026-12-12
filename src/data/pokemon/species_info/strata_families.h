@@ -649,7 +649,7 @@
         .trainerScale = 268,
         .trainerOffset = 0,
         .frontPicSize = MON_COORDS_SIZE(48, 56),
-        .frontPicYOffset = 7,
+        .frontPicYOffset = 6,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 12),
             ANIMCMD_FRAME(1, 12),
@@ -2828,8 +2828,8 @@
         .pokemonOffset = 7,
         .trainerScale = 257,
         .trainerOffset = 0,
-        .frontPicSize = MON_COORDS_SIZE(56, 32),
-        .frontPicYOffset = 18,
+        .frontPicSize = MON_COORDS_SIZE(56, 24),
+        .frontPicYOffset = 22,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(1, 5),
             ANIMCMD_FRAME(0, 5),
@@ -4569,10 +4569,10 @@
         .trainerScale = 286,
         .trainerOffset = 1,
         .frontPicSize = MON_COORDS_SIZE(48, 56),
-        .frontPicYOffset = 7,
+        .frontPicYOffset = 6,
         .frontAnimFrames = sAnims_SingleFramePlaceHolder,
-        .backPicSize = MON_COORDS_SIZE(56, 56),
-        .backPicYOffset = 6,
+        .backPicSize = MON_COORDS_SIZE(48, 56),
+        .backPicYOffset = 5,
         .iconPalIndex = 2,
         SHADOW(-1, 13, SHADOW_SIZE_M)
         FOOTPRINT(Antilocapra)
