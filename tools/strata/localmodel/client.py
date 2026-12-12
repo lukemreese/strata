@@ -19,6 +19,7 @@ a small schema and re-asks with the error, up to `retries` times).
 import base64
 import hashlib
 import json
+import math
 import os
 import re
 import urllib.error
@@ -193,6 +194,51 @@ class Client:
             with open(path, "w") as f:
                 json.dump({"model": body["model"], "text": text}, f)
         return text
+
+    def option_probs(self, prompt, letters, images=()):
+        """How likely the model is to answer with each of `letters` ("A", "B", ...), from
+        the log-probabilities of its first token, renormalised over those letters. Reasoning
+        is switched off (`reasoning_effort: none`), so the first token is the answer. A
+        smooth score where ask_json would give only a grade. Needs a server that returns
+        `logprobs` (Ollama, llama.cpp, vLLM)."""
+        content = [{"type": "text", "text": prompt}] + [
+            {"type": "image_url", "image_url": {"url": "data:image/png;base64," + base64.b64encode(png).decode()}}
+            for png in images]
+        body = {"model": self.model(vision=bool(images)), "messages": [{"role": "user", "content": content}],
+                "temperature": 0, "max_tokens": 1, "logprobs": True, "top_logprobs": 20,
+                "reasoning_effort": "none"}
+        key = hashlib.sha256(json.dumps([self.url, body], sort_keys=True).encode()).hexdigest()
+        path = self.cache_dir and os.path.join(self.cache_dir, key[:2], key + ".json")
+        if path and os.path.exists(path):
+            self.cache_hits += 1
+            with open(path) as f:
+                top = json.load(f)["top"]
+        else:
+            reply = self._request("/chat/completions", body)
+            self.calls += 1
+            for k in self.usage:
+                self.usage[k] += (reply.get("usage") or {}).get(k) or 0
+            try:
+                first = reply["choices"][0]["logprobs"]["content"][0]
+                top = {t["token"]: t["logprob"] for t in first["top_logprobs"]}
+            except (KeyError, IndexError, TypeError) as e:
+                raise LocalModelError(f"{self.url} returned no logprobs (does this server support them?): "
+                                      f"{str(reply)[:300]}") from e
+            if path:
+                os.makedirs(os.path.dirname(path), exist_ok=True)
+                with open(path, "w") as f:
+                    json.dump({"model": body["model"], "top": top}, f)
+        best = {}
+        for token, lp in top.items():
+            t = token.strip().rstrip(").:").upper()
+            if t in letters:
+                best[t] = max(best.get(t, -1e9), lp)
+        if not best:
+            raise LocalModelError(f"the model answered none of {', '.join(letters)}: {list(top)[:5]}")
+        m = max(best.values())
+        weights = {k: math.exp(best.get(k, -1e9) - m) for k in letters}
+        total = sum(weights.values())
+        return {k: w / total for k, w in weights.items()}
 
     def ask_json(self, prompt, schema, system=None, images=(), retries=2, max_tokens=1024):
         """A reply that validates against `schema` (an object schema), as a dict."""

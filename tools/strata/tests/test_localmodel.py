@@ -15,7 +15,7 @@ import unittest
 from http.server import BaseHTTPRequestHandler, HTTPServer
 
 sys.path.insert(0, os.path.abspath(os.path.join(os.path.dirname(__file__), "..")))
-from localmodel import claims, shots, sprites  # noqa: E402
+from localmodel import claims, climb, shots, sprites  # noqa: E402
 from localmodel.client import read_bytes, Client, LocalModelError, extract_json, run_batch, strict_schema, validate  # noqa: E402
 
 
@@ -51,6 +51,8 @@ class FakeServer:
                 outer.requests.append(body)
                 reply = outer.replies.pop(0) if len(outer.replies) > 1 else outer.replies[0]
                 text = reply(body) if callable(reply) else reply
+                if isinstance(text, dict):  # a full choice (e.g. with logprobs)
+                    return self.send(200, {"choices": [text], "usage": {"prompt_tokens": 10, "completion_tokens": 1}})
                 self.send(200, {"choices": [{"message": {"content": text}}],
                                 "usage": {"prompt_tokens": 10, "completion_tokens": 5}})
 
@@ -239,3 +241,97 @@ class ShotsTest(unittest.TestCase):
 
 if __name__ == "__main__":
     unittest.main()
+
+
+def logprob_choice(probs):
+    """A chat choice whose first token has these top log-probabilities."""
+    import math
+    top = [{"token": t, "logprob": math.log(p)} for t, p in probs.items()]
+    return {"message": {"content": top[0]["token"]}, "logprobs": {"content": [{"token": top[0]["token"],
+            "logprob": top[0]["logprob"], "top_logprobs": top}]}}
+
+
+class OptionProbsTest(unittest.TestCase):
+    def test_letters_are_renormalised_and_noise_tokens_ignored(self):
+        server = FakeServer([logprob_choice({"B": 0.6, " A": 0.2, "The": 0.15, "C)": 0.05})])
+        self.addCleanup(server.close)
+        probs = Client(url=server.url, cache="off").option_probs("q", "ABC")
+        self.assertAlmostEqual(probs["B"], 0.6 / 0.85)
+        self.assertAlmostEqual(probs["A"], 0.2 / 0.85)
+        self.assertAlmostEqual(sum(probs.values()), 1.0)
+        body = server.requests[0]
+        self.assertTrue(body["logprobs"])
+        self.assertEqual(body["reasoning_effort"], "none")
+        self.assertEqual(body["max_tokens"], 1)
+
+    def test_a_server_without_logprobs_says_so(self):
+        server = FakeServer(["B"])
+        self.addCleanup(server.close)
+        with self.assertRaisesRegex(LocalModelError, "no logprobs"):
+            Client(url=server.url, cache="off").option_probs("q", "AB")
+
+
+class ClimbTest(unittest.TestCase):
+    def test_knobs_skip_presentation_and_bound_each_value(self):
+        k = climb.knobs({"front": 1.0, "ramps": {}, "spots": ((1, 2),), "tail": 20.0, "n": 4,
+                         "spine": (0.3, 4.0), "bank": -100, "flag": True, "zero": 0.0})
+        self.assertEqual(set(k), {"tail", "n", "spine[0]", "spine[1]", "bank"})
+        self.assertEqual(k["tail"], (15.0, 25.0, False))
+        self.assertEqual(k["bank"], (-125.0, -75.0, True))
+        self.assertEqual(climb.put({"spine": (0.3, 4.0)}, {}, "spine[1]", 5.0), {"spine": (0.3, 5.0)})
+
+    def test_nested_knobs_keep_their_siblings(self):
+        params = {"leg": {"h": 15.0, "fr": (2.3, 1.5), "foot": "cloven"}, "head": {"ml": 8.6}}
+        k = climb.knobs(params)
+        self.assertEqual(set(k), {"leg.h", "leg.fr[0]", "leg.fr[1]", "head.ml"})
+        self.assertEqual(climb.get(params, "leg.fr[1]"), 1.5)
+        spec = climb.put({"leg": {"h": 15.0}}, params, "leg.fr[0]", 2.0)
+        self.assertEqual(spec["leg"], {"h": 15.0, "fr": (2.0, 1.5), "foot": "cloven"})
+        self.assertEqual(climb.put({}, params, "head.ml", 9.0)["head"], {"ml": 9.0})
+
+    def test_rules_reject_a_wrong_animal(self):
+        self.assertEqual(climb.broken("heliobatis", {"disc_w": 14.0, "disc_l": 12.5, "tail": 26.0}), [])
+        self.assertTrue(climb.broken("heliobatis", {"disc_w": 11.0, "disc_l": 12.5, "tail": 26.0}))
+
+    def test_decoys_drop_right_answers_and_fill_up(self):
+        d = climb.decoys("lepisosteus", {"guesses": ["lizard", "fish", "salamander"]})
+        self.assertEqual(d[:2], ["lizard", "salamander"])
+        self.assertNotIn("fish", d)
+        self.assertEqual(len(d), 4)
+
+    def test_score_rotates_the_right_answer_through_every_letter(self):
+        def reply(body):  # the model always likes the option named "stingray"
+            text = body["messages"][0]["content"][0]["text"]
+            letter = next(l[0] for l in text.splitlines() if l.endswith(") stingray"))
+            return logprob_choice({letter: 0.7, **{x: 0.1 for x in "ABC" if x != letter}})
+        server = FakeServer([reply])
+        self.addCleanup(server.close)
+        s = climb.score(Client(url=server.url, cache="off"), b"png", "stingray", ["dog", "hedgehog"])
+        self.assertAlmostEqual(s, 0.7 / 0.9)
+        letters = {next(l[0] for l in r["messages"][0]["content"][0]["text"].splitlines() if "stingray" in l)
+                   for r in server.requests}
+        self.assertEqual(letters, {"A", "B", "C"})
+
+    def test_climb_keeps_only_improvements_and_writes_a_report(self):
+        calls = {"n": 0}
+
+        def reply(body):
+            if "logprobs" not in body:  # the holdout blind question
+                return json.dumps({"guesses": ["stingray"], "sees": "a flat disc"})
+            calls["n"] += 1
+            return logprob_choice({"A": 0.5, "B": 0.5})
+        server = FakeServer([reply])
+        self.addCleanup(server.close)
+        with tempfile.TemporaryDirectory() as out:
+            r = climb.climb(Client(url=server.url, cache="off"), "heliobatis", out, steps=3, wrong=["dog"],
+                            log=lambda *a: None)
+            self.assertEqual(r["changed"], {})  # a flat score never beats the start
+            self.assertEqual(r["holdout"]["after"]["grade"], "top1")
+            self.assertTrue(os.path.exists(os.path.join(out, "climb", "heliobatis", "best.png")))
+            self.assertIn("No change beat the start", climb.report([r], "fake"))
+        self.assertGreater(calls["n"], 2)
+
+    def test_a_candidate_that_overflows_a_view_is_not_scored(self):
+        spec = dict(climb.load_species("antilocapra").spec, ow_end=dict(head=1.8, legs=0.72, horn=1.4))
+        with tempfile.TemporaryDirectory() as out, self.assertRaises(SystemExit):
+            climb.render("antilocapra", spec, os.path.join(out, "x.png"))

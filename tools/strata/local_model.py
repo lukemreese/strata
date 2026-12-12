@@ -7,6 +7,9 @@ Usage (from the repo root; the server must be OpenAI-compatible):
         and read an image? Run this first.
     python3 tools/strata/local_model.py sprites [species ...] [--plan NAME]
         Blind identification of creature sprites: "what animal is this?" graded per body plan.
+    python3 tools/strata/local_model.py climb [species ...] [--misses] [--steps N] [--only KNOBS]
+        Hill-climb a sprite's proportions: score = probability the model picks the right animal
+        from a short list. Proposes a spec patch (build/local_model/climb.md); applies nothing.
     python3 tools/strata/local_model.py claims [--source codex|maps|all] [--no-model] [--only TEXT]
         Fact-check worklist from Codex entries and field notes. --no-model runs only the
         mechanical pass (absolute wording with no hedge) and needs no server.
@@ -110,6 +113,31 @@ def cmd_sprites(client, args):
     return 0
 
 
+def cmd_climb(client, args):
+    from localmodel import climb
+    last = climb.last_blind(args.out)
+    folders = list(args.species) or (climb.misses(args.out) if args.misses else [])
+    if not folders:
+        sys.exit("climb: name species, or --misses (the misses of the last `sprites` run)")
+    explicit = {}
+    for k in args.knob or []:
+        name, rng = k.split("=", 1)
+        lo, hi = (float(x) for x in rng.split(":"))
+        explicit[name] = (lo, hi)
+    only = args.only.split(",") if args.only else None
+    wrong = args.decoys.split(",") if args.decoys else None
+    results = [climb.climb(client, f, args.out, steps=args.steps, frac=args.range, explicit=explicit, only=only,
+                           seed=args.seed, last=last.get(f), wrong=wrong, log=(lambda *a: None) if args.quiet else print)
+               for f in folders]
+    model = client.model(vision=True)
+    finish(client, write(args.out, "climb.md", climb.report(results, model)))
+    for r in results:
+        h = r["holdout"]
+        blind = f", blind {h['before']['grade']} -> {h['after']['grade']}"
+        print(f"{r['folder']}: {r['before']:.3f} -> {r['after']:.3f}{blind}")
+    return 0
+
+
 def cmd_claims(client, args):
     from localmodel import claims
     items = [t for t in claims.texts(args.source) if not args.only or args.only.lower() in t[0].lower()]
@@ -156,6 +184,15 @@ def main():
     p = sub.add_parser("sprites")
     p.add_argument("species", nargs="*")
     p.add_argument("--plan")
+    p = sub.add_parser("climb")
+    p.add_argument("species", nargs="*")
+    p.add_argument("--misses", action="store_true", help="every miss of the last `sprites` run")
+    p.add_argument("--steps", type=int, default=60)
+    p.add_argument("--range", type=float, default=0.25, help="each knob may move this fraction (default 0.25)")
+    p.add_argument("--knob", action="append", help="name=lo:hi, an explicit range (adds or overrides)")
+    p.add_argument("--only", help="comma-separated knobs to climb, nothing else")
+    p.add_argument("--decoys", help="comma-separated wrong answers (default: last blind guesses, plan-mates)")
+    p.add_argument("--seed", type=int, default=1)
     p = sub.add_parser("claims")
     p.add_argument("--source", choices=["codex", "maps", "all"], default="codex")
     p.add_argument("--no-model", action="store_true")

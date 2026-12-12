@@ -50,6 +50,7 @@ invalidates the cache by itself.
 | `claims [--source codex\|maps\|all] [--no-model] [--only X]` | Mechanical pass: superlatives with no hedge. Model pass: every text split into single claims with kind, hedged or not, guessed risk | The order to fact-check. `--no-model` needs no server |
 | `shots DIR` | Describes each playtest screenshot and flags cut-off text, garbled tiles, wrong colours, placeholders | Which screenshots to open |
 | `ask "q" [--image PNG] [--file F]` | One free-form answer | A cheap first read, never a source |
+| `climb <species...> \| --misses [--steps N] [--only k1,k2] [--knob k=lo:hi]` | Hill-climbs a sprite's numeric spec knobs (+-25 % each) to raise the probability the model picks the right animal from a short list; checks the result with the blind question | A proposed spec patch in `climb.md`. Applies nothing |
 
 Typical runs:
 
@@ -74,6 +75,38 @@ python3 tools/strata/local_model.py shots build/harness
   not confirmed.
 - **Shots.** The harness (`result.json`) owns crashes and state; this owns what a still image
   shows. Vision models misread small pixel fonts: confirm a `text_cut_off` flag by opening the PNG.
+
+## Climbing a sprite (`climb`)
+
+- **Score.** Multiple choice: the right name (`LABEL` in `localmodel/climb.py`, else the first
+  keyword) against the wrong guesses from the last `sprites` run, plan-mates' names and fillers.
+  The options rotate so the right one takes every letter; the probability comes from first-token
+  log-probabilities with reasoning off (`Client.option_probs`, `reasoning_effort: "none"`), so a
+  one-pixel change moves it. About 1 s per call, 5 calls per step.
+- **Check the target first.** With no `LABEL` the target is the plan's first keyword, so every
+  `small_mammal` climbs towards "mouse", a 25 kg one too. Add a `LABEL` before a long run, and read
+  the first log line (`right=... wrong=...`) of each species.
+- **What moves.** Numeric spec and plan-default knobs, +-25 % (`--range`). Never ramps, spots,
+  scales, `ow`, `shiny`. Anatomy the box could break goes in `RULES` (Heliobatis: disc wider than
+  long). Add a rule whenever a climb proposes a different animal's proportions.
+- **Every view.** A candidate is drawn in all views first; one that overflows a frame (a slimmer
+  body rescales the overworld, and taller horns then poke out of 32 px) is never scored.
+- **Trust.** `holdout` re-asks the open blind question on the before and best images. A score gain
+  with no holdout gain has learnt the options, not the animal. A person still judges `best.png`.
+- **Its limit.** Knobs tune proportions; they don't fix a template. Most blind-test misses so far
+  were colour and texture cues, found by scoring hand-made variants with the same `climb.score`:
+  - texture reads as a coat: 13 dark spots on a stingray disc made it a hedgehog (0.19 -> 0.47
+    with 6 spots and a flatter, more head-on view)
+  - colour reads as anatomy: tan paired fins on an olive gar read as legs; three dark spots on its
+    round tail read as a face (0.30 -> 0.64; 0.73 and blind `top1` "gar" once the paired fins were
+    small). A forked tail scored higher still (0.84) and was refused: gars have a rounded tail
+  - one strong cue wins: a dark neck mane made the pronghorn a horse (0.23 -> 0.44 without it;
+    0.70 with longer, thinner horns and a forward prong)
+  - a big biped needs a feather cue: grey legs, dotted `scallops` and a round wing lump made
+    Gastornis a T-rex; legs in their own colour, `shag()` strokes and a pointed wing made it a
+    moa (blind miss -> `top1`). Slimmer legs or a longer neck pull it towards an ostrich: refused
+- Scoring a variant by hand: render with `climb.render(folder, spec, path)` and call
+  `climb.score(client, png, climb.label(folder), climb.decoys(folder, last))`.
 
 ## Making a weak model reliable (how these tools are built; do the same in new ones)
 
