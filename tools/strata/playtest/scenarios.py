@@ -2184,8 +2184,29 @@ def region_map(g, args):
             g.press("RIGHT" if dx > 0 else "LEFT" if dx < 0 else "DOWN" if dy > 0 else "UP", 2, 8)
         g.wait(8)
 
-    g.quickstart("MAP_STRATA_FIELD_STATION", 10, 2, story=3, era=0, party=[("SPECIES_CIMOLESTES", 10)],
-                 vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+    def open_map(story):
+        g.quickstart("MAP_STRATA_FIELD_STATION", 10, 2, story=story, era=0, party=[("SPECIES_CIMOLESTES", 10)],
+                     vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        g.face("up")
+
+    # The colours of each act's layer, then the present-day map.
+    for act in range(1, 9):
+        open_map(act * 2)
+        g.press("A")
+        for _ in range(12):
+            if g.cb2() == "MCB2_FieldUpdateRegionMap":
+                break
+            g.wait(20)
+            if act == 1 and g.text_waiting():
+                g.screenshot("tint_text")
+            if g.text_waiting():
+                g.press("A")
+        g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what=f"the map in act {act}")
+        g.wait(60)
+        g.screenshot(f"act_{act}")
+        g.press("B")
+        g.wait_overworld()
+    open_map(1)
     g.face("up")
     g.screenshot("wall")
     g.press("A")

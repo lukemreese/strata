@@ -458,6 +458,11 @@ StrataFieldStation_EventScript_RigRules::
 StrataFieldStation_EventScript_WallMap::
 	lockall
 	msgbox StrataFieldStation_Text_WallMap, MSGBOX_DEFAULT
+	special Strata_SpecialGetCurrentAct
+	goto_if_eq VAR_RESULT, 0, StrataFieldStation_EventScript_OpenWallMap
+	goto_if_gt VAR_RESULT, 8, StrataFieldStation_EventScript_OpenWallMap
+	msgbox StrataFieldStation_Text_WallMapTint, MSGBOX_DEFAULT
+StrataFieldStation_EventScript_OpenWallMap::
 	fadescreen FADE_TO_BLACK
 	special FieldShowRegionMap
 	releaseall
@@ -466,6 +471,11 @@ StrataFieldStation_EventScript_WallMap::
 StrataFieldStation_Text_WallMap::
 	.string "A wall map of the American West.\n"
 	.string "The pins mark the field sites.$"
+
+StrataFieldStation_Text_WallMapTint::
+	.string "The land is tinted for the layer the\n"
+	.string "rig holds. The faint lines are today's\l"
+	.string "borders, only there to find your way.$"
 
 StrataFieldStation_Text_RigRules:
 	.string "STRATA RIG: OPERATING RULES\n"

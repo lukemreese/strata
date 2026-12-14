@@ -52,8 +52,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R9 Title screen**: the logo sits on plain black; draw a rock column behind it. Proof:
   `new_game_smoke` shot 001.
   Done: "R9: the title stands on a rock column"
-- [ ] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
+- [x] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
   Present-day borders and rivers must not be passed off as ancient ones. Proof: `region_map` per era.
+  Done: "R10: the wall map takes the colours of the layer the rig holds"
 
 - [x] **R18 TEAM, summary, options and battle boxes keep stock colours** (found in R6): give them the
   notebook palette. Proof: `menu_screens` and `battle_smoke`.

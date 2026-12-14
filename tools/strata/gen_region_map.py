@@ -10,6 +10,7 @@ in, and places that fall in one cell share that cell's site name (SHARES).
 
 Writes:
   graphics/pokenav/region_map/map_west.png, .bin, .pal   the screen (8bpp tiles, affine tilemap)
+  graphics/pokenav/region_map/map_west_1..8.pal          its colours for the layer of each act
   src/data/region_map/region_map_layout_west.h           which MAPSEC each cell names
   src/data/region_map/region_map_sections.json           x/y of every Strata section
   data/tilesets/secondary/lab/{tiles.png,metatiles.bin,metatile_attributes.bin}
@@ -133,8 +134,34 @@ COLORS = {
     "ink": (112, 80, 56),
     "dot_edge": (72, 32, 40), "dot": (216, 56, 48), "dot_light": (255, 200, 168),
     "small": (248, 168, 40),
+    # the same river and peaks on states off the story: an era's colours hide both in their own land
+    "river_far": (80, 136, 200), "peak_far": (168, 136, 96), "peak_dark_far": (128, 96, 72),
 }
 INDEX = {name: i + 1 for i, name in enumerate(COLORS)}
+
+# The same drawing with the ground of the layer the rig holds (acts 1-8): land, off-story land.
+# Only the colours change, so what is modern must go or fade: rivers and mountains take the land's
+# colour and vanish (those of each era ran and stood elsewhere, and this map doesn't claim to know
+# where); the state borders stay as faint lines, to find your way by. The wall text says so.
+ERA_LAND = [
+    ((168, 192, 128), (140, 164, 112)),   # 1 Hell Creek: lowland forest
+    ((152, 146, 138), (128, 124, 118)),   # 2 the impact winter: ash
+    ((184, 188, 132), (156, 162, 116)),   # 3 Corral Bluffs: ferns and new forest
+    ((216, 180, 112), (188, 154, 100)),   # 4 the PETM: hot red beds
+    ((144, 184, 116), (118, 156, 102)),   # 5 Green River: warm wet forest
+    ((208, 200, 148), (178, 172, 130)),   # 6 White River: cooler, drier, open
+    ((224, 204, 132), (192, 176, 118)),   # 7 Ashfall: savanna
+    ((204, 212, 204), (176, 186, 184)),   # 8 the Ice Age: cold steppe
+]
+
+
+def era_colors(land, far):
+    def toward(c, k):
+        return tuple(round(a + (b - a) * k) for a, b in zip(c, (64, 52, 44)))
+    changes = dict(a=land, b=land, c=land, river=land, peak=land, peak_dark=land, far=far, far2=far,
+                   river_far=far, peak_far=far, peak_dark_far=far,
+                   line=toward(land, 0.18), nation=toward(land, 0.25), ink=toward(land, 0.35))
+    return {**COLORS, **changes}
 
 # State -> (fill, a point inside it, where the middle of its two letters goes, or None).
 STATES = {
@@ -255,7 +282,7 @@ def section_cells():
 
 
 def draw():
-    """The 240x160 screen as rows of colour indices (1..15)."""
+    """The 240x160 screen as rows of colour indices (positions in COLORS)."""
     img = [[INDEX["far"]] * W for _ in range(H)]
     state = line_pixels(west_geo.STATE_LINES, project, W, H)
     nation = line_pixels(west_geo.NATION_LINES, project, W, H)
@@ -268,7 +295,8 @@ def draw():
     rivers = line_pixels([r for rs in west_geo.RIVERS.values() for r in rs], project, W, H)
     for color, pixels in (("line", state), ("nation", nation), ("river", rivers)):
         for x, y in pixels:
-            img[y][x] = INDEX[color]
+            off = color == "river" and img[y][x] in (INDEX["far"], INDEX["far2"])
+            img[y][x] = INDEX["river_far" if off else color]
 
     def stamp(rows, x0, y0, colors):
         for dy, row in enumerate(rows):
@@ -280,7 +308,8 @@ def draw():
         x, y = project(lon, lat)
         x, y = int(x // 8) * 8, int(y // 8) * 8
         if len({img[y + j][x + i] for j in range(8) for i in range(8)}) == 1:  # only on bare ground
-            stamp(PEAK, x, y, {"#": "peak_dark", "o": "peak"})
+            far = "_far" if img[y][x] in (INDEX["far"], INDEX["far2"]) else ""
+            stamp(PEAK, x, y, {"#": "peak_dark" + far, "o": "peak" + far})
     for name, (_, _, at) in STATES.items():
         if at:
             x, y = project(*at)
@@ -324,14 +353,17 @@ def write_screen(img):
     for t, i in tiles.items():
         for p, v in enumerate(t):
             sheet[i // 16 * 8 + p // 8][i % 16 * 8 + p % 8] = PAL_BASE + v
-    colors = [(0, 0, 0)] + list(COLORS.values())
-    colors += [(0, 0, 0)] * (48 - len(colors))
+    def padded(table):
+        colors = [(0, 0, 0)] + list(table.values())
+        return colors + [(0, 0, 0)] * (48 - len(colors))
+    colors = padded(COLORS)
     base = os.path.join(ROOT, "graphics/pokenav/region_map/map_west")
     write_indexed_png(base + ".png", sheet, [(0, 0, 0)] * PAL_BASE + colors, 8)
     with open(base + ".bin", "wb") as f:
         f.write(tilemap)
-    with open(base + ".pal", "w", newline="\r\n") as f:
-        f.write("JASC-PAL\n0100\n48\n" + "".join("%d %d %d\n" % c for c in colors))
+    for suffix, table in [("", colors)] + [(f"_{i}", padded(era_colors(*c))) for i, c in enumerate(ERA_LAND, 1)]:
+        with open(base + suffix + ".pal", "w", newline="\r\n") as f:
+            f.write("JASC-PAL\n0100\n48\n" + "".join("%d %d %d\n" % c for c in table))
     return len(tiles)
 
 

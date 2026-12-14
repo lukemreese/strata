@@ -12,6 +12,7 @@
 #include "secret_base.h"
 #include "string_util.h"
 #include "international_string_util.h"
+#include "strata_acts.h"
 #include "strings.h"
 #include "text_window.h"
 #include "constants/songs.h"
@@ -327,6 +328,18 @@ static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_m
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
 static const u16 ALIGNED(4) sRegionMapWest_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_west.pal", ".gbapal");
+// The same map in the colours of the layer the rig holds (ERA_HELL_CREEK to ERA_TRAP_CAVE).
+static const u16 ALIGNED(4) sRegionMapWestEra_Pals[][3 * 16] =
+{
+    INCGFX_U16("graphics/pokenav/region_map/map_west_1.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_2.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_3.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_4.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_5.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_6.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_7.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_8.pal", ".gbapal"),
+};
 static const u32 sRegionMapWest_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_west.png", ".8bpp.smol");
 static const u32 sRegionMapWest_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_west.bin", ".smolTM");
 
@@ -778,7 +791,14 @@ bool8 LoadRegionMapGfx(void)
     case 2:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+        {
+            u32 act = Strata_GetCurrentAct();
+
+            if (regionMapType == REGION_MAP_WEST && act >= ERA_HELL_CREEK && act <= ERA_TRAP_CAVE)
+                LoadPalette(sRegionMapWestEra_Pals[act - ERA_HELL_CREEK], BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            else
+                LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+        }
         break;
     case 3:
         DecompressDataWithHeaderWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
