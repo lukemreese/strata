@@ -25,8 +25,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
   Proof: a new `mapcheck.py` rule that fails on any visible mismatch and passes on all maps; the
   `act_tour` border shots of those maps.
   Done: "R1: no more garbled tiles at map borders"
-- [ ] **R2 The Codex list still says "POKéDEX"** and has a ball emblem (art, not text).
+- [x] **R2 The Codex list still says "POKéDEX"** and has a ball emblem (art, not text).
   Proof: `codex_pages` shot 002.
+  Done: "R2, R5: the Codex is a field notebook, not the stock green screen"
 - [ ] **R3 Jordan's store has a Poké Ball and MART sign**, and the shop interior is the stock one.
   Give the town its own storefront. Proof: `act_tour` shots of Jordan and the store.
 - [ ] **R4 Sweep for other leftovers.** Look at one shot of every screen and map a player can reach
@@ -35,8 +36,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 
 ## 2. Screens that still look like the stock game
 
-- [ ] **R5 Codex frame**: list, info, EVIDENCE, LINEAGE and CRY pages in one Strata look.
+- [x] **R5 Codex frame**: list, info, EVIDENCE, LINEAGE and CRY pages in one Strata look.
   Proof: `codex_pages`.
+  Done: "R2, R5: the Codex is a field notebook, not the stock green screen"
 - [ ] **R6 Rig screens**: forecast and pressure chart match the Codex look. Proof:
   `forecast_smoke`, `pressure_chart_smoke`.
 - [ ] **R7 Bag screen**: a field pack in place of the stock bag, and its own background. Proof: `bag_icons`.

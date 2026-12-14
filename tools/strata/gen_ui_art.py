@@ -1,0 +1,35 @@
+#!/usr/bin/env python3
+"""Generate Strata's own look for the menu screens. Thin CLI over tools/strata/ui/.
+
+Usage (from the repo root):
+    python3 tools/strata/gen_ui_art.py              write every screen
+    python3 tools/strata/gen_ui_art.py codex ...    only these
+    python3 tools/strata/gen_ui_art.py --list
+
+Reads the stock art kept in tools/strata/ui/stock/ and writes graphics/. Then make.
+"""
+
+import os
+import sys
+
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from ui import codex  # noqa: E402
+
+SCREENS = {"codex": codex.build}
+
+
+def main(args):
+    if "--list" in args:
+        print("\n".join(SCREENS))
+        return
+    bad = [a for a in args if a not in SCREENS]
+    if bad:
+        sys.exit(f"gen_ui_art: unknown screen(s) {', '.join(bad)} (see --list)")
+    written = []
+    for name in args or SCREENS:
+        SCREENS[name](written)
+    print(f"gen_ui_art: wrote {len(written)} files")
+
+
+if __name__ == "__main__":
+    main(sys.argv[1:])

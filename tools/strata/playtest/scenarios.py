@@ -1275,6 +1275,18 @@ def codex_pages(g, args):
     codex_bar_open(g, 1)
     codex_wait(g, "Task_HandleCodexPageInput", "the LINEAGE page of a seen animal")
     g.screenshot("epicyon_lineage_seen_only")
+    # The list's own menu and the search page.
+    for task in ("Task_HandleInfoScreenInput", "Task_HandlePokedexInput"):
+        g.press("B", 2, 10)
+        codex_wait(g, task, "the way back to the list")
+    g.press("START", 2, 30)
+    g.screenshot("list_menu")
+    g.press("B", 2, 30)
+    g.press("SELECT", 2, 10)
+    g.wait(90)
+    g.screenshot("search")
+    g.press("A", 2, 20)
+    g.screenshot("search_open")
 
 
 # ---------------------------------------------------------------------------
