@@ -49,8 +49,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R8 Medicine icons** (potions, antidote and the other things the camp store sells). Proof: a
   bag shot of each.
   Done: "R7, R8: a canvas field pack for a bag, and field-clinic medicine icons"
-- [ ] **R9 Title screen**: the logo sits on plain black; draw a rock column behind it. Proof:
+- [x] **R9 Title screen**: the logo sits on plain black; draw a rock column behind it. Proof:
   `new_game_smoke` shot 001.
+  Done: "R9: the title stands on a rock column"
 - [ ] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
   Present-day borders and rivers must not be passed off as ancient ones. Proof: `region_map` per era.
 

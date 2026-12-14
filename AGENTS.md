@@ -56,6 +56,7 @@ make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 | What a sign or person says, a boss level | `data/maps/Strata*/scripts.inc` (hand-written) | none |
 | Era colours and ground cover | `tools/strata/gen_tilesets.py`, `gen_era_tiles.py` | `gen_tilesets.py` |
 | Menu screens (Codex) and the town store | `tools/strata/ui/*.py` (stock originals in `ui/stock/`) | `gen_ui_art.py`, then `gen_tilesets.py` |
+| The title screen | `tools/strata/gen_title.py` | itself |
 | Game rules (lineages, pressures, rig) | `src/lineage.c`, `src/selection.c`, `src/strata_*.c`, `src/data/lineages.h` | none |
 
 Generated, do not edit: `graphics/pokemon/strata/`, `sound/direct_sound_samples/cries/strata_*`,
