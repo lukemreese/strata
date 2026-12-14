@@ -55,8 +55,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [ ] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
   Present-day borders and rivers must not be passed off as ancient ones. Proof: `region_map` per era.
 
-- [ ] **R18 TEAM, summary, options and battle boxes keep stock colours** (found in R6): give them the
+- [x] **R18 TEAM, summary, options and battle boxes keep stock colours** (found in R6): give them the
   notebook palette. Proof: `menu_screens` and `battle_smoke`.
+  Done: "R18: TEAM, summary, options, naming, welcome and battle boxes in the notebook palette"
 
 ## 3. Animals and people
 
