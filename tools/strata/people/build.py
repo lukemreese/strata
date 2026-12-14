@@ -6,7 +6,7 @@ from sprites.core.image import write_indexed_png
 from sprites.core.paths import ROOT, draw_text, write_png
 from sprites.core.preview import blit, canvas
 
-from . import figure
+from . import figure, portrait
 from .cast import CAST, PLAYERS
 from .palettes import PALETTES
 
@@ -130,6 +130,31 @@ const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_{n} = {{
 
 
 # ---------------------------------------------------------------------------
+# trainer front pics
+# ---------------------------------------------------------------------------
+def trainers():
+    return [p for p in CAST if p.trainer]
+
+
+def build_trainers():
+    for p in trainers():
+        write_png_indexed(f"{ART}/{p.key}/front.png", portrait.front(p), p.palette.colors)
+    lines = [GENERATED]
+    for p in trainers():
+        n, f = f"Strata{camel(p.key)}", f"{ART}/{p.key}/front.png"
+        lines.append(f'const u32 gTrainerFrontPic_{n}[] = INCGFX_U32("{f}", ".4bpp.smol");')
+        lines.append(f'const u16 gTrainerPalette_{n}[] = INCGFX_U16("{f}", ".gbapal");')
+    write_if_changed("src/data/graphics/strata_people_trainers.h", ("\n".join(lines) + "\n").encode())
+    splice("include/constants/trainers.h", "PEOPLE PICS", [f"    TRAINER_PIC_STRATA_{p.key.upper()}," for p in trainers()])
+    table = []
+    for p in trainers():
+        n = f"Strata{camel(p.key)}"
+        table += [f"    [TRAINER_PIC_STRATA_{p.key.upper()}] =", "    {",
+                  f"        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_{n}, gTrainerPalette_{n}),", "    },"]
+    splice("src/data/graphics/trainers.h", "PEOPLE PICS", table)
+
+
+# ---------------------------------------------------------------------------
 # review sheets
 # ---------------------------------------------------------------------------
 def contact_sheets(outdir):
@@ -153,6 +178,13 @@ def contact_sheets(outdir):
         for j, (view, pose) in enumerate(figure.WALK):
             blit(img, figure.draw(p, view, pose), p.palette.colors, x + j * 17 * s, y + 10, s)
     save(outdir, "overworld_4x", img)
+    ps, s = [p for p in everyone if p.trainer], 4
+    img = canvas(5 * 64 * s, (len(ps) + 4) // 5 * 64 * s + 70, (200, 216, 168))
+    for i, p in enumerate(ps):
+        pic = portrait.front(p)
+        blit(img, pic, p.palette.colors, i % 5 * 64 * s, i // 5 * 64 * s, s)
+        blit(img, pic, p.palette.colors, i * 66, len(img) - 66)
+    save(outdir, "front_1x_4x", img)
 
 
 def save(outdir, name, img):

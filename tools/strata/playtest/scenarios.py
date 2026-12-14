@@ -312,6 +312,45 @@ def people_tour(g, args):
     g.check(worst[0] < 16, f"an object palette stays free everywhere (most: {worst[0]}, {worst[1]})")
 
 
+@scenario
+def people_battles(g, args):
+    """Every peer reviewer's battle opening: the new trainer front pic, then the player's back pic."""
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    opponents = [("StrataFieldCamp", "ARLO"), ("StrataLindqvistRanch", "PRIYA"), ("StrataFieldCamp", "TOMAS"),
+                 ("StrataFieldStation", "INGRID"), ("StrataLindqvistRanch", "KEOLA"), ("StrataJordan", "OSKAR"),
+                 ("StrataJordan", "HOLLIS"), ("StrataLindqvistRanch", "ASHA"), ("StrataFieldCamp", "THEO"),
+                 ("StrataInterpretive1F", "HALVORSEN")]
+    g.quickstart("MAP_STRATA_FIELD_CAMP", 22, 10, story=17, era=0, vars=late)
+    state = os.path.join(g.out, "field.state")      # a quick-start needs the field: go back there
+    g.save_state(state)
+    for i, (name, who) in enumerate(opponents):
+        mi = world.MapInfo(name)
+        o = next(o for o in mi.objects if o["graphics_id"] == f"OBJ_EVENT_GFX_STRATA_{who}")
+        t = mi.near((o["x"], o["y"]), 1, 1)
+        g.check(t is not None, f"a free tile beside {who}")
+        g.quickstart(mi.id, *t, story=18 if who == "HALVORSEN" else 17, era=0, vars=late,
+                     party=[(world.STARTERS[0], 100), (world.STARTERS[1], 100)], female=i % 2 == 1)
+        settle(g)
+        dx, dy = o["x"] - t[0], o["y"] - t[1]
+        g.face({(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}[(dx, dy)])
+        g.press("A")
+        r = g.talk()
+        for _ in range(3):
+            if r == "menu":                    # "Ready?" YES
+                g.press("A", 4, 20)
+                r = g.talk()
+        g.check(r == "battle", f"{who}'s talk leads to a battle ({r})")
+        if r == "battle":
+            g.wait(230)                        # both trainers have slid in
+            g.screenshot(f"{who.lower()}_intro")
+            if i < 2:                          # the player's throw, once per gender
+                g.press("A")
+                for k in range(16):
+                    g.wait(12)
+                    g.screenshot(f"throw_{i}_{k}")
+        g.load_state(state)
+
+
 # ---------------------------------------------------------------------------
 @scenario
 def act_tour(g, args):

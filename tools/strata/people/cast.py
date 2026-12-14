@@ -10,7 +10,7 @@ from .palettes import PALETTES
 DEFAULTS = dict(hair_style="short", hair="hair", hat=None, hat_ramp="a", band="grey", beard=None, eyewear=None,
                 top="shirt", shirt="a", outer="b", legs="b", boots="hair", bottom="trousers", sleeves="long",
                 build="average", height="average", pack=None, belt=False, gloves=False, extras=(),
-                pal="prairie", trainer=None, pose="stand", who="")
+                pal="prairie", trainer=False, pose="relaxed", prop=None, who="")
 
 
 class Person:
@@ -32,11 +32,11 @@ class Person:
 CAST = [Person(key, **spec) for key, spec in [
     # ---- the crew -----------------------------------------------------------
     ("halvorsen", dict(who="Dr. Halvorsen, station director, near retirement", pal="prairie", hair="grey", hair_style="bun",
-                       eyewear="glasses", top="vest", shirt="b", outer="a", legs="a", belt=True, height="average", trainer="front")),
+                       eyewear="glasses", top="vest", shirt="b", outer="a", legs="a", belt=True, height="average", trainer=True, pose="hold", prop="clipboard")),
     ("theo", dict(who="Theo Okafor, PhD student", pal="dusk", hair_style="crop", eyewear="glasses", top="hoodie", shirt="a",
-                  legs=("grey", -1), boots="b", height="tall", trainer="front")),
+                  legs=("grey", -1), boots="b", height="tall", trainer=True, pose="pockets")),
     ("josie", dict(who="Josie Lindqvist, undergrad", pal="barn", hair_style="ponytail", top="plaid", shirt="a", legs="b",
-                   boots=("grey", -1), height="short", trainer="front")),
+                   boots=("grey", -1), height="short", trainer=True, pose="raise", prop="capsule")),
     ("dale", dict(who="Dale Brekke, crew chief and preparator", pal="quarry", hair_style="short", hat="cap", hat_ramp="a", beard="beard",
                   top="jacket", shirt="grey", outer="b", legs="b", build="heavy")),
     ("bea", dict(who="Bea Lindqvist, rancher", pal="prairie", hair=("grey", 1), hair_style="lowbun", hat="cowboy", hat_ramp="a", band="hair",
@@ -51,21 +51,21 @@ CAST = [Person(key, **spec) for key, spec in [
                   height="short")),
     # ---- visiting researchers -----------------------------------------------
     ("arlo", dict(who="Arlo, ornithologist", pal="marsh", hair_style="short", hat="bucket", hat_ramp="a", beard="goatee", top="vest",
-                  shirt="grey", outer="a", legs=("grey", -1), boots=("grey", -1), extras=("binoculars",), trainer="front")),
+                  shirt="grey", outer="a", legs=("grey", -1), boots=("grey", -1), extras=("binoculars",), trainer=True, pose="hold", prop="binoculars")),
     ("priya", dict(who="Priya, palynologist", pal="berry", hair_style="braid", top="jacket", shirt="grey", outer="a", legs="b",
-                   trainer="front")),
+                   trainer=True, pose="raise", prop="jar")),
     ("tomas", dict(who="Tomas, mammalogist", pal="sage", hair_style="short", beard="moustache", top="vest", shirt="a", outer="b",
-                   legs="hair", boots="a", trainer="front")),
+                   legs="hair", boots="a", trainer=True, pose="raise", prop="jaw")),
     ("ingrid", dict(who="Ingrid, isotope geochemist", pal="barn", hair_style="crop", top="coat", shirt="a", outer="grey",
-                    legs="b", boots=("grey", -1), height="tall", trainer="front")),
+                    legs="b", boots=("grey", -1), height="tall", trainer=True, pose="hold", prop="notebook")),
     ("keola", dict(who="Keola, ichthyologist", pal="sage", hair_style="curly", top="waders", shirt="grey", outer="b", legs="b",
-                   boots=("b", -1), height="tall", sleeves="short", trainer="front")),
+                   boots=("b", -1), height="tall", sleeves="short", trainer=True, pose="pole", prop="net")),
     ("oskar", dict(who="Oskar, ichnologist", pal="quarry", hair=("grey", 1), hair_style="bald", beard="beard", top="jacket", shirt="b",
-                   outer="a", legs="hair", pack="b", trainer="front")),
+                   outer="a", legs="hair", pack="b", trainer=True, pose="hold", prop="cast")),
     ("hollis", dict(who="Hollis, volcanologist", pal="quarry", hair_style="crop", hat="hardhat", hat_ramp="grey", top="vest",
-                    shirt="grey", outer="a", legs="b", height="tall", extras=("hivis",), trainer="front")),
+                    shirt="grey", outer="a", legs="b", height="tall", extras=("hivis",), trainer=True, pose="raise", prop="hammer")),
     ("asha", dict(who="Asha, Quaternary ecologist", pal="dusk", hair_style="afro", top="jacket", shirt="grey", outer="b", legs="a",
-                  boots="hair", trainer="front")),
+                  boots="hair", trainer=True, pose="hip")),
     # ---- Jordan and the ranch -----------------------------------------------
     ("rancher", dict(who="a rancher in town", pal="prairie", hair=("grey", 1), hair_style="crop", hat="cowboy", hat_ramp="hair", band="a",
                      beard="moustache", top="jacket", shirt="a", outer="b", legs="b")),

@@ -25,7 +25,7 @@ Design (docs/strata_design.md, "Peer review"):
 === TRAINER_STRATA_THEO_ACT0_BIRD ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -38,7 +38,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_THEO_ACT0_TURTLE ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -51,7 +51,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_THEO_ACT0_MAMMAL ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -69,7 +69,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_THEO_ACT3 ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -90,7 +90,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_THEO_ACT6 ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: No
@@ -115,7 +115,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_THEO_ACT8 ===
 Name: THEO
 Class: Rival
-Pic: Cooltrainer M
+Pic: Strata Theo
 Gender: Male
 Music: Intense
 Double Battle: Yes
@@ -145,7 +145,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT1 ===
 Name: ARLO
 Class: Pkmn Trainer 1
-Pic: Bird Keeper
+Pic: Strata Arlo
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -167,7 +167,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT2 ===
 Name: PRIYA
 Class: Pkmn Trainer 1
-Pic: Aroma Lady
+Pic: Strata Priya
 Gender: Female
 Music: Female
 Double Battle: No
@@ -189,7 +189,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT3 ===
 Name: TOMAS
 Class: Pkmn Trainer 1
-Pic: Pokemon Ranger M
+Pic: Strata Tomas
 Gender: Male
 Music: Cool
 Double Battle: No
@@ -211,7 +211,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT4 ===
 Name: INGRID
 Class: Pkmn Trainer 1
-Pic: Cooltrainer F
+Pic: Strata Ingrid
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -233,7 +233,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT5 ===
 Name: KEOLA
 Class: Pkmn Trainer 1
-Pic: Fisherman
+Pic: Strata Keola
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -259,7 +259,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT6 ===
 Name: OSKAR
 Class: Pkmn Trainer 1
-Pic: Hiker
+Pic: Strata Oskar
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -281,7 +281,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT7 ===
 Name: HOLLIS
 Class: Pkmn Trainer 1
-Pic: Ruin Maniac
+Pic: Strata Hollis
 Gender: Male
 Music: Hiker
 Double Battle: No
@@ -303,7 +303,7 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_REVIEW_ACT8 ===
 Name: ASHA
 Class: Pkmn Trainer 1
-Pic: Pokemon Ranger F
+Pic: Strata Asha
 Gender: Female
 Music: Cool
 Double Battle: No
@@ -332,8 +332,8 @@ IVs: 15 HP / 15 Atk / 15 Def / 15 SpA / 15 SpD / 15 Spe
 === TRAINER_STRATA_HALVORSEN ===
 Name: HALVORSEN
 Class: Pkmn Trainer 2
-Pic: Expert M
-Gender: Male
+Pic: Strata Halvorsen
+Gender: Female
 Music: Intense
 Double Battle: No
 AI: Basic Trainer
