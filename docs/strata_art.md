@@ -847,4 +847,6 @@ and not new ones. A screen module reads the stock file from `ui/stock/` (never i
 recolours or redraws it and writes `graphics/`. `ui/codex.py` is the Codex: its tilemap keeps the
 stock layout, with a measured section where the ball was. `ui/store.py` is Jordan's general store:
 a 64x56 drawing cut into the old mart's tiles and metatiles (no other Strata map shows them) plus
-its door frames; run `gen_tilesets.py` after it. Proof: `codex_pages` and `jordan_store`.
+its door frames; run `gen_tilesets.py` after it. `ui/labels.py` draws the words baked into storage, the
+field card and the summary, the act emblems and the money sign. Proof: `codex_pages`, `jordan_store`,
+`menu_screens`.

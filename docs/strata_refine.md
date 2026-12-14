@@ -31,9 +31,10 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R3 Jordan's store has a Poké Ball and MART sign**, and the shop interior is the stock one.
   Give the town its own storefront. Proof: `act_tour` shots of Jordan and the store.
   Done: "R3: Jordan has its own general store, not a blue mart with a ball sign"
-- [ ] **R4 Sweep for other leftovers.** Look at one shot of every screen and map a player can reach
+- [x] **R4 Sweep for other leftovers.** Look at one shot of every screen and map a player can reach
   (menus, summary, PC, shop, naming, save, options, battle, every map) for stock emblems, stock
   words and wrong tiles; fix them or add them here. Proof: list of screens checked in the commit.
+  Done: "R4: stock words and signs gone from storage, the field card, the summary and money"
 
 ## 2. Screens that still look like the stock game
 

@@ -754,6 +754,84 @@ def bag_pocket(g, pocket):
     g.wait(30)
 
 
+def start_menu_open(g, action):
+    """START, then the entry with this number (the private enum in src/start_menu.c)."""
+    g.wait_overworld()
+    g.press("START", 4, 30)
+    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
+    g.check(action in actions, f"the start menu has entry {action} ({actions})")
+    step = actions.index(action) - g.read("sStartMenuCursorPos", 1)
+    for _ in range(abs(step)):
+        g.press("DOWN" if step > 0 else "UP", 4, 8)
+    g.press("A", 4, 10)
+
+
+def back_to_field(g):
+    for _ in range(12):
+        if g.in_overworld() and not g.st["fieldLocked"] and not g.st["scriptActive"]:
+            return
+        g.press("B", 4, 50)
+    g.wait_overworld()
+
+
+@scenario
+def menu_screens(g, args):
+    """One shot of every menu a player can open in the field: the start menu, TEAM and its pages,
+    the bag, the field card, SAVE, OPTION, the PC, buying and selling."""
+    team = [("SPECIES_CIMOLESTES", 14), ("SPECIES_TYRANNOSAUR", 20), ("SPECIES_HESPEROCYON", 18)]
+    g.quickstart("MAP_STRATA_FIELD_STATION", 4, 2, story=3, era=1, party=team,
+                 items=[("ITEM_POTION", 3), ("ITEM_POKE_BALL", 5)])
+    g.wait_overworld()
+    start_menu_open(g, 1)  # TEAM
+    g.wait_until(lambda: "Party" in g.cb2(), 600, "the TEAM screen")
+    g.wait(60)
+    g.screenshot("team")
+    g.press("A", 4, 30)
+    g.screenshot("team_actions")
+    g.press("A", 4, 10)  # SUMMARY
+    g.wait_until(lambda: "Summary" in g.cb2(), 600, "the summary")
+    g.wait(90)
+    for page in ("info", "skills", "moves"):
+        g.screenshot(f"summary_{page}")
+        g.press("RIGHT", 4, 60)
+    back_to_field(g)
+    start_menu_open(g, 4)  # the player's card
+    g.wait(150)
+    g.screenshot("card_front")
+    g.press("A", 4, 90)
+    g.screenshot("card_back")
+    back_to_field(g)
+    start_menu_open(g, 6)  # OPTION
+    g.wait(90)
+    g.screenshot("option")
+    back_to_field(g)
+    start_menu_open(g, 5)  # SAVE
+    g.wait(60)
+    g.screenshot("save")
+    back_to_field(g)
+    g.run_script("StrataFieldStation_EventScript_PC")
+    for i in range(6):
+        g.wait(60)
+        g.screenshot(f"pc_{i}")
+        g.press("A", 4, 30)
+    g.wait(120)
+    g.screenshot("pc_last")
+    # The card late in the season: the emblems of the finished acts.
+    g.quickstart("MAP_STRATA_FIELD_STATION", 4, 2, story=14, era=8, party=team, female=True)
+    start_menu_open(g, 4)
+    g.wait(150)
+    g.screenshot("card_late")
+    back_to_field(g)
+    g.quickstart("MAP_STRATA_JORDAN_STORE", 3, 3, story=3, era=0, party=team,
+                 items=[("ITEM_POTION", 3), ("ITEM_POKE_BALL", 5)])
+    g.wait_overworld()
+    g.face("left")
+    g.press("A", 4, 60)
+    for i in range(6):
+        g.screenshot(f"store_{i}")
+        g.press("A", 4, 60)
+
+
 @scenario
 def bag_icons(g, args):
     """The bag icons drawn by gen_item_art.py field_items: a shot of each forage food, then the

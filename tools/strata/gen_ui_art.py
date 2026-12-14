@@ -14,9 +14,9 @@ import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ui import codex, store  # noqa: E402
+from ui import codex, labels, store  # noqa: E402
 
-SCREENS = {"codex": codex.build, "store": store.build}
+SCREENS = {"codex": codex.build, "labels": labels.build, "store": store.build}
 
 
 def main(args):
