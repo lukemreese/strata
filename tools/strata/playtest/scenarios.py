@@ -710,6 +710,56 @@ def play_script(g, prefix, max_shots=40):
         g.step(2, 0)
 
 
+def open_bag(g):
+    """START -> BAG from the overworld."""
+    g.press("START", 4, 30)
+    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
+    bag = 2  # MENU_ACTION_BAG: a private enum in src/start_menu.c (POKEDEX, POKEMON, BAG, ...)
+    g.check(bag in actions, f"the start menu has the bag ({actions})")
+    for _ in range(actions.index(bag) - g.read("sStartMenuCursorPos", 1)):
+        g.press("DOWN", 4, 8)
+    g.screenshot("start_menu")
+    g.press("A", 4, 10)
+    g.wait_until(lambda: "Bag" in g.cb2() or "BagMenu" in g.cb2(), 600, "the bag", keys=0)
+    g.wait(60)
+
+
+def bag_pocket(g, pocket):
+    for _ in range(8):
+        if g.read("gBagPosition", 1, 5) == pocket:
+            break
+        g.press("RIGHT", 4, 30)
+    g.wait(30)
+
+
+@scenario
+def bag_icons(g, args):
+    """The bag icons drawn by gen_item_art.py field_items: a shot of each forage food, then the
+    waders and the fishing kits."""
+    forage = ["FERN_FROND", "PALM_FRUIT", "LEGUME_POD", "SEED_HEAD", "BROWSE", "LARVAE", "CARRION"]
+    key = ["WADERS", "OLD_ROD", "GOOD_ROD", "SUPER_ROD"]
+    party = [("SPECIES_CIMOLESTES", 14)]
+    for pocket, names in (("POCKET_ITEMS", forage[:4]), ("POCKET_ITEMS", forage[4:]), ("POCKET_KEY_ITEMS", key)):
+        g.quickstart("MAP_STRATA_FIELD_STATION", 10, 8, story=3, era="ERA_HELL_CREEK", party=party,
+                     items=[("ITEM_" + n, 1) for n in names])
+        for n in names:
+            g.check(g.item_count("ITEM_" + n) == 1, f"the bag holds {n}")
+        open_bag(g)
+        bag_pocket(g, g.const(pocket))
+        g.check(g.read("gBagPosition", 1, 5) == g.const(pocket), f"the bag is on {pocket}")
+        for _ in names:  # the bag remembers its cursor
+            g.press("UP", 4, 8)
+        for n in names:
+            g.wait(30)
+            g.screenshot(n.lower())
+            g.press("DOWN", 4, 20)
+        g.press("B", 4, 20)  # back to the start menu, then out of it
+        g.wait_until(lambda: g.cb2() == "CB2_Overworld", 600, "the start menu")
+        g.wait(40)
+        g.press("B", 4, 20)
+        g.wait_overworld()
+
+
 @scenario
 def extinction_smoke(g, args):
     """Act 1 done with doomed dinosaurs in the team and PC: load the impact winter at the rig,
@@ -739,22 +789,9 @@ def extinction_smoke(g, args):
     g.check(g.item_count("ITEM_FOSSIL_CASE") == 1, "the Fossil Case was given")
 
     # START -> BAG -> KEY ITEMS -> Fossil Case -> USE.
-    g.press("START", 4, 30)
-    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
-    bag = 2  # MENU_ACTION_BAG: a private enum in src/start_menu.c (POKEDEX, POKEMON, BAG, ...)
-    g.check(bag in actions, f"the start menu has the bag ({actions})")
-    for _ in range(actions.index(bag) - g.read("sStartMenuCursorPos", 1)):
-        g.press("DOWN", 4, 8)
-    g.screenshot("start_menu")
-    g.press("A", 4, 10)
-    g.wait_until(lambda: "Bag" in g.cb2() or "BagMenu" in g.cb2(), 600, "the bag", keys=0)
-    g.wait(60)
+    open_bag(g)
     key_pocket = g.const("POCKET_KEY_ITEMS")
-    for _ in range(8):
-        if g.read("gBagPosition", 1, 5) == key_pocket:
-            break
-        g.press("RIGHT", 4, 30)
-    g.wait(30)
+    bag_pocket(g, key_pocket)
     g.screenshot("bag_key_items")
     g.check(g.read("gBagPosition", 1, 5) == key_pocket, "the bag is on the KEY ITEMS pocket")
     g.press("A", 4, 20)

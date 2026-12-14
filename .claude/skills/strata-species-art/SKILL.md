@@ -156,6 +156,8 @@ transitions, starter choice (capsules + an open field case instead of Birch's ba
 - Other Strata key-item icons (not capsules): letter grids with their own palette in
   `key_items.py`, target group `key_items` (the Fossil Case: `graphics/items/icons/fossil_case.png`
   + `icon_palettes/fossil_case.pal`, `INCGFX` lines at the end of `src/data/graphics/items.h`).
+- Field items (forage, waders, fishing kits) are shapes, not grids: add a function to `ICONS` in
+  `field_items.py`, run `gen_item_art.py field_items`, and check it at 1x (scenario `bag_icons`).
 - New stock art with a ball in it: add a writer to `targets.TARGETS` and a row to
   `review.assets()`.
 

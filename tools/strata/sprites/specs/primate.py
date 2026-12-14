@@ -58,7 +58,10 @@ SPECS = {
         branch=dict(x=(-17.0, 16.0), r=2.0, dy=0.0, tilt=-1.0),
         action=dict(tilt=12.0, gape=0.0, tail=-16.0, ear=-8.0),
         ow_side=dict(tail=dict(a0=12.0, bends=[-6.0, -8.0, -8.0, -6.0, -4.0])),
-        ow_end=dict(head=2.4),
+        # a smaller head with big pink ears and a pale snout: with a plain brown head as
+        # wide as the body the end views read as a barrel
+        ow_end=dict(head=2.2, ear=1.75, body=0.85, muzzle=1.15, hind=0.9),
+        ow_ramps=dict(ear="skin"),
     ),
     # Teilhardina brandti, Willwood Fm (~55.8 Ma), ~30 g: one of the oldest
     # true primates (an early omomyiform), mouse-sized, arboreal. Nails, not

@@ -24,21 +24,21 @@ SPECS = {
     # Presbyornis, Green River Fm (~52 Ma): a long-legged anseriform, known from
     # thousands of bones in lakeshore colonies. Duck-like head and broad flat bill
     # (a filter feeder) on a long neck, with long wader legs (Olson & Feduccia
-    # 1980). Colour is speculative: pale grey and white like many colonial shore
-    # birds, grey-brown wings, a horn-brown bill (dark and thin it read as a stork,
-    # orange as a gull) and pinkish legs; the starter's pale
-    # eyebrow survives as a faint pale stripe. Shiny: a darker, brown-grey morph.
+    # 1980). Colour is speculative: the warm buff and brown of living whistling
+    # ducks, with a slate bill (pale grey and white, the first coat, read as a gull)
+    # and pinkish legs; the starter's pale
+    # eyebrow survives as a faint pale stripe. Shiny: a pale, greyer morph.
     "presbyornis": dict(
         ramps={
             "outline": ramp("22242a"),
-            "body": ramp("7c8088", "a2a6ac", "c8cace", "eceae6"),
-            "wing": ramp("4e4a46", "706a62", "988e82"),
-            "beak": ramp("6e5a52", "a48c7c"),
-            "leg": ramp("9a6e6a", "c8968e"),
+            "body": ramp("7a4a2c", "a86c40", "cc9660", "ecd0a0"),
+            "wing": ramp("3a2c28", "5c463a", "8a6c52"),
+            "beak": ramp("4a4c56", "7c828c"),
+            "leg": ramp("8c5e5c", "bc8880"),
             "dark": ramp("3e3c3c"),
         },
         front=0.85, back=0.9, icon=0.42,
-        shiny={"body": dict(deg=30, sat=2.5, val=0.82), "wing": dict(deg=0, sat=1.2, val=0.85)},
+        shiny={"body": dict(deg=8, sat=0.35, val=1.12), "wing": dict(deg=0, sat=0.5, val=1.1)},
         body=[(6.0, -2.0, 14.0, 9.0, 8), (-4.0, -2.6, 9.0, 8.4, 0), (14.0, -2.0, 8.0, 6.0, 10)],
         neck=dict(pts=[(-5.0, -7.0), (-9.5, -13.0), (-8.6, -18.5), (-10.5, -24.0)], radii=[5.6, 3.5, 3.1, 3.4],
                   bend=0.4),

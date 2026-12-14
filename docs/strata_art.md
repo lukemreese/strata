@@ -692,6 +692,10 @@ Roles (`o`, `b0..b3` body, `l0..l2` lid, `m0/m1` metal, `s0/s1` marking, `led`,
 the tier's 15 colours; shared palettes get a fixed role -> index map
 (`fixed(...)` fills missing shades).
 
+Bag icons that are not capsules: `key_items.py` (the Fossil Case, a letter grid) and
+`field_items.py` (group `field_items`: the seven forage foods, the waders and the three
+fishing kits, drawn with the creature rasteriser; `graphics/items/icons/strata_*.png`).
+
 **What is replaced (129 files):**
 
 | Group | Files | Palette |

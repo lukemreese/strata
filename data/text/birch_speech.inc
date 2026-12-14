@@ -1,7 +1,7 @@
 @ Strata: the new-game speech is given by Dr. Halvorsen, who runs the Hell Creek dig.
 
 gText_Birch_Welcome::
-	.string "Hello! Sorry to keep you waiting!\p"
+	.string "You made it. The road in is rough.\p"
 	.string "Welcome to the HELL CREEK dig, in\n"
 	.string "the badlands of eastern Montana.\p"
 	.string "My name is HALVORSEN.\p"

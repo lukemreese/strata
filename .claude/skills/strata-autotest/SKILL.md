@@ -64,6 +64,7 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `boss_1` .. `boss_8`, `boss_all` | Quick-start beside the act's boss line, walk onto it, play the script and every battle (three Lv 100 starters), assert `STORY_ACT_DONE` |
 | `watchdog_selftest` | Forces a freeze and a bad jump; both must be caught |
 | `extinction_smoke` | Act 1 done with dinosaurs in the team and PC: rig to the impact winter, the loss list (a shot per message), fossil flags, then START > BAG > KEY ITEMS > Fossil Case > a fossil's label |
+| `bag_icons` | A shot of every Strata bag icon `gen_item_art.py field_items` draws (forage, waders, fishing kits), selected in the bag |
 | `forecast_smoke` | Field station after act 6, mixed TEAM (pressures set) + PC: rig -> forecast window, every row, A, YES; asserts the TEAM after the load equals `gStrataRigForecast` |
 | `pressure_chart_smoke` | TEAM menu -> LINEAGE: the pressure chart for each TEAM animal (Up/Down), B back to the TEAM menu on the last one viewed |
 | `story_interludes` | All 10 present-day interludes (S1): quick-start beside each one with the story and `VAR_STRATA_SUBPLOT` it needs (`vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_X")]`), walk in, play it (a shot per box), check the subplot moved on; Ortiz's three evidence records; the start-menu field log (`sLogShown`) at several states |

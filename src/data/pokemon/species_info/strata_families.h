@@ -734,7 +734,7 @@
         .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 3,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(-1, 2, SHADOW_SIZE_S)
         FOOTPRINT(Presbyornis)
         OVERWORLD(

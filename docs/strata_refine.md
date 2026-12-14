@@ -1,0 +1,73 @@
+# Strata: refinement backlog
+
+The game works from start to credits. This list is what stands between that and a game that looks
+and reads as its own. `docs/strata_outline.md` is the plan of record; this file is the work queue.
+
+## How to work through it
+
+1. Take the first open item, top to bottom. One item, one commit (big items may take several).
+2. Follow `AGENTS.md` and the matching skill. The "Proof" of each item must be run or looked at,
+   and what it showed goes in the commit message.
+3. Before each commit: `check.py` prints "check: all passed", `make` builds, `make check` has 0
+   FAILED, and the scenarios the item touches pass. Look at the screenshots: the tests can't see art.
+4. Mark it `[x]` with the commit's subject line. If it can't be done without a decision from a
+   person, a fact that can't be sourced, or a change to saves, roster order or lineages, mark it
+   `[~]` with the reason in one line and move on. Never mark `[x]` for something not verified.
+5. A new problem found on the way becomes a new item in the right section, not a detour. Only
+   things a player would notice; at most 10 new items in all.
+
+## 1. Looks broken or breaks our own rules
+
+- [ ] **R1 Garbled map borders.** 7 of the 32 joined borders connect maps with different secondary
+  tilesets, so the neighbour draws as broken tiles: BridgerForest/OilShale, FossilLake/LakeForest,
+  FrontRangeCreek/PalmForest, LegumeThicket/PalmForest, Jordan/LindqvistRanch,
+  MissouriBreaks/Prairie, Prairie/Pryor. Share a tileset, hide the seam, or use a warp.
+  Proof: a new `mapcheck.py` rule that fails on any visible mismatch and passes on all maps; the
+  `act_tour` border shots of those maps.
+- [ ] **R2 The Codex list still says "POKéDEX"** and has a ball emblem (art, not text).
+  Proof: `codex_pages` shot 002.
+- [ ] **R3 Jordan's store has a Poké Ball and MART sign**, and the shop interior is the stock one.
+  Give the town its own storefront. Proof: `act_tour` shots of Jordan and the store.
+- [ ] **R4 Sweep for other leftovers.** Look at one shot of every screen and map a player can reach
+  (menus, summary, PC, shop, naming, save, options, battle, every map) for stock emblems, stock
+  words and wrong tiles; fix them or add them here. Proof: list of screens checked in the commit.
+
+## 2. Screens that still look like the stock game
+
+- [ ] **R5 Codex frame**: list, info, EVIDENCE, LINEAGE and CRY pages in one Strata look.
+  Proof: `codex_pages`.
+- [ ] **R6 Rig screens**: forecast and pressure chart match the Codex look. Proof:
+  `forecast_smoke`, `pressure_chart_smoke`.
+- [ ] **R7 Bag screen**: a field pack in place of the stock bag, and its own background. Proof: `bag_icons`.
+- [ ] **R8 Medicine icons** (potions, antidote and the other things the camp store sells). Proof: a
+  bag shot of each.
+- [ ] **R9 Title screen**: the logo sits on plain black; draw a rock column behind it. Proof:
+  `new_game_smoke` shot 001.
+- [ ] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
+  Present-day borders and rivers must not be passed off as ancient ones. Proof: `region_map` per era.
+
+## 3. Animals and people
+
+- [ ] **R11 Miacis, Hesperocyon and Protictis look alike.** Make each tellable at 1x from sourced
+  differences. Proof: the three side by side, and a blind look by someone not told the names.
+- [ ] **R12 Overworld front and back views.** Check all 87 at 1x for barrels and lookalikes (Omomys
+  reads as a bear) and fix the worst ten. Proof: before and after sheet.
+- [ ] **R13 The field-move pose, region-map head and warp arrow** have not been seen in game. Proof:
+  a scenario that shows each, for both players.
+- [ ] **R14 Player screens that still show the stock hero**: find which ones a player can reach,
+  then redraw those and make the rest unreachable. Proof: the list, and a shot of each redrawn one.
+
+## 4. Writing and feel
+
+- [ ] **R15 Text read-through.** Read every box in `new_game_smoke`, `story_interludes` and the camp
+  and town scripts as a player would: stock phrasing, repeated lines, speakers who sound alike,
+  unclear next steps. No new fossil facts. Proof: before and after lines in the commit.
+- [ ] **R16 First 20 minutes.** Play it as a script from new game to the first boss with no debug
+  help; note each place the next step is unclear and fix it. Proof: that scenario passes.
+- [ ] **R17 Balance recheck**: run `starter_runs` and `balance.py`; fix any fight a fair team loses
+  most of the time. Proof: the report.
+
+## Done
+
+- Dr. Halvorsen's opening line, the Purgatorius walking views, Presbyornis's colours, and own icons
+  for the forage, waders and fishing kits ("Refine: ..." commit, 2026-12-13).

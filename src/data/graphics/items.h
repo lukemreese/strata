@@ -2116,3 +2116,27 @@ const u16 gItemIconPalette_TwiceSpicedRadish[] = INCGFX_U16("graphics/items/icon
 // Strata
 const u32 gItemIcon_FossilCase[] = INCGFX_U32("graphics/items/icons/fossil_case.png", ".4bpp.smol");
 const u16 gItemIconPalette_FossilCase[] = INCGFX_U16("graphics/items/icon_palettes/fossil_case.pal", ".gbapal");
+
+// Strata field items, drawn by tools/strata/gen_item_art.py (field_items)
+const u32 gItemIcon_StrataFernFrond[] = INCGFX_U32("graphics/items/icons/strata_fern_frond.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataFernFrond[] = INCGFX_U16("graphics/items/icon_palettes/strata_fern_frond.pal", ".gbapal");
+const u32 gItemIcon_StrataPalmFruit[] = INCGFX_U32("graphics/items/icons/strata_palm_fruit.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataPalmFruit[] = INCGFX_U16("graphics/items/icon_palettes/strata_palm_fruit.pal", ".gbapal");
+const u32 gItemIcon_StrataLegumePod[] = INCGFX_U32("graphics/items/icons/strata_legume_pod.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataLegumePod[] = INCGFX_U16("graphics/items/icon_palettes/strata_legume_pod.pal", ".gbapal");
+const u32 gItemIcon_StrataSeedHead[] = INCGFX_U32("graphics/items/icons/strata_seed_head.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataSeedHead[] = INCGFX_U16("graphics/items/icon_palettes/strata_seed_head.pal", ".gbapal");
+const u32 gItemIcon_StrataBrowse[] = INCGFX_U32("graphics/items/icons/strata_browse.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataBrowse[] = INCGFX_U16("graphics/items/icon_palettes/strata_browse.pal", ".gbapal");
+const u32 gItemIcon_StrataLarvae[] = INCGFX_U32("graphics/items/icons/strata_larvae.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataLarvae[] = INCGFX_U16("graphics/items/icon_palettes/strata_larvae.pal", ".gbapal");
+const u32 gItemIcon_StrataCarrion[] = INCGFX_U32("graphics/items/icons/strata_carrion.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataCarrion[] = INCGFX_U16("graphics/items/icon_palettes/strata_carrion.pal", ".gbapal");
+const u32 gItemIcon_StrataWaders[] = INCGFX_U32("graphics/items/icons/strata_waders.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataWaders[] = INCGFX_U16("graphics/items/icon_palettes/strata_waders.pal", ".gbapal");
+const u32 gItemIcon_StrataFishingKit[] = INCGFX_U32("graphics/items/icons/strata_fishing_kit.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataFishingKit[] = INCGFX_U16("graphics/items/icon_palettes/strata_fishing_kit.pal", ".gbapal");
+const u32 gItemIcon_StrataGoodFishingKit[] = INCGFX_U32("graphics/items/icons/strata_good_fishing_kit.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataGoodFishingKit[] = INCGFX_U16("graphics/items/icon_palettes/strata_good_fishing_kit.pal", ".gbapal");
+const u32 gItemIcon_StrataSuperFishingKit[] = INCGFX_U32("graphics/items/icons/strata_super_fishing_kit.png", ".4bpp.smol");
+const u16 gItemIconPalette_StrataSuperFishingKit[] = INCGFX_U16("graphics/items/icon_palettes/strata_super_fishing_kit.pal", ".gbapal");
