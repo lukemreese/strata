@@ -621,8 +621,6 @@ static void AlignFishingAnimationFrames(void)
         if (GetPlayerFacingDirection() == 3)
             playerSprite->x2 = -8;
     }
-    if (animType == 5)
-        playerSprite->y2 = -8;
     if (animType == 10 || animType == 11)
         playerSprite->y2 = 8;
     if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)

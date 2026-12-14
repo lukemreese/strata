@@ -588,6 +588,8 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_StrataSage,            OBJ_EVENT_PAL_TAG_STRATA_SAGE},
     {gObjectEventPal_StrataDusk,            OBJ_EVENT_PAL_TAG_STRATA_DUSK},
     {gObjectEventPal_StrataBerry,           OBJ_EVENT_PAL_TAG_STRATA_BERRY},
+    {gObjectEventPal_StrataPlayerM,         OBJ_EVENT_PAL_TAG_STRATA_PLAYER_M},
+    {gObjectEventPal_StrataPlayerF,         OBJ_EVENT_PAL_TAG_STRATA_PLAYER_F},
     // END STRATA PEOPLE PALETTES
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},
     {gObjectEventPaletteLight,              OBJ_EVENT_PAL_TAG_LIGHT},
@@ -3327,10 +3329,10 @@ u8 LoadPlayerObjectEventPalette(enum Gender gender)
     {
     default:
     case MALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
+        paletteTag = OBJ_EVENT_PAL_TAG_STRATA_PLAYER_M;
         break;
     case FEMALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_MAY;
+        paletteTag = OBJ_EVENT_PAL_TAG_STRATA_PLAYER_F;
         break;
     }
     return LoadObjectEventPalette(paletteTag);

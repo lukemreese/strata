@@ -6,7 +6,7 @@ from sprites.core.image import write_indexed_png
 from sprites.core.paths import ROOT, draw_text, write_png
 from sprites.core.preview import blit, canvas
 
-from . import figure, portrait
+from . import figure, player, portrait
 from .cast import CAST, PLAYERS
 from .palettes import PALETTES
 
@@ -69,7 +69,7 @@ def splice(rel, tag, lines):
 # ---------------------------------------------------------------------------
 def people_palettes():
     """The shared palettes in use, in a fixed order (their order is their tag)."""
-    used = {p.pal for p in CAST}
+    used = {p.pal for p in CAST + PLAYERS}
     return [name for name in PALETTES if name in used]
 
 
@@ -155,6 +155,21 @@ def build_trainers():
 
 
 # ---------------------------------------------------------------------------
+# the player. The C tables that use these files are hand-edited (object_event_graphics.h,
+# trainers.h, region_map.c, field_effect.c): the stock symbols simply include them.
+# ---------------------------------------------------------------------------
+def build_player():
+    for p in PLAYERS:
+        cols = p.palette.colors
+        for name, pic in (("walk_run", player.walk_run(p)), ("surfing", player.surfing(p)), ("fishing", player.fishing(p)),
+                          ("field_move", player.field_move(p)), ("region_icon", player.region_icon(p)),
+                          ("front", portrait.front(p)), ("back", player.back(p))):
+            write_png_indexed(f"{ART}/{p.key}/{name}.png", pic, cols)
+    # one ring for both: it only uses the grey ramp, which every palette keeps in the same place
+    write_png_indexed(f"{ART}/ripple_ring.png", player.ripple_ring(PLAYERS[0]), PLAYERS[0].palette.colors)
+
+
+# ---------------------------------------------------------------------------
 # review sheets
 # ---------------------------------------------------------------------------
 def contact_sheets(outdir):
@@ -185,6 +200,19 @@ def contact_sheets(outdir):
         blit(img, pic, p.palette.colors, i % 5 * 64 * s, i // 5 * 64 * s, s)
         blit(img, pic, p.palette.colors, i * 66, len(img) - 66)
     save(outdir, "front_1x_4x", img)
+    img = canvas(1300, len(PLAYERS) * 666, (120, 170, 200))
+    for i, p in enumerate(PLAYERS):
+        y, cols = i * 666 + 4, p.palette.colors
+        blit(img, player.walk_run(p), cols, 4, y, 4)
+        blit(img, player.surfing(p), cols, 4, y + 134, 4)
+        blit(img, player.field_move(p), cols, 780, y + 134, 3)
+        blit(img, player.fishing(p), cols, 4, y + 268, 1)
+        blit(img, [r[384:] for r in player.fishing(p)], cols, 4, y + 302, 3)
+        blit(img, portrait.front(p), cols, 1040, y + 402, 4)
+        pics = player.back(p)
+        for k in range(4):
+            blit(img, pics[k * 64:k * 64 + 64], cols, 4 + k * 260, y + 402, 4)
+    save(outdir, "player", img)
 
 
 def save(outdir, name, img):

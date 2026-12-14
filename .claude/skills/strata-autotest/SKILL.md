@@ -60,6 +60,7 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `grass_battles` | One map per era with encounter grass (Acts 1-5: ferns, palms, herbs, horsetails; `--map` to pick): the overlay around the legs, the battle's entry wall (`_battle_intro`) and background, then run |
 | `act_tour` | Every Strata map: arrival, each `OBJ_EVENT_GFX_SPECIES` creature up close, every edge (a tile walkable on both sides of the seam) and warp; asserts each lands on the right map |
 | `peer_review_smoke` | Camp at story 3 (act 1 done): checks the researcher gating flags, talks to Arlo, plays the peer review (Lv 100 starters), checks the 432 prize and defeat flag, then gets the survey stipend from Halvorsen (5 entries x 175) |
+| `people_tour` / `people_battles` / `player_gear` | `gen_people.py`'s art in game: everyone on the hub maps and the Interpretive Center (and the object palettes in use), every peer reviewer's battle opening and the player's throw, the player walking, running, fishing and wading (both genders) |
 | `boss_1` .. `boss_8`, `boss_all` | Quick-start beside the act's boss line, walk onto it, play the script and every battle (three Lv 100 starters), assert `STORY_ACT_DONE` |
 | `watchdog_selftest` | Forces a freeze and a bad jump; both must be caught |
 | `extinction_smoke` | Act 1 done with dinosaurs in the team and PC: rig to the impact winter, the loss list (a shot per message), fossil flags, then START > BAG > KEY ITEMS > Fossil Case > a fossil's label |

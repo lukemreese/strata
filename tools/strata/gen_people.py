@@ -30,6 +30,7 @@ def main(args):
         sys.exit(f"gen_people: unknown argument {args[0]}")
     build.build_overworld()
     build.build_trainers()
+    build.build_player()
     print(f"gen_people: {len(build.CAST)} people, {len(build.people_palettes())} shared palettes")
     if contact:
         build.contact_sheets(contact)

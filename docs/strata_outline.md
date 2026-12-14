@@ -97,7 +97,7 @@ and has seen that the same question now applies to living species.
 
 ### 1.4 Cast (present day; keep it small)
 
-| Character | Role | Sprite (placeholder) | Arc |
+| Character | Role | Sprite (first placeholder; all now have their own, `tools/strata/people/cast.py`) | Arc |
 |---|---|---|---|
 | **Dr. Halvorsen** | Field station director; built the rig with a university consortium. Careful, and always states uncertainty. | `SCIENTIST_1` (existing) | Retiring after this season. Tempted once by Kessler's money to keep the rig funded, and refuses. Their last act is getting the Pair into a public museum. |
 | **Theo Okafor** | PhD student, skeptic, and the **rival**. "How do we know that?" | `EXPERT_M` / `SCIENTIST_2` | Peer-review battles at 4 points. Goes from dismissing the rig as a toy to defending it: "the model is wrong, but it's useful." |
@@ -714,9 +714,9 @@ The player must always be able to see *what they are steering*.
 | New era palettes | Paleocene humid, Eocene lush, Ashfall clear + ash, late-glacial, present prairie | via `gen_tilesets.py` | ✅ done (A1): Paleocene/Eocene = the `corral_bluffs`/`green_river` grounds, Ashfall clear = the `oligocene` set (battle art too) with the ash maps on the stock ash tiles, late-glacial (Colby), prairie (epilogue and outdoor hub) | **1** (cheap) |
 | Battle backgrounds per era | ~6 environments × 9 eras | tiles + tilemap + palette | stock | **1** for the palettes (the same transforms as `gen_tilesets.py`), 4 for new art |
 | Tall-grass field-effect palette | 1 per era | sprite palette | stock | 1 |
-| NPC overworld sprites | 8 cast + 8 researchers | 16×32 / 32×32 | stock reuse | 3 |
-| Trainer battle pics | ~10 | 64×64 | stock reuse | 4 |
-| Player sprite in field gear | 2 genders | OW + back pic | stock | 4 |
+| NPC overworld sprites | 27 (8 cast, 8 researchers, 11 crew and townsfolk) | 16×32, 9 frames, 7 shared palettes | ✅ done (`gen_people.py`, strata_art.md "People") | none |
+| Trainer battle pics | 11 (8 researchers, Theo, Josie, Halvorsen) | 64×64 | ✅ done (`gen_people.py`); Josie's is registered but no trainer uses it yet | none |
+| Player sprite in field gear | 2 genders | OW (walk, run, wade, fish, field move), front and back pic | ✅ done (`gen_people.py`); bike, dive and link screens stay stock (unreachable) | none |
 | Item icons | ~15 (field kit, waders, forage ×7, fossil case, capsules) | 24×24 4bpp | stock | 3 |
 | UI | Codex pages, rig forecast window, lineage chart labels, region map, popup | BG tiles | stock | 2 |
 | Title | done (`gen_title.py`) | none | done | none |

@@ -2009,3 +2009,70 @@ def descent_smoke(g, args):
     g.check(len(party) == 6, f"the whole TEAM is still there ({len(party)})")
     g.check(party[0]["species"] == g.const("SPECIES_PROTICTIS"), "the Cimolestes is a Protictis")
     g.check(all(m["species"] == g.const("SPECIES_LEPISOSTEUS") for m in party[1:]), "the gars stay gars")
+
+
+# ---------------------------------------------------------------------------
+@scenario
+def player_gear(g, args):
+    """The player's own graphics, both genders, at a Green River lake: walking, running, fishing
+    from the bank and wading (in, along, fishing, out)."""
+    def bank_of(mi):
+        """(tile, direction) of a shore with three tiles of water ahead and land behind."""
+        water = {t for t, b in mi.behavior.items() if b in ("POND_WATER", "OCEAN_WATER", "DEEP_WATER")
+                 and not mi.collision[t]}
+        for x, y in sorted(mi.reachable):
+            for d, (dx, dy) in world.DIR_STEP.items():
+                if (dx and mi.free((x, y)) and all(mi.free((x - dx * k, y)) for k in (1, 2, 3))
+                        and all((x + dx * k, y + j) in water for k in (1, 2, 3, 4) for j in (-1, 0, 1) if (k, abs(j)) != (1, 1))):
+                    return (x, y), d
+        return None
+
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        bank = bank_of(mi) if mi.act == 5 else None
+        if bank:
+            break
+    g.check(bank is not None, "an Act 5 lake has a straight bank")
+    (x, y), ahead = bank
+    back = {"left": "right", "right": "left"}[ahead]
+    registered = g.const("__builtin_offsetof(struct SaveBlock1, registeredItem)")
+
+    def fish(tag):
+        g.press("SELECT", 4, 0)
+        for k in range(5):
+            g.wait(9)
+            g.screenshot(f"{tag}_{k}", advance=False)
+        for _ in range(60):                     # no bite, a bite missed, or a battle: let it end
+            if g.st["inBattle"] or (g.in_overworld() and not g.st["fieldLocked"]):
+                break
+            g.press("B", 2, 40)
+
+    for who, female in (("m", False), ("f", True)):
+        g.quickstart(mi.id, x, y, story=world.story_for_act(5), era=5, party=[(world.STARTERS[0], 50)], female=female,
+                     items=[("ITEM_OLD_ROD", 1), ("ITEM_WADERS", 1)], flags=["FLAG_SYS_B_DASH"])
+        settle(g)
+        for direction in (back, ahead):
+            g.hold(direction, 20)
+            g.screenshot(f"{who}_walk_{direction}", advance=False)
+            g.wait(30)
+            g.hold(direction + " B", 18)
+            g.screenshot(f"{who}_run_{direction}", advance=False)
+            g.wait(30)
+        g.warp(mi.id, x, y)
+        settle(g)
+        g.runner.cmd(f"w16 {g.read('gSaveBlock1Ptr', 4) + registered:x} {g.const('ITEM_OLD_ROD'):x}")
+        g.face(ahead)
+        fish(f"{who}_fish")
+        g.check(not g.st["inBattle"], "the first cast caught nothing")
+        g.press("A", 4, 20)
+        if g.talk() == "menu":                  # "Wade in?" YES
+            g.press("A", 4, 0)
+        for k in range(5):
+            g.press("A", 2, 10)
+            g.screenshot(f"{who}_wade_in_{k}", advance=False)
+        settle(g)
+        for direction in (ahead, "up", "down"):
+            g.walk(direction, 1)
+            g.screenshot(f"{who}_wade_{direction}", advance=False)
+        g.check(g.const("PLAYER_AVATAR_FLAG_SURFING") & g.read("gPlayerAvatar", 1) != 0, "the player is wading")
+        fish(f"{who}_wadefish")

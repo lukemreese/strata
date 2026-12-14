@@ -619,6 +619,50 @@ hours for a new template.
   with the outline; keep it ~0.1-0.3 cranium radii above the centre and give it
   a pale `ring` (bighorn's real eye ring; oreodont).
 
+## People (`tools/strata/people/`, `gen_people.py`)
+
+Every person in Strata is drawn by script from one spec: the 27 people on the maps, the trainer
+pics of the peer reviewers, and both players. Nothing is copied or recoloured from stock art; only
+the sheet layouts (frame order, sizes) are the engine's.
+
+```bash
+python3 tools/strata/gen_people.py                          # graphics and C tables
+python3 tools/strata/gen_people.py --contact build/people   # plus review sheets (1x and 4x)
+python3 tools/strata/playtest/run.py people_tour people_battles player_gear
+```
+
+| File | What it holds |
+|---|---|
+| `cast.py` | One spec per person: hair, hat, beard, eyewear, garments, build, height, what they carry, which ramp each garment takes, and whether they have a trainer pic |
+| `palettes.py` | The palettes: `outline 1, skin 3, hair 2, grey 3, a 3, b 3`, always in that order |
+| `figure.py` | 16x32 overworld figures from small letter grids: heads, 12 hair styles, 5 hats, faces, legs per pose; garments are rules over the torso |
+| `portrait.py` | 64x64 standing figures on the creature rasteriser (`sprites/core`), with poses and props |
+| `player.py` | The player's running, wading, fishing and field-move sheets, the ripple ring, the back pic, the region-map head |
+| `build.py` | PNGs, palettes, `strata_people_*.h`, the `STRATA PEOPLE` splices, contact sheets |
+
+**Palettes.** There are 16 object palettes for the player, everyone in view, reflections, field
+effects and weather. So the cast shares 7 (grouped by skin and hair colour, and spread so that
+people who meet mostly differ), and each player has one. `people_tour` counts the palettes in use
+at every stop: 6 at most. Trainer pics use the same palette as the overworld sheet, so a person
+cannot drift between the two. A `("grey", -1)` role means that ramp one step darker.
+
+**Style.** Adults about 24 px tall with a 10 px head: a little taller and less top-heavy than the
+stock figures, so all people should come from here. One dark outline, added automatically; light
+from the upper left; eyes are 1x2 px. Identify people at 1x by hat or hair shape first, then by the
+two main colours. Vary skin, age, sex and build independently of role, and check the finished
+person for stereotypes (two first drafts were changed for that reason).
+
+**The player.** A sun hat with a coloured band, a field vest and a pack, in every picture: teal
+shirt and short hair, or red shirt and a braid. The stock symbols (`gObjectEventPic_Brendan...`,
+`gTrainerBackPic_May...`) include our files; their object graphics use
+`OBJ_EVENT_PAL_TAG_STRATA_PLAYER_M/F`. Surfing is wading: the figure is cut off at the waist and the
+surf field effect is a ripple ring. `fishing.png` has 24 frames, 12 on the bank and the same 12
+waist-deep (`SetPlayerAvatarFishing` picks). Back-pic frames play 0, 1, 2, 0, 3, and 3 is the
+resting pose. The new-game intro shows Halvorsen's front pic.
+
+**Still stock, and not reachable in Strata:** the player on bikes, diving, watering, decorating, and
+in link and contest screens, with their stock palettes; the cycling figures of the stock credits.
+
 ## Item art: the specimen capsule (`tools/strata/sprites/items/`, `gen_item_art.py`)
 
 **Rule: no Poke Ball is drawn anywhere the player can see.** The capsule items
