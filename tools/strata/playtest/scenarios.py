@@ -278,6 +278,41 @@ def peer_review_smoke(g, args):
 
 
 # ---------------------------------------------------------------------------
+def palettes_in_use(g):
+    """Object palettes taken (of 16): the people's shared palettes must leave room."""
+    return sum(g.read("sSpritePaletteTags", 2, 2 * i) != 0xFFFF for i in range(16))
+
+
+@scenario
+def people_tour(g, args):
+    """Everybody in the hub and the Interpretive Center up close (gen_people.py's graphics), every
+    researcher out, with both players; counts the object palettes in use on every stop."""
+    worst = (0, "")
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        if args.map and name not in args.map:
+            continue
+        people = [o for o in mi.objects if o["graphics_id"].startswith("OBJ_EVENT_GFX_STRATA_")]
+        seen = []
+        for o in people:
+            if any(abs(o["x"] - x) <= 5 and abs(o["y"] - y) <= 3 for x, y in seen):
+                continue                      # already in an earlier picture
+            seen.append((o["x"], o["y"]))
+            t = mi.near((o["x"], o["y"]), 1, 4)
+            if not t:
+                g.log(f"{name}: no free tile near {o['graphics_id']}")
+                continue
+            g.quickstart(mi.id, *t, story=17, era=0, party=[(world.STARTERS[0], 50)], vars=late,
+                         female=len(seen) % 2 == 0)
+            settle(g)
+            g.screenshot(f"{name}_{o['graphics_id'].removeprefix('OBJ_EVENT_GFX_STRATA_').lower()}")
+            worst = max(worst, (palettes_in_use(g), name))
+    g.log(f"most object palettes in use: {worst[0]} of 16 ({worst[1]})")
+    g.check(worst[0] < 16, f"an object palette stays free everywhere (most: {worst[0]}, {worst[1]})")
+
+
+# ---------------------------------------------------------------------------
 @scenario
 def act_tour(g, args):
     """Every Strata map: arrival, each creature object up close, every edge and warp."""

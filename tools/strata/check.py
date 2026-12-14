@@ -10,7 +10,7 @@ Checks:
     art     every species has its own sprite and cry (gen_sprite.py --strict)
     maps    every trigger, sign, forage spot and map edge is reachable (mapcheck.py)
     drift   rerun every generator; the working tree must not change. A change means a
-            source (roster, sprite spec, cry spec, map module) was edited and its
+            source (roster, sprite spec, cry spec, person, map module) was edited and its
             output was not regenerated and committed. Fix: commit what it wrote.
 
 Exit code 0 only if every check passed. `drift` rewrites generated files: never run it
@@ -34,6 +34,7 @@ GENERATORS = [
     ["tools/strata/gen_cry.py"],
     ["tools/strata/gen_species.py"],
     ["tools/strata/gen_tilesets.py"],
+    ["tools/strata/gen_people.py"],
     ["tools/strata/gen_maps.py"],
 ]
 

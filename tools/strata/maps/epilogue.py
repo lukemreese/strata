@@ -191,15 +191,15 @@ MAPS = [
         ],
         objects=[
             # Dr. Halvorsen beside the Pair: the final peer review (Lv 55, C13).
-            obj("LOCALID_STRATA_CENTER_HALVORSEN", "OBJ_EVENT_GFX_SCIENTIST_1", 14, 8,
+            obj("LOCALID_STRATA_CENTER_HALVORSEN", "OBJ_EVENT_GFX_STRATA_HALVORSEN", 14, 8,
                 "StrataInterpretive1F_EventScript_Halvorsen", "MOVEMENT_TYPE_FACE_RIGHT"),
-            obj("LOCALID_STRATA_CENTER_JOSIE", "OBJ_EVENT_GFX_PICNICKER", 11, 4,
+            obj("LOCALID_STRATA_CENTER_JOSIE", "OBJ_EVENT_GFX_STRATA_JOSIE", 11, 4,
                 "StrataInterpretive1F_EventScript_Josie", "MOVEMENT_TYPE_FACE_RIGHT"),
-            obj("LOCALID_STRATA_CENTER_BEA", "OBJ_EVENT_GFX_EXPERT_F", 12, 6,
+            obj("LOCALID_STRATA_CENTER_BEA", "OBJ_EVENT_GFX_STRATA_BEA", 12, 6,
                 "StrataInterpretive1F_EventScript_Bea", "MOVEMENT_TYPE_FACE_RIGHT"),
-            obj("LOCALID_STRATA_CENTER_DALE", "OBJ_EVENT_GFX_HIKER", 18, 5,
+            obj("LOCALID_STRATA_CENTER_DALE", "OBJ_EVENT_GFX_STRATA_DALE", 18, 5,
                 "StrataInterpretive1F_EventScript_Dale", "MOVEMENT_TYPE_FACE_DOWN"),
-            obj("LOCALID_STRATA_CENTER_THEO", "OBJ_EVENT_GFX_SCIENTIST_2", 3, 8,
+            obj("LOCALID_STRATA_CENTER_THEO", "OBJ_EVENT_GFX_STRATA_THEO", 3, 8,
                 "StrataInterpretive1F_EventScript_Theo", "MOVEMENT_TYPE_FACE_UP"),
         ],
         bgs=[
@@ -230,9 +230,9 @@ MAPS = [
         music="MUS_LILYCOVE_MUSEUM", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_INTERPRETIVE",
         warps=[warp(13, 1, "MAP_STRATA_INTERPRETIVE_1F", 2)],
         objects=[
-            obj("LOCALID_STRATA_HALL_DOCENT", "OBJ_EVENT_GFX_GENTLEMAN", 10, 8,
+            obj("LOCALID_STRATA_HALL_DOCENT", "OBJ_EVENT_GFX_STRATA_DOCENT", 10, 8,
                 "StrataInterpretive2F_EventScript_Docent", "MOVEMENT_TYPE_FACE_DOWN"),
-            obj("LOCALID_STRATA_HALL_STUDENT", "OBJ_EVENT_GFX_SCHOOL_KID_M", 3, 8,
+            obj("LOCALID_STRATA_HALL_STUDENT", "OBJ_EVENT_GFX_STRATA_STUDENT", 3, 8,
                 "StrataInterpretive2F_EventScript_Student", "MOVEMENT_TYPE_FACE_UP"),
         ],
         bgs=[
