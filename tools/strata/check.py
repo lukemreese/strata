@@ -35,6 +35,7 @@ GENERATORS = [
     ["tools/strata/gen_species.py"],
     ["tools/strata/gen_tilesets.py"],
     ["tools/strata/gen_maps.py"],
+    ["tools/strata/gen_region_map.py"],
 ]
 
 

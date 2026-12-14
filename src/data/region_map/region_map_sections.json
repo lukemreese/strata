@@ -1633,43 +1633,83 @@
     },
     {
       "id": "MAPSEC_STRATA_FIELD_CAMP",
-      "name": "HELL CREEK CAMP"
+      "name": "HELL CREEK CAMP",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BADLANDS",
-      "name": "HELL CREEK BADLANDS"
+      "name": "HELL CREEK BADLANDS",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_LEVEE",
-      "name": "LEVEE FOREST"
+      "name": "LEVEE FOREST",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_RIVER",
-      "name": "RIVER CHANNEL"
+      "name": "RIVER CHANNEL",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BACKSWAMP",
-      "name": "BACKSWAMP"
+      "name": "BACKSWAMP",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ASHEN_LEVEE",
-      "name": "ASHEN LEVEE"
+      "name": "ASHEN LEVEE",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ASHEN_RIVER",
-      "name": "ASHEN RIVER"
+      "name": "ASHEN RIVER",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ASHEN_SWAMP",
-      "name": "ASHEN SWAMP"
+      "name": "ASHEN SWAMP",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_CORRAL_BLUFFS",
-      "name": "CORRAL BLUFFS"
+      "name": "CORRAL BLUFFS",
+      "x": 13,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BIGHORN",
-      "name": "BIGHORN BASIN"
+      "name": "BIGHORN BASIN",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_GREEN_RIVER",
@@ -1677,135 +1717,267 @@
     },
     {
       "id": "MAPSEC_STRATA_WHITE_RIVER",
-      "name": "WHITE RIVER"
+      "name": "WHITE RIVER",
+      "x": 16,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ASHFALL",
-      "name": "ASHFALL"
+      "name": "ASHFALL",
+      "x": 21,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ICE_AGE",
-      "name": "ICE AGE STEPPE"
+      "name": "ICE AGE STEPPE",
+      "x": 9,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_TRAP_CAVE",
-      "name": "NATURAL TRAP CAVE"
+      "name": "NATURAL TRAP CAVE",
+      "x": 9,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_PRAIRIE",
-      "name": "MONTANA PRAIRIE"
+      "name": "MONTANA PRAIRIE",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_JORDAN",
-      "name": "JORDAN"
+      "name": "JORDAN",
+      "x": 11,
+      "y": 2,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_LINDQVIST_RANCH",
-      "name": "LINDQVIST RANCH"
+      "name": "LINDQVIST RANCH",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_SAND_ARROYO",
-      "name": "SAND ARROYO"
+      "name": "SAND ARROYO",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_FERN_GLADE",
-      "name": "FERN GLADE"
+      "name": "FERN GLADE",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BURROW",
-      "name": "BURROW REFUGE"
+      "name": "BURROW REFUGE",
+      "x": 11,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_SAVANNA",
-      "name": "SAVANNA WOODLAND"
+      "name": "SAVANNA WOODLAND",
+      "x": 21,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_NIOBRARA",
-      "name": "NIOBRARA RIVER"
+      "name": "NIOBRARA RIVER",
+      "x": 21,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_WATERHOLE",
-      "name": "THE WATERHOLE"
+      "name": "THE WATERHOLE",
+      "x": 21,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ASHFALL_ASH",
-      "name": "ASHFALL (ASH)"
+      "name": "ASHFALL (ASH)",
+      "x": 21,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_LEGUME_THICKET",
-      "name": "LEGUME THICKET"
+      "name": "LEGUME THICKET",
+      "x": 13,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_CONCRETION_BLUFFS",
-      "name": "CONCRETION BLUFFS"
+      "name": "CONCRETION BLUFFS",
+      "x": 13,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_FRONT_RANGE_CREEK",
-      "name": "FRONT RANGE CREEK"
+      "name": "FRONT RANGE CREEK",
+      "x": 13,
+      "y": 12,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_POLECAT",
-      "name": "POLECAT BENCH"
+      "name": "POLECAT BENCH",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_WILLWOOD",
-      "name": "WILLWOOD SWAMP"
+      "name": "WILLWOOD SWAMP",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_CLARKS_FORK",
-      "name": "CLARKS FORK"
+      "name": "CLARKS FORK",
+      "x": 8,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BRIDGER_SHORE",
-      "name": "BRIDGER SHORE"
+      "name": "BRIDGER SHORE",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_FOSSIL_LAKE",
-      "name": "FOSSIL LAKE"
+      "name": "FOSSIL LAKE",
+      "x": 6,
+      "y": 8,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BRIDGER_FOREST",
-      "name": "BRIDGER FOREST"
+      "name": "BRIDGER FOREST",
+      "x": 7,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_OIL_SHALE",
-      "name": "OIL-SHALE CLIFFS"
+      "name": "OIL-SHALE CLIFFS",
+      "x": 8,
+      "y": 9,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_GALLERY_FOREST",
-      "name": "GALLERY FOREST"
+      "name": "GALLERY FOREST",
+      "x": 16,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_BADLANDS_WALL",
-      "name": "BADLANDS WALL"
+      "name": "BADLANDS WALL",
+      "x": 16,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_TOADSTOOL",
-      "name": "TOADSTOOL TRACKS"
+      "name": "TOADSTOOL TRACKS",
+      "x": 15,
+      "y": 7,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_MELTWATER",
-      "name": "MELTWATER RIVER"
+      "name": "MELTWATER RIVER",
+      "x": 9,
+      "y": 5,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_ICE_MARGIN",
-      "name": "ICE MARGIN"
+      "name": "ICE MARGIN",
+      "x": 9,
+      "y": 0,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_COLBY",
-      "name": "COLBY SITE"
+      "name": "COLBY SITE",
+      "x": 9,
+      "y": 6,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_MISSOURI_BREAKS",
-      "name": "MISSOURI BREAKS"
+      "name": "MISSOURI BREAKS",
+      "x": 8,
+      "y": 1,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_PRYOR",
-      "name": "PRYOR MOUNTAINS"
+      "name": "PRYOR MOUNTAINS",
+      "x": 9,
+      "y": 4,
+      "width": 1,
+      "height": 1
     },
     {
       "id": "MAPSEC_STRATA_INTERPRETIVE",
-      "name": "INTERPRETIVE CENTER"
+      "name": "INTERPRETIVE CENTER",
+      "x": 9,
+      "y": 2,
+      "width": 1,
+      "height": 1
     }
   ]
 }

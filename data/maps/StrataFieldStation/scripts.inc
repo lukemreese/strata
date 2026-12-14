@@ -454,6 +454,19 @@ StrataFieldStation_EventScript_RigRules::
 	msgbox StrataFieldStation_Text_RigRules, MSGBOX_SIGN
 	end
 
+@ The wall map: the region map of the West (src/field_region_map.c, REGION_MAP_WEST).
+StrataFieldStation_EventScript_WallMap::
+	lockall
+	msgbox StrataFieldStation_Text_WallMap, MSGBOX_DEFAULT
+	fadescreen FADE_TO_BLACK
+	special FieldShowRegionMap
+	releaseall
+	end
+
+StrataFieldStation_Text_WallMap::
+	.string "A wall map of the American West.\n"
+	.string "The pins mark the field sites.$"
+
 StrataFieldStation_Text_RigRules:
 	.string "STRATA RIG: OPERATING RULES\n"
 	.string "(pinned up in DR. HALVORSEN's hand)\p"

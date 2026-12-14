@@ -131,6 +131,8 @@ MAPS = [
         patches=[
             # The healing cot: a pair of the lab's orange-blanket couch tiles in the west aisle.
             dict(at=(1, 4), tiles=[[0x274, 0x275]], collision=1),
+            # The wall map of the West (metatiles drawn by gen_region_map.py, WALL_METATILES).
+            dict(at=(10, 0), tiles=[[0x29E, 0x29F], [0x2A0, 0x2A1]], collision=1),
         ],
         music="MUS_BIRCH_LAB", map_type="MAP_TYPE_INDOOR",
         mapsec="MAPSEC_STRATA_FIELD_CAMP",
@@ -163,6 +165,8 @@ MAPS = [
             # The rig's rules, pinned up over the back desk (outline §1.2).
             sign(7, 1, "StrataFieldStation_EventScript_RigRules", "BG_EVENT_PLAYER_FACING_NORTH"),
             sign(8, 1, "StrataFieldStation_EventScript_RigRules", "BG_EVENT_PLAYER_FACING_NORTH"),
+            # The wall map: books on the floor block (11, 2), so it is read from (10, 2).
+            sign(10, 1, "StrataFieldStation_EventScript_WallMap", "BG_EVENT_PLAYER_FACING_NORTH"),
         ],
     ),
     dict(

@@ -137,6 +137,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii123.h"
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
+#include "data/region_map/region_map_layout_west.h"
 #include "data/region_map/region_map_entries.h"
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -325,6 +326,10 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
+static const u16 ALIGNED(4) sRegionMapWest_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_west.pal", ".gbapal");
+static const u32 sRegionMapWest_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_west.png", ".8bpp.smol");
+static const u32 sRegionMapWest_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_west.bin", ".smolTM");
+
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -376,6 +381,17 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapPalette = sRegionMapSevii67_Pal,
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
+    },
+    [REGION_MAP_WEST]     =
+    {
+        // The Codex has no AREA screen in Strata (src/pokedex.c): the stock dex map is a stand-in.
+        .dexMapPalette = sPokedexAreaMap_Pal,
+        .dexMapGfx = sPokedexAreaMap_Gfx,
+        .dexMapTilemap = sPokedexAreaMap_Tilemap,
+        .dexMapPaletteSize = sizeof(sPokedexAreaMap_Pal),
+        .regionMapPalette = sRegionMapWest_Pal,
+        .regionMapGfx = sRegionMapWest_Gfx,
+        .regionMapTilemap = sRegionMapWest_Tilemap,
     },
 };
 
@@ -1160,8 +1176,17 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
     }
 }
 
+// Strata's sections are the last ones of region_map_sections.json (gen_maps.py appends them).
+static bool32 IsStrataMapSec(u32 mapSecId)
+{
+    return mapSecId >= MAPSEC_STRATA_FIELD_CAMP && mapSecId < MAPSEC_NONE;
+}
+
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    if (IsStrataMapSec(mapSecId))
+        return REGION_MAP_WEST;
+
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1191,6 +1216,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (IsStrataMapSec(gMapHeader.regionMapSectionId))
+        return sRegionMapSections_West[y][x];
 
     switch (GetCurrentRegion())
     {

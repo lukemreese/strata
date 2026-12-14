@@ -111,6 +111,23 @@ unchanged. Any new gate at story 0 belongs on the camp or the station, not the t
   space, run the scenario (`make -j8 playtest`), read the globals with `g.read`, look the LR
   up with `nm -n`. Revert the patch.
 
+## The region map (the West)
+
+`tools/strata/gen_region_map.py` draws it from lon/lat and writes the art, the cell grid and the
+x/y of every section; the game shows it for any `MAPSEC_STRATA_*` (`REGION_MAP_WEST`,
+`src/region_map.c`). Run it after `gen_maps.py`.
+
+- **A new MAPSEC needs a place**, or the generator stops: a coordinate in `SITES` (checked, its
+  source URL in the comment, APPROXIMATE if invented or regional) or a line in `SHARES` (it uses
+  another site's cell and name). One cell is 8 px, about 0.8 degrees, and holds one name.
+- Look at it: `gen_region_map.py --preview out.png`, then the `region_map` scenario.
+- Limit: 256 different 8x8 tiles, no flips (about 250 used). Over it, drop a river, keep letters
+  and peaks on the tile grid; tiles under the two windows (`WINDOWS`) are already left plain.
+- Names show in a 96 px window in the normal font (`test/strata_region_map.c`).
+- To hang it on another wall: the metatiles `WALL_METATILES` (Lab tileset) plus a `sign` calling
+  a script like `StrataFieldStation_EventScript_WallMap`.
+- The Colby mammoth site is at Worland, **Wyoming**, not Colby, Kansas.
+
 ## Object graphics (crash risk)
 
 - Only use `OBJ_EVENT_GFX_*` that exist in the Emerald build. Entries inside `#if IS_FRLG` in
