@@ -158,3 +158,18 @@ transitions, starter choice (capsules + an open field case instead of Birch's ba
   + `icon_palettes/fossil_case.pal`, `INCGFX` lines at the end of `src/data/graphics/items.h`).
 - New stock art with a ball in it: add a writer to `targets.TARGETS` and a row to
   `review.assets()`.
+
+## People (`tools/strata/people/`, CLI `gen_people.py`; doc: strata_art.md "People")
+
+- A new person: add an entry to `CAST` in `cast.py` (append; pick a palette whose skin and hair
+  fit, and different from the people who stand nearby), run `gen_people.py --contact build/people`,
+  `Read` `overworld_1x.png` and `overworld_4x.png`, use `OBJ_EVENT_GFX_STRATA_<KEY>` in the map
+  module, then `gen_maps.py`, `make`.
+- A trainer pic: `trainer=True`, a `pose` and a `prop` from `portrait.py`, then `Pic: Strata <Key>`
+  in `src/data/trainers_strata.party`. `people_battles` shows every peer reviewer's opening.
+- New hair, hat or beard: one entry per view (S, N, W) in `figure.py` **and** a `hair_*`/`hat_*`
+  method in `portrait.py` if the person has a trainer pic.
+- Don't add a palette per person (16 object slots in all). `people_tour` fails when none is free.
+- Pitfalls: fishing frames are moved by `AlignFishingAnimationFrames` (W 8 px, S 8 px down), so the
+  figure sits off-centre in those frames; field effects that borrow the player's palette (the warp
+  arrow) need their stock palette loaded by tag.

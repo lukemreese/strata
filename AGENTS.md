@@ -32,6 +32,7 @@ python3 tools/strata/gen_sprite.py --all
 python3 tools/strata/gen_cry.py
 python3 tools/strata/gen_species.py
 python3 tools/strata/gen_tilesets.py
+python3 tools/strata/gen_people.py
 python3 tools/strata/gen_maps.py
 python3 tools/strata/gen_region_map.py
 # 3. check without a build (2 min; --fast for 10 s without the drift check):
@@ -48,6 +49,7 @@ make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 | A species' stats, moves, Codex text, mass, age | `tools/strata/roster/*.py` | `gen_species.py` (mass also changes the sprite size and cry: run all) |
 | A creature's sprite | `tools/strata/sprites/specs/<plan>.py`, `plans/<plan>.py` | `gen_sprite.py` then `gen_species.py` |
 | A cry | `tools/strata/cries/specs.py` | `gen_cry.py` then `gen_species.py` |
+| A person: overworld sprite, trainer pic, the player | `tools/strata/people/cast.py` (who wears what), `figure.py`, `portrait.py`, `palettes.py` | `gen_people.py` (then `gen_maps.py` if a map uses a new person) |
 | A map's layout, encounters, signs, objects | `tools/strata/maps/<act>.py` | `gen_maps.py` |
 | The region map: a site's coordinates, the drawing, the wall map | `tools/strata/gen_region_map.py` (`SITES`, `SHARES`), `west_geo.py` | `gen_region_map.py` |
 | What a sign or person says, a boss level | `data/maps/Strata*/scripts.inc` (hand-written) | none |
@@ -57,6 +59,7 @@ make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 Generated, do not edit: `graphics/pokemon/strata/`, `sound/direct_sound_samples/cries/strata_*`,
 `src/data/strata_*.h` and the Strata splices in species, pokedex and cry tables,
 `graphics/pokenav/region_map/map_west.*`, `src/data/region_map/region_map_layout_west.h`,
+`graphics/strata_people/`, `src/data/**/strata_people_*.h` and the `STRATA PEOPLE` splices,
 `data/layouts/Strata*`, `data/maps/Strata*/map.json`, `include/constants/strata_maps.h`,
 `src/data/wild_encounters.json`.
 

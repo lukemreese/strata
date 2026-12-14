@@ -1,5 +1,6 @@
 #include "constants/trainers.h"
 #include "data.h"
+#include "strata_people_trainers.h"
 
 const u32 gTrainerFrontPic_None[] = INCGFX_U32("graphics/trainers/front_pics/none.png", ".4bpp.smol");
 const u16 gTrainerPalette_None[] = INCGFX_U16("graphics/trainers/palettes/none.pal", ".gbapal");
@@ -217,11 +218,11 @@ const u16 gTrainerPalette_MagmaAdmin[] = INCGFX_U16("graphics/trainers/front_pic
 const u32 gTrainerFrontPic_Wally[] = INCGFX_U32("graphics/trainers/front_pics/wally.png", ".4bpp.smol");
 const u16 gTrainerPalette_Wally[] = INCGFX_U16("graphics/trainers/palettes/wally.pal", ".gbapal");
 
-const u32 gTrainerFrontPic_Brendan[] = INCGFX_U32("graphics/trainers/front_pics/brendan.png", ".4bpp.smol");
-const u16 gTrainerPalette_Brendan[] = INCGFX_U16("graphics/trainers/palettes/brendan.pal", ".gbapal");
+const u32 gTrainerFrontPic_Brendan[] = INCGFX_U32("graphics/strata_people/player_m/front.png", ".4bpp.smol");
+const u16 gTrainerPalette_Brendan[] = INCGFX_U16("graphics/strata_people/player_m/front.png", ".gbapal");
 
-const u32 gTrainerFrontPic_May[] = INCGFX_U32("graphics/trainers/front_pics/may.png", ".4bpp.smol");
-const u16 gTrainerPalette_May[] = INCGFX_U16("graphics/trainers/palettes/may.pal", ".gbapal");
+const u32 gTrainerFrontPic_May[] = INCGFX_U32("graphics/strata_people/player_f/front.png", ".4bpp.smol");
+const u16 gTrainerPalette_May[] = INCGFX_U16("graphics/strata_people/player_f/front.png", ".gbapal");
 
 const u32 gTrainerFrontPic_BugCatcher[] = INCGFX_U32("graphics/trainers/front_pics/bug_catcher.png", ".4bpp.smol");
 const u16 gTrainerPalette_BugCatcher[] = INCGFX_U16("graphics/trainers/front_pics/bug_catcher.png", ".gbapal");
@@ -470,8 +471,8 @@ const u32 gTrainerFrontPic_PainterFrlg[] = INCGFX_U32("graphics/trainers/front_p
 const u16 gTrainerPalette_PainterFrlg[] = INCGFX_U16("graphics/trainers/palettes/painter_frlg.pal", ".gbapal");
 
 static const u8 gTrainerBackPic_None[] = INCGFX_U8("graphics/trainers/back_pics/none.png", ".4bpp");
-const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan.png", ".4bpp");
-const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/trainers/back_pics/may.png", ".4bpp");
+const u8 gTrainerBackPic_Brendan[] = INCGFX_U8("graphics/strata_people/player_m/back.png", ".4bpp");
+const u8 gTrainerBackPic_May[] = INCGFX_U8("graphics/strata_people/player_f/back.png", ".4bpp");
 const u8 gTrainerBackPic_Red[] = INCGFX_U8("graphics/trainers/back_pics/red.png", ".4bpp");
 const u8 gTrainerBackPic_Leaf[] = INCGFX_U8("graphics/trainers/back_pics/leaf.png", ".4bpp");
 const u8 gTrainerBackPic_RubySapphireBrendan[] = INCGFX_U8("graphics/trainers/back_pics/brendan_rs.png", ".4bpp");
@@ -1226,4 +1227,50 @@ const struct TrainerPicInfo gTrainerPicInfo[TRAINER_PIC_COUNT] =
     {
         .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_PainterFrlg, gTrainerPalette_PainterFrlg),
     },
+    // BEGIN STRATA PEOPLE PICS
+    [TRAINER_PIC_STRATA_HALVORSEN] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataHalvorsen, gTrainerPalette_StrataHalvorsen),
+    },
+    [TRAINER_PIC_STRATA_THEO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataTheo, gTrainerPalette_StrataTheo),
+    },
+    [TRAINER_PIC_STRATA_JOSIE] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataJosie, gTrainerPalette_StrataJosie),
+    },
+    [TRAINER_PIC_STRATA_ARLO] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataArlo, gTrainerPalette_StrataArlo),
+    },
+    [TRAINER_PIC_STRATA_PRIYA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataPriya, gTrainerPalette_StrataPriya),
+    },
+    [TRAINER_PIC_STRATA_TOMAS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataTomas, gTrainerPalette_StrataTomas),
+    },
+    [TRAINER_PIC_STRATA_INGRID] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataIngrid, gTrainerPalette_StrataIngrid),
+    },
+    [TRAINER_PIC_STRATA_KEOLA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataKeola, gTrainerPalette_StrataKeola),
+    },
+    [TRAINER_PIC_STRATA_OSKAR] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataOskar, gTrainerPalette_StrataOskar),
+    },
+    [TRAINER_PIC_STRATA_HOLLIS] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataHollis, gTrainerPalette_StrataHollis),
+    },
+    [TRAINER_PIC_STRATA_ASHA] =
+    {
+        .frontPic = TRAINER_FRONT_PIC(gTrainerFrontPic_StrataAsha, gTrainerPalette_StrataAsha),
+    },
+    // END STRATA PEOPLE PICS
 };

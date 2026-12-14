@@ -278,6 +278,80 @@ def peer_review_smoke(g, args):
 
 
 # ---------------------------------------------------------------------------
+def palettes_in_use(g):
+    """Object palettes taken (of 16): the people's shared palettes must leave room."""
+    return sum(g.read("sSpritePaletteTags", 2, 2 * i) != 0xFFFF for i in range(16))
+
+
+@scenario
+def people_tour(g, args):
+    """Everybody in the hub and the Interpretive Center up close (gen_people.py's graphics), every
+    researcher out, with both players; counts the object palettes in use on every stop."""
+    worst = (0, "")
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        if args.map and name not in args.map:
+            continue
+        people = [o for o in mi.objects if o["graphics_id"].startswith("OBJ_EVENT_GFX_STRATA_")]
+        seen = []
+        for o in people:
+            if any(abs(o["x"] - x) <= 5 and abs(o["y"] - y) <= 3 for x, y in seen):
+                continue                      # already in an earlier picture
+            seen.append((o["x"], o["y"]))
+            t = mi.near((o["x"], o["y"]), 1, 4)
+            if not t:
+                g.log(f"{name}: no free tile near {o['graphics_id']}")
+                continue
+            g.quickstart(mi.id, *t, story=17, era=0, party=[(world.STARTERS[0], 50)], vars=late,
+                         female=len(seen) % 2 == 0)
+            settle(g)
+            g.screenshot(f"{name}_{o['graphics_id'].removeprefix('OBJ_EVENT_GFX_STRATA_').lower()}")
+            worst = max(worst, (palettes_in_use(g), name))
+    g.log(f"most object palettes in use: {worst[0]} of 16 ({worst[1]})")
+    g.check(worst[0] < 16, f"an object palette stays free everywhere (most: {worst[0]}, {worst[1]})")
+
+
+@scenario
+def people_battles(g, args):
+    """Every peer reviewer's battle opening: the new trainer front pic, then the player's back pic."""
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    opponents = [("StrataFieldCamp", "ARLO"), ("StrataLindqvistRanch", "PRIYA"), ("StrataFieldCamp", "TOMAS"),
+                 ("StrataFieldStation", "INGRID"), ("StrataLindqvistRanch", "KEOLA"), ("StrataJordan", "OSKAR"),
+                 ("StrataJordan", "HOLLIS"), ("StrataLindqvistRanch", "ASHA"), ("StrataFieldCamp", "THEO"),
+                 ("StrataInterpretive1F", "HALVORSEN")]
+    g.quickstart("MAP_STRATA_FIELD_CAMP", 22, 10, story=17, era=0, vars=late)
+    state = os.path.join(g.out, "field.state")      # a quick-start needs the field: go back there
+    g.save_state(state)
+    for i, (name, who) in enumerate(opponents):
+        mi = world.MapInfo(name)
+        o = next(o for o in mi.objects if o["graphics_id"] == f"OBJ_EVENT_GFX_STRATA_{who}")
+        t = mi.near((o["x"], o["y"]), 1, 1)
+        g.check(t is not None, f"a free tile beside {who}")
+        g.quickstart(mi.id, *t, story=18 if who == "HALVORSEN" else 17, era=0, vars=late,
+                     party=[(world.STARTERS[0], 100), (world.STARTERS[1], 100)], female=i % 2 == 1)
+        settle(g)
+        dx, dy = o["x"] - t[0], o["y"] - t[1]
+        g.face({(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}[(dx, dy)])
+        g.press("A")
+        r = g.talk()
+        for _ in range(3):
+            if r == "menu":                    # "Ready?" YES
+                g.press("A", 4, 20)
+                r = g.talk()
+        g.check(r == "battle", f"{who}'s talk leads to a battle ({r})")
+        if r == "battle":
+            g.wait(230)                        # both trainers have slid in
+            g.screenshot(f"{who.lower()}_intro")
+            if i < 2:                          # the player's throw, once per gender
+                g.press("A")
+                for k in range(16):
+                    g.wait(12)
+                    g.screenshot(f"throw_{i}_{k}")
+        g.load_state(state)
+
+
+# ---------------------------------------------------------------------------
 @scenario
 def act_tour(g, args):
     """Every Strata map: arrival, each creature object up close, every edge and warp."""
@@ -1990,3 +2064,70 @@ def region_map(g, args):
     g.expect_map("MAP_STRATA_FIELD_STATION")
     g.walk("down", 1)
     g.expect_pos(10, 3)
+
+
+# ---------------------------------------------------------------------------
+@scenario
+def player_gear(g, args):
+    """The player's own graphics, both genders, at a Green River lake: walking, running, fishing
+    from the bank and wading (in, along, fishing, out)."""
+    def bank_of(mi):
+        """(tile, direction) of a shore with three tiles of water ahead and land behind."""
+        water = {t for t, b in mi.behavior.items() if b in ("POND_WATER", "OCEAN_WATER", "DEEP_WATER")
+                 and not mi.collision[t]}
+        for x, y in sorted(mi.reachable):
+            for d, (dx, dy) in world.DIR_STEP.items():
+                if (dx and mi.free((x, y)) and all(mi.free((x - dx * k, y)) for k in (1, 2, 3))
+                        and all((x + dx * k, y + j) in water for k in (1, 2, 3, 4) for j in (-1, 0, 1) if (k, abs(j)) != (1, 1))):
+                    return (x, y), d
+        return None
+
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        bank = bank_of(mi) if mi.act == 5 else None
+        if bank:
+            break
+    g.check(bank is not None, "an Act 5 lake has a straight bank")
+    (x, y), ahead = bank
+    back = {"left": "right", "right": "left"}[ahead]
+    registered = g.const("__builtin_offsetof(struct SaveBlock1, registeredItem)")
+
+    def fish(tag):
+        g.press("SELECT", 4, 0)
+        for k in range(5):
+            g.wait(9)
+            g.screenshot(f"{tag}_{k}", advance=False)
+        for _ in range(60):                     # no bite, a bite missed, or a battle: let it end
+            if g.st["inBattle"] or (g.in_overworld() and not g.st["fieldLocked"]):
+                break
+            g.press("B", 2, 40)
+
+    for who, female in (("m", False), ("f", True)):
+        g.quickstart(mi.id, x, y, story=world.story_for_act(5), era=5, party=[(world.STARTERS[0], 50)], female=female,
+                     items=[("ITEM_OLD_ROD", 1), ("ITEM_WADERS", 1)], flags=["FLAG_SYS_B_DASH"])
+        settle(g)
+        for direction in (back, ahead):
+            g.hold(direction, 20)
+            g.screenshot(f"{who}_walk_{direction}", advance=False)
+            g.wait(30)
+            g.hold(direction + " B", 18)
+            g.screenshot(f"{who}_run_{direction}", advance=False)
+            g.wait(30)
+        g.warp(mi.id, x, y)
+        settle(g)
+        g.runner.cmd(f"w16 {g.read('gSaveBlock1Ptr', 4) + registered:x} {g.const('ITEM_OLD_ROD'):x}")
+        g.face(ahead)
+        fish(f"{who}_fish")
+        g.check(not g.st["inBattle"], "the first cast caught nothing")
+        g.press("A", 4, 20)
+        if g.talk() == "menu":                  # "Wade in?" YES
+            g.press("A", 4, 0)
+        for k in range(5):
+            g.press("A", 2, 10)
+            g.screenshot(f"{who}_wade_in_{k}", advance=False)
+        settle(g)
+        for direction in (ahead, "up", "down"):
+            g.walk(direction, 1)
+            g.screenshot(f"{who}_wade_{direction}", advance=False)
+        g.check(g.const("PLAYER_AVATAR_FLAG_SURFING") & g.read("gPlayerAvatar", 1) != 0, "the player is wading")
+        fish(f"{who}_wadefish")

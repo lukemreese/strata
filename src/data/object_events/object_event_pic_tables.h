@@ -646,10 +646,14 @@ static const struct SpriteFrameImage sPicTable_RubySapphireLittleBoy[] = {
 
 static const struct SpriteFrameImage sPicTable_BrendanFishing[] = {
     overworld_ascending_frames(gObjectEventPic_BrendanFishing, 4, 4),
+    // the same 12 frames waist-deep in water (SetPlayerAvatarFishing)
+    {.data = (const u8 *)gObjectEventPic_BrendanFishing + 12 * 512, .size = 512, .relativeFrames = TRUE},
 };
 
 static const struct SpriteFrameImage sPicTable_MayFishing[] = {
     overworld_ascending_frames(gObjectEventPic_MayFishing, 4, 4),
+    // the same 12 frames waist-deep in water (SetPlayerAvatarFishing)
+    {.data = (const u8 *)gObjectEventPic_MayFishing + 12 * 512, .size = 512, .relativeFrames = TRUE},
 };
 
 static const struct SpriteFrameImage sPicTable_HotSpringsOldWoman[] = {

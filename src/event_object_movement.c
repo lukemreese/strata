@@ -256,6 +256,7 @@ static void (*const sCameraObjectFuncs[])(struct Sprite *) = {
 };
 
 #include "data/object_events/object_event_graphics.h"
+#include "data/object_events/strata_people_graphics.h"
 
 // movement type callbacks
 static void (*const sMovementTypeCallbacks[])(struct Sprite *) =
@@ -494,6 +495,7 @@ const u8 gInitialMovementTypeFacingDirections[NUM_MOVEMENT_TYPES] = {
 #include "data/object_events/object_event_subsprites.h"
 #include "data/object_events/object_event_graphics_info.h"
 #include "data/object_events/object_event_graphics_info_followers.h"
+#include "data/object_events/strata_people_graphics_info.h"
 
 static const struct SpritePalette sObjectEventSpritePalettes[] = {
     {gObjectEventPal_Npc1,                  OBJ_EVENT_PAL_TAG_NPC_1},
@@ -578,6 +580,17 @@ static const struct SpritePalette sObjectEventSpritePalettes[] = {
     // Gen VIII
     {gObjectEventPal_StrangeBall,           OBJ_EVENT_PAL_TAG_BALL_STRANGE},
 #endif //OW_FOLLOWERS_POKEBALLS
+    // BEGIN STRATA PEOPLE PALETTES
+    {gObjectEventPal_StrataPrairie,         OBJ_EVENT_PAL_TAG_STRATA_PRAIRIE},
+    {gObjectEventPal_StrataBarn,            OBJ_EVENT_PAL_TAG_STRATA_BARN},
+    {gObjectEventPal_StrataMarsh,           OBJ_EVENT_PAL_TAG_STRATA_MARSH},
+    {gObjectEventPal_StrataQuarry,          OBJ_EVENT_PAL_TAG_STRATA_QUARRY},
+    {gObjectEventPal_StrataSage,            OBJ_EVENT_PAL_TAG_STRATA_SAGE},
+    {gObjectEventPal_StrataDusk,            OBJ_EVENT_PAL_TAG_STRATA_DUSK},
+    {gObjectEventPal_StrataBerry,           OBJ_EVENT_PAL_TAG_STRATA_BERRY},
+    {gObjectEventPal_StrataPlayerM,         OBJ_EVENT_PAL_TAG_STRATA_PLAYER_M},
+    {gObjectEventPal_StrataPlayerF,         OBJ_EVENT_PAL_TAG_STRATA_PLAYER_F},
+    // END STRATA PEOPLE PALETTES
     {gObjectEventPal_Substitute,            OBJ_EVENT_PAL_TAG_SUBSTITUTE},
     {gObjectEventPaletteLight,              OBJ_EVENT_PAL_TAG_LIGHT},
     {gObjectEventPaletteLight2,             OBJ_EVENT_PAL_TAG_LIGHT_2},
@@ -3316,10 +3329,10 @@ u8 LoadPlayerObjectEventPalette(enum Gender gender)
     {
     default:
     case MALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_BRENDAN;
+        paletteTag = OBJ_EVENT_PAL_TAG_STRATA_PLAYER_M;
         break;
     case FEMALE:
-        paletteTag = OBJ_EVENT_PAL_TAG_MAY;
+        paletteTag = OBJ_EVENT_PAL_TAG_STRATA_PLAYER_F;
         break;
     }
     return LoadObjectEventPalette(paletteTag);
