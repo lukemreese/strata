@@ -2,7 +2,7 @@
 # keeps the sprites in this folder and uses these presentation fields.
 .frontPicSize = MON_COORDS_SIZE(56, 32),
 .frontPicYOffset = 18,
-.backPicSize = MON_COORDS_SIZE(64, 32),
+.backPicSize = MON_COORDS_SIZE(56, 32),
 .backPicYOffset = 17,
 .iconPalIndex = 2,
 @overworld SIZE_32x32 SHADOW_SIZE_M TRACKS_FOOT south+north+west

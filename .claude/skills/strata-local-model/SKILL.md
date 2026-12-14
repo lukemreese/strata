@@ -108,6 +108,21 @@ python3 tools/strata/local_model.py shots build/harness
 - Scoring a variant by hand: render with `climb.render(folder, spec, path)` and call
   `climb.score(client, png, climb.label(folder), climb.decoys(folder, last))`.
 
+## Prefer redraws judged by Sonnet over `climb`
+
+Eight overnight climbs (150 steps each, 2026-12-11) were all rejected: the images barely changed
+while the score rose (*Purgatorius* 0.35 -> 0.84), so the climb had learnt pixel noise. What worked
+on the same animals, in three rounds:
+
+1. Sonnet (a read-only subagent) names the sprites blind: files copied to `01.png`... in shuffled
+   order, a few known-good sprites mixed in, nothing else readable. Ask for the file name, three
+   guesses, the colours and pose (it can skip an image and shift its numbering) and the odd feature.
+   About half of the local model's misses were the local model's own.
+2. Redraw the real misses by hand with big spec changes, not +-25 %: head height, muzzle length, ear
+   shape, back line, tail. A shared low, long, thick-tailed pose reads as a lizard or a fox.
+3. Look at before/after yourself, check the spec's comment for lineage marks that must stay, then
+   ask a *fresh* Sonnet. Check all views and the shiny: its recolour multiplies the new coat.
+
 ## Making a weak model reliable (how these tools are built; do the same in new ones)
 
 1. One narrow question per call, about one item. No multi-step instructions.
