@@ -36,7 +36,7 @@ def palm_fruit():
 
     def details(cv):
         for x in (-6.0, -3.6, -1.2):  # husk fibres
-            cv.line(cv.pt(x, 2.0), cv.pt(x * 0.9, 7.0), ("fruit", 1))
+            cv.line((x, 2.0), (x * 0.9, 7.0), ("fruit", 1))
     return dict(outline=ramp("2c1810"), wood=WOOD, fruit=ramp("7a3420", "b0562c", "d88a44", "f0c078")), parts, details
 
 
@@ -121,13 +121,74 @@ def fishing_kit(case, trim, reel, fish):
             parts += [Part(Ellipse(7.4, -2.2, 1.5, 2.4), "lure", z=3)]
 
         def details(cv):
-            cv.line(cv.pt(9.0, -9.0), cv.pt(7.6, -4.0 if fish else 1.0), ("metal", 1), only_opaque=False)
+            cv.line((9.0, -9.0), (7.6, -4.0 if fish else 1.0), ("metal", 1), only_opaque=False)
         return dict(outline=ramp("20201e"), rod=WOOD, grip=ramp("6a2c20"), metal=ramp("7c8890", "d4dce0"),
                     case=ramp(*case), lure=ramp(*trim)), parts, details
     return make
 
 
+GLASS = ramp("4c6c70", "88b0b0", "d2e6e0")
+
+
+def bottle(width, label, stripes):
+    """A stoppered field-clinic bottle; stronger medicine has a wider bottle and more label stripes."""
+    def make():
+        w = width
+        parts = [Part(Tube([(0, -10.0), (0, -7.4)], [1.9, 1.9]), "cork", z=3),
+                 Part(Tube([(0, -6.4), (0, -4.4)], [2.5, 2.5]), "glass", z=2),
+                 Part(Facet([(-w + 2, -4.4), (w - 2, -4.4), (w, -1.6), (w, 9.0), (w - 1.4, 10.4), (-w + 1.4, 10.4), (-w, 9.0), (-w, -1.6)]),
+                      "glass", z=1, flat=0.3),
+                 Part(Facet([(-w + 0.2, 0.2), (w - 0.2, 0.2), (w - 0.2, 7.4), (-w + 0.2, 7.4)]), "paper", z=2.4, flat=0.2)]
+
+        def details(cv):
+            for k in range(stripes):
+                cv.line((-w + 2, 2.6 + k * 2), (w - 2.4, 2.6 + k * 2), ("mark", 0))
+        return dict(outline=ramp("1e2a2c"), glass=GLASS, cork=ramp("7a5230", "b08450"), paper=ramp("d8c8a0", "f4ead0"),
+                    mark=ramp(label)), parts, details
+    return make
+
+
+def vial():
+    """Antivenom: a rubber-capped vial and its syringe."""
+    parts = [Part(Facet([(-8.6, -3.6), (-1.4, -3.6), (-1.4, 9.4), (-2.4, 10.4), (-7.6, 10.4), (-8.6, 9.4)]), "glass", z=2, flat=0.3),
+             Part(Facet([(-8.0, -7.6), (-2.0, -7.6), (-2.0, -3.6), (-8.0, -3.6)]), "cap", z=3),
+             Part(Facet([(-8.2, 2.0), (-1.8, 2.0), (-1.8, 9.6), (-8.2, 9.6)]), "serum", z=2.2, flat=0.3),
+             Part(Tube([(3.4, 5.0), (7.2, -4.2)], [2.1, 2.1]), "glass", z=4),
+             Part(Tube([(7.6, -5.4), (9.2, -9.2)], [0.8, 0.8]), "steel", z=3.6),
+             Part(Tube([(7.4, -10.0), (10.2, -8.8)], [0.8, 0.8]), "steel", z=3.8)]
+
+    def details(cv):
+        cv.line((2.4, 7.2), (1.0, 10.4), ("steel", 1), only_opaque=False)
+    return dict(outline=ramp("1e2a2c"), glass=GLASS, cap=ramp("8c3424", "c4583c"), serum=ramp("b08c28", "e4c85c"),
+                steel=ramp("74787c", "d4d8d8")), parts, details
+
+
+def salve():
+    """A flat tin of salve, its lid leaning behind it."""
+    parts = [Part(Ellipse(3.4, -4.2, 6.6, 5.6, -16), "tin", z=1), Part(Ellipse(3.4, -4.2, 4.2, 3.4, -16), "mark", z=1.4, line=False),
+             Part(Ellipse(-1.0, 6.6, 9.4, 4.2), "tin", z=2), Part(Ellipse(-1.0, 3.8, 9.4, 3.8), "tin", z=2.4, light=0.2),
+             Part(Ellipse(-1.0, 3.6, 7.6, 2.7), "salve", z=3), Part(Ellipse(0.8, 2.6, 2.8, 1.4, 10), "salve", z=3.2, line=False, light=0.3)]
+    return dict(outline=ramp("2a241c"), tin=ramp("6a6e70", "a0a6a6", "dce0dc"), mark=ramp("c08a2c", "e8c060"),
+                salve=ramp("b8a46c", "e8dcae", "fbf6dc")), parts, None
+
+
+def smelling_salts():
+    """A small blue bottle of smelling salts, uncorked."""
+    parts = [Part(Tube([(-3.4, -5.0), (-3.4, -3.4)], [2.2, 2.2]), "blue", z=2), Part(Ellipse(-3.4, -5.8, 3.0, 1.2), "blue", z=2.4, light=0.3),
+             Part(Facet([(-6.4, -2.4), (-0.4, -2.4), (2.4, 1.4), (2.4, 9.0), (1.0, 10.4), (-7.8, 10.4), (-9.2, 9.0), (-9.2, 1.4)]), "blue", z=1),
+             Part(Facet([(-7.6, 3.0), (0.8, 3.0), (0.8, 7.8), (-7.6, 7.8)]), "paper", z=2.2, flat=0.2),
+             Part(Tube([(6.4, 9.2), (9.2, 7.6)], [2.0, 1.7]), "cork", z=3)]
+
+    def details(cv):
+        for pts in ([(-1.4, -7.4), (0.4, -8.8), (-0.4, -10.6)], [(1.6, -6.0), (4.0, -7.2), (3.6, -9.4), (5.6, -10.6)]):
+            cv.polyline(pts, ("paper", 1), only_opaque=False)
+    return dict(outline=ramp("141c34"), blue=ramp("243c78", "3c64a8", "84b0dc"), paper=ramp("d8c8a0", "f4ead0"),
+                cork=ramp("7a5230", "b08450")), parts, details
+
+
 ICONS = {
+    "potion": bottle(5.4, "a8482c", 1), "super_potion": bottle(6.8, "2c5c94", 2), "hyper_potion": bottle(8.4, "3c6c38", 3),
+    "antidote": vial, "paralyze_heal": salve, "awakening": smelling_salts,
     "fern_frond": fern_frond, "palm_fruit": palm_fruit, "legume_pod": legume_pod, "seed_head": seed_head,
     "browse": browse, "larvae": larvae, "carrion": carrion, "waders": waders,
     "fishing_kit": fishing_kit(("4c5040", "72785c", "9ca080"), ("b83c2c",), 1.9, False),

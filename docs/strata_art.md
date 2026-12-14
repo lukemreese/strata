@@ -849,4 +849,6 @@ stock layout, with a measured section where the ball was. `ui/store.py` is Jorda
 a 64x56 drawing cut into the old mart's tiles and metatiles (no other Strata map shows them) plus
 its door frames; run `gen_tilesets.py` after it. `ui/labels.py` draws the words baked into storage, the
 field card and the summary, the act emblems and the money sign. Proof: `codex_pages`, `jordan_store`,
-`menu_screens`.
+`menu_screens`. `ui/windows.py` colours every text box; `ui/bag.py` draws the field
+pack (one frame per pocket, with the creature rasteriser). In a painter, `cv.line` and `cv.polyline`
+take model coordinates and `cv.set` takes pixels (`cv.pt`); mixing them draws off the canvas.

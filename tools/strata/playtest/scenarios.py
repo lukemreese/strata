@@ -834,12 +834,14 @@ def menu_screens(g, args):
 
 @scenario
 def bag_icons(g, args):
-    """The bag icons drawn by gen_item_art.py field_items: a shot of each forage food, then the
-    waders and the fishing kits."""
+    """The bag icons drawn by gen_item_art.py field_items: medicine, capsules, each forage food,
+    then the waders and the fishing kits."""
     forage = ["FERN_FROND", "PALM_FRUIT", "LEGUME_POD", "SEED_HEAD", "BROWSE", "LARVAE", "CARRION"]
     key = ["WADERS", "OLD_ROD", "GOOD_ROD", "SUPER_ROD"]
     party = [("SPECIES_CIMOLESTES", 14)]
-    for pocket, names in (("POCKET_ITEMS", forage[:4]), ("POCKET_ITEMS", forage[4:]), ("POCKET_KEY_ITEMS", key)):
+    medicine = ["POTION", "SUPER_POTION", "HYPER_POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING"]
+    for pocket, names in (("POCKET_ITEMS", medicine), ("POCKET_POKE_BALLS", ["POKE_BALL", "GREAT_BALL"]),
+                          ("POCKET_ITEMS", forage[:4]), ("POCKET_ITEMS", forage[4:]), ("POCKET_KEY_ITEMS", key)):
         g.quickstart("MAP_STRATA_FIELD_STATION", 10, 8, story=3, era="ERA_HELL_CREEK", party=party,
                      items=[("ITEM_" + n, 1) for n in names])
         for n in names:

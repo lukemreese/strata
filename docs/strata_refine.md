@@ -44,13 +44,18 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R6 Rig screens**: forecast and pressure chart match the Codex look. Proof:
   `forecast_smoke`, `pressure_chart_smoke`.
   Done: "R6: the rig's forecast and lineage chart match the Codex, and so does every text box"
-- [ ] **R7 Bag screen**: a field pack in place of the stock bag, and its own background. Proof: `bag_icons`.
-- [ ] **R8 Medicine icons** (potions, antidote and the other things the camp store sells). Proof: a
+- [x] **R7 Bag screen**: a field pack in place of the stock bag, and its own background. Proof: `bag_icons`.
+  Done: "R7, R8: a canvas field pack for a bag, and field-clinic medicine icons"
+- [x] **R8 Medicine icons** (potions, antidote and the other things the camp store sells). Proof: a
   bag shot of each.
+  Done: "R7, R8: a canvas field pack for a bag, and field-clinic medicine icons"
 - [ ] **R9 Title screen**: the logo sits on plain black; draw a rock column behind it. Proof:
   `new_game_smoke` shot 001.
 - [ ] **R10 West map colours per era** (outline A7): the wall map recoloured for each act's world.
   Present-day borders and rivers must not be passed off as ancient ones. Proof: `region_map` per era.
+
+- [ ] **R18 TEAM, summary, options and battle boxes keep stock colours** (found in R6): give them the
+  notebook palette. Proof: `menu_screens` and `battle_smoke`.
 
 ## 3. Animals and people
 

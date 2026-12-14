@@ -511,8 +511,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_Potion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_Potion,
+        .iconPic = gItemIcon_StrataPotion,
+        .iconPalette = gItemIconPalette_StrataPotion,
     },
 
     [ITEM_SUPER_POTION] =
@@ -535,8 +535,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_SuperPotion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_SuperPotion,
+        .iconPic = gItemIcon_StrataSuperPotion,
+        .iconPalette = gItemIconPalette_StrataSuperPotion,
     },
 
     [ITEM_HYPER_POTION] =
@@ -559,8 +559,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_HyperPotion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_HyperPotion,
+        .iconPic = gItemIcon_StrataHyperPotion,
+        .iconPalette = gItemIconPalette_StrataHyperPotion,
     },
 
     [ITEM_MAX_POTION] =
@@ -830,8 +830,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_Antidote,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_Antidote,
+        .iconPic = gItemIcon_StrataAntidote,
+        .iconPalette = gItemIconPalette_StrataAntidote,
     },
 
     [ITEM_PARALYZE_HEAL] =
@@ -848,8 +848,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_ParalyzeHeal,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_ParalyzeHeal,
+        .iconPic = gItemIcon_StrataParalyzeHeal,
+        .iconPalette = gItemIconPalette_StrataParalyzeHeal,
     },
 
     [ITEM_BURN_HEAL] =
@@ -925,8 +925,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_Awakening,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_Awakening,
+        .iconPic = gItemIcon_StrataAwakening,
+        .iconPalette = gItemIconPalette_StrataAwakening,
     },
 
     [ITEM_FULL_HEAL] =
