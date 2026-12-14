@@ -885,7 +885,7 @@ Ordered by leverage ÷ risk. Tasks inside a milestone can run in parallel unless
 | A4 | Tier A procedural sprites for all 87 (templates for the rest) | L | A3 | ART |
 | A5 | Tier B hand art, by priority (starters → bosses → commons) | L (ongoing) | A3 format | ART |
 | A6 | Banded-cliff and palm/fern metatiles | L | A1 | ART |
-| A7 | ✅ **Region map of the West done** (`tools/strata/gen_region_map.py`, test `test/strata_region_map.c`, scenario `region_map`). Left: its palette swap per era; Codex/rig UI frames | M | none | ART |
+| A7 | ✅ **Region map of the West done** (`tools/strata/gen_region_map.py`, test `test/strata_region_map.c`, scenario `region_map`). Left: its palette swap per era; Codex/rig UI frames; the rest of the item icons (capsules and Fossil Case are done) | M | none | ART |
 
 ### M5: Science and balance (continuous)
 
