@@ -635,7 +635,7 @@ python3 tools/strata/playtest/run.py people_tour people_battles player_gear
 |---|---|
 | `cast.py` | One spec per person: hair, hat, beard, eyewear, garments, build, height, what they carry, which ramp each garment takes, and whether they have a trainer pic |
 | `palettes.py` | The palettes: `outline 1, skin 3, hair 2, grey 3, a 3, b 3`, always in that order |
-| `figure.py` | 16x32 overworld figures from small letter grids: heads, 12 hair styles, 5 hats, faces, legs per pose; garments are rules over the torso |
+| `figure.py` | 16x32 overworld figures from small letter grids: heads, 11 hair styles, 5 hats, faces, legs per pose; garments are rules over the torso |
 | `portrait.py` | 64x64 standing figures on the creature rasteriser (`sprites/core`), with poses and props |
 | `player.py` | The player's running, wading, fishing and field-move sheets, the ripple ring, the back pic, the region-map head |
 | `build.py` | PNGs, palettes, `strata_people_*.h`, the `STRATA PEOPLE` splices, contact sheets |
