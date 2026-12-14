@@ -25,46 +25,46 @@ CAT_WHISKERS = [((-6.0, 2.6), (-11.0, 1.6)), ((-6.0, 3.2), (-11.0, 4.2))]
 SPECS = {
     # Protictis, Paleocene of MT/WY (~63 Ma), ~1.5 kg, ~50 cm with tail: a
     # viverravid, one of the earliest carnivoramorphs (known mostly from teeth).
-    # Drawn as a genet/mongoose-like forest hunter: long low body, short legs,
-    # long tail, pointed muzzle. Coat speculative: spotted flanks and a ringed
-    # tail as in living genets, plus the dog-line marks (ear tips, tear streak,
-    # socks, tail tip); the spots and rings fade along the line to Leptocyon.
+    # Described as lightly built and mongoose-like, so drawn as one: long low
+    # body, short legs, small round ears, pointed muzzle, a thin tapering tail.
+    # Coat speculative: grizzled grey-olive with spotted flanks, plain tail.
     "protictis": dict(
-        ramps={**DOG_RAMPS, "fur": ramp("5a3c2a", "82593a", "a67c54", "c6a074")},
-        front=0.86, back=0.88, icon=0.43,
-        shiny={"fur": dict(deg=-8, sat=0.5, val=0.8), "pale": dict(deg=0, sat=0.6, val=0.92)},
-        body=dict(L=21.0, top_s=-6.0, top_h=-6.5, chest=9.5, waist=7.5, hip=9.0, sag=0.5),
-        leg=dict(h=6.0, fr=(2.2, 1.5, 1.1), hr=(2.5, 1.6, 1.1), digi=0.45, paw=(3.2, 1.1), thigh=0.85),
-        neck=dict(r0=4.0, r1=3.3, base=(0.5, 2.8)),
-        head=dict(dx=-7.5, dy=-4.5, cr=4.8, ml=5.4, md=3.6, mdrop=0.4, mtilt=4.0, jd=1.9, stop=0.3, taper=0.6),
-        ear=dict(kind="point", h=3.8, w=4.0, lean=18.0),
-        tail=dict(len=25.0, a0=14.0, bend=-9.0, r=(2.2, 2.2, 1.1), widest=0.3),
+        ramps={**DOG_RAMPS, "outline": ramp("201c18"), "fur": ramp("4c443a", "706656", "978a74", "bfb298"),
+               "dark": ramp("28221c", "3e352c")},
+        front=0.88, back=0.9, icon=0.44,
+        shiny={"fur": dict(deg=-12, sat=1.5, val=1.05), "pale": dict(deg=0, sat=0.6, val=0.92)},
+        body=dict(L=22.0, top_s=-5.2, top_h=-6.4, chest=8.6, waist=7.2, hip=8.8, sag=0.3),
+        leg=dict(h=5.0, fr=(2.1, 1.4, 1.1), hr=(2.4, 1.5, 1.1), digi=0.3, paw=(3.2, 1.1), thigh=0.85),
+        neck=dict(r0=3.9, r1=3.2, base=(0.5, 2.8)),
+        head=dict(dx=-7.5, dy=-3.0, cr=4.5, ml=5.6, md=3.4, mdrop=0.4, mtilt=5.0, jd=1.8, stop=0.2, taper=0.55),
+        ear=dict(kind="round", h=2.6, w=3.4, lean=20.0),
+        tail=dict(len=25.0, a0=4.0, bend=6.0, r=(2.4, 1.6, 0.7), widest=0.15),
         eye=dict(dx=-2.4, dy=-0.8, r=1.35, line=TEAR),
-        marks=[socks(2.4), tail_tip(0.88), rings((0.22, 0.31), (0.44, 0.53), (0.66, 0.75)), ear_tip(-1.5),
-               dict(on="torso", kind="spots", step=(4.0, 3.2), r=0.85, above=-1.0, x=(-10.0, 12.0), ramp="dark")],
+        marks=[dict(on="torso", kind="spots", step=(4.0, 3.0), r=0.95, above=0.6, x=(-10.0, 13.0), ramp="dark")],
         footprint=FOOTPRINTS["canid"],
-        ow_end=dict(head=2.4),
+        ow_end=dict(head=2.2, ear=0.8),
     ),
-    # Miacis, Bridger Fm (~48 Ma), ~1.5 kg, ~60 cm with tail: a miacid,
-    # stem carnivoran. Arboreal: long body and tail, short limbs, flexible
-    # ankles, larger brain than earlier forms. Coat speculative: forest agouti
-    # with a ringed tail and faint shoulder spots (fading from Protictis), the
-    # dog-line points kept; ears a little taller, muzzle a little longer.
+    # Miacis, Bridger Fm (~48 Ma), ~1.5 kg, ~60 cm with tail: a miacid, stem
+    # carnivoran. Its relative Vulpavus climbed well (Heinrich & Rose 1997,
+    # compared with a coati), though not every miacid did; drawn as a climber:
+    # crouched on short bent limbs, broad paws, the long full tail held up.
+    # Coat speculative: a forest marten's, dark chocolate with a cream bib and
+    # a boldly ringed tail.
     "miacis": dict(
-        ramps={**DOG_RAMPS, "fur": ramp("5b3e2c", "84603e", "a8825a", "c8a67a")},
-        front=0.85, back=0.87, icon=0.43,
-        shiny={"fur": dict(deg=10, sat=0.45, val=1.08), "dark": dict(deg=0, sat=0.6, val=1.3)},
-        body=dict(L=18.0, top_s=-7.0, top_h=-7.4, chest=11.0, waist=8.6, hip=10.0, sag=0.6),
-        leg=dict(h=8.0, fr=(2.3, 1.5, 1.15), hr=(2.6, 1.6, 1.15), digi=0.5, paw=(3.2, 1.15), thigh=0.88),
-        neck=dict(r0=4.2, r1=3.5, base=(0.5, 3.0)),
-        head=dict(dx=-6.8, dy=-5.4, cr=5.8, ml=4.6, md=4.3, mdrop=0.4, mtilt=3.0, jd=2.4, stop=0.7, taper=0.7),
-        ear=dict(kind="point", h=5.8, w=5.0, lean=12.0),
-        tail=dict(len=23.0, a0=30.0, bend=-10.0, r=(2.7, 3.3, 1.5), widest=0.45),
+        ramps={**DOG_RAMPS, "outline": ramp("1a100c"), "fur": ramp("3a2018", "5a3222", "7c482e", "a0663e"),
+               "pale": ramp("c49a5c", "e4c684", "f6e6b8"), "dark": ramp("1c120e", "34221a")},
+        front=0.88, back=0.9, icon=0.44,
+        shiny={"fur": dict(deg=10, sat=0.45, val=1.3), "dark": dict(deg=0, sat=0.6, val=1.3)},
+        body=dict(L=17.5, top_s=-6.0, top_h=-8.0, chest=10.6, waist=9.0, hip=11.0, sag=0.3),
+        leg=dict(h=6.4, fr=(2.7, 2.0, 1.5), hr=(3.2, 2.1, 1.5), digi=0.3, paw=(4.0, 1.4), thigh=1.0),
+        neck=dict(r0=4.4, r1=3.9, base=(0.5, 3.0)),
+        head=dict(dx=-6.6, dy=-5.0, cr=5.6, ml=3.8, md=4.2, mdrop=0.4, mtilt=3.0, jd=2.3, stop=0.7, taper=0.7),
+        ear=dict(kind="round", h=3.8, w=4.6, lean=12.0),
+        tail=dict(len=27.0, a0=62.0, bend=-26.0, r=(2.8, 4.2, 2.4), widest=0.6),
         eye=dict(dx=-2.5, dy=-0.9, r=1.4, line=TEAR),
-        marks=[socks(2.5), tail_tip(0.87), rings((0.3, 0.4), (0.52, 0.62), (0.72, 0.8)), ear_tip(-2.0),
-               dict(on="torso", kind="spots", step=(4.2, 3.4), r=0.75, above=-2.0, x=(-12.0, -2.0), ramp="dark")],
+        marks=[socks(2.5), tail_tip(0.9), rings((0.2, 0.3), (0.4, 0.5), (0.6, 0.7), (0.78, 0.84), ramp_="pale")],
         footprint=FOOTPRINTS["canid"],
-        ow_end=dict(head=2.4),
+        ow_end=dict(head=2.3, ear=0.9),
     ),
     # Mustela nigripes, the black-footed ferret (living; MT), ~0.9 kg. Real
     # colours: buff-yellow body with a brown-washed back, black mask across

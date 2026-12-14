@@ -62,8 +62,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 
 ## 3. Animals and people
 
-- [ ] **R11 Miacis, Hesperocyon and Protictis look alike.** Make each tellable at 1x from sourced
+- [x] **R11 Miacis, Hesperocyon and Protictis look alike.** Make each tellable at 1x from sourced
   differences. Proof: the three side by side, and a blind look by someone not told the names.
+  Done: "R11: Protictis, Miacis and Hesperocyon are three different animals"
 - [ ] **R12 Overworld front and back views.** Check all 87 at 1x for barrels and lookalikes (Omomys
   reads as a bear) and fix the worst ten. Proof: before and after sheet.
 - [ ] **R13 The field-move pose, region-map head and warp arrow** have not been seen in game. Proof:

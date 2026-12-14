@@ -4,8 +4,8 @@ keys). Owned by the carnivore artist. See specs/fish.py for the common keys.
 Family look of the dog line (shared with Protictis and Miacis in
 specs/carnivoran.py): pointed ears with dark tips, pale muzzle/lips/throat/chest,
 a dark tear streak from the eye, a dark tail tip; the early forest forms add
-dark socks, spots and tail rings, which fade out along the line (Protictis
-spotted and ringed, Miacis ringed, Hesperocyon faintly ringed, Leptocyon plain).
+forest patterns, one each so they can be told apart at 1x (Protictis grey and
+spotted, Miacis dark with a ringed tail); Hesperocyon and Leptocyon are plain.
 Coat colours of extinct species are reconstructions from living canids and
 habitat (noted per species); coyote and swift fox colours are real.
 """
@@ -44,23 +44,24 @@ def rings(*bands, ramp_="dark"):
 
 SPECS = {
     # Hesperocyon gregarius, White River Gp (~37-34 Ma), ~2 kg, ~80 cm with tail.
-    # The earliest canid: long, low body, short legs, long tail, semi-digitigrade
-    # feet; fox-sized skull with a moderate muzzle. Described as civet-like, so a
-    # forest-edge agouti coat with faint tail rings (speculative), plus the
-    # dog-line points (ear tips, tear streak, socks, tail tip).
+    # The earliest canid: long body, long tail, plantigrade to half-digitigrade
+    # feet. Longer in the leg than the forest forms before it, upright ears. Coat
+    # speculative: plain tawny for open ground, white below, the tail tip and
+    # ear tips of the dog line; the spots and rings of the forest are gone.
     "hesperocyon": dict(
-        ramps=DOG_RAMPS,
-        front=0.9, back=0.92, icon=0.45,
-        shiny={"fur": dict(deg=8, sat=0.55, val=1.05), "dark": dict(deg=0, sat=0.6, val=1.25)},
-        body=dict(L=16.0, top_s=-7.5, top_h=-7.5, chest=12.0, waist=9.6, hip=10.4, sag=0.6),
-        leg=dict(h=9.5, fr=(2.4, 1.6, 1.2), hr=(2.7, 1.7, 1.2), digi=0.6, paw=(3.0, 1.15), thigh=0.9),
-        neck=dict(r0=4.6, r1=3.8, base=(0.5, 3.0)),
-        head=dict(dx=-7.0, dy=-6.0, cr=6.2, ml=4.4, md=4.6, mdrop=0.4, mtilt=3.0, jd=2.6, stop=0.8),
-        ear=dict(kind="point", h=6.4, w=5.2, lean=10.0),
-        tail=dict(len=20.0, a0=34.0, bend=-10.0, r=(2.8, 3.6, 1.6), widest=0.5),
+        ramps={**DOG_RAMPS, "fur": ramp("7a4a24", "ac7438", "d29c58", "ecc88c"),
+               "pale": ramp("cdb894", "ece0c6", "fcf8ec")},
+        front=0.92, back=0.94, icon=0.46,
+        shiny={"fur": dict(deg=8, sat=0.55, val=1.0), "dark": dict(deg=0, sat=0.6, val=1.25)},
+        body=dict(L=17.0, top_s=-7.8, top_h=-7.6, chest=11.0, waist=8.4, hip=9.6, sag=0.5),
+        leg=dict(h=11.0, fr=(2.3, 1.5, 1.2), hr=(2.7, 1.7, 1.2), digi=0.65, paw=(3.0, 1.15), thigh=0.88),
+        neck=dict(r0=4.4, r1=3.6, base=(0.5, 3.0)),
+        head=dict(dx=-7.2, dy=-6.6, cr=5.8, ml=4.8, md=4.2, mdrop=0.4, mtilt=3.0, jd=2.4, stop=0.8),
+        ear=dict(kind="point", h=6.8, w=5.0, lean=8.0),
+        tail=dict(len=19.0, a0=-16.0, bend=14.0, r=(2.2, 2.8, 1.5), widest=0.5),
         eye=dict(dx=-2.6, dy=-0.9, r=1.4, line=TEAR),
-        ow_end=dict(head=2.3),
-        marks=[socks(2.6), tail_tip(0.86), rings((0.4, 0.46), (0.62, 0.68)), ear_tip()],
+        ow_end=dict(head=2.1, legs=1.3),
+        marks=[tail_tip(0.72), ear_tip()],
     ),
     # Leptocyon, Ogallala Gp (~12 Ma), ~2 kg: the fox-sized stem of the living
     # dogs (Canini and Vulpini). Slender, longer-legged than Hesperocyon, long

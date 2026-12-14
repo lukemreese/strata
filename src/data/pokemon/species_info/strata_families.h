@@ -114,7 +114,7 @@
         .trainerScale = 256,
         .trainerOffset = 0,
         .frontPicSize = MON_COORDS_SIZE(64, 24),
-        .frontPicYOffset = 20,
+        .frontPicYOffset = 22,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 15),
             ANIMCMD_FRAME(1, 15),
@@ -126,9 +126,9 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPicSize = MON_COORDS_SIZE(64, 24),
-        .backPicYOffset = 20,
+        .backPicYOffset = 21,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 2,
+        .iconPalIndex = 0,
         SHADOW(-1, 8, SHADOW_SIZE_M)
         FOOTPRINT(Protictis)
         OVERWORLD(
@@ -183,8 +183,8 @@
         .pokemonOffset = 15,
         .trainerScale = 256,
         .trainerOffset = 0,
-        .frontPicSize = MON_COORDS_SIZE(56, 32),
-        .frontPicYOffset = 17,
+        .frontPicSize = MON_COORDS_SIZE(64, 32),
+        .frontPicYOffset = 18,
         .frontAnimFrames = ANIM_FRAMES(
             ANIMCMD_FRAME(0, 9),
             ANIMCMD_FRAME(1, 54),
@@ -192,7 +192,7 @@
         ),
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPicSize = MON_COORDS_SIZE(64, 32),
-        .backPicYOffset = 17,
+        .backPicYOffset = 18,
         .backAnimId = BACK_ANIM_V_STRETCH,
         .iconPalIndex = 2,
         SHADOW(0, 2, SHADOW_SIZE_S)
@@ -258,7 +258,7 @@
             ANIMCMD_FRAME(0, 10),
         ),
         .frontAnimId = ANIM_V_SHAKE,
-        .backPicSize = MON_COORDS_SIZE(56, 40),
+        .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 14,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
         .iconPalIndex = 2,
