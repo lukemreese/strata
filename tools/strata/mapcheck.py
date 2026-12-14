@@ -8,7 +8,8 @@ Walks the layout from the arrival tile (include/constants/strata_maps.h, or the
 first warp, or the first connected edge) the way the player can: no surfing, elevation rules as in
 field_player_avatar.c, ledges one way. Then reports every coord event, sign and
 map edge that can't be reached, and every hidden item (forage) and item ball that
-can't be picked up.
+can't be picked up. With no names it also checks that no joined border shows the
+neighbour in the wrong tileset (seams.py).
 """
 
 import json
@@ -20,6 +21,7 @@ from collections import deque
 
 sys.path.insert(0, os.path.dirname(__file__))
 import maprender  # noqa: E402
+import seams  # noqa: E402
 from mapascii import WATER  # noqa: E402
 
 ROOT = maprender.ROOT
@@ -122,9 +124,12 @@ def check(name):
 
 
 def main(names):
+    every = not names
     if not names:
         names = sorted(d for d in os.listdir(os.path.join(ROOT, "data/maps")) if d.startswith("Strata"))
     ok = all([check(n) for n in names])
+    if every:
+        ok = seams.check() and ok
     sys.exit(0 if ok else 1)
 
 

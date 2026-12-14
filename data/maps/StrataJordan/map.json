@@ -80,8 +80,8 @@
     {
       "local_id": "LOCALID_STRATA_JORDAN_ORTIZ",
       "graphics_id": "OBJ_EVENT_GFX_STRATA_ORTIZ",
-      "x": 15,
-      "y": 7,
+      "x": 21,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -94,8 +94,8 @@
     {
       "local_id": "LOCALID_STRATA_JORDAN_KESSLER",
       "graphics_id": "OBJ_EVENT_GFX_STRATA_KESSLER",
-      "x": 16,
-      "y": 7,
+      "x": 22,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,

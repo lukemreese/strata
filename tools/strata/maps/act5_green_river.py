@@ -187,7 +187,11 @@ MAPS = [
         patches=[
             dict(rect=(10, 15, 2, 15), metatile=0x00D, elevation=3),    # tall grass beside the sand path
             dict(rect=(16, 14, 3, 17), metatile=0x00D, elevation=3),    # ...and along the east strip (over the mud patch)
-        ] +[p for p, _ in _shale_signs],
+            # Trees over the corner of the olive cliffs: Bridger Forest sees it and has no such tiles.
+            dict(at=(3, 0), collision=1, elevation=0,
+                 tiles=[[0x1D4, 0x1D5] * 2, [0x1DC, 0x1DD] * 2] * 2 + [[0x1D4, 0x1D5] * 2, [0x1E4, 0x1E5] * 2]),
+            dict(rect=(1, 0, 2, 3), metatile=0x001, elevation=3), dict(rect=(2, 3, 1, 3), metatile=0x001, elevation=3),
+        ] + [p for p, _ in _shale_signs],
         # fences, boulders
         swap={0x148: GROUND(0x001), 0x149: GROUND(0x001), 0x139: GROUND(0x001), 0x140: GROUND(0x001), 0x0E0: GROUND(0x001)},
         music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_OIL_SHALE",

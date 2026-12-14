@@ -18,12 +18,13 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 
 ## 1. Looks broken or breaks our own rules
 
-- [ ] **R1 Garbled map borders.** 7 of the 32 joined borders connect maps with different secondary
+- [x] **R1 Garbled map borders.** 7 of the 32 joined borders connect maps with different secondary
   tilesets, so the neighbour draws as broken tiles: BridgerForest/OilShale, FossilLake/LakeForest,
   FrontRangeCreek/PalmForest, LegumeThicket/PalmForest, Jordan/LindqvistRanch,
   MissouriBreaks/Prairie, Prairie/Pryor. Share a tileset, hide the seam, or use a warp.
   Proof: a new `mapcheck.py` rule that fails on any visible mismatch and passes on all maps; the
   `act_tour` border shots of those maps.
+  Done: "R1: no more garbled tiles at map borders"
 - [ ] **R2 The Codex list still says "POKéDEX"** and has a ball emblem (art, not text).
   Proof: `codex_pages` shot 002.
 - [ ] **R3 Jordan's store has a Poké Ball and MART sign**, and the shop interior is the stock one.

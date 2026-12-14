@@ -66,6 +66,21 @@ def build_layout(m, layouts_by_id):
     rows = read_blocks(src)
     x0, y0, w, h = m["crop"]["rect"]
     out = [row[x0:x0 + w] for row in rows[y0:y0 + h]]
+    if "pad" in m:
+        # Extra columns or rows on one side, so a joined neighbour with other tilesets sees only
+        # primary-tileset metatiles near the border (seams.py): at(x, y) names the block of the
+        # layout `from` (same primary tileset) for each tile of the pad. Patches and events use
+        # the padded map's coordinates.
+        pad = m["pad"]
+        source = read_blocks(layouts_by_id[pad["from"]])
+        side, n = pad["side"], pad["size"]
+        pw, ph = (n, h) if side in ("left", "right") else (w, n)
+        extra = [[source[sy][sx] for sx, sy in (pad["at"](x, y) for x in range(pw))] for y in range(ph)]
+        if side in ("left", "right"):
+            out = [a + b if side == "left" else b + a for a, b in zip(extra, out)]
+        else:
+            out = extra + out if side == "up" else out + extra
+        w, h = len(out[0]), len(out)
     for patch in m.get("patches", []):
         # Fill a rect (in the new map's coordinates) with a block. Where it comes from:
         #   like=(sx, sy)      the block of the SOURCE layout at (sx, sy): metatile,
@@ -76,6 +91,7 @@ def build_layout(m, layouts_by_id):
         #                      `elevation` (default: keep each target block's elevation).
         #   tiles=[[a, b], [c, d]] with at=(x, y) instead of rect: a grid of raw metatiles
         #                      (same `collision` and `elevation` options).
+        #   swap={old: new}    other metatiles for some in the rect, blocks otherwise unchanged.
         if "tiles" in patch:
             px, py = patch["at"]
             for dy, trow in enumerate(patch["tiles"]):
@@ -84,6 +100,11 @@ def build_layout(m, layouts_by_id):
                     out[py + dy][px + dx] = tile | (patch.get("collision", 0) << 10) | (elev << 12)
             continue
         px, py, pw, ph = patch["rect"]
+        if "swap" in patch:  # {old: new} metatiles inside the rect, keeping collision and elevation
+            for y in range(py, py + ph):
+                for x in range(px, px + pw):
+                    out[y][x] = patch["swap"].get(out[y][x] & 0x3FF, out[y][x] & 0x3FF) | (out[y][x] & 0xFC00)
+            continue
         if "like" in patch:
             sx, sy = patch["like"]
             block = rows[sy][sx]

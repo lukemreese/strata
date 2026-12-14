@@ -25,7 +25,7 @@
       "local_id": "LOCALID_STRATA_PRYOR_HORSE_A",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(EQUUS)",
       "x": 14,
-      "y": 12,
+      "y": 18,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -39,7 +39,7 @@
       "local_id": "LOCALID_STRATA_PRYOR_HORSE_B",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(EQUUS)",
       "x": 18,
-      "y": 13,
+      "y": 19,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,
@@ -53,7 +53,7 @@
       "local_id": "LOCALID_STRATA_PRYOR_HORSE_C",
       "graphics_id": "OBJ_EVENT_GFX_SPECIES(EQUUS)",
       "x": 26,
-      "y": 10,
+      "y": 16,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_DOWN",
       "movement_range_x": 1,
@@ -70,7 +70,7 @@
     {
       "type": "sign",
       "x": 8,
-      "y": 2,
+      "y": 8,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "StrataPryor_EventScript_NoteLimestone"
@@ -78,7 +78,7 @@
     {
       "type": "sign",
       "x": 14,
-      "y": 10,
+      "y": 16,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "StrataPryor_EventScript_NoteHorses"
@@ -86,7 +86,7 @@
     {
       "type": "sign",
       "x": 24,
-      "y": 14,
+      "y": 20,
       "elevation": 0,
       "player_facing_dir": "BG_EVENT_PLAYER_FACING_ANY",
       "script": "StrataPryor_EventScript_NotePronghorn"
@@ -94,7 +94,7 @@
     {
       "type": "hidden_item",
       "x": 10,
-      "y": 8,
+      "y": 14,
       "elevation": 0,
       "item": "ITEM_SEED_HEAD",
       "flag": "FLAG_TEMP_11",
@@ -104,7 +104,7 @@
     {
       "type": "hidden_item",
       "x": 4,
-      "y": 2,
+      "y": 8,
       "elevation": 0,
       "item": "ITEM_BROWSE",
       "flag": "FLAG_TEMP_12",
@@ -114,7 +114,7 @@
     {
       "type": "hidden_item",
       "x": 25,
-      "y": 13,
+      "y": 19,
       "elevation": 0,
       "item": "ITEM_SEED_HEAD",
       "flag": "FLAG_TEMP_13",
@@ -124,7 +124,7 @@
     {
       "type": "hidden_item",
       "x": 20,
-      "y": 9,
+      "y": 15,
       "elevation": 0,
       "item": "ITEM_LARVAE",
       "flag": "FLAG_TEMP_14",
@@ -134,7 +134,7 @@
     {
       "type": "hidden_item",
       "x": 28,
-      "y": 15,
+      "y": 21,
       "elevation": 0,
       "item": "ITEM_CARRION",
       "flag": "FLAG_TEMP_15",

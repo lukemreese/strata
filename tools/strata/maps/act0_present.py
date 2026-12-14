@@ -83,6 +83,9 @@ _BLM_EDGE = [(x, 39) for x in list(range(9, 16)) + list(range(22, 38))]
 _STATION_INTERLUDE = [trigger(x, 10, "VAR_TEMP_3", 1, "StrataFieldStation_EventScript_Interlude")
                       for x in range(2, 11)]
 
+# Route 117's weeds are in the Mauville tileset, which Jordan doesn't have: grass by the border.
+RANCH_WEEDS = {0x204: 0x001, 0x205: 0x001}
+
 MAPS = [
     # ------------------------------------------------------------------
     # Present day (Act 0): Hell Creek, Garfield County, Montana
@@ -197,7 +200,10 @@ MAPS = [
     dict(
         id="MAP_STRATA_JORDAN", name="StrataJordan",
         crop=dict(**{"from": "LAYOUT_FALLARBOR_TOWN"}, rect=(0, 0, 20, 20), tilesets=PRAIRIE_FALLARBOR),
+        # The ranch road comes in through eight columns of the ranch's own cottonwoods.
+        pad=dict(side="right", size=8, **{"from": "LAYOUT_ROUTE117"}, at=lambda x, y: (x, y)),
         patches=[
+            dict(rect=(20, 0, 8, 20), swap=RANCH_WEEDS),
             # The Battle Tent: cliff behind, plain ground in front.
             dict(rect=(4, 3, 7, 2), like=(8, 2)),
             dict(rect=(4, 5, 8, 1), like=(11, 5)),
@@ -229,9 +235,9 @@ MAPS = [
                 "StrataJordan_EventScript_Hollis", "MOVEMENT_TYPE_FACE_RIGHT", flag=reviewer_flag(7)),
             # The citation interlude (S1): Ranger Ortiz and Kessler on the street, in view of the
             # highway from the ranch.
-            obj("LOCALID_STRATA_JORDAN_ORTIZ", "OBJ_EVENT_GFX_STRATA_ORTIZ", 15, 7,
+            obj("LOCALID_STRATA_JORDAN_ORTIZ", "OBJ_EVENT_GFX_STRATA_ORTIZ", 21, 9,
                 "StrataJordan_EventScript_Ortiz", "MOVEMENT_TYPE_FACE_RIGHT", flag=cast_flag(0)),
-            obj("LOCALID_STRATA_JORDAN_KESSLER", "OBJ_EVENT_GFX_STRATA_KESSLER", 16, 7,
+            obj("LOCALID_STRATA_JORDAN_KESSLER", "OBJ_EVENT_GFX_STRATA_KESSLER", 22, 9,
                 "StrataJordan_EventScript_Kessler", "MOVEMENT_TYPE_FACE_LEFT", flag=cast_flag(1)),
         ],
         bgs=[
@@ -286,6 +292,7 @@ MAPS = [
     dict(
         id="MAP_STRATA_LINDQVIST_RANCH", name="StrataLindqvistRanch",
         crop=dict(**{"from": "LAYOUT_ROUTE117"}, rect=(0, 0, 60, 20), tilesets=PRAIRIE_MAUVILLE),
+        patches=[dict(rect=(0, 0, 8, 20), swap=RANCH_WEEDS)],
         music="MUS_ROUTE110", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_LINDQVIST_RANCH",
         connections=[connection("left", "MAP_STRATA_JORDAN"),

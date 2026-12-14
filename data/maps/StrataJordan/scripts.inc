@@ -61,7 +61,7 @@ StrataJordan_Movement_FaceRight:
 	face_right
 	step_end
 
-@ From (16, 7) up the street and away to the north side of town.
+@ From (22, 9) up the road and away to the north side of town.
 StrataJordan_Movement_KesslerLeave:
 	walk_up
 	walk_left

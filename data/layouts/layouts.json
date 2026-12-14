@@ -9514,7 +9514,7 @@
     {
       "id": "LAYOUT_STRATA_JORDAN",
       "name": "StrataJordan_Layout",
-      "width": 20,
+      "width": 28,
       "height": 20,
       "primary_tileset": "gTileset_GeneralPrairie",
       "secondary_tileset": "gTileset_FallarborPrairie",
@@ -9811,7 +9811,7 @@
     {
       "id": "LAYOUT_STRATA_MISSOURI_BREAKS",
       "name": "StrataMissouriBreaks_Layout",
-      "width": 24,
+      "width": 32,
       "height": 29,
       "primary_tileset": "gTileset_GeneralPrairie",
       "secondary_tileset": "gTileset_FallarborPrairie",
@@ -9823,7 +9823,7 @@
       "id": "LAYOUT_STRATA_PRYOR",
       "name": "StrataPryor_Layout",
       "width": 31,
-      "height": 17,
+      "height": 23,
       "primary_tileset": "gTileset_GeneralPrairie",
       "secondary_tileset": "gTileset_LavaridgePrairie",
       "border_filepath": "data/layouts/StrataPryor/border.bin",

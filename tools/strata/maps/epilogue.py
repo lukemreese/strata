@@ -68,12 +68,19 @@ _PRAIRIE_NOTES = [signpost(7, 13, "StrataPrairie_EventScript_NoteGrouse"),
                   signpost(21, 15, "StrataPrairie_EventScript_NoteFox"),
                   signpost(30, 16, "StrataPrairie_EventScript_NoteBison"),
                   signpost(39, 12, "StrataPrairie_EventScript_CenterSign")]
-_BREAKS_NOTES = [signpost(10, 7, "StrataMissouriBreaks_EventScript_NoteRocks"),
-                 signpost(4, 12, "StrataMissouriBreaks_EventScript_NoteGar"),
-                 signpost(20, 6, "StrataMissouriBreaks_EventScript_NoteSheep")]
-_PRYOR_NOTES = [signpost(8, 2, "StrataPryor_EventScript_NoteLimestone"),
-                signpost(14, 10, "StrataPryor_EventScript_NoteHorses"),
-                signpost(24, 14, "StrataPryor_EventScript_NotePronghorn")]
+_BREAKS_NOTES = [signpost(18, 7, "StrataMissouriBreaks_EventScript_NoteRocks"),
+                 signpost(12, 12, "StrataMissouriBreaks_EventScript_NoteGar"),
+                 signpost(28, 6, "StrataMissouriBreaks_EventScript_NoteSheep")]
+_PRYOR_NOTES = [signpost(8, 8, "StrataPryor_EventScript_NoteLimestone"),
+                signpost(14, 16, "StrataPryor_EventScript_NoteHorses"),
+                signpost(24, 20, "StrataPryor_EventScript_NotePronghorn")]
+
+
+def _breaks_pad(x, y):
+    """Missouri Breaks' tree belt: the prairie's last two columns (its row y + 3), over and over."""
+    row = y + 3
+    return 48 + x % 2, row if row < 20 else 18 + row % 2
+
 
 # Map events are assembled without include/constants/strata.h: act flags by stock name.
 _FERRET_MET = "FLAG_UNUSED_0x2A4"
@@ -90,6 +97,7 @@ MAPS = [
         crop=dict(**{"from": "LAYOUT_ROUTE102"}, rect=(0, 0, 50, 20), tilesets=PRAIRIE_PETALBURG),
         patches=[
             dict(rect=(23, 2, 4, 2), metatile=0x001, elevation=3),    # berry-soil plot -> grass
+            dict(rect=(24, 19, 4, 1), like=(24, 18)), dict(rect=(28, 19, 4, 1), like=(28, 18)),  # open throat
         ] + _CENTER_PATCHES + [p for p, _ in _PRAIRIE_NOTES],
         music="MUS_ROUTE101", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRAIRIE",
         arrival=(2, 9),
@@ -128,14 +136,19 @@ MAPS = [
     dict(
         id="MAP_STRATA_MISSOURI_BREAKS", name="StrataMissouriBreaks", era="ERA_EPILOGUE",
         habitat="water", light="dns",
-        forage=[forage(14, 4, "LARVAE"), forage(20, 10, "BROWSE"), forage(5, 14, "CARRION"),
-                forage(22, 3, "SEED_HEAD"), forage(16, 7, "FERN_FROND")],
+        forage=[forage(22, 4, "LARVAE"), forage(28, 10, "BROWSE"), forage(13, 14, "CARRION"),
+                forage(30, 3, "SEED_HEAD"), forage(24, 7, "FERN_FROND")],
         crop=dict(**{"from": "LAYOUT_ROUTE114"}, rect=(16, 4, 24, 29), tilesets=PRAIRIE_FALLARBOR),
+        # A belt of the prairie's trees on the west side, with the gap the trail comes through.
+        pad=dict(side="left", size=8, **{"from": "LAYOUT_ROUTE102"}, at=_breaks_pad),
         patches=[
-            dict(rect=(12, 0, 4, 3), same_as=(14, 9)),                # the house -> bare ground
-            dict(rect=(16, 0, 8, 5), same_as=(14, 9)),                # berry-soil plots -> bare ground
-            dict(rect=(16, 7, 8, 4), same_as=(14, 9)),
-            dict(rect=(3, 17, 4, 12), same_as=(10, 22)),              # the bridge -> open river
+            dict(rect=(20, 0, 4, 3), same_as=(22, 9)),                # the house -> bare ground
+            dict(rect=(24, 0, 8, 5), same_as=(22, 9)),                # berry-soil plots -> bare ground
+            dict(rect=(24, 7, 8, 4), same_as=(22, 9)),
+            dict(rect=(11, 17, 4, 12), same_as=(18, 22)),              # the bridge -> open river
+            dict(rect=(0, 0, 8, 29), swap={0x1D6: 0x1D4, 0x1E6: 0x1E4}),   # one unbroken belt
+            dict(rect=(8, 17, 1, 1), metatile=0x180),                 # the river's west bank
+            dict(rect=(8, 18, 1, 11), metatile=0x190),
         ] + [p for p, _ in _BREAKS_NOTES],
         music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_MISSOURI_BREAKS",
         connections=[connection("left", "MAP_STRATA_PRAIRIE", -3)],
@@ -155,19 +168,22 @@ MAPS = [
     dict(
         id="MAP_STRATA_PRYOR", name="StrataPryor", era="ERA_EPILOGUE",
         habitat="open", light="dns",
-        forage=[forage(10, 8, "SEED_HEAD"), forage(4, 2, "BROWSE"), forage(25, 13, "SEED_HEAD"),
-                forage(20, 9, "LARVAE"), forage(28, 15, "CARRION")],
+        forage=[forage(10, 14, "SEED_HEAD"), forage(4, 8, "BROWSE"), forage(25, 19, "SEED_HEAD"),
+                forage(20, 15, "LARVAE"), forage(28, 21, "CARRION")],
         crop=dict(**{"from": "LAYOUT_ROUTE112"}, rect=(9, 36, 31, 17), tilesets=PRAIRIE_LAVARIDGE),
-        patches=[dict(rect=(2, 0, 1, 1), same_as=(3, 0))] + [p for p, _ in _PRYOR_NOTES],   # the stray cave door -> rock
+        # The prairie's south edge carries on for six rows before the red rock starts.
+        pad=dict(side="up", size=6, **{"from": "LAYOUT_ROUTE102"},
+                 at=lambda x, y: (x + 18, 18 if 24 <= x + 18 < 32 else 18 + y % 2)),
+        patches=[dict(rect=(2, 6, 1, 1), same_as=(3, 6))] + [p for p, _ in _PRYOR_NOTES],   # the stray cave door -> rock
         music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRYOR",
         connections=[connection("up", "MAP_STRATA_PRAIRIE", -18)],
         objects=[
             # Feral horses: Equus came back with the Spanish, in the 1500s.
-            obj("LOCALID_STRATA_PRYOR_HORSE_A", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 14, 12,
+            obj("LOCALID_STRATA_PRYOR_HORSE_A", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 14, 18,
                 "StrataPryor_EventScript_Horse", "MOVEMENT_TYPE_FACE_RIGHT"),
-            obj("LOCALID_STRATA_PRYOR_HORSE_B", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 18, 13,
+            obj("LOCALID_STRATA_PRYOR_HORSE_B", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 18, 19,
                 "StrataPryor_EventScript_Horse", "MOVEMENT_TYPE_FACE_LEFT"),
-            obj("LOCALID_STRATA_PRYOR_HORSE_C", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 26, 10,
+            obj("LOCALID_STRATA_PRYOR_HORSE_C", "OBJ_EVENT_GFX_SPECIES(EQUUS)", 26, 16,
                 "StrataPryor_EventScript_Horse", "MOVEMENT_TYPE_FACE_DOWN"),
         ],
         bgs=[s for _, s in _PRYOR_NOTES],

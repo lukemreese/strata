@@ -41,6 +41,14 @@ Read `docs/strata_outline.md` (plan per act, §2) and `docs/strata_design.md` (a
 - Tools: `maprender.py map LAYOUT_ID out.png`, `maprender.py catalog <primary> <secondary> out.png`,
   `mapascii.py <LayoutName>` (collision/elevation), `mapcheck.py` (must pass).
 
+- **Joined maps with different secondary tilesets draw each other as broken tiles** near the
+  border (the game holds one at a time). `seams.py` (run by `mapcheck.py`) fails on any such tile
+  the player can get on screen; `seams.py --draw DIR` shows each border from both sides. Fixes, in
+  order: the same tilesets; `patches=[dict(rect=..., swap={old: new})]` to primary metatiles in the
+  neighbour's first 7 columns / 5 rows; `pad=dict(side=, size=, from=, at=)`, which adds a strip of
+  primary-only ground (then shift the map's events if it pads left or up). Jordan, Missouri Breaks
+  and Pryor use pads.
+
 ## Story and state
 
 - `VAR_STRATA_STORY`: 0 new game, 1 starter chosen, act N = `STORY_IN_ACT(N)` (2N) in the act and
