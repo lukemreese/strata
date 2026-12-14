@@ -41,8 +41,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R5 Codex frame**: list, info, EVIDENCE, LINEAGE and CRY pages in one Strata look.
   Proof: `codex_pages`.
   Done: "R2, R5: the Codex is a field notebook, not the stock green screen"
-- [ ] **R6 Rig screens**: forecast and pressure chart match the Codex look. Proof:
+- [x] **R6 Rig screens**: forecast and pressure chart match the Codex look. Proof:
   `forecast_smoke`, `pressure_chart_smoke`.
+  Done: "R6: the rig's forecast and lineage chart match the Codex, and so does every text box"
 - [ ] **R7 Bag screen**: a field pack in place of the stock bag, and its own background. Proof: `bag_icons`.
 - [ ] **R8 Medicine icons** (potions, antidote and the other things the camp store sells). Proof: a
   bag shot of each.

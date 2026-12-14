@@ -825,7 +825,7 @@ STATIC_ASSERT(CHART_COLOR_FOREST + PRESSURE_HEAT == CHART_COLOR_HEAT, ChartBarCo
 static const u16 sChartPalette[16] =
 {
     RGB(0, 0, 0),
-    [CHART_COLOR_BG]        = RGB(29, 28, 24),
+    [CHART_COLOR_BG]        = RGB(31, 31, 29),
     [CHART_COLOR_TEXT]      = RGB(7, 7, 7),
     [CHART_COLOR_SHADOW]    = RGB(21, 20, 17),
     [CHART_COLOR_RED]       = RGB(25, 4, 4),
@@ -836,9 +836,9 @@ static const u16 sChartPalette[16] =
     [CHART_COLOR_PLANT]     = RGB(14, 23, 5),
     [CHART_COLOR_ANIMAL]    = RGB(23, 8, 6),
     [CHART_COLOR_HEAT]      = RGB(29, 14, 3),
-    [CHART_COLOR_TRACK]     = RGB(24, 23, 19),
+    [CHART_COLOR_TRACK]     = RGB(28, 26, 22),
     [CHART_COLOR_MARKER]    = RGB(3, 3, 3),
-    [CHART_COLOR_BAND]      = RGB(8, 12, 14),
+    [CHART_COLOR_BAND]      = RGB(7, 6, 5),
     [CHART_COLOR_WHITE]     = RGB(31, 31, 31),
 };
 
