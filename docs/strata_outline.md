@@ -691,7 +691,7 @@ The player must always be able to see *what they are steering*.
 | Item | Spec | Size |
 |---|---|---|
 | Start menu | CODEX / TEAM / FIELD BAG / FIELD LOG (replaces POKéNAV; opens the Fossil Case and quest log) / {PLAYER} / SAVE / OPTIONS | S |
-| Region map | Replace Hoenn with a West map (MT/WY/CO/SD/NE) showing the act sites; one image, palette-swapped per era | M (art) |
+| Region map | ✅ Done (A7): a map of MT/WY/CO/ND/SD/NE/KS with a marker at each site, opened from the wall map in the Field Station (`gen_region_map.py`, `REGION_MAP_WEST`). Left: the palette swap per era | M (art) |
 | Quest log | ✅ **Done (S1).** The start menu shows a two-line "next objective" box top left (the Safari ball counter's corner and tiles), from `VAR_STRATA_STORY` + `VAR_STRATA_SUBPLOT` + a few flags (`Story_QuestLine` in `src/strata_story.c`; `StrataLog_Show`/`_Remove` hooked into `src/start_menu.c`). No FIELD LOG menu entry was needed | S |
 | Split `maps.py` and the roster for parallel work | `maps.py` → package `tools/strata/maps/` (`act0_present.py … act8_ice_age.py`, `epilogue.py`, `common.py`, aggregated in `__init__.py`); roster → package `tools/strata/roster/` with append-only `part3.py` (**done, R0**) | S (do it first) |
 | Saves | New vars: `VAR_STRATA_SUBPLOT`, `VAR_STRATA_FIELDKIT`, `VAR_STRATA_STIPEND_COUNT`; flags: waders, fossils (87), tips, set pieces (~20), Colby | S |
@@ -885,7 +885,7 @@ Ordered by leverage ÷ risk. Tasks inside a milestone can run in parallel unless
 | A4 | Tier A procedural sprites for all 87 (templates for the rest) | L | A3 | ART |
 | A5 | Tier B hand art, by priority (starters → bosses → commons) | L (ongoing) | A3 format | ART |
 | A6 | Banded-cliff and palm/fern metatiles | L | A1 | ART |
-| A7 | Region map of the West; Codex/rig UI frames; item icons | M | none | ART |
+| A7 | ✅ **Region map of the West done** (`tools/strata/gen_region_map.py`, test `test/strata_region_map.c`, scenario `region_map`). Left: its palette swap per era; Codex/rig UI frames | M | none | ART |
 
 ### M5: Science and balance (continuous)
 

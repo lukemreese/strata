@@ -29,7 +29,7 @@ def expand(name):
     if name == "all":
         return ["watchdog_selftest", "new_game_smoke", "battle_smoke", "forecast_smoke", "pressure_chart_smoke",
                 "peer_review_smoke", "act_tour", "extinction_smoke", "story_interludes"] \
-            + [f"boss_{a}" for a in range(1, 9)] + ["colby_gate", "ending_smoke", "codex_pages", "starter_run_smoke", "descent_smoke"]
+            + [f"boss_{a}" for a in range(1, 9)] + ["colby_gate", "ending_smoke", "codex_pages", "starter_run_smoke", "descent_smoke", "region_map"]
     if name in REGISTRY or name.endswith(".txt") or re.fullmatch(r"boss_[1-8]", name):
         return [name]
     raise SystemExit(f"unknown scenario {name} (try --list)")
@@ -1935,3 +1935,58 @@ def descent_smoke(g, args):
     g.check(len(party) == 6, f"the whole TEAM is still there ({len(party)})")
     g.check(party[0]["species"] == g.const("SPECIES_PROTICTIS"), "the Cimolestes is a Protictis")
     g.check(all(m["species"] == g.const("SPECIES_LEPISOSTEUS") for m in party[1:]), "the gars stay gars")
+
+
+@scenario
+def region_map(g, args):
+    """The Field Station's wall map: read the text, see the West with the player at the Hell Creek
+    camp, move the cursor over a site of every act and an empty cell, check each name, close with B."""
+    field = {f: g.const(f"offsetof(struct RegionMap, {f})")
+             for f in ("mapSecId", "mapSecType", "mapSecName", "cursorPosX", "cursorPosY")}
+
+    def read(name, size=2):
+        return g.read(g.read("sRegionMap", 4) + field[name], size)
+
+    with open(os.path.join(harness.ROOT, "src/data/region_map/region_map_sections.json")) as f:
+        places = {s["id"]: s for s in json.load(f)["map_sections"] if s["id"].startswith("MAPSEC_STRATA_")}
+
+    def go(x, y):
+        """Moves the cursor to a grid cell (region_map_sections.json units), one press per cell."""
+        for _ in range(60):
+            dx, dy = x + 1 - read("cursorPosX"), y + 2 - read("cursorPosY")
+            if not dx and not dy:
+                break
+            g.press("RIGHT" if dx > 0 else "LEFT" if dx < 0 else "DOWN" if dy > 0 else "UP", 2, 8)
+        g.wait(8)
+
+    g.quickstart("MAP_STRATA_FIELD_STATION", 10, 2, story=3, era=0, party=[("SPECIES_CIMOLESTES", 10)],
+                 vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+    g.face("up")
+    g.screenshot("wall")
+    g.press("A")
+    g.wait_until(g.text_waiting, what="the wall map's text")
+    g.screenshot("wall_text")
+    g.press("A")
+    g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what="the map screen")
+    g.wait(60)
+    g.screenshot("open")
+    g.check(read("mapSecId") == g.const("MAPSEC_STRATA_FIELD_CAMP"), "the map opens on the Hell Creek camp")
+    for short in ("JORDAN", "CORRAL_BLUFFS", "BIGHORN", "FOSSIL_LAKE", "BRIDGER_SHORE", "WHITE_RIVER", "TOADSTOOL",
+                  "ASHFALL", "TRAP_CAVE", "COLBY", "PRYOR", "PRAIRIE"):
+        place = places["MAPSEC_STRATA_" + short]
+        go(place["x"], place["y"])
+        name = g.read_text(g.read("sRegionMap", 4) + field["mapSecName"], 20).strip()
+        g.check(name == place["name"], f"the cursor at {place['x']}, {place['y']} names {place['name']} ({name})")
+        g.screenshot(short.lower())
+    go(20, 8)
+    g.check(read("mapSecType", 1) == 0, "an empty cell has no name")
+    g.screenshot("empty")
+    g.press("R")
+    g.wait(10)
+    g.check(g.cb2() == "MCB2_FieldUpdateRegionMap", "R does nothing: there is no flying")
+    g.press("B")
+    g.wait_overworld()
+    g.screenshot("closed")
+    g.expect_map("MAP_STRATA_FIELD_STATION")
+    g.walk("down", 1)
+    g.expect_pos(10, 3)
