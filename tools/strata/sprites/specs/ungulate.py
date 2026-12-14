@@ -35,7 +35,7 @@ SPECS = {
     # Diacodexis ilicis, Willwood Fm (~56 Ma), ~2 kg: the oldest artiodactyl,
     # rabbit-sized, with long slender hind legs (a bounding runner), a long
     # tail, small head with a short pointed snout and tiny hooves. Coat
-    # speculative: grizzled agouti brown, cream belly and throat, dark tail tip
+    # speculative: grizzled agouti brown with faint pale dappling, cream belly and throat, dark tail tip
     # (forest-floor small mammals; cf. the chevrotain-like ancestors).
     "diacodexis": dict(
         ramps={
@@ -48,18 +48,21 @@ SPECS = {
         },
         front=1.32, back=1.38, icon=0.64,
         shiny={"fur": dict(deg=-10, sat=1.3, val=1.05), "dark": dict(deg=0, sat=1.0, val=1.2)},
-        body=dict(L=14.0, top_s=-5.0, top_h=-8.0, chest=7.8, waist=6.6, hip=9.0, sag=-1.4, k=0.26),
-        leg=dict(h=10.5, fr=(2.0, 1.3, 0.8, 0.85), hr=(2.6, 1.6, 0.85, 0.85), pas=1.5, slope=0.5, hoof=(1.4, 1.0),
+        body=dict(L=13.0, top_s=-4.0, top_h=-9.6, chest=7.4, waist=6.2, hip=9.6, sag=-2.2, k=0.26),
+        leg=dict(h=11.2, fr=(1.6, 1.05, 0.7, 0.75), hr=(2.4, 1.4, 0.75, 0.75), pas=1.5, slope=0.5, hoof=(1.4, 1.0),
                  stifle=2.4, hock=2.6, hk=0.42, far=(2.4, -2.2), stride=20.0, arm=0.6),
-        neck=dict(pts=[(0.5, 3.4), (-2.2, -0.6), (-3.4, -3.0)], r=[3.8, 3.2, 2.6]),
-        head=dict(dx=-1.3, dy=-1.2, face=18.0, cr=3.0, ml=6.6, md=3.6, mt=1.8, drop=0.6, jaw=0.7),
-        ear=dict(h=3.2, w=2.4, lean=16.0),
-        eye=dict(dx=-0.8, dy=-0.6, r=1.15),
-        tail=dict(len=12.0, a0=28.0, bend=12.0, r=(1.2, 1.2, 0.6), widest=0.3, dy=0.5),
+        neck=dict(pts=[(0.5, 3.4), (-2.4, 0.2), (-3.8, -1.6)], r=[3.8, 3.2, 2.7]),
+        head=dict(dx=-1.4, dy=-1.0, face=32.0, cr=3.0, ml=7.2, md=3.6, mt=1.8, drop=0.5, jaw=0.7),
+        ear=dict(h=4.4, w=3.0, lean=12.0),
+        eye=dict(dx=-0.8, dy=-0.6, r=1.5),
+        tail=dict(len=11.0, a0=52.0, bend=10.0, r=(1.0, 1.0, 0.55), widest=0.3, dy=0.5),
         mouth=1.6, throat=0.2, fur_dashes=(3, 5),
-        marks=[tail_tip(0.72), head_ell(-6.0, 0.6, 1.4, 1.2, "dark")],
+        marks=[dict(on="torso", kind="spots", step=(3.2, 2.6), r=0.65, x=(-5.0, 9.0), above=-3.0, below=-7.0,
+                    ramp="pale"),
+               dict(on="torso", kind="below", line=(-6.0, -0.6, 0.06), x=(-4.0, 8.0), ramp="pale", above=-2.6),
+               tail_tip(0.72), head_ell(-6.0, 0.6, 1.4, 1.2, "dark")],
         action=dict(tilt=14.0, neck=6.0, tail=-26.0, ear=-16.0),
-        ow_end=dict(head=2.0, legs=0.9, face=1.1),
+        ow_end=dict(head=1.8, legs=0.9, face=1.1, ear=0.85),
     ),
     # Leptomeryx, Brule Fm (~32 Ma), ~5 kg: a hornless chevrotain-like
     # ruminant. Hunched back with the rump high, slender legs, short neck, small
