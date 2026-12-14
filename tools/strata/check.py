@@ -33,6 +33,7 @@ GENERATORS = [
     ["tools/strata/gen_sprite.py", "--all"],
     ["tools/strata/gen_cry.py"],
     ["tools/strata/gen_species.py"],
+    ["tools/strata/gen_ui_art.py"],
     ["tools/strata/gen_tilesets.py"],
     ["tools/strata/gen_people.py"],
     ["tools/strata/gen_maps.py"],

@@ -395,6 +395,28 @@ def act_tour(g, args):
     g.check(not problems, f"tour transitions ({len(problems)} problems: {'; '.join(problems)})")
 
 
+@scenario
+def jordan_store(g, args):
+    """Jordan's general store: its front, the door opening, and the room inside."""
+    g.quickstart("MAP_STRATA_JORDAN", 15, 17, story=3, era=0)
+    g.wait_overworld()
+    g.wait(60)
+    g.screenshot("front")
+    g.press("UP", 4, 24)
+    g.press("UP", 8, 24)
+    g.press("UP", 12, 0)
+    for i in range(4):
+        g.screenshot(f"door_{i}")
+        g.wait(6)
+    g.wait_until(lambda: g.map_id() == g.const("MAP_STRATA_JORDAN_STORE"), 600, "the store")
+    g.wait_overworld()
+    g.wait(30)
+    g.screenshot("inside")
+    g.warp("MAP_STRATA_JORDAN_STORE", 5, 4)
+    g.wait(30)
+    g.screenshot("inside_middle")
+
+
 def tour_edge(g, mi, c):
     d = c["direction"]
     dx, dy = world.DIR_STEP[d]

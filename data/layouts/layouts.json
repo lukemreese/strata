@@ -9829,6 +9829,17 @@
       "border_filepath": "data/layouts/StrataPryor/border.bin",
       "blockdata_filepath": "data/layouts/StrataPryor/map.bin",
       "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRATA_JORDAN_STORE",
+      "name": "StrataJordanStore_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ShopTimber",
+      "border_filepath": "data/layouts/StrataJordanStore/border.bin",
+      "blockdata_filepath": "data/layouts/StrataJordanStore/map.bin",
+      "layout_version": "emerald"
     }
   ]
 }

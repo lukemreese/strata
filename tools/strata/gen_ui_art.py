@@ -1,21 +1,22 @@
 #!/usr/bin/env python3
-"""Generate Strata's own look for the menu screens. Thin CLI over tools/strata/ui/.
+"""Generate Strata's own look for the menu screens and the town store. Thin CLI over tools/strata/ui/.
 
 Usage (from the repo root):
     python3 tools/strata/gen_ui_art.py              write every screen
     python3 tools/strata/gen_ui_art.py codex ...    only these
     python3 tools/strata/gen_ui_art.py --list
 
-Reads the stock art kept in tools/strata/ui/stock/ and writes graphics/. Then make.
+Reads the stock art kept in tools/strata/ui/stock/ and writes graphics/ (the store: the
+General tileset, so run gen_tilesets.py after it). Then make.
 """
 
 import os
 import sys
 
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from ui import codex  # noqa: E402
+from ui import codex, store  # noqa: E402
 
-SCREENS = {"codex": codex.build}
+SCREENS = {"codex": codex.build, "store": store.build}
 
 
 def main(args):

@@ -31,6 +31,7 @@ This file is short on purpose. Read all of it before any change. Details live in
 python3 tools/strata/gen_sprite.py --all
 python3 tools/strata/gen_cry.py
 python3 tools/strata/gen_species.py
+python3 tools/strata/gen_ui_art.py
 python3 tools/strata/gen_tilesets.py
 python3 tools/strata/gen_people.py
 python3 tools/strata/gen_maps.py
@@ -54,12 +55,13 @@ make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 | The region map: a site's coordinates, the drawing, the wall map | `tools/strata/gen_region_map.py` (`SITES`, `SHARES`), `west_geo.py` | `gen_region_map.py` |
 | What a sign or person says, a boss level | `data/maps/Strata*/scripts.inc` (hand-written) | none |
 | Era colours and ground cover | `tools/strata/gen_tilesets.py`, `gen_era_tiles.py` | `gen_tilesets.py` |
+| Menu screens (Codex) and the town store | `tools/strata/ui/*.py` (stock originals in `ui/stock/`) | `gen_ui_art.py`, then `gen_tilesets.py` |
 | Game rules (lineages, pressures, rig) | `src/lineage.c`, `src/selection.c`, `src/strata_*.c`, `src/data/lineages.h` | none |
 
 Generated, do not edit: `graphics/pokemon/strata/`, `sound/direct_sound_samples/cries/strata_*`,
 `src/data/strata_*.h` and the Strata splices in species, pokedex and cry tables,
 `graphics/pokenav/region_map/map_west.*`, `src/data/region_map/region_map_layout_west.h`,
-`graphics/strata_people/`, `src/data/**/strata_people_*.h` and the `STRATA PEOPLE` splices,
+`graphics/pokedex/` files listed by `gen_ui_art.py`, `graphics/strata_people/`, `src/data/**/strata_people_*.h` and the `STRATA PEOPLE` splices,
 `data/layouts/Strata*`, `data/maps/Strata*/map.json`, `include/constants/strata_maps.h`,
 `src/data/wild_encounters.json`.
 

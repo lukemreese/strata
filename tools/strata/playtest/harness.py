@@ -199,7 +199,7 @@ class Runner:
             args += ["--rtc", str(int(rtc))]
         if sav:
             args += ["--sav", sav]
-        self.p = subprocess.Popen(args, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
+        self.p = subprocess.Popen(args, env={**os.environ, "TZ": "UTC"}, stdin=subprocess.PIPE, stdout=subprocess.PIPE, text=True, bufsize=1)
 
     def cmd(self, line):
         self.p.stdin.write(line + "\n")

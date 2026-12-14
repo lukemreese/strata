@@ -838,3 +838,13 @@ Nobody on the team can listen from the CLI, so `gen_cry.py --report DIR` is the 
 2. `python3 tools/strata/gen_cry.py <folder>`, then `--report DIR` and look at the
    lane sheet and summary (loudness on target, no clipping, not a near-duplicate).
 3. `gen_species.py`, `make`, and commit the wav and `strata_cries.txt` together.
+
+## Menu screens and the town store (`tools/strata/ui/`, CLI `gen_ui_art.py`)
+
+One look for every menu: a field notebook. Parchment pages, sandstone with bedding lines, umber
+bars, and rust, moss and ochre for accents; the colours are named in `ui/theme.py`, so use those
+and not new ones. A screen module reads the stock file from `ui/stock/` (never its own output),
+recolours or redraws it and writes `graphics/`. `ui/codex.py` is the Codex: its tilemap keeps the
+stock layout, with a measured section where the ball was. `ui/store.py` is Jordan's general store:
+a 64x56 drawing cut into the old mart's tiles and metatiles (no other Strata map shows them) plus
+its door frames; run `gen_tilesets.py` after it. Proof: `codex_pages` and `jordan_store`.

@@ -247,7 +247,8 @@ MAPS = [
         ],
     ),
     dict(
-        id="MAP_STRATA_JORDAN_STORE", name="StrataJordanStore", layout="LAYOUT_MART",
+        id="MAP_STRATA_JORDAN_STORE", name="StrataJordanStore",
+        crop=dict(**{"from": "LAYOUT_MART"}, rect=(0, 0, 11, 8), tilesets=("gTileset_Building", "gTileset_ShopTimber")),
         music="MUS_FALLARBOR", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
         warps=[warp(3, 7, "MAP_STRATA_JORDAN", 0), warp(4, 7, "MAP_STRATA_JORDAN", 0)],
         objects=[

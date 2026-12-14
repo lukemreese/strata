@@ -103,7 +103,21 @@ def prairie(r, g, b):
     return clamp(r + 3, g + 2, b - 2)
 
 
-TRANSFORMS = {"impact_winter": impact_winter, "petm": petm, "oligocene": oligocene, "ice_age": ice_age,
+PLANT = {(0xC5, 0xEE, 0x94), (0x9C, 0xC5, 0x4A), (0x6A, 0xA4, 0x29)}
+
+
+def timber(r, g, b):
+    """Jordan's general store: the stock shop's mint floor and green shelves as plank and tan;
+    the potted plant stays green."""
+    if (r, g, b) in PLANT:
+        return r, g, b
+    if g >= r and g > b - 12:
+        l = lum(r, g, b)
+        return clamp(l * 0.98 + 10, l * 0.80 + 2, l * 0.58 - 4)
+    return clamp(r + 4, g + 1, b - 8)
+
+
+TRANSFORMS = {"timber": timber, "impact_winter": impact_winter, "petm": petm, "oligocene": oligocene, "ice_age": ice_age,
               "late_glacial": late_glacial, "prairie": prairie}
 
 # variant dir -> (kind, base dir, base symbol suffix, transform or None, ground or None).
@@ -142,6 +156,8 @@ VARIANTS = {
     "fallarbor_prairie":      ("secondary", "fallarbor", "Fallarbor", "prairie", None),
     "lavaridge_prairie":      ("secondary", "lavaridge", "Lavaridge", "prairie", None),
     "mauville_prairie":       ("secondary", "mauville", "Mauville", "prairie", None),
+    # Jordan's general store, inside
+    "shop_timber":            ("secondary", "shop", "Shop", "timber", None),
 }
 
 

@@ -14,12 +14,13 @@ Run everything from `~/projects/strata` (see the strata-shell skill for how).
 | `tools/strata/sprites/` (body plans + species specs) | `gen_sprite.py` | `graphics/pokemon/strata/<name>/` art + `CUSTOM` (run before `gen_species.py`) |
 | `tools/strata/cries/specs.py` (call program per species) | `gen_cry.py` | `sound/direct_sound_samples/cries/strata_<folder>.wav` + `strata_cries.txt` (run before `gen_species.py`) |
 | `tools/strata/roster/` (species, per act; new species append to `part3.py`) | `gen_species.py` | species/pokedex/cries splices, `strata_families.h` (incl. `OVERWORLD` for own art), `strata_pokemon.h`, `strata_diets.h`, `strata_species_eras.h`, the Codex order splice in `constants/pokedex.h`, `strata_codex.h` (exact mass/length), `strata_pokedex_orders.h` (Codex sort orders) |
+| `tools/strata/gen_ui_art.py` (`ui/codex.py`, `ui/store.py`, colours in `ui/theme.py`; reads stock copies in `ui/stock/`, so it is repeatable) | itself | `graphics/pokedex/` art, the General tileset's store tiles and metatiles, `poke_mart.png` door |
 | `tools/strata/gen_tilesets.py` (era tileset variants; ground-cover art from `gen_era_tiles.py`) | itself | tileset palettes and own `tiles.png` (Acts 1-5), `strata_headers.h`, `strata_era_art.h`, era battle backgrounds and grass overlays |
 | `tools/strata/people/` (cast, figures, portraits) | `gen_people.py` | `graphics/strata_people/`, `strata_people_*.h`, the `STRATA PEOPLE` splices (object graphics, palettes, trainer pics); before `gen_maps.py` |
 | `tools/strata/maps/` (per-act modules) | `gen_maps.py` | layouts, `map.json`s, `map_groups.json`, encounters, `strata_maps.h`, `strata_map_eras.h`, heal locations, `event_scripts.s` includes |
 | `tools/strata/gen_region_map.py` (`SITES`, `SHARES`; lines in `west_geo.py`) | itself | the region map: `map_west.*`, `region_map_layout_west.h`, the x/y in `region_map_sections.json`, the wall-map metatiles in the Lab tileset |
 
-Order: `gen_species.py`, `gen_tilesets.py`, `gen_people.py`, `gen_maps.py`, `gen_region_map.py`. Then `python3 tools/strata/mapcheck.py`
+Order: `gen_species.py`, `gen_ui_art.py`, `gen_tilesets.py`, `gen_people.py`, `gen_maps.py`, `gen_region_map.py`. Then `python3 tools/strata/mapcheck.py`
 (every trigger, sign, forage spot and edge reachable on foot) and `balance.py` (per-act stat report,
 the EXP model of a normal player's level, and with `--playtest <out>` the headless starter runs).
 After a merge, rerun all five; a clean tree afterwards means generated files are consistent.

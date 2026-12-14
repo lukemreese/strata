@@ -764,3 +764,34 @@ const struct Tileset gTileset_MauvillePrairie =
     .metatileAttributes = gMetatileAttributes_Mauville,
     .callback = InitTilesetAnim_Mauville,
 };
+
+const u16 ALIGNED(4) gTilesetPalettes_ShopTimber[][16] =
+{
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/00.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/01.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/02.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/03.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/04.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/05.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/06.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/07.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/08.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/09.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/10.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/11.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/12.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/13.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/14.pal", ".gbapal"),
+    INCGFX_U16("data/tilesets/secondary/shop_timber/palettes/15.pal", ".gbapal"),
+};
+
+const struct Tileset gTileset_ShopTimber =
+{
+    .isCompressed = TRUE,
+    .isSecondary = TRUE,
+    .tiles = gTilesetTiles_Shop,
+    .palettes = gTilesetPalettes_ShopTimber,
+    .metatiles = gMetatiles_Shop,
+    .metatileAttributes = gMetatileAttributes_Shop,
+    .callback = NULL,
+};
