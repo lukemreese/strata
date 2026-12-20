@@ -653,8 +653,9 @@ def open_team_menu(g):
     actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(n)]
     team = actions.index(1)  # MENU_ACTION_POKEMON (src/start_menu.c)
     g.screenshot("start_menu")
-    for _ in range(team):
-        g.press("DOWN", 4, 4)
+    at = g.read("sStartMenuCursorPos", 1)  # the menu keeps its cursor between openings
+    for _ in range(abs(team - at)):
+        g.press("DOWN" if team > at else "UP", 4, 4)
     g.press("A", 4, 10)
     g.wait_until(lambda: "Task_HandleChooseMonInput" in g.tasks(), 600, "the TEAM menu")
 
@@ -2303,3 +2304,64 @@ def player_gear(g, args):
             g.screenshot(f"{who}_wade_{direction}", advance=False)
         g.check(g.const("PLAYER_AVATAR_FLAG_SURFING") & g.read("gPlayerAvatar", 1) != 0, "the player is wading")
         fish(f"{who}_wadefish")
+
+
+@scenario
+def field_views(g, args):
+    """R13: the player's art that only shows in passing, for both players. The field-move pose can't
+    be reached in Strata (no map allows escaping, so Dig never works; no badges, so Surf and
+    Waterfall stay locked): this checks that both say so in Strata's words. Then the warp arrow on
+    the Field Station's door mat and the head on the wall map."""
+    for who, female in (("m", False), ("f", True)):
+        # 1. Field moves from the TEAM menu, in the Trap Cave (an underground map).
+        g.quickstart("MAP_STRATA_TRAP_CAVE", 3, 8, story=world.story_for_act(8), era=8,
+                     party=[("SPECIES_CIMOLESTES", 30)], female=female,
+                     vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        settle(g)
+        q2_set_moves(g, 0, ["DIG", "SURF"])
+        open_team_menu(g)
+        g.wait_until(lambda: not g.st["fadeActive"], 300, "the TEAM menu fade")
+        for k, move in enumerate(("dig", "surf")):
+            for _ in range(5):
+                g.press("A", 4, 4)
+                try:
+                    g.wait_until(lambda: "Task_HandleSelectionMenuInput" in g.tasks(), 40, "the action menu")
+                    break
+                except harness.TestFailure:
+                    pass
+            if not k:
+                g.screenshot(f"{who}_team_actions", advance=False)
+            for _ in range(2 + k):                # SUMMARY, LINEAGE, then the field moves in move order
+                g.press("DOWN", 4, 4)
+            g.press("A", 4, 30)
+            g.screenshot(f"{who}_{move}_message", advance=False)
+            text = g.read_text("gStringVar4")
+            g.check("BADGE" not in text.upper(), f"{move}: no badge in {text!r}")
+            g.press("A", 4, 30)
+            g.wait_until(lambda: "Task_HandleChooseMonInput" in g.tasks(), 600, "back to the TEAM list")
+        g.press("B", 4, 0)
+        g.wait_until(lambda: g.in_overworld(), 600, "back in the cave")
+        # 2. The warp arrow: stand on the Field Station's door mat facing the door.
+        g.quickstart("MAP_STRATA_FIELD_STATION", 6, 11, story=2, era=0, party=[("SPECIES_CIMOLESTES", 10)],
+                     female=female, vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        settle(g)
+        g.walk("down", 1)
+        g.wait(20)
+        g.screenshot(f"{who}_warp_arrow", advance=False)
+        g.expect_pos(6, 12)
+        # 3. The head on the wall map.
+        g.warp("MAP_STRATA_FIELD_STATION", 10, 2)
+        settle(g)
+        g.face("up")
+        g.press("A")
+        for _ in range(12):
+            if g.cb2() == "MCB2_FieldUpdateRegionMap":
+                break
+            g.wait(20)
+            if g.text_waiting():
+                g.press("A")
+        g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what="the wall map")
+        g.wait(60)
+        g.screenshot(f"{who}_map_head", advance=False)
+        g.press("B")
+        g.wait_overworld()

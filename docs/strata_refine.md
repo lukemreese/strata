@@ -71,8 +71,11 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R12 Overworld front and back views.** Check all 87 at 1x for barrels and lookalikes (Omomys
   reads as a bear) and fix the worst ten. Proof: before and after sheet.
   Done: "R12: ten small mammals no longer share one teddy-bear walking view"
-- [ ] **R13 The field-move pose, region-map head and warp arrow** have not been seen in game. Proof:
+- [x] **R13 The field-move pose, region-map head and warp arrow** have not been seen in game. Proof:
   a scenario that shows each, for both players.
+  Done: "R13: the warp arrow and wall-map head seen for both players; field moves say so in Strata words"
+  The field-move pose is unreachable: no Strata map allows escaping (Dig) and there are no badges
+  (Surf, Waterfall), so it never plays.
 - [ ] **R14 Player screens that still show the stock hero**: find which ones a player can reach,
   then redraw those and make the rest unreachable. Proof: the list, and a shot of each redrawn one.
 
