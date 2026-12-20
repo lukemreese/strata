@@ -2365,3 +2365,249 @@ def field_views(g, args):
         g.screenshot(f"{who}_map_head", advance=False)
         g.press("B")
         g.wait_overworld()
+
+
+# ---------------------------------------------------------------------------
+# R16: the first twenty minutes, played as a script with no debug help.
+
+def hops_to(g, dest):
+    """Map-to-map steps from the current map to `dest` (a MAP_ id): [(map_info, kind, data)]."""
+    from collections import deque
+    start = g.map_name()
+    prev = {start: None}
+    q = deque([start])
+    while q:
+        cur = q.popleft()
+        if cur == dest:
+            break
+        mi = world.map_info(cur)
+        exits = [(w["dest_map"], "warp", w) for w in mi.warps] + \
+                [(c["map"], "edge", c) for c in mi.connections]
+        for nxt, kind, data in exits:
+            if nxt.startswith("MAP_STRATA_") and nxt not in prev:
+                prev[nxt] = (cur, kind, data)
+                q.append(nxt)
+    if dest not in prev:
+        raise TestFailure(f"no route from {start} to {dest}")
+    out = []
+    cur = dest
+    while prev[cur]:
+        p, kind, data = prev[cur]
+        out.append((world.map_info(p), kind, data))
+        cur = p
+    return out[::-1]
+
+
+def player_walk(mi):
+    """Tiles a player may cross: triggers included (what they start is played through)."""
+    return {t for t in mi.reachable if t not in mi.blocked_by_objects}
+
+
+def play_through(g, shot=None):
+    """Plays out whatever a step started: text (YES at every question), and wild battles, which
+    are run from. Returns the number of boxes and battles seen."""
+    seen = 0
+    for _ in range(60):
+        g.wait(4)
+        if g.st["inBattle"]:
+            if shot:
+                g.screenshot(f"{shot}_battle_{seen}")
+            g.battle("run", shots=False)
+            seen += 1
+            continue
+        if g.st["scriptActive"] or g.text_active():
+            if g.talk(timeout=6000) == "menu":
+                g.press("A", 4, 10)
+            seen += 1
+            continue
+        break
+    return seen
+
+
+def walk_near(g, mi, target, walk=None, tries=6):
+    """Walks to `target` over the map's free tiles, starting over after anything interrupts the
+    walk (a wild battle, a person in the way)."""
+    walk = set(walk or player_walk(mi))
+    stuck = {}
+    seen = {}
+    for _ in range(tries * 4):
+        play_through(g)
+        settle(g)
+        if g.pos() == target:
+            return True
+        runs = g.path_to(*target, walk)
+        if runs is None:
+            raise TestFailure(f"{mi.name}: no path from {g.pos()} to {target}")
+        key = (g.pos(), str(runs))
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] > 2:
+            g.log(f"walk_near: the same walk from {g.pos()} failed three times; giving up on {target}")
+            return False
+        g.log(f"walk_near: {g.pos()} -> {target}: {runs}")
+        for d, n in runs:
+            if g.walk(d, n) < n:
+                at = g.pos()
+                if not g.st["inBattle"] and not g.st["scriptActive"]:
+                    # Blocked on the spot (a ledge or rock edge the tile data calls walkable, or a
+                    # person): after the second time, plan around the tile ahead.
+                    dx, dy = world.DIR_STEP[d]
+                    ahead = (at[0] + dx, at[1] + dy)
+                    stuck[ahead] = stuck.get(ahead, 0) + 1
+                    if stuck[ahead] >= 2:
+                        walk.discard(ahead)
+                        g.log(f"walk_near: {ahead} on {mi.name} blocks the way; planning around it")
+                break
+    settle(g)
+    return g.pos() == target
+
+
+def travel(g, dest):
+    """Walks to map `dest` through doors, mats and map edges, as a player would."""
+    for mi, kind, data in hops_to(g, dest):
+        want = g.const(data["dest_map"] if kind == "warp" else data["map"])
+        if kind == "warp":
+            target = (data["x"], data["y"])
+            walk = player_walk(mi) | {target}
+            best = None
+            for d, (dx, dy) in world.DIR_STEP.items():
+                n = (target[0] - dx, target[1] - dy)
+                if n in walk and n != target and mi.free(n):
+                    pref = {"up": 0, "down": 1}.get(d, 2)
+                    if best is None or pref < best[0]:
+                        best = (pref, n, d)
+            _, n, d = best
+            walk_near(g, mi, n, walk)
+            for _ in range(2):          # arrow warps (mats) fire on the next step
+                g.walk(d, 1)
+                if g.map_id() == want:
+                    break
+        else:
+            d = data["direction"]
+            pairs = world.edge_pairs(mi, data)
+            here = g.pos()
+            # The nearest edge tile first; the tile model can join ground at two heights, so
+            # fall back to the next one when a walk goes nowhere. One tile per stretch of edge.
+            tiles = sorted((p[0] for p in pairs), key=lambda t: abs(t[0] - here[0]) + abs(t[1] - here[1]))
+            tried = []
+            for tile in tiles:
+                if any(abs(tile[0] - t[0]) + abs(tile[1] - t[1]) <= 2 for t in tried):
+                    continue
+                tried.append(tile)
+                if walk_near(g, mi, tile):
+                    break
+            else:
+                raise TestFailure(f"{mi.name}: could not reach the {d} edge (tried {tried})")
+            for _ in range(3):
+                g.walk(d, 2)
+                settle(g)
+                if g.map_id() == want:
+                    break
+        g.wait_until(lambda: g.map_id() == want and g.in_overworld(), 900, f"arriving on {g.const_name(want) if hasattr(g, 'const_name') else want}")
+        settle(g)
+        g.log(f"travel: now on {g.map_name()} at {g.pos()}")
+
+
+def stand_and_face(g, mi, targets):
+    """Walks to the nearest free tile next to any of `targets` and faces it."""
+    walk = player_walk(mi)
+    here = g.pos()
+    best = None
+    for target in targets:
+        for d, (dx, dy) in world.DIR_STEP.items():
+            n = (target[0] - dx, target[1] - dy)
+            if n in walk:
+                score = abs(n[0] - here[0]) + abs(n[1] - here[1])
+                if best is None or score < best[0]:
+                    best = (score, n, d)
+    if not best:
+        raise TestFailure(f"{mi.name}: nowhere to stand next to {targets}")
+    _, n, d = best
+    if not walk_near(g, mi, n, walk):
+        raise TestFailure(f"{mi.name}: could not walk to {n}")
+    g.face(d)
+
+
+def interact(g, mi, target):
+    """Walks next to `target` (an object or sign tile), faces it and presses A; returns talk()."""
+    stand_and_face(g, mi, [target])
+    g.press("A", 4, 10)
+    return g.talk(stop_at_menu=False, timeout=6000)
+
+
+@scenario
+def first_twenty(g, args):
+    """R16: new game to the end of act 1 with no debug help: the real intro, Halvorsen's starter,
+    Dale's three stakes, the rig, the Hell Creek layer, and the tyrant at the river (running is
+    allowed: act 1 is about surviving). Encounters are on; wild battles are run from. Shots at
+    every step, so each place the next step is unclear can be read."""
+    new_game_smoke(g, args)
+    settle(g)
+    g.screenshot("after_intro")
+    # Halvorsen: "find DALE at the outcrop in the badlands, south of camp".
+    travel(g, "MAP_STRATA_BADLANDS")
+    g.screenshot("badlands")
+    bad = world.map_info("MAP_STRATA_BADLANDS")
+    dale = next((o["x"], o["y"]) for o in bad.objects if "DALE" in o["graphics_id"])
+    interact(g, bad, dale)
+    g.expect_flag("FLAG_STRATA_DIG_STARTED")
+    stakes = [(b["x"], b["y"]) for b in bad.json["bg_events"] if "Stake" in str(b.get("script"))]
+    for k, s in enumerate(stakes):
+        interact(g, bad, s)
+        g.screenshot(f"stake_{k}")
+    for f in ("FLAG_STRATA_DIG_JAW", "FLAG_STRATA_DIG_BIRD", "FLAG_STRATA_DIG_SHELL"):
+        g.expect_flag(f)
+    interact(g, bad, dale)
+    g.expect_flag("FLAG_STRATA_DIG_DONE")
+    g.screenshot("dig_done")
+    # Back to the rig.
+    travel(g, "MAP_STRATA_FIELD_STATION")
+    st = world.map_info("MAP_STRATA_FIELD_STATION")
+    rig = next((b["x"], b["y"]) for b in st.json["bg_events"] if b.get("script") == "StrataFieldStation_EventScript_Rig")
+    stand_and_face(g, st, [(b["x"], b["y"]) for b in st.json["bg_events"]
+                           if b.get("script") == "StrataFieldStation_EventScript_Rig"])
+    g.screenshot("at_rig")
+    g.press("A", 4, 10)
+    for _ in range(20):
+        r = g.talk(timeout=6000)
+        if r == "menu":
+            g.screenshot("rig_question")
+            g.press("A", 4, 10)      # YES
+            continue
+        break
+    g.wait_until(lambda: g.in_overworld() and g.map_name() != "MAP_STRATA_FIELD_STATION", 3000, "the Hell Creek layer")
+    settle(g)
+    g.screenshot("hell_creek_arrival")
+    g.expect_var("VAR_STRATA_STORY", world.story_for_act(1))
+    # The tyrant at the river.
+    travel(g, "MAP_STRATA_RIVER")
+    river = world.map_info("MAP_STRATA_RIVER")
+    (script, value), tiles = next(((k, v) for k, v in river.story_triggers().items() if k[1] == world.story_for_act(1)))
+    walk = river.walk_set()
+    here = g.pos()
+    best = None
+    for t in tiles:
+        for d, (dx, dy) in world.DIR_STEP.items():
+            n = (t[0] - dx, t[1] - dy)
+            if n in walk:
+                score = abs(n[0] - here[0]) + abs(n[1] - here[1])
+                if best is None or score < best[0]:
+                    best = (score, n, d)
+    _, n, d = best
+    walk_near(g, river, n, walk)
+    g.screenshot("before_tyrant")
+    g.walk(d, 1)
+    for _ in range(40):
+        if g.st["inBattle"]:
+            g.screenshot("tyrant")
+            g.battle("run", shots=False)
+            continue
+        if g.st["scriptActive"] or g.st["fieldLocked"] or g.text_active():
+            r = g.talk(timeout=6000)
+            if r == "menu":
+                g.press("A", 4, 10)
+            continue
+        break
+    settle(g)
+    g.screenshot("act_1_done")
+    g.expect_var("VAR_STRATA_STORY", world.story_for_act(1) + 1)
+    g.log(f"first_twenty: act 1 done at frame {g.frame} ({g.frame / 3600:.1f} game minutes)")

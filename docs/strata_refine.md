@@ -93,8 +93,14 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
   and town scripts as a player would: stock phrasing, repeated lines, speakers who sound alike,
   unclear next steps. No new fossil facts. Proof: before and after lines in the commit.
   Done: "R15: the text read-through: repeats, a wrong number, a muddled line, one spelling"
-- [ ] **R16 First 20 minutes.** Play it as a script from new game to the first boss with no debug
+- [x] **R16 First 20 minutes.** Play it as a script from new game to the first boss with no debug
   help; note each place the next step is unclear and fix it. Proof: that scenario passes.
+  Done: scenario `first_twenty` (new game, Dale's stakes, the rig, Hell Creek, the tyrant; 9 game
+  minutes, walked with `travel()`). Found: running from the tyrant could fail at Lv 5, which
+  broke its "Fight, or run" promise and whited out a new player (now always works, tested in
+  `test/strata_bosses.c`); Dale's last line didn't say where to go next (now "the rig's waiting
+  for you back at the station"). Every other step is told: Halvorsen names Dale and the rig, and
+  the field log names the river.
 - [ ] **R17 Balance recheck**: run `starter_runs` and `balance.py`; fix any fight a fair team loses
   most of the time. Proof: the report.
 

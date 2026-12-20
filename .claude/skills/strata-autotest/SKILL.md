@@ -74,6 +74,7 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `q3_codex` / `q3_notes` | Review screenshots for the science text: EVIDENCE and LINEAGE of the species the fact-check changed, and the corrected field notes (a shot per box). Edit `Q3_SPECIES` / `Q3_NOTES` in `scenarios.py` to look at others |
 | `starter_run_mammal` / `_bird` / `_turtle` (`starter_runs` = all three; **not in `all`**, ~3 min each) | Q2 balance: one starter's line through all 29 bosses, set pieces and peer reviews in story order, each a quick-start with a TEAM at the EXP model's level; writes `fights.csv`/`fights.md`. Env: `STRATA_Q2_REPEAT=3`, `STRATA_Q2_ONLY=arlo,coryphodon`, `STRATA_Q2_KOS`, `STRATA_Q2_FINAL_LEVEL`, `STRATA_Q2_ANIM=1`. Then `python3 tools/strata/balance.py --playtest <out>` |
 | `starter_run_smoke` | The Q2 machinery on two fights (in `all`) |
+| `first_twenty` | R16: new game to the end of act 1 with **no debug help**: the real intro, Dale's three stakes, the rig, the Hell Creek layer, the tyrant (run from). Walks between maps with `travel()`; ~15 s |
 
 ## Writing a scenario
 
@@ -117,6 +118,19 @@ Names are C names: anything in `include/constants/*` resolves, including enums.
 Input timing: buttons are held `frames` (default 4) then released; walking is counted by position
 changes, not timed. `quickstart` defaults: encounters off, collision on, instant text, battle
 animations off; pass `encounters=True`, `collision=False`, `instant_text=False`, `battle_anim=True`.
+
+### Walking like a player (no warps)
+
+`travel(g, "MAP_STRATA_X")` walks there through doors, mats and map edges (BFS over the maps'
+warps and connections, then `walk_near` on each map). `interact(g, mi, (x, y))` walks beside an
+object or sign, faces it, presses A and plays the text; `stand_and_face` stops before A (for
+the rig's YES/NO); `play_through(g)` plays out whatever a step started (text, YES at every
+question, wild battles run from). Traps it handles, and why: `mi.reachable` can join ground at
+two heights (the camp's rock shelf and the sand track both touch the south edge), so `walk_near`
+drops a tile that blocks twice and gives up when the same walk from the same spot fails three
+times, and `travel` then tries the next stretch of edge; `mi.walk_set()` leaves out trigger
+tiles, which can wall off a room (the Field Station's interlude row), so a player walk uses
+`player_walk(mi)` and plays out what the trigger starts.
 
 ## Watchdogs (every step)
 

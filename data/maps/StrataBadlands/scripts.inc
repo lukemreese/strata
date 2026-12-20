@@ -159,7 +159,8 @@ StrataBadlands_Text_DigDoneBoundary:
 	.string "kind made it over that line. The\l"
 	.string "tyrannosaurs didn't.\p"
 	.string "Figuring out why is the doc's job.\n"
-	.string "And now yours.$"
+	.string "And now yours: the rig's waiting\l"
+	.string "for you back at the station.$"
 
 StrataBadlands_Text_Digger:
 	.string "DALE: See this thin, pale line in\n"
