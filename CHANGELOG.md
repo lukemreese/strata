@@ -1,0 +1,34 @@
+# Strata changelog
+
+Newest first. The release note for each version is in `docs/` (v1.0: [docs/strata_release.md](docs/strata_release.md)).
+
+## v1.0 (2026-12-19)
+
+The first complete release: nine acts from Hell Creek (66.04 Ma) to the Montana prairie today,
+87 real animals with generated art and cries, lineages that descend or die out at each rig
+load, the present-day story, and the credits roll. What is in it and how it was checked:
+[docs/strata_release.md](docs/strata_release.md). The day-by-day record of the run-up:
+[docs/strata_v1_log.md](docs/strata_v1_log.md).
+
+### The refine pass (docs/strata_refine.md, R1-R20)
+
+- **Maps:** garbled borders between maps with different tilesets fixed (R1). Jordan's store
+  has its own sign and interior (R3).
+- **No stock left on screen:** the Codex list, frame and pages (R2, R5), the rig's forecast and
+  pressure chart (R6), the bag as a field pack (R7), medicine icons (R8), the title screen's
+  rock column (R9), the TEAM, summary, options and battle boxes (R18), the field card's portrait
+  (R19), the naming screen's banner (R20), and every player picture a player can reach (R14).
+  A sweep of one shot per reachable screen and map found nothing else (R4).
+- **The West wall map** is recoloured for each act's world (R10).
+- **Animals:** Miacis, Hesperocyon and Protictis can be told apart at 1x (R11). Ten small
+  mammals have their own end-on walking views (R12).
+- **Field views seen in game:** the warp arrow and the wall-map head for both players. A field
+  move used out of battle now says so in Strata's words, not "badge" (R13).
+- **Text:** a read-through of the intro, the interludes, the camp, the Field Station, Jordan
+  and the ranch. Repeats are gone, one wrong number is fixed, Strata's prose uses British
+  spelling throughout, and Dale now sends the player back to the rig (R15, R16).
+- **The first twenty minutes** play from new game to the end of act 1 with no debug help (the
+  `first_twenty` scenario). Running from the act 1 Tyrannosaurus now always works, as its text
+  promises. Before, a slow Lv 5 TEAM could fail to get away and white out (R16).
+- **Balance:** all three starter lines rechecked against every boss, set piece and peer review
+  (R17).

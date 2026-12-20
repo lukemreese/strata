@@ -1,0 +1,64 @@
+# Strata v1.0: work log
+
+The goal, as set on 2026-12-19: v1.0 is tagged and pushed once all of these hold.
+- Every item in `docs/strata_refine.md` is `[x]`, or `[~]` with a reason.
+- `starter_run_mammal`, `_bird` and `_turtle` pass, and `balance.py` shows no unfair fight.
+- Screenshots show nothing stock on any screen or map a player can reach.
+- Every High and Medium row in section 5 of `docs/strata_outline.md` is sourced or hedged.
+- All checks are green and every playtest scenario passes.
+- `docs/strata_release.md` and a CHANGELOG entry exist.
+
+Newest entries at the top. Each entry says what was done, how it was checked, and what's next.
+Items blocked on a decision by the lead are listed under "Waiting on the lead".
+
+## Waiting on the lead
+
+- **Halvorsen's pronoun.** In-game text calls Halvorsen "her" (Ortiz in the BLM office; the camp),
+  and one Theo line said "they". R15 made it "she" to match. The outline uses "their". If
+  Halvorsen should be they/them, the two "her" lines and Theo's line need changing instead.
+
+- **Easy fights (R17).** No fight is unfair, but `balance.py` flags these as TOO EASY (TEAM HP
+  left over 80 %): Coryphodon (all three lines: 91, 85, 89 %), Epicyon (mammal 82, bird 84),
+  act 2 gauntlet 1 (bird 86, turtle 93), Taeniolabis (bird 84), Hyaenodon (turtle 81). Raising
+  them is a difficulty decision; nothing was changed.
+
+## Log
+
+### 2026-12-19 (R15-R17)
+- R15 text read-through (`d14cc58c2d`) and R16 first twenty minutes (`64e8d63ddd`). R16's new
+  scenario `first_twenty` found that the act 1 tyrant could not always be fled, against its own
+  text; fixed in `TryRunFromBattle` with a test. Dale now points back to the rig.
+- R17: `starter_run_mammal`, `_bird`, `_turtle` all pass; `balance.py --playtest` on each: 30/30
+  fights won per line, the only loss the act 1 tyrant (a survival fight, fled in play). No
+  unfair fight. TOO EASY flags under "Waiting on the lead".
+- Green run on these commits: check.py all passed; make check 5623 passed, 0 failed, 18 known
+  failing, 9 expected failing, 421 to do, 6071 total; playtests 23/23 (`all`) and 9/9 (the
+  rest, with `first_twenty`); starter runs 3/3.
+- Drafted `docs/strata_release.md` and a root `CHANGELOG.md` (upstream removed theirs, which
+  left `docs/CHANGELOG.md` including a missing file).
+
+### 2026-12-19 (later)
+- Pushed R12, R19 (`5583e50779`), then R13, R14, R20 (`fc80dd6f09`) after green runs:
+  check.py all passed; make check 5622 passed, 0 failed; 31/31 scenarios incl. the ones `all` skips.
+- R13: new scenario `field_views`. The field-move pose can't play in Strata; the stock "BADGE"
+  message for Surf/Waterfall is replaced. R14: every reachable player picture is Strata's.
+  R20 (new): naming screen banner recoloured.
+- R15 committed locally (`d14cc58c2d`); tested with R16 before pushing.
+- Section 5 of the outline: every High/Medium row is closed with a source or hedged (H5 and M3
+  hedged in game text; M11's binder text matches PRPA 2009).
+
+### 2026-12-19
+- Landed R4, R6–R11 and R18 from `refs/gate/next`: fast-forwarded and pushed `c7f894e20d`.
+  Checked first: check.py all passed, make check 5622 passed / 0 failed, playtests 26/26.
+- R12 (ten small mammals' walking views) and R19 (the ball behind the field card portrait) are
+  being tested.
+
+## Status
+
+| Part of the goal | State |
+|---|---|
+| Refine backlog | R1–R20 all done |
+| Starter runs and balance | done: no unfair fight (R17) |
+| Stock sweep by screenshot | R4 sweep done 2026-12-13; to redo before release |
+| Section 5 fact-check rows | reviewed: all High/Medium closed or hedged |
+| Release doc, changelog, tag | docs drafted; tag after the stock sweep |

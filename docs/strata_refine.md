@@ -101,8 +101,13 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
   `test/strata_bosses.c`); Dale's last line didn't say where to go next (now "the rig's waiting
   for you back at the station"). Every other step is told: Halvorsen names Dale and the rig, and
   the field log names the river.
-- [ ] **R17 Balance recheck**: run `starter_runs` and `balance.py`; fix any fight a fair team loses
+- [x] **R17 Balance recheck**: run `starter_runs` and `balance.py`; fix any fight a fair team loses
   most of the time. Proof: the report.
+  Done 2026-12-19 (after R16): every line wins all 30 of its bosses, set pieces and peer
+  reviews; the one loss per line is the act 1 tyrant, the survival fight its text says can't be
+  won (running from it now always works, R16). Nothing needed fixing. Mean TEAM HP left: mammal
+  58 %, bird 67 %, turtle 66 %. TOO EASY flags (over 80 % left) logged for the lead in
+  `docs/strata_v1_log.md`; making them harder is a difficulty call, not a fairness fix.
 
 ## Done
 
