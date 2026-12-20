@@ -37,4 +37,6 @@ def build(written):
     png("std", TEXT)
     for i in range(1, 5):
         T.save_pal(f"graphics/text_window/text_pal{i}.pal",
-                   recolor(T.stock_pal(f"text_window/text_pal{i}.pal"), {**TEXT, **({10: T.PAPER} if i < 3 else {})}), written)
+                   recolor(T.stock_pal(f"text_window/text_pal{i}.pal"),
+                           {**TEXT, **({10: T.PAPER} if i < 3 else {}), **({15: T.UMBER} if i == 2 else {})}), written)
+    # text_pal2's 15 fills the naming screen's top banner (GetTextWindowPalette(2)): umber, not stock blue

@@ -62,6 +62,9 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R19 The field card's portrait stood on a ball** (found landing R4): a band and a button across
   the disc. Proof: `menu_screens` shot 006.
   Done: "R19: the disc behind the field card portrait is no longer a ball"
+- [x] **R20 The naming screen's top banner stayed stock blue** (found in R14). Proof: `new_game_smoke`
+  shot 010.
+  Done: "R20: the naming screen's banner is umber, not stock blue"
 
 ## 3. Animals and people
 
