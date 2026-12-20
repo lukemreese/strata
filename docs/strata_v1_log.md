@@ -24,6 +24,14 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Log
 
+### 2026-12-20 (release)
+- Release build from clean (`make tidyrelease && make release`): `pokeemerald-release.gba`
+  built. check.py all passed on the release commit. Tagged `v1.0` and pushed it with `strata`.
+- Every part of the goal is done: refine items all [x]; starter runs and balance show no unfair
+  fight; the stock sweep is clean; section 5 High/Medium rows sourced or hedged; check.py all
+  passed, make check 0 failed, every scenario passes; `docs/strata_release.md` and
+  `CHANGELOG.md` exist. Open questions for the lead are listed above; none blocks the release.
+
 ### 2026-12-20 (stock sweep)
 - Pushed R15-R17 (`e329b01c81`).
 - Sweep by screenshot, read by hand: every menu screen (TEAM, summary, card, options, save, PC,
@@ -79,4 +87,4 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 | Starter runs and balance | done: no unfair fight (R17) |
 | Stock sweep by screenshot | done 2026-12-20: clean after `835589f73a` |
 | Section 5 fact-check rows | reviewed: all High/Medium closed or hedged |
-| Release doc, changelog, tag | written; tag `v1.0` on the release commit |
+| Release doc, changelog, tag | done: `v1.0` tagged and pushed |
