@@ -175,6 +175,11 @@ def card(written):
     stamp(rows, bits, 46 - len(bits[0]) // 2, 69, 15)
     clear(rows, 48, 0, 90, 8, 10)                     # "BADGES" -> "ACTS DONE"
     stamp(rows, bitmap("ACTS DONE"), 49, 0, 6)
+    # The disc behind the portrait was a ball with a band and a button: plain stripes (tile 4) there.
+    for t in (0x2E, 0x2F, 0x3E, 0x3F, 0x4C, 0x4E):
+        for y in range(8):
+            for x in range(8):
+                rows[t // 16 * 8 + y][t % 16 * 8 + x] = rows[y][4 * 8 + x]
     save(rel, rows, colors, written)
     art = [[0] * 128 for _ in range(16)]
     for i, e in enumerate(emblems()):
