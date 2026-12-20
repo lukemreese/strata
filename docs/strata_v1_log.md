@@ -13,6 +13,12 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Waiting on the lead
 
+- **CI has not run since 2026-12-16.** The workflow is active and triggers on pushes to
+  `strata`, but none of the 2026-12-19/20 pushes started a run (likely Actions minutes or
+  billing on the account; not checked). The last runs failed only `docs_validate`
+  (`strata_refine.md` missing from `docs/SUMMARY.md`); fixed after the tag. The `v1.0` tag's
+  commit still lacks that SUMMARY line; moving the tag needs a force-push, so it was left.
+
 - **Halvorsen's pronoun.** In-game text calls Halvorsen "her" (Ortiz in the BLM office; the camp),
   and one Theo line said "they". R15 made it "she" to match. The outline uses "their". If
   Halvorsen should be they/them, the two "her" lines and Theo's line need changing instead.
