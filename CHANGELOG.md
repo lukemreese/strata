@@ -18,7 +18,8 @@ load, the present-day story, and the credits roll. What is in it and how it was 
   pressure chart (R6), the bag as a field pack (R7), medicine icons (R8), the title screen's
   rock column (R9), the TEAM, summary, options and battle boxes (R18), the field card's portrait
   (R19), the naming screen's banner (R20), and every player picture a player can reach (R14).
-  A sweep of one shot per reachable screen and map found nothing else (R4).
+  Sweeps of one shot per reachable screen and map (R4, and again for v1.0) found the rest:
+  the PC and battle text now say TEAM and researcher, not party and Trainer.
 - **The West wall map** is recoloured for each act's world (R10).
 - **Animals:** Miacis, Hesperocyon and Protictis can be told apart at 1x (R11). Ten small
   mammals have their own end-on walking views (R12).

@@ -51,15 +51,17 @@ checked, and what it leaves out on purpose.
 Each item below was run on the commit the tag points at.
 
 - `python3 tools/strata/check.py`: all passed (tooling tests, art, maps, generator drift).
-- `make check`: see the numbers in [the v1 log](strata_v1_log.md). 0 failed; 18 known-failing
-  and 9 expected-failing tests are stock expansion tests.
-- The scripted playtests (`tools/strata/playtest/run.py`): every scenario passes, including
-  the ones `all` leaves out. `first_twenty` plays a new game to the end of act 1 with no debug
+- `make check`: 5623 passed, 0 failed, 18 known failing, 9 expected failing, 421 to do (6071
+  in all). The known- and expected-failing tests are stock expansion tests.
+- The scripted playtests (`tools/strata/playtest/run.py`): every scenario passes: 23/23 in
+  `all`, and the 9 it leaves out. `first_twenty` plays a new game to the end of act 1 with no debug
   help.
 - Balance: the three starter runs (`starter_run_mammal`, `_bird` and `_turtle`) and
-  `tools/strata/balance.py --playtest`. Results are in the v1 log.
-- Stock content: one screenshot of every screen and map a player can reach. No stock words,
-  emblems, hero or creatures are left.
+  `tools/strata/balance.py --playtest`. Each line wins all 30 bosses, set pieces and peer
+  reviews. The one loss is the act 1 Tyrannosaurus, a survival fight that is meant to be fled.
+- Stock content: 1050 screenshots of every screen and map a player can reach, sorted by a local
+  vision model and the flagged ones read by hand. No stock words, emblems, hero or creatures
+  are left.
 - Science: every High and Medium fact-check row in [the outline](strata_outline.md), section 5,
   is sourced or written as a hedge in the game text.
 

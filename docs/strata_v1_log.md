@@ -24,6 +24,24 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Log
 
+### 2026-12-20 (stock sweep)
+- Pushed R15-R17 (`e329b01c81`).
+- Sweep by screenshot, read by hand: every menu screen (TEAM, summary, card, options, save, PC,
+  store), wild, boss and peer-review battles, the Codex pages, Fossil Case, forecast, pressure
+  chart, wall map, ending and grass battles. Found the PC's "in your party" (and six more
+  "party" lines) and two "Trainer" battle lines a peer review can show; fixed in `835589f73a`
+  after a green run (check all passed; make check 5623 passed, 0 failed; 23/23 and 9/9).
+  "DEBUG" in the start menu is the playtest ROM only (`STRATA_PLAYTEST`); release builds have
+  no debug menus.
+- The local model's triage (`local_model.py shots`) of all 1050 shots of the run: 85 flagged,
+  8 unanswered. Searched its transcribed text and descriptions for stock words: the only real
+  hit was the PC's "party" (already fixed); "Pokémon-style" and "trainer" were its own words,
+  and its "Poke Ball" on the Savanna had no text on screen. Opened every flag that could be
+  real: the "???" are sign sprites, the "magenta patches" door mats, the white cells the wall
+  map's cell highlight, "TESTER" the harness's player name, DEBUG the playtest ROM; "cut-off"
+  lines are page breaks with the continue arrow. Read the 8 unanswered shots by hand: clean.
+  Sweep result: no stock words, emblems, hero or creatures left on a reachable screen or map.
+
 ### 2026-12-19 (R15-R17)
 - R15 text read-through (`d14cc58c2d`) and R16 first twenty minutes (`64e8d63ddd`). R16's new
   scenario `first_twenty` found that the act 1 tyrant could not always be fled, against its own
@@ -59,6 +77,6 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 |---|---|
 | Refine backlog | R1–R20 all done |
 | Starter runs and balance | done: no unfair fight (R17) |
-| Stock sweep by screenshot | R4 sweep done 2026-12-13; to redo before release |
+| Stock sweep by screenshot | done 2026-12-20: clean after `835589f73a` |
 | Section 5 fact-check rows | reviewed: all High/Medium closed or hedged |
-| Release doc, changelog, tag | docs drafted; tag after the stock sweep |
+| Release doc, changelog, tag | written; tag `v1.0` on the release commit |
