@@ -89,9 +89,10 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 
 ## 4. Writing and feel
 
-- [ ] **R15 Text read-through.** Read every box in `new_game_smoke`, `story_interludes` and the camp
+- [x] **R15 Text read-through.** Read every box in `new_game_smoke`, `story_interludes` and the camp
   and town scripts as a player would: stock phrasing, repeated lines, speakers who sound alike,
   unclear next steps. No new fossil facts. Proof: before and after lines in the commit.
+  Done: "R15: the text read-through: repeats, a wrong number, a muddled line, one spelling"
 - [ ] **R16 First 20 minutes.** Play it as a script from new game to the first boss with no debug
   help; note each place the next step is unclear and fix it. Proof: that scenario passes.
 - [ ] **R17 Balance recheck**: run `starter_runs` and `balance.py`; fix any fight a fair team loses

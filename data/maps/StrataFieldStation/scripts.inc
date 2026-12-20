@@ -283,8 +283,8 @@ StrataFieldStation_EventScript_Anchor::
 	end
 
 StrataFieldStation_Text_Welcome:
-	.string "DR. HALVORSEN: {PLAYER}! You made it\n"
-	.string "out to Hell Creek.\p"
+	.string "DR. HALVORSEN: {PLAYER}! Come in,\n"
+	.string "come in. Mind the cables.\p"
 	.string "These badlands are river mud and\n"
 	.string "sand, laid down 66 million years\l"
 	.string "ago, in the last days of the\l"
@@ -489,7 +489,7 @@ StrataFieldStation_Text_RigRules:
 	.string "the rock says died out, dies out.\p"
 	.string "4. Where the record is silent, your\n"
 	.string "choices steer the run.\p"
-	.string "5. Colors, calls and behavior are\n"
+	.string "5. Colours, calls and behaviour are\n"
 	.string "best guesses.\p"
 	.string "6. People appear only as traces:\n"
 	.string "tools, cut marks. Never as people.$"
@@ -815,7 +815,7 @@ StrataFieldStation_Text_StoryRefusal3::
 	.string "whoever runs the rig next.$"
 
 StrataFieldStation_Text_StoryRefusal4::
-	.string "THEO: Three more years of funding.\n"
+	.string "THEO: Five years of funding.\n"
 	.string "I won't pretend I don't want it.\p"
 	.string "DR. HALVORSEN: It's your choice,\n"
 	.string "THEO. I won't think less of you.\p"

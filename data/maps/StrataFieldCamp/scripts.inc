@@ -333,7 +333,7 @@ StrataFieldCamp_Text_Theo6After:
 	.string "THEO: A model is useful when you\n"
 	.string "know how it's wrong.\p"
 	.string "Don't tell Halvorsen I said that.\n"
-	.string "They'll want it in writing.$"
+	.string "She'll want it in writing.$"
 
 StrataFieldCamp_Text_TheoIdle6:
 	.string "THEO: Grasslands and ash next,\n"
@@ -345,8 +345,8 @@ StrataFieldCamp_Text_Theo8Intro:
 	.string "JOSIE: Theo! You promised me a\n"
 	.string "turn. Two reviewers, one\l"
 	.string "reconstruction.\p"
-	.string "THEO: Josie's lent me her pair.\n"
-	.string "Two on two. We'll find every hole\l"
+	.string "THEO: Josie's in. Two animals each,\n"
+	.string "two on two. We'll find every hole\l"
 	.string "in the last layer.\p"
 	.string "JOSIE: I get to be nice. He\n"
 	.string "doesn't.$"
@@ -407,12 +407,12 @@ StrataFieldCamp_Text_ArloAfter:
 
 StrataFieldCamp_Text_TomasIntro:
 	.string "TOMAS: Mammalogist. Corral Bluffs\n"
-	.string "is my favourite site: palms, then\l"
-	.string "legumes, then big plant eaters,\l"
-	.string "then the first big predator.\p"
-	.string "Every step shows up in the rock.\n"
-	.string "Let's see what your rig did with\l"
-	.string "them. Peer review.$"
+	.string "is my favourite site: the first\l"
+	.string "million years after the impact.\p"
+	.string "Small mammals, empty niches, and\n"
+	.string "a race to get big.\p"
+	.string "Let's see what your rig did with\n"
+	.string "it. Peer review.$"
 
 StrataFieldCamp_Text_TomasDefeat:
 	.string "TOMAS: Not bad. Small mammals\n"
@@ -445,8 +445,8 @@ StrataFieldCamp_Text_TheoAct0:
 StrataFieldCamp_Text_TheoLater:
 	.string "THEO: Still taking the fancy diorama\n"
 	.string "for a walk?\p"
-	.string "Every reconstruction is a hypothesis.\n"
-	.string "Try to break it before you trust it.$"
+	.string "Poke at it. Find where it breaks\n"
+	.string "before you start to trust it.$"
 
 StrataFieldCamp_Text_Student:
 	.string "JOSIE: See the stripes in the hills?\n"

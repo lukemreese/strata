@@ -122,6 +122,6 @@ StrataBlmOffice_Text_Map:
 	.string "A wall map of the county's land:\n"
 	.string "yellow for BLM, blue for state,\l"
 	.string "white for private.\p"
-	.string "The colors make a patchwork. A fence\n"
+	.string "The colours make a patchwork. A fence\n"
 	.string "is the only way to tell them apart\l"
 	.string "on the ground.$"

@@ -226,7 +226,7 @@ StrataLindqvistRanch_Text_StoryAuction4::
 
 StrataLindqvistRanch_Text_JosieDate::
 	.string "JOSIE: She's not wrong about the\n"
-	.string "hay. That's the worst part.\p"
+	.string "hay. That's what makes it hard.\p"
 	.string "There has to be an offer that\n"
 	.string "doesn't make her choose.$"
 
