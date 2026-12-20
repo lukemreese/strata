@@ -17,15 +17,18 @@ def crop(img, x0, y0, w, h):
              for x in range(x0, x0 + w)] for y in range(y0, y0 + h)]
 
 
-def place(frames, out, bottom=None, what="art"):
+def place(frames, out, bottom=None, what="art", middle=None):
     """Crops same-size frames to out x out with the union bbox centred
-    horizontally and either centred vertically or with its bottom row at `bottom`."""
+    horizontally and either centred vertically or with its bottom row at `bottom`.
+    `middle`: centre this canvas column instead (a body with its tail to one side)."""
     boxes = [bbox(f) for f in frames]
     x0, y0 = min(b[0] for b in boxes), min(b[1] for b in boxes)
     x1, y1 = max(b[2] for b in boxes), max(b[3] for b in boxes)
     if x1 - x0 + 1 > out or y1 - y0 + 1 > out:
         sys.exit(f"gen_sprite: {what} is {x1 - x0 + 1}x{y1 - y0 + 1}, larger than {out}x{out}")
-    left = x0 - (out - (x1 - x0 + 1)) // 2
+    left = x0 - (out - (x1 - x0 + 1)) // 2 if middle is None else middle - out // 2
+    if x0 < left or x1 >= left + out:
+        sys.exit(f"gen_sprite: {what} does not fit {out}px around its middle")
     top = y0 - (out - (y1 - y0 + 1)) // 2 if bottom is None else y1 - bottom
     return [crop(f, left, top, out, out) for f in frames]
 

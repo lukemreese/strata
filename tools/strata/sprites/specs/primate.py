@@ -96,8 +96,8 @@ SPECS = {
         branch=dict(x=(-15.0, 15.0), r=1.9, dy=0.0, tilt=1.0),
         action=dict(tilt=-12.0, gape=0.0, tail=-14.0, ear=-10.0),
         ow_side=dict(tail=dict(a0=-6.0, bends=[-4.0, -2.0, 4.0, 8.0, 8.0])),
-        ow_end=dict(head=2.5, ear=1.1),
-        ow_face=[(-0.45, -0.12, "eye"), (0.45, -0.12, "eye")],
+        ow_end=dict(head=2.5, ear=1.5, body=0.7, hindfeet=False, eyes="big", muzzle=0.8, face=(0.95, 0.95),
+                    tail=[(0.3, 1.7), (1.2, 1.9), (1.9, 1.4), (2.0, 0.5)], tail_r=(0.18, 0.18, 0.2, 0.18)),
     ),
     # Omomys carteri, Bridger Fm (~50-47 Ma), ~250 g, ~30 cm with tail: an
     # omomyid, probably related to tarsiers. Huge orbits (nocturnal), short
@@ -131,8 +131,8 @@ SPECS = {
         branch=dict(x=(-16.0, 17.0), r=2.1, dy=0.0, tilt=-1.5),
         action=dict(tilt=-14.0, gape=0.0, tail=-12.0, ear=-10.0),
         ow_side=dict(tail=dict(a0=-6.0, bends=[-4.0, -2.0, 4.0, 8.0, 8.0])),
-        ow_end=dict(head=2.4, ear=1.1),
-        ow_face=[(-0.45, -0.12, "eye"), (0.45, -0.12, "eye")],
+        ow_end=dict(head=2.4, ear=1.1, body=0.75, hindfeet=False, eyes="big", muzzle=0.8,
+                    tail=[(0.3, 1.6), (1.5, 1.7), (2.0, 0.8), (1.8, -0.4), (1.3, -1.0)], tail_r=(0.2, 0.22, 0.24, 0.26, 0.2)),
     ),
     # Notharctus tenebrosus, Bridger Fm (~50 Ma), ~4 kg, ~90 cm with tail: an
     # adapiform, the lemur-like branch of early primates, known from complete
@@ -169,8 +169,8 @@ SPECS = {
         branch=dict(x=(-20.0, 17.0), r=2.4, dy=0.0, tilt=-1.0),
         action=dict(tilt=-10.0, gape=0.0, tail=-10.0, ear=-8.0),
         ow_side=dict(tail=dict(a0=-10.0, bends=[-2.0, 2.0, 6.0, 10.0, 10.0])),
-        ow_end=dict(head=2.2),
-        ow_face=[(-0.45, -0.12, "eye"), (0.45, -0.12, "eye")],
+        ow_end=dict(head=2.2, body=0.75, legs=1.3, hindfeet=False, eyes="big", mask="dark", face=(0.9, 0.95),
+                    tail=[(0.3, 1.5), (1.3, 1.5), (1.7, 0.4), (1.6, -1.0), (2.0, -1.9)], tail_r=(0.24, 0.3, 0.36, 0.38, 0.3)),
         fur_dashes=(3, 6),
     ),
 }

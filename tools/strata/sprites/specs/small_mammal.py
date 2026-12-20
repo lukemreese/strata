@@ -45,7 +45,8 @@ SPECS = {
         whiskers=[((-9.6, 2.4), (-13.4, 1.4)), ((-9.6, 3.0), (-13.2, 4.4))],
         action=dict(tilt=8.0, gape=-18.0, tail=-14.0),
         teeth=dict(canine=1.2),
-        ow_end=dict(head=2.5),
+        ow_end=dict(head=2.2, ear=1.3, body=0.8, hindfeet=False, face=(0.85, 0.95), snout=(0.3, 0.8, 1.5),
+                    tail=[(0.3, 1.6), (1.2, 1.9), (1.9, 1.5), (2.2, 0.7)], tail_r=(0.2, 0.2, 0.18, 0.14)),
     ),
     # Mesodma, Hell Creek Fm (latest Cretaceous): a ~30 g multituberculate.
     # Mesodma, Hell Creek Fm (latest Cretaceous): a ~30 g multituberculate.
@@ -167,7 +168,8 @@ SPECS = {
         whiskers=[((-7.4, 1.8), (-11.6, 1.0)), ((-7.4, 2.5), (-11.6, 3.6))],
         action=dict(tilt=9.0, gape=-26.0, tail=-8.0),
         teeth=dict(canine=1.8),
-        ow_end=dict(head=2.2),
+        ow_end=dict(head=2.2, ear=1.1, body=0.95, hindfeet=False, face=(1.15, 0.85), muzzle=1.3, legs=0.8,
+                    tail=[(0.4, 1.35), (1.2, 1.55), (1.8, 1.45)], tail_r=(0.36, 0.3, 0.14)),
     ),
     # Loxolophus, Denver Fm (~65.7 Ma), ~3 kg: an early "condylarth" (arctocyonid
     # grade), one of the omnivores whose size rebounded first after the impact.
@@ -264,6 +266,7 @@ SPECS = {
                dict(on="tail", kind="above", line=(0.0, -99.0, 0.0), ramp="fur")],
         whiskers=[((-6.6, 1.4), (-10.6, 0.6)), ((-6.6, 2.0), (-10.6, 3.0))],
         action=dict(tilt=10.0, gape=0.0, tail=-14.0, ear=-10.0),
-        ow_end=dict(head=2.4),
+        ow_end=dict(head=2.1, ear=0.9, body=0.8, hindfeet=False, legs=0.7, face=(0.85, 0.8), snout=(0.15, 0.9, 1.2),
+                    tail=[(0.3, 1.5), (1.2, 1.6), (2.2, 1.3)], tail_r=(0.24, 0.22, 0.14)),
     ),
 }

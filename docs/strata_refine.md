@@ -59,14 +59,18 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
 - [x] **R18 TEAM, summary, options and battle boxes keep stock colours** (found in R6): give them the
   notebook palette. Proof: `menu_screens` and `battle_smoke`.
   Done: "R18: TEAM, summary, options, naming, welcome and battle boxes in the notebook palette"
+- [x] **R19 The field card's portrait stood on a ball** (found landing R4): a band and a button across
+  the disc. Proof: `menu_screens` shot 006.
+  Done: "R19: the disc behind the field card portrait is no longer a ball"
 
 ## 3. Animals and people
 
 - [x] **R11 Miacis, Hesperocyon and Protictis look alike.** Make each tellable at 1x from sourced
   differences. Proof: the three side by side, and a blind look by someone not told the names.
   Done: "R11: Protictis, Miacis and Hesperocyon are three different animals"
-- [ ] **R12 Overworld front and back views.** Check all 87 at 1x for barrels and lookalikes (Omomys
+- [x] **R12 Overworld front and back views.** Check all 87 at 1x for barrels and lookalikes (Omomys
   reads as a bear) and fix the worst ten. Proof: before and after sheet.
+  Done: "R12: ten small mammals no longer share one teddy-bear walking view"
 - [ ] **R13 The field-move pose, region-map head and warp arrow** have not been seen in game. Proof:
   a scenario that shows each, for both players.
 - [ ] **R14 Player screens that still show the stock hero**: find which ones a player can reach,

@@ -630,7 +630,17 @@ def overworld(p, view, step):
     at the sides. North: rump, hind legs and the tail, the back of the head and
     ears above. Sizes are in U, the end-view head radius (side cranium radius x
     ow_end["head"]); legs are shortened (chibi). `ow_end` keys: head, body
-    (chest width), legs (visible leg length), muzzle, ear, hind, tail_up."""
+    (chest width), legs (visible leg length), muzzle, ear, hind, tail_up.
+    For small animals that would all come out as the same seated bear:
+      hindfeet=False  no hind feet bulging at the sides of the south view
+      face=(w, h)     cranium width and height factors
+      snout=(dy, w, h) muzzle offset (U) and size factors
+      neck            lifts the head this many U above the body
+      tail=[(x, y)..] the tail beside the body in both views, in U from the head
+                      centre (x > 0: the viewer's right in the south view, left in
+                      the north view); tail_r: its radii in U
+      eyes="big"      2x2 iris eyes with a pupil and a pale brow (primates)
+      mask=ramp       a band across the eyes"""
     hd, lg, ear, eye = p["head"], p["leg"], p["ear"], p["eye"]
     o = {**dict(head=1.9, body=1.0, legs=1.0, muzzle=1.0, ear=1.0, hind=1.0), **p["ow_end"]}
     U = hd["cr"] * o["head"]
@@ -645,8 +655,8 @@ def overworld(p, view, step):
     hr = lg["hr"][0] * o["head"] * 0.5
     marks = p["marks"]
     leg_ramp, ear_ramp = _ow_ramp(p, "legs"), _ow_ramp(p, "ear")
-    hy = 0.0
-    cy = hy + U * 1.0                       # chest / rump centre
+    hy = 0.0 - U * o.get("neck", 0.0)
+    cy = U * 1.0                       # chest / rump centre
     G = cy + U * 0.35 + legv                # ground
 
     def mreg(group, default, **kw):
@@ -671,7 +681,7 @@ def overworld(p, view, step):
     def ears(hcy, z, light=0.0):
         out = []
         for s in (-1, 1):
-            bx, by = s * U * 0.5, hcy - U * 0.55
+            bx, by = s * U * 0.5 * fw, hcy - U * 0.55 * fh
             a = math.radians(s * (16 + ear["lean"] * 0.5))
             tip = (bx + eh * math.sin(a), by - eh * math.cos(a))
             if ear["kind"] == "round":
@@ -682,9 +692,21 @@ def overworld(p, view, step):
                              region=mreg("ear", lambda x, y: ear_ramp)), shp, (bx, by), tip))
         return out
 
+    fw, fh = o.get("face", (1.0, 1.0))
+    if o.get("neck"):
+        parts.append(Part(Tube([(0, hy), (0, cy)], [U * 0.5 * fw, bw * 0.8]), "fur", z=0.2 if view == "south" else -0.2,
+                          region=lambda x, y: "pale" if view == "south" and abs(x) < bw * 0.4 else "fur"))
+    if o.get("tail"):
+        side_s = 1 if view == "south" else -1
+        wag = 0.12 * U if step else 0.0
+        pts = [(side_s * x * U + wag * i / (len(o["tail"]) - 1), y * U) for i, (x, y) in enumerate(o["tail"])]
+        beside = Path(pts, [r * U for r in o["tail_r"]])
+        parts.append(Part(beside, "fur", z=-2 if view == "south" else 2, inner=("fur", 0),
+                          region=mreg("tail", lambda x, y: "fur", tail_frac=beside.frac)))
+
     hind_x = (bw + hr * 0.6) * o["hind"]
     if view == "south":
-        for s in (-1, 1):  # hind feet at the sides, behind
+        for s in (-1, 1) if o.get("hindfeet", True) else ():  # hind feet at the sides, behind
             parts.append(Part(Ellipse(s * hind_x, cy + U * 0.15, hr * 1.3, U * 0.45), "fur", z=-1, **far))
             parts.append(Part(Tube([(s * hind_x, cy + U * 0.3), (s * hind_x, G - pr - U * 0.12)],
                                    [hr * 0.8, hr * 0.6]), leg_ramp, z=-0.9, region=leg_reg, **far))
@@ -701,12 +723,14 @@ def overworld(p, view, step):
                               inner=("fur", 0)))
         eparts = ears(hy, 2.6)
         parts += [e[0] for e in eparts]
-        cran = Ellipse(0, hy, U, U * 0.86)
-        mry = U * 0.3 * o["muzzle"]
-        mrx = U * 0.36 * o["muzzle"]
-        mcy = hy + U * 0.46
-        parts.append(Part(cran, "fur", z=3, inner=("fur", 0),
-                          region=lambda x, y: "pale" if y > hy + U * 0.55 else "fur"))
+        cran = Ellipse(0, hy, U * fw, U * 0.86 * fh)
+        sdy, sw, sh = o.get("snout", (0.0, 1.0, 1.0))
+        mry = U * 0.3 * o["muzzle"] * sh
+        mrx = U * 0.36 * o["muzzle"] * sw
+        mcy = hy + U * (0.46 + sdy)
+        head_part = Part(cran, "fur", z=3, inner=("fur", 0),
+                         region=lambda x, y: "pale" if y > hy + U * 0.55 else "fur")
+        parts.append(head_part)
         if hd["cheek"]:
             for s in (-1, 1):
                 parts.append(Part(Ellipse(s * U * 0.62, hy + U * 0.3, U * 0.42 * hd["cheek"],
@@ -721,8 +745,23 @@ def overworld(p, view, step):
                     inner = Facet([(bx - ew * 0.2, by + U * 0.2), (tip[0] * 0.85 + bx * 0.15, tip[1] + eh * 0.3),
                                    (bx + ew * 0.2, by + U * 0.2)])
                     paint(cv, inner, ("pale", -1), owner_part=parts.index(prt))
+            if o.get("mask"):
+                (x0, y0), (x1, _) = cv.pt(-U * fw * 0.8, hy + U * 0.02), cv.pt(U * fw * 0.8, hy)
+                for px in range(x0, x1 + 1):
+                    for py in (y0 - 1, y0):
+                        if cv.inside(px, py) and cv.owner[py][px] == parts.index(head_part):
+                            cv.set(px, py, (o["mask"], 1))
             for s in (-1, 1):
                 px, py = cv.pt(s * U * 0.45, hy + U * 0.02)
+                if o.get("eyes") == "big":
+                    out = px + s  # the iris is two pixels wide, the pupil on the inner lower one
+                    for qx in (px, out):
+                        cv.set(qx, py - 2, ("pale", 1))
+                        cv.set(qx, py - 1, "eye")
+                        cv.set(qx, py, "eye")
+                    cv.set(px, py, "outline")
+                    cv.set(px, py - 1, "outline")
+                    continue
                 cv.set(px, py, "outline")
                 cv.set(px, py - 1, "outline")
                 if eye["line"]:
@@ -746,8 +785,10 @@ def overworld(p, view, step):
         parts.append(Part(Tube([(x, cy + U * 0.4), (x, fy)], [hr * 0.9, hr * 0.7]), leg_ramp, z=1,
                           region=leg_reg, inner=("fur", 0)))
         parts.append(Part(Ellipse(x, fy, pr * 1.2, pr), leg_ramp, z=1.1, region=leg_reg, inner=("fur", 0)))
-    parts.append(Part(Ellipse(0, hcy, U * 0.92, U * 0.8), "fur", z=-0.5, light=-0.05))
+    parts.append(Part(Ellipse(0, hcy, U * 0.92 * fw, U * 0.8 * fh), "fur", z=-0.5, light=-0.05))
     parts += [e[0] for e in ears(hcy, -0.4, light=-0.1)]
+    if o.get("tail"):
+        return Model(parts, p["ramps"])
     t = p["tail"]
     sway = U * (0.15 if step else -0.1)
     k = o["head"] * 0.55

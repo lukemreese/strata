@@ -391,6 +391,11 @@ hours for a new template.
   only in frame 1: fans, air sacs, wattles, crests); `marks` (polylines, single pixels, discs or
   shade lines in model coordinates, per transform and frame). `Pose` bundles the frame-2 point
   transforms (head, jaw, wing, tail) so parts and painters stay attached.
+- **End-on views of small mammals:** the default is a big face over a chest with hind feet bulging
+  at the sides, and in brown that is a teddy bear whatever the animal. Show what tells it apart:
+  `ow_end` takes `tail` (beside the body, in both views), `hindfeet=False`, `face`, `snout`, `neck`,
+  `eyes="big"` and `mask` (keys in `plans/canid.py`, `overworld`). With `tail` the body stays centred,
+  so the tail has 16 px at most.
 - **End-on views of tall animals:** shorten the legs end-on (`ow_end.leg_len` ~0.7) and drop the
   head (`head_dy`) rather than shrinking the whole bird; otherwise long-legged birds exceed 32 px
   or turn into poles. `ow.length` below the mass default helps cranes fit the west frame.

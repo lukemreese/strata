@@ -64,7 +64,8 @@ SPECS = {
         eye=dict(dx=-2.5, dy=-0.9, r=1.4, line=TEAR),
         marks=[socks(2.5), tail_tip(0.9), rings((0.2, 0.3), (0.4, 0.5), (0.6, 0.7), (0.78, 0.84), ramp_="pale")],
         footprint=FOOTPRINTS["canid"],
-        ow_end=dict(head=2.3, ear=0.9),
+        ow_end=dict(head=2.1, ear=1.2, body=0.85, hindfeet=False, face=(0.95, 0.95), snout=(0.12, 0.9, 1.1),
+                    tail=[(0.3, 1.5), (1.4, 1.7), (2.0, 0.9), (2.1, -0.2), (1.8, -1.0)], tail_r=(0.26, 0.32, 0.36, 0.36, 0.26)),
     ),
     # Mustela nigripes, the black-footed ferret (living; MT), ~0.9 kg. Real
     # colours: buff-yellow body with a brown-washed back, black mask across
@@ -99,9 +100,9 @@ SPECS = {
         whiskers=[((-6.0, 1.4), (-10.0, 0.6)), ((-6.0, 2.0), (-10.0, 3.0))],
         action=dict(tilt=8.0, gape=-14.0, tail=-8.0),
         teeth=dict(canine=1.2),
-        fur_dashes=None, ow_end=dict(head=2.4),
+        fur_dashes=None, ow_end=dict(head=2.2, body=0.6, hindfeet=False, neck=0.9, mask="dark", face=(0.95, 0.85),
+                    tail=[(0.3, 1.7), (1.2, 1.9), (2.0, 1.6)], tail_r=(0.2, 0.22, 0.2)),
         ow_ramps=dict(legs="dark", muzzle="pale"),
-        ow_face=[(-0.45, 0.02, ("dark", 0)), (0.45, 0.02, ("dark", 0))],
     ),
     # Hoplophoneus, Brule Fm (~32 Ma), ~50 kg: a nimravid "false sabretooth".
     # Long body, short robust legs (semi-plantigrade), long blade-like upper
@@ -297,6 +298,8 @@ SPECS = {
         action=dict(tilt=8.0, gape=-26.0, tail=-8.0),
         teeth=dict(canine=2.4),
         footprint=FOOTPRINTS["plantigrade"],
+        ow_end=dict(head=2.0, body=1.0, ear=1.2, hindfeet=False, face=(1.15, 0.9), muzzle=1.35, legs=1.1,
+                    tail=[(0.4, 1.3), (1.2, 1.5), (1.65, 1.1), (1.7, 0.3)], tail_r=(0.2, 0.2, 0.2, 0.2)),
     ),
     # Hyaenodon horridus, Brule Fm (~33 Ma), ~40 kg: a hyaenodont ("creodont").
     # A huge, long, narrow skull with a long muzzle and shearing teeth, a deep
