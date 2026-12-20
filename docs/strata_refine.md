@@ -76,8 +76,13 @@ and reads as its own. `docs/strata_outline.md` is the plan of record; this file 
   Done: "R13: the warp arrow and wall-map head seen for both players; field moves say so in Strata words"
   The field-move pose is unreachable: no Strata map allows escaping (Dig) and there are no badges
   (Surf, Waterfall), so it never plays.
-- [ ] **R14 Player screens that still show the stock hero**: find which ones a player can reach,
+- [x] **R14 Player screens that still show the stock hero**: find which ones a player can reach,
   then redraw those and make the rest unreachable. Proof: the list, and a shot of each redrawn one.
+  Done: "R14: every player picture a player can reach is Strata's own"
+  Reachable, all from `graphics/strata_people/player_*`: intro and naming (new_game_smoke), field
+  card (menu_screens), battle back pic (people_battles, battle_smoke), walk, run, fish, wade
+  (player_gear), wall-map head (field_views). Stock and unreachable: bikes (never given), underwater
+  (no Dive), watering (no pail), secret-base decorating, the FRLG VS Seeker, link-only R/S pics.
 
 ## 4. Writing and feel
 
