@@ -1,5 +1,7 @@
 #include "global.h"
 #include "battle.h"
+#include "malloc.h"
+#include "battle_util.h"
 #include "event_data.h"
 #include "string_util.h"
 #include "strata_acts.h"
@@ -53,6 +55,42 @@ TEST("Running from the Tyrannosaurus finishes act 1 and sets the fled flag")
     EXPECT_EQ(VarGet(VAR_STRATA_STORY), STORY_ACT_DONE(ERA_HELL_CREEK));
     EXPECT_EQ(VarGet(VAR_STRATA_STORY), 3);
     EXPECT(FlagGet(FLAG_STRATA_TREX_FLED));
+}
+
+// The tyrant's text promises "Fight, or run. Either way, you'll live to tell it": a Lv 5 TEAM
+// slower than the boss must still get away, every time. Other bosses keep the speed odds.
+TEST("Running from the act 1 Tyrannosaurus always works; other bosses keep the speed odds")
+{
+    u32 i = 0, j;
+    u16 species = 0;
+    bool32 always = FALSE, got = TRUE;
+    struct BattleStruct *saved = gBattleStruct;
+    PARAMETRIZE { species = SPECIES_TYRANNOSAUR; always = TRUE; }
+    PARAMETRIZE { species = SPECIES_ARCTODUS; always = FALSE; }
+    gBattleStruct = AllocZeroed(sizeof(*gBattleStruct));
+    gBattleTypeFlags = 0;
+    gBattlersCount = 2;
+    gBattlerPositions[0] = B_POSITION_PLAYER_LEFT;
+    gBattlerPositions[1] = B_POSITION_OPPONENT_LEFT;
+    memset(&gBattleMons[0], 0, sizeof(gBattleMons[0]) * 2);
+    gBattleMons[0].species = SPECIES_ASTERIORNIS;
+    gBattleMons[0].speed = 1;
+    gBattleMons[0].hp = gBattleMons[0].maxHP = 20;
+    gBattleMons[1].species = species;
+    gBattleMons[1].speed = 999;
+    gBattleMons[1].hp = gBattleMons[1].maxHP = 60;
+    VarSet(VAR_STRATA_STORY, STORY_IN_ACT(ERA_HELL_CREEK));
+    VarSet(VAR_STRATA_BOSS_AI, STRATA_BOSS_AI_FLAGS);
+    for (j = 0; j < 8; j++)
+    {
+        gBattleStruct->runTries = 0;
+        if (!TryRunFromBattle(0))
+            got = FALSE;
+    }
+    VarSet(VAR_STRATA_BOSS_AI, 0);
+    Free(gBattleStruct);
+    gBattleStruct = saved;
+    EXPECT_EQ(got, always);
 }
 
 TEST("Dr. Halvorsen has a different line when the player ran from the Tyrannosaurus")

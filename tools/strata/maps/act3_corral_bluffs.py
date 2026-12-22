@@ -80,7 +80,13 @@ MAPS = [
         forage=[forage(8, 20, "LEGUME_POD"), forage(16, 26, "LEGUME_POD"), forage(5, 30, "LEGUME_POD"),
                 forage(20, 15, "LARVAE"), forage(3, 8, "FERN_FROND"), forage(12, 9, "CARRION")],
         crop=dict(**{"from": "LAYOUT_ROUTE120"}, rect=(15, 26, 25, 33), tilesets=CORRAL_FORTREE),
-        patches=[signpost(21, 24), signpost(14, 11), signpost(8, 10)],
+        patches=[
+            signpost(21, 24), signpost(14, 11), signpost(8, 10),
+            # The strip the Palm Forest sees: no Fortree metatiles (its tileset is another one).
+            dict(rect=(17, 19, 8, 14), swap={0x208: 0x015}),
+            dict(at=(22, 26), tiles=[[0x00F] * 3]),                                        # a shrub -> trees
+            dict(at=(22, 27), tiles=[[0x0C7] * 3, [0x016] * 3], collision=1, elevation=0),
+        ],
         music="MUS_ROUTE120", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_LEGUME_THICKET",
         connections=[connection("right", "MAP_STRATA_PALM_FOREST", 10)],
         objects=[
@@ -148,6 +154,8 @@ MAPS = [
         patches=[
             dict(rect=(16, 12, 6, 2), same_as=(10, 12)),   # a path down to the water
             signpost(8, 21), signpost(12, 12), signpost(19, 12),
+            # The strip the Palm Forest sees: no Fortree metatiles (its tileset is another one).
+            dict(rect=(8, 19, 16, 6), swap={0x208: 0x015, 0x28B: 0x190, 0x206: 0x170, 0x28C: 0x192}),
         ],
         music="MUS_ROUTE119", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_FRONT_RANGE_CREEK",
         connections=[connection("down", "MAP_STRATA_PALM_FOREST", -8)],

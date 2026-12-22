@@ -43,7 +43,11 @@ Because `ANIMAL` means the creature, don't reuse it for anything else: the meat-
    placeholders at their widest (7-char `W` name, `888` for a number) and measure each line
    (≤ 208 px, at most one `\n` per `\p` page): `test/strata_story.c` does this for the S1
    interludes, Halvorsen's lines (every story × subplot) and the 152 px field-log box.
-7. Menu text that must stay a fixed width uses `{CLEAR_TO n}` (battle menu `Battle Bag Team Run`);
+7. Text in the battle message window outside a battle (the descent scene, `src/strata_descent.c`)
+   is 208 px x 2 lines, and `\l` waits for A there (autoscroll is only for link, recorded and
+   test battles), so a 3-line message is two boxes. `test/strata_descent.c` measures it with the
+   12-`M` nickname and the widest Strata species name for every era step.
+8. Menu text that must stay a fixed width uses `{CLEAR_TO n}` (battle menu `Battle Bag Team Run`);
    keep those offsets.
 
 ## Species category
@@ -62,6 +66,9 @@ Text baked into images (not redrawn): `graphics/pokedex/hgss/tileset_menu_search
 ("POKéDEX" title), `graphics/pokedex/menu.png`, `graphics/pokedex/search_menu.png`,
 FRLG intro/title/credits art, `graphics/pokenav/*`.
 If one becomes reachable, redraw it and add the file to this list's "done" side in the commit.
+Done: the truck interior (`data/maps/InsideOfTruck`, reachable since the new game starts there:
+its stock logo-box text is now a field-gear crate; the three box sprites and the tileset
+carry no logo; width-tested in `test/strata_truck.c`, which also scans for "POK").
 Done: the credits (`src/credits.c` is Strata's roll up the column, S3: printed text only, so
 `graphics/credits/the_end_copyright.png` and the bike-scene art are no longer drawn).
 

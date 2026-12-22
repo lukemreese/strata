@@ -23,7 +23,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_STRATA_JORDAN_RANCHER",
-      "graphics_id": "OBJ_EVENT_GFX_OLD_MAN",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_RANCHER",
       "x": 11,
       "y": 13,
       "elevation": 3,
@@ -37,7 +37,7 @@
     },
     {
       "local_id": "LOCALID_STRATA_JORDAN_LOCAL",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_LOCAL",
       "x": 8,
       "y": 11,
       "elevation": 3,
@@ -51,7 +51,7 @@
     },
     {
       "local_id": "LOCALID_STRATA_JORDAN_OSKAR",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_3",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_OSKAR",
       "x": 13,
       "y": 10,
       "elevation": 3,
@@ -65,7 +65,7 @@
     },
     {
       "local_id": "LOCALID_STRATA_JORDAN_HOLLIS",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_2",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_HOLLIS",
       "x": 3,
       "y": 13,
       "elevation": 3,
@@ -79,9 +79,9 @@
     },
     {
       "local_id": "LOCALID_STRATA_JORDAN_ORTIZ",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_5",
-      "x": 15,
-      "y": 7,
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_ORTIZ",
+      "x": 21,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_RIGHT",
       "movement_range_x": 1,
@@ -93,9 +93,9 @@
     },
     {
       "local_id": "LOCALID_STRATA_JORDAN_KESSLER",
-      "graphics_id": "OBJ_EVENT_GFX_GENTLEMAN",
-      "x": 16,
-      "y": 7,
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_KESSLER",
+      "x": 22,
+      "y": 9,
       "elevation": 3,
       "movement_type": "MOVEMENT_TYPE_FACE_LEFT",
       "movement_range_x": 1,

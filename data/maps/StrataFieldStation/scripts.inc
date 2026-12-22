@@ -174,6 +174,8 @@ StrataFieldStation_EventScript_Rig::
 	goto_if_eq VAR_RESULT, NO, StrataFieldStation_EventScript_RigCancel
 	playse SE_M_EXPLOSION
 	special Strata_RigLoadNext
+	@ Descents first, each TEAM one as a scene (data/scripts/strata_descent.inc), then losses.
+	call Strata_EventScript_Descents
 	goto_if_eq VAR_0x8005, 0, StrataFieldStation_EventScript_NoLosses
 	@ Every lost animal and why (data/scripts/strata_fossils.inc).
 	call Strata_EventScript_ShowLosses
@@ -281,8 +283,8 @@ StrataFieldStation_EventScript_Anchor::
 	end
 
 StrataFieldStation_Text_Welcome:
-	.string "DR. HALVORSEN: {PLAYER}! You made it\n"
-	.string "out to Hell Creek.\p"
+	.string "DR. HALVORSEN: {PLAYER}! Come in,\n"
+	.string "come in. Mind the cables.\p"
 	.string "These badlands are river mud and\n"
 	.string "sand, laid down 66 million years\l"
 	.string "ago, in the last days of the\l"
@@ -452,6 +454,29 @@ StrataFieldStation_EventScript_RigRules::
 	msgbox StrataFieldStation_Text_RigRules, MSGBOX_SIGN
 	end
 
+@ The wall map: the region map of the West (src/field_region_map.c, REGION_MAP_WEST).
+StrataFieldStation_EventScript_WallMap::
+	lockall
+	msgbox StrataFieldStation_Text_WallMap, MSGBOX_DEFAULT
+	special Strata_SpecialGetCurrentAct
+	goto_if_eq VAR_RESULT, 0, StrataFieldStation_EventScript_OpenWallMap
+	goto_if_gt VAR_RESULT, 8, StrataFieldStation_EventScript_OpenWallMap
+	msgbox StrataFieldStation_Text_WallMapTint, MSGBOX_DEFAULT
+StrataFieldStation_EventScript_OpenWallMap::
+	fadescreen FADE_TO_BLACK
+	special FieldShowRegionMap
+	releaseall
+	end
+
+StrataFieldStation_Text_WallMap::
+	.string "A wall map of the American West.\n"
+	.string "The pins mark the field sites.$"
+
+StrataFieldStation_Text_WallMapTint::
+	.string "The land is tinted for the layer the\n"
+	.string "rig holds. The faint lines are today's\l"
+	.string "borders, only there to find your way.$"
+
 StrataFieldStation_Text_RigRules:
 	.string "STRATA RIG: OPERATING RULES\n"
 	.string "(pinned up in DR. HALVORSEN's hand)\p"
@@ -464,7 +489,7 @@ StrataFieldStation_Text_RigRules:
 	.string "the rock says died out, dies out.\p"
 	.string "4. Where the record is silent, your\n"
 	.string "choices steer the run.\p"
-	.string "5. Colors, calls and behavior are\n"
+	.string "5. Colours, calls and behaviour are\n"
 	.string "best guesses.\p"
 	.string "6. People appear only as traces:\n"
 	.string "tools, cut marks. Never as people.$"
@@ -790,7 +815,7 @@ StrataFieldStation_Text_StoryRefusal3::
 	.string "whoever runs the rig next.$"
 
 StrataFieldStation_Text_StoryRefusal4::
-	.string "THEO: Three more years of funding.\n"
+	.string "THEO: Five years of funding.\n"
 	.string "I won't pretend I don't want it.\p"
 	.string "DR. HALVORSEN: It's your choice,\n"
 	.string "THEO. I won't think less of you.\p"

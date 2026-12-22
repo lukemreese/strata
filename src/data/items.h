@@ -511,8 +511,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_Potion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_Potion,
+        .iconPic = gItemIcon_StrataPotion,
+        .iconPalette = gItemIconPalette_StrataPotion,
     },
 
     [ITEM_SUPER_POTION] =
@@ -535,8 +535,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_SuperPotion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_SuperPotion,
+        .iconPic = gItemIcon_StrataSuperPotion,
+        .iconPalette = gItemIconPalette_StrataSuperPotion,
     },
 
     [ITEM_HYPER_POTION] =
@@ -559,8 +559,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_RESTORE_HP,
         .effect = gItemEffect_HyperPotion,
         .flingPower = 30,
-        .iconPic = gItemIcon_Potion,
-        .iconPalette = gItemIconPalette_HyperPotion,
+        .iconPic = gItemIcon_StrataHyperPotion,
+        .iconPalette = gItemIconPalette_StrataHyperPotion,
     },
 
     [ITEM_MAX_POTION] =
@@ -830,8 +830,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_Antidote,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_Antidote,
+        .iconPic = gItemIcon_StrataAntidote,
+        .iconPalette = gItemIconPalette_StrataAntidote,
     },
 
     [ITEM_PARALYZE_HEAL] =
@@ -848,8 +848,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_ParalyzeHeal,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_ParalyzeHeal,
+        .iconPic = gItemIcon_StrataParalyzeHeal,
+        .iconPalette = gItemIconPalette_StrataParalyzeHeal,
     },
 
     [ITEM_BURN_HEAL] =
@@ -925,8 +925,8 @@ const struct ItemInfo gItemsInfo[] =
         .battleUsage = EFFECT_ITEM_CURE_STATUS,
         .effect = gItemEffect_Awakening,
         .flingPower = 30,
-        .iconPic = gItemIcon_StatusHeal,
-        .iconPalette = gItemIconPalette_Awakening,
+        .iconPic = gItemIcon_StrataAwakening,
+        .iconPalette = gItemIconPalette_StrataAwakening,
     },
 
     [ITEM_FULL_HEAL] =
@@ -10984,7 +10984,7 @@ const struct ItemInfo gItemsInfo[] =
     // Strata forage: found in hidden spots that regrow on every visit (tools/strata/maps/
     // common.py, forage()). Eaten from the bag on one party mon (ItemUseCB_StrataForage):
     // heals holdEffectParam HP and adds FORAGE_PRESSURE of the secondaryId pressure.
-    // Price 0: can't be sold. Placeholder icons.
+    // Price 0: can't be sold.
     [ITEM_FERN_FROND] =
     {
         .name = ITEM_NAME("Fern Frond"),
@@ -10999,8 +10999,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_PLANT_DIET,
-        .iconPic = gItemIcon_RevivalHerb,
-        .iconPalette = gItemIconPalette_RevivalHerb,
+        .iconPic = gItemIcon_StrataFernFrond,
+        .iconPalette = gItemIconPalette_StrataFernFrond,
     },
 
     [ITEM_PALM_FRUIT] =
@@ -11017,8 +11017,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_PLANT_DIET,
-        .iconPic = gItemIcon_TartApple,
-        .iconPalette = gItemIconPalette_TartApple,
+        .iconPic = gItemIcon_StrataPalmFruit,
+        .iconPalette = gItemIconPalette_StrataPalmFruit,
     },
 
     [ITEM_LEGUME_POD] =
@@ -11035,8 +11035,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_PLANT_DIET,
-        .iconPic = gItemIcon_Leek,
-        .iconPalette = gItemIconPalette_Leek,
+        .iconPic = gItemIcon_StrataLegumePod,
+        .iconPalette = gItemIconPalette_StrataLegumePod,
     },
 
     [ITEM_SEED_HEAD] =
@@ -11053,8 +11053,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_PLANT_DIET,
-        .iconPic = gItemIcon_MiracleSeed,
-        .iconPalette = gItemIconPalette_MiracleSeed,
+        .iconPic = gItemIcon_StrataSeedHead,
+        .iconPalette = gItemIconPalette_StrataSeedHead,
     },
 
     [ITEM_BROWSE] =
@@ -11072,8 +11072,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_PLANT_DIET,
-        .iconPic = gItemIcon_GalaricaTwig,
-        .iconPalette = gItemIconPalette_GalaricaItem,
+        .iconPic = gItemIcon_StrataBrowse,
+        .iconPalette = gItemIconPalette_StrataBrowse,
     },
 
     [ITEM_LARVAE] =
@@ -11091,8 +11091,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_MEAT_DIET,
-        .iconPic = gItemIcon_ShedShell,
-        .iconPalette = gItemIconPalette_ShedShell,
+        .iconPic = gItemIcon_StrataLarvae,
+        .iconPalette = gItemIconPalette_StrataLarvae,
     },
 
     [ITEM_CARRION] =
@@ -11110,8 +11110,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_PARTY_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_StrataForage,
         .secondaryId = PRESSURE_MEAT_DIET,
-        .iconPic = gItemIcon_Bone,
-        .iconPalette = gItemIconPalette_Bone,
+        .iconPic = gItemIcon_StrataCarrion,
+        .iconPalette = gItemIconPalette_StrataCarrion,
     },
 
     [ITEM_BLUNDER_POLICY] =
@@ -14186,8 +14186,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
         .secondaryId = OLD_ROD,
-        .iconPic = gItemIcon_OldRod,
-        .iconPalette = gItemIconPalette_OldRod,
+        .iconPic = gItemIcon_StrataFishingKit,
+        .iconPalette = gItemIconPalette_StrataFishingKit,
     },
 
     [ITEM_GOOD_ROD] =
@@ -14203,8 +14203,8 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
         .secondaryId = GOOD_ROD,
-        .iconPic = gItemIcon_GoodRod,
-        .iconPalette = gItemIconPalette_GoodRod,
+        .iconPic = gItemIcon_StrataGoodFishingKit,
+        .iconPalette = gItemIconPalette_StrataGoodFishingKit,
     },
 
     [ITEM_SUPER_ROD] =
@@ -14220,12 +14220,12 @@ const struct ItemInfo gItemsInfo[] =
         .type = ITEM_USE_FIELD,
         .fieldUseFunc = ItemUseOutOfBattle_Rod,
         .secondaryId = SUPER_ROD,
-        .iconPic = gItemIcon_SuperRod,
-        .iconPalette = gItemIconPalette_SuperRod,
+        .iconPic = gItemIcon_StrataSuperFishingKit,
+        .iconPalette = gItemIconPalette_StrataSuperFishingKit,
     },
 
     // Strata: lets the player surf without a badge or a mon that knows Surf
-    // (see GetInteractedWaterScript). Placeholder icon.
+    // (see GetInteractedWaterScript).
     [ITEM_WADERS] =
     {
         .name = ITEM_NAME("Waders"),
@@ -14239,8 +14239,8 @@ const struct ItemInfo gItemsInfo[] =
         .pocket = POCKET_KEY_ITEMS,
         .type = ITEM_USE_BAG_MENU,
         .fieldUseFunc = ItemUseOutOfBattle_CannotUse,
-        .iconPic = gItemIcon_HeavyDutyBoots,
-        .iconPalette = gItemIconPalette_HeavyDutyBoots,
+        .iconPic = gItemIcon_StrataWaders,
+        .iconPalette = gItemIconPalette_StrataWaders,
     },
 
     // Strata: the fossils of the lineages lost to extinction (src/strata_fossils.c).

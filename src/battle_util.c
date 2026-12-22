@@ -35,6 +35,7 @@
 #include "battle_ai_record.h"
 #include "battle_ai_util.h"
 #include "event_data.h"
+#include "constants/strata.h"
 #include "link.h"
 #include "malloc.h"
 #include "berry.h"
@@ -645,6 +646,17 @@ void HandleAction_UseItem(void)
     gCurrentActionFuncId = B_ACTION_EXEC_SCRIPT;
 }
 
+// Strata: the act 1 Tyrannosaurus is a survival set piece (docs/strata_design.md, Bosses). Its
+// text promises "Fight, or run. Either way, you'll live to tell it", so running from it always
+// works, however slow the TEAM is.
+static bool32 IsStrataSurvivalBattle(void)
+{
+    return !(gBattleTypeFlags & BATTLE_TYPE_TRAINER)
+        && VarGet(VAR_STRATA_BOSS_AI) != 0
+        && VarGet(VAR_STRATA_STORY) == STORY_IN_ACT(ERA_HELL_CREEK)
+        && gBattleMons[GetBattlerAtPosition(B_POSITION_OPPONENT_LEFT)].species == SPECIES_TYRANNOSAUR;
+}
+
 bool32 TryRunFromBattle(enum BattlerId battler)
 {
     bool32 effect = FALSE;
@@ -704,6 +716,10 @@ bool32 TryRunFromBattle(enum BattlerId battler)
         effect = TRUE;
     }
     else if (CanPlayerForfeitNormalTrainerBattle())
+    {
+        effect = TRUE;
+    }
+    else if (IsStrataSurvivalBattle())
     {
         effect = TRUE;
     }

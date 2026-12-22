@@ -66,6 +66,21 @@ def build_layout(m, layouts_by_id):
     rows = read_blocks(src)
     x0, y0, w, h = m["crop"]["rect"]
     out = [row[x0:x0 + w] for row in rows[y0:y0 + h]]
+    if "pad" in m:
+        # Extra columns or rows on one side, so a joined neighbour with other tilesets sees only
+        # primary-tileset metatiles near the border (seams.py): at(x, y) names the block of the
+        # layout `from` (same primary tileset) for each tile of the pad. Patches and events use
+        # the padded map's coordinates.
+        pad = m["pad"]
+        source = read_blocks(layouts_by_id[pad["from"]])
+        side, n = pad["side"], pad["size"]
+        pw, ph = (n, h) if side in ("left", "right") else (w, n)
+        extra = [[source[sy][sx] for sx, sy in (pad["at"](x, y) for x in range(pw))] for y in range(ph)]
+        if side in ("left", "right"):
+            out = [a + b if side == "left" else b + a for a, b in zip(extra, out)]
+        else:
+            out = extra + out if side == "up" else out + extra
+        w, h = len(out[0]), len(out)
     for patch in m.get("patches", []):
         # Fill a rect (in the new map's coordinates) with a block. Where it comes from:
         #   like=(sx, sy)      the block of the SOURCE layout at (sx, sy): metatile,
@@ -76,6 +91,7 @@ def build_layout(m, layouts_by_id):
         #                      `elevation` (default: keep each target block's elevation).
         #   tiles=[[a, b], [c, d]] with at=(x, y) instead of rect: a grid of raw metatiles
         #                      (same `collision` and `elevation` options).
+        #   swap={old: new}    other metatiles for some in the rect, blocks otherwise unchanged.
         if "tiles" in patch:
             px, py = patch["at"]
             for dy, trow in enumerate(patch["tiles"]):
@@ -84,6 +100,11 @@ def build_layout(m, layouts_by_id):
                     out[py + dy][px + dx] = tile | (patch.get("collision", 0) << 10) | (elev << 12)
             continue
         px, py, pw, ph = patch["rect"]
+        if "swap" in patch:  # {old: new} metatiles inside the rect, keeping collision and elevation
+            for y in range(py, py + ph):
+                for x in range(px, px + pw):
+                    out[y][x] = patch["swap"].get(out[y][x] & 0x3FF, out[y][x] & 0x3FF) | (out[y][x] & 0xFC00)
+            continue
         if "like" in patch:
             sx, sy = patch["like"]
             block = rows[sy][sx]
@@ -246,13 +267,29 @@ def write_arrivals():
         f.write("\n".join(lines) + "\n")
 
 
+# The popup age line of each era: shorter than the rig's layer name (Strata_GetLayerName), which is
+# too wide for the 80 px popup plate. A map's own `age=` wins over these.
+ERA_POPUP_AGE = {
+    "ERA_HELL_CREEK": "Hell Creek, 66.04 Ma",
+    "ERA_IMPACT_WINTER": "Tullock Fm, +1 yr",
+    "ERA_CORRAL_BLUFFS": "Denver Fm, ~65.5 Ma",
+    "ERA_BIGHORN_PETM": "Willwood Fm, 56 Ma",
+    "ERA_GREEN_RIVER": "Green River, 50 Ma",
+    "ERA_WHITE_RIVER": "Brule Fm, 32 Ma",
+    "ERA_ASHFALL": "Ashfall, 11.9 Ma",
+    "ERA_TRAP_CAVE": "Trap Cave, 20 ka",
+}
+
+
 def write_map_info():
     """Every Strata map's era (ERA_COUNT: none), habitat and light, for src/strata_map.c."""
     lines = [GENERATED, "// struct StrataMapInfo: include/strata_map.h",
              "static const struct StrataMapInfo sStrataMapInfo[] =", "{"]
     for m in MAPS:
         era = m.get("era", "ERA_COUNT")
-        lines.append(f"    {{ {m['id']}, {era}, {HABITATS[m.get('habitat')]}, {LIGHTS[m.get('light', 'dns')]} }},")
+        text = m.get("age") or ERA_POPUP_AGE.get(era)
+        age = f'COMPOUND_STRING("{text}")' if text else "NULL"
+        lines.append(f"    {{ {m['id']}, {era}, {HABITATS[m.get('habitat')]}, {LIGHTS[m.get('light', 'dns')]}, {age} }},")
     lines.append("};")
     with open(path("src/data/strata_map_eras.h"), "w") as f:
         f.write("\n".join(lines) + "\n")

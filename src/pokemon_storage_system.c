@@ -859,7 +859,7 @@ void SetMonFormPSS_ItemHold(struct BoxPokemon *boxMon);
 void UpdateSpeciesSpritePSS(struct BoxPokemon *boxmon);
 
 static const u8 gText_JustOnePkmn[] = _("There is just one animal with you.");
-static const u8 gText_PartyFull[] = _("Your party is full!");
+static const u8 gText_PartyFull[] = _("Your TEAM is full!");
 static const u8 gText_Box[] = _("BOX");
 
 struct {
@@ -867,10 +867,10 @@ struct {
     const u8 *desc;
 } static const sMainMenuTexts[OPTIONS_COUNT] =
 {
-    [OPTION_WITHDRAW]   = {COMPOUND_STRING("WITHDRAW ANIMAL"), COMPOUND_STRING("Move animals stored in BOXES to\nyour party.")},
-    [OPTION_DEPOSIT]    = {COMPOUND_STRING("DEPOSIT ANIMAL"),  COMPOUND_STRING("Store animals in your party in BOXES.")},
-    [OPTION_MOVE_MONS]  = {COMPOUND_STRING("MOVE ANIMAL"),     COMPOUND_STRING("Organize the animals in BOXES and\nin your party.")},
-    [OPTION_MOVE_ITEMS] = {COMPOUND_STRING("MOVE ITEMS"),       COMPOUND_STRING("Move items held by any animal\nin a BOX or your party.")},
+    [OPTION_WITHDRAW]   = {COMPOUND_STRING("WITHDRAW ANIMAL"), COMPOUND_STRING("Move animals stored in BOXES to\nyour TEAM.")},
+    [OPTION_DEPOSIT]    = {COMPOUND_STRING("DEPOSIT ANIMAL"),  COMPOUND_STRING("Store animals in your TEAM in BOXES.")},
+    [OPTION_MOVE_MONS]  = {COMPOUND_STRING("MOVE ANIMAL"),     COMPOUND_STRING("Organize the animals in BOXES and\nin your TEAM.")},
+    [OPTION_MOVE_ITEMS] = {COMPOUND_STRING("MOVE ITEMS"),       COMPOUND_STRING("Move items held by any animal\nin a BOX or your TEAM.")},
     [OPTION_EXIT]       = {COMPOUND_STRING("SEE YA!"),          COMPOUND_STRING("Return to the previous menu.")}
 };
 

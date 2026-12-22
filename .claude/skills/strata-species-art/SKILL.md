@@ -36,6 +36,23 @@ description: Adding or changing Strata species and their art and cries — roste
 - Lineages and extinctions: `src/data/lineages.h` (`DESCENT_DEFAULT`, `DESCENT_BRANCH(sp, pressure,
   minScore)`, `DESCENT_END`; per-era extinction lists; `sEraLevelFloor`). Branch thresholds must stay
   above the knockout cap (24).
+- **Branch-only descents:** a table with no `DESCENT_DEFAULT` means "stasis below the threshold"
+  (`sDescent_Protochelyd` at the Ashfall load: Macrochelys on HEAT, otherwise it stays). A lineage
+  may have several tables (one per era); name the extras with a digit suffix (`sDescent_Protochelyd2`):
+  `cries/build.py` strips it to find the lineage, `balance.py` skips tables with no default, and
+  the pressure chart says "Stays as it is by default."
+- **Renaming a species in place** (keeps its ID): edit the roster entry and `evidence.py`, `git mv`
+  its `graphics/pokemon/strata/<old>` folder and `strata_<old>.wav`, rename the keys in
+  `cries/specs.py`, `sprites/taxonomy.py`, `sprites/specs/`, then `gen_sprite.py <new>`,
+  `gen_cry.py <new>` (rewrites the manifest), `gen_species.py`, and update map tables, `.party`
+  files and tests. If the new identity is extinct and the old one lived, it also needs an
+  extinction-list entry and an **appended** `sStrataFossils` row (slots are saves) with a gentle
+  relative, and any "lives on" text goes.
+- **Check claims at the source:** PBDB answers "where and when" directly:
+  `paleobiodb.org/data1.2/occs/list.txt?base_name=<Genus>&show=loc,time`,
+  `...?coll_re=<site>`. A fact-check note can be stale: "no record before the Pleistocene"
+  (from a 1945 paper) was contradicted by PBDB's Miocene *Chelydra*. Genus-level and species-level
+  records are different claims; say which one the text makes.
 
 ## Codex: evidence and lineage pages (C14; design doc 7.8)
 
@@ -48,7 +65,7 @@ Every species needs an EVIDENCE entry, or `gen_species.py` stops ("roster/eviden
   R-e: "colour, calls, habits"; living species: "little, it lives today"), optional `standin`
   (every grade or stand-in descent: shown as "Stand-in: ..."), `note` (a caveat line written in
   full: "Debated: ...", "Unverified: ..."), `today` (a living end's status for the LINEAGE page,
-  ≤ 2 lines split by `\n`, e.g. "lost from Montana, alive elsewhere").
+  ≤ 2 lines split by `\n`, e.g. "lost here, alive elsewhere").
 - The page also shows the roster's `genus`, `site`, `age` and `mass_est`; don't repeat them. The
   body must wrap to 2-4 lines of ≤ 38 characters. No `~` (the game font has no glyph; ages get
   "about" automatically). Say less rather than guess: no specimen numbers, counts or years you
@@ -139,5 +156,22 @@ transitions, starter choice (capsules + an open field case instead of Birch's ba
 - Other Strata key-item icons (not capsules): letter grids with their own palette in
   `key_items.py`, target group `key_items` (the Fossil Case: `graphics/items/icons/fossil_case.png`
   + `icon_palettes/fossil_case.pal`, `INCGFX` lines at the end of `src/data/graphics/items.h`).
+- Field items (forage, waders, fishing kits) are shapes, not grids: add a function to `ICONS` in
+  `field_items.py`, run `gen_item_art.py field_items`, and check it at 1x (scenario `bag_icons`).
 - New stock art with a ball in it: add a writer to `targets.TARGETS` and a row to
   `review.assets()`.
+
+## People (`tools/strata/people/`, CLI `gen_people.py`; doc: strata_art.md "People")
+
+- A new person: add an entry to `CAST` in `cast.py` (append; pick a palette whose skin and hair
+  fit, and different from the people who stand nearby), run `gen_people.py --contact build/people`,
+  `Read` `overworld_1x.png` and `overworld_4x.png`, use `OBJ_EVENT_GFX_STRATA_<KEY>` in the map
+  module, then `gen_maps.py`, `make`.
+- A trainer pic: `trainer=True`, a `pose` and a `prop` from `portrait.py`, then `Pic: Strata <Key>`
+  in `src/data/trainers_strata.party`. `people_battles` shows every peer reviewer's opening.
+- New hair, hat or beard: one entry per view (S, N, W) in `figure.py` **and** a `hair_*`/`hat_*`
+  method in `portrait.py` if the person has a trainer pic.
+- Don't add a palette per person (16 object slots in all). `people_tour` fails when none is free.
+- Pitfalls: fishing frames are moved by `AlignFishingAnimationFrames` (W 8 px, S 8 px down), so the
+  figure sits off-centre in those frames; field effects that borrow the player's palette (the warp
+  arrow) need their stock palette loaded by tag.

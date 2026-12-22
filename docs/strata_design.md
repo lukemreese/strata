@@ -102,7 +102,8 @@ largest extinction in the epilogue is the one humans were present for.
 
 | Map | Era | Layout source (placeholder) | Notes |
 |---|---|---|---|
-| Hell Creek Camp | present | Route 111 north | Hub; field station door at (26, 18); Theo (four peer reviews), Josie, Marge's store, the ornithologist and mammalogist (visiting researchers); ranch road west to the Lindqvist Ranch |
+| Truck interior | present | stock `InsideOfTruck` (5x5) | The new game starts here: the stock truck sequence plays, then a frame script says where you are (the dirt road out of Jordan, the badlands) and sets the exit's dynamic warp to the camp at (26, 20). Three crates (a Strata sign text: field gear). Once-only guard is the stock `VAR_LITTLEROOT_INTRO_STATE` (no save flag) |
+| Hell Creek Camp | present | Route 111 north, prairie palettes | Hub; the truck lets you out at (26, 20) at story 0 and Halvorsen's frame script walks you up to the station door, so nobody wanders off before the starter is chosen; field station door at (26, 18); Theo (four peer reviews), Josie, Marge's store, the ornithologist and mammalogist (visiting researchers); ranch road west to the Lindqvist Ranch |
 | Field Station | present | Birch's lab | STRATA rig at (10–11, 7); mentor Dr. Halvorsen; respawn point; PC, cot, relearner Wren, rig-rules notes; interludes 1, 4, 5, 9 (S1) on the trigger row y 10, visitors (Kessler, Theo, Josie) just inside the door |
 | Hell Creek Badlands | present | Route 111 desert | K-Pg boundary clay; Dale's tutorial dig (3 survey stakes, `FLAG_STRATA_DIG_*`); BLM boundary on the south edge (needs `FLAG_STRATA_BLM_PERMIT`); no encounters |
 | Sand Arroyo | present | Route 111 desert rows 74–100 (joins the badlands) | BLM land: the poached pit, a broken jacket, spoil and tire tracks; Ortiz's evidence scene after act 5 (S1: three records, `FLAG_STRATA_STORY_EVIDENCE_*`) |
@@ -139,12 +140,12 @@ largest extinction in the epilogue is the one humans were present for.
 | Ice Age Steppe | ~20 ka | Route 118, `*_ice_age` palettes, snow | Act 8 hub (80x20): arrival and anchor; the *Panthera* pair set piece (wild double Lv 48/48, once, in the only corridor to the sinkhole); 4 field notes; the sinkhole drops into the trap cave; Meltwater River east, Ice Margin north; the sub-layer marker by the anchor opens Colby once the boss is done |
 | Natural Trap Cave | ~20 ka | Granite Cave 1F | Act 8; *Arctodus* boss (Lv 52); 3 field notes; a rope climbs back out |
 | Meltwater River | ~20 ka | Route 118 west half, `*_ice_age` palettes, snow, sand-bar ford patched across the channel | Act 8; braided outwash, water habitat; *Chelydra* stand-in (surf and fishing), glacial-edge grazers on land; 3 field notes |
-| Ice Margin | ~20 ka | Route 111 desert rows 60-83, `*_ice_age` palettes, snow | Act 8; open habitat; *Ovibos*, *Mammuthus*, *Panthera*, *Ovis*; the ice, sea-level and mixed-bone-bed notes. Not a Laurentide front (that was hundreds of km north): mountain glaciers, drawn close |
-| Colby Site | ~13 ka | Route 118 east crop, `*_ice_age` palettes, no snow | Act 8 coda (same era, a late-glacial sub-layer reached by a marker, not a connection); no encounters; mammoth bone pile (the meat-cache reading, flagged as debated) and a Clovis point (the stock fossil stone; reading it sets `FLAG_STRATA_COLBY_SEEN`, which the rig needs before "Today", §7.9); an evidence-for-and-against note |
+| Ice Margin | ~20 ka | Route 111 desert rows 60-83, `*_ice_age` palettes, snow | Act 8; open habitat; *Bootherium* (helmeted musk ox), *Mammuthus*, *Panthera*, *Ovis*; the ice, sea-level and mixed-bone-bed notes. Not a Laurentide front (that was hundreds of km north): mountain glaciers, drawn close |
+| Colby Site | ~13 ka | Route 118 east crop, `*_late_glacial` palettes (A1: less frost, thawing olive-brown steppe, light still cool; its grass and battle art follow through `MAP_ART`) | Act 8 coda (same era, a late-glacial sub-layer reached by a marker, not a connection); no encounters; mammoth bone pile (the meat-cache reading, flagged as debated) and a Clovis point (the stock fossil stone; reading it sets `FLAG_STRATA_COLBY_SEEN`, which the rig needs before "Today", §7.9); an evidence-for-and-against note |
 | Montana Prairie | today | Route 102 | Epilogue; open once the present layer is loaded, via the highway west of Jordan. Prairie-dog town and a one-time black-footed ferret encounter (`FLAG_STRATA_EPI_FERRET_MET`), swift fox, sage-grouse, bison, pronghorn; 4 field notes; the Interpretive Center is the building in the east half (door warp); east edge opens to the Breaks, south edge to the Pryor Mountains |
 | Missouri Breaks | today | Route 114 top (river, badlands ground; house, berry plots and bridge removed) | Epilogue; water habitat: *Chelydra*, *Lepisosteus*, *Ovis*, *Meleagris*; 3 field notes (the same Hell Creek rock eroding today) |
 | Pryor Mountains | today | Route 112 south (red limestone plateau, stairs, lowland) | Epilogue, optional; feral *Equus* (3 visible horses), pronghorn, *Ovis*, sage-grouse; 3 field notes |
-| Interpretive Center | today | Lilycove Museum 1F | Epilogue; the Pair in the round case, paleoart murals of the layers, Halvorsen (the final peer review, Lv 50-55, then the ending lines, the save prompt and the credits, §7.9), Josie, Bea, Dale, Theo; stairs up |
+| Interpretive Center | today | Lilycove Museum 1F | Epilogue; the Pair in the round case, paleoart murals of the layers, Halvorsen (the final peer review, Lv 44-50, then the ending lines, the save prompt and the credits, §7.9), Josie, Bea, Dale, Theo; stairs up |
 | Hall of Lost Lineages | today | Lilycove Museum 2F | Epilogue; five cases (one plaque per extinction filter: K-Pg, Paleocene recovery, Eocene-Oligocene, Miocene grassland, Ice Age) and two statues (end-Pleistocene; the case not written yet). Generic until F4 adds fossil flags |
 
 The present-day hub sits outside time: returning to camp does not change `VAR_STRATA_ERA`.
@@ -216,14 +217,14 @@ Ground-dwelling birds survived the impact. Tree-dwelling birds mostly did not.
 Lesson: one survivor radiates into many body plans. Big and flightless is a dead end here.
 
 ### 🐢 Reptile: Snapping turtle line (stasis)
-Snapping turtles have lived in Montana from the Cretaceous to today with very little change.
+A snapper-grade body plan runs from the Cretaceous to today: stand-ins in between, and the real common snapper only from the Ice Age load on.
 
 | Stage | Act | Species | Notes |
 |---|---|---|---|
 | 1 | 1–3 | *Emarginachelys cretacea* | Hell Creek chelydrid |
-| 2 | 4–6 | *Protochelydra zangerli* | Paleocene, North Dakota |
-| 3 | 7–E | *Chelydra serpentina* | Common snapping turtle |
-| 3b | 7–E | *Macrochelys* (alligator snapper) | Heat branch (HEAT ≥ 160 over Acts 3–6, i.e. carried through the PETM); Miocene fossils in Nebraska, today only in the warm Southeast |
+| 2 | 4–7 | *Protochelydra zangerli* | Paleocene, North Dakota; a labelled stand-in past its real age |
+| 3 | 8–E | *Chelydra serpentina* | Common snapping turtle (no record of this species as old as Ashfall; genus reported from the Miocene, PBDB) |
+| 3b | 7–E | *Macrochelys* (alligator snapper) | Heat branch at the Act 7 load (HEAT ≥ 160 over Acts 3–6, i.e. carried through the PETM; a branch-only table, so below that the lineage stays *Protochelydra*); *M. schmidti*, Marsland Fm, Nebraska, ~18–16 Ma (no Ashfall record); today only in the warm Southeast |
 
 Lesson: if a body plan works, **stabilising selection** keeps it. This line
 changes form rarely, but gets big stat boosts from surviving every extinction filter.
@@ -238,7 +239,7 @@ It is the "hard mode / safe mode" starter.
   In the game: *Sifrhippus* → *Eohippus* → *Mesohippus* → *Protohippus* (default) → *Equus*,
   or the forest browser *Hypohippus* (FOREST ≥ 64 in Act 6; dies by the Ice Age).
 - **Camel line** (also North American in origin): *Poebrotherium* → *Procamelus* → *Aepycamelus* → *Camelops*.
-- **Multituberculates**: *Mesodma* → *Taeniolabis* → *Ptilodus* → extinct by ~34 Ma.
+- **Multituberculates**: *Mesodma*, *Taeniolabis* and *Ptilodus* are three families, not a line of descent; the group is extinct by ~34 Ma.
   They were the most long-lived mammal order of all time. Their dying out is a midgame story beat.
 - **Rhinos**: *Hyrachyus* (Bridger) → *Subhyracodon* → *Teleoceras* (barrel-bodied, preserved
   at Ashfall) or the open-country *Aphelops* (OPEN ≥ 64 in Act 6) → both extinct in NA.
@@ -316,27 +317,29 @@ Because every trainer owns a flag and the flag range is fixed, the 15 Strata tra
 the slots of stock trainers nothing refers to (RED, LEAF, the two placeholders, AMY & LIV 3
 and GINA & MIA 2) plus the nine spare ones.
 
-**Teams** use only species that exist by the act just finished (`first_era`), at levels between the
-next layer's era floor and the act's expected party level, IV 15 (a wild catch's average), the last
-four level-up moves, `AI: Basic Trainer`. Pics are stock human trainer pics. `balance.py` prints a
+**Teams** use only species that exist by the act just finished (`first_era`), IV 15 (a wild catch's
+average), the last four level-up moves, `AI: Basic Trainer`. Levels come from the Q2 balance pass:
+the last (strongest) animal at about the level a normal player has after the act's boss (the EXP
+model in `balance.py`), the others a level or two below, checked with the headless starter runs
+(below, "Balance pass (Q2)"). Pics are stock human trainer pics. `balance.py` prints a
 "Peer review" table (each animal's stat total against the expected party median) and flags
 `REVIEW OVERTUNED` (an animal over 115% of it, 125% for Halvorsen) and `REVIEW WEAK`.
 
 | Trainer | Where | Unlocks | Team (Lv) | Prize |
 |---|---|---|---|---|
-| Theo #0 | Hell Creek Camp | starter chosen | the next starter in the cycle mammal, bird, turtle (Cimolestes / Asteriornis / Emarginachel) 5 | 200 |
-| ARLO, ornithologist | Hell Creek Camp (22, 8) | act 1 done | Avisaurus 7, Anzu 8, Asteriornis 9 | 432 |
-| PRIYA, palynologist | Lindqvist Ranch (33, 8) | act 2 done | Mesodma 13, Champsosaur 14, Emarginachel 15 | 720 |
+| Theo #0 | Hell Creek Camp | starter chosen | the next starter in the cycle mammal, bird, turtle: Asteriornis 4 (vs the mammal), Emarginachel 5, Cimolestes 5 | 160 / 200 |
+| ARLO, ornithologist | Hell Creek Camp (22, 8) | act 1 done | Avisaurus 11, Anzu 12, Asteriornis 13 | 624 |
+| PRIYA, palynologist | Lindqvist Ranch (33, 8) | act 2 done | Mesodma 15, Champsosaur 16, Emarginachel 17 | 816 |
 | TOMAS, mammalogist | Hell Creek Camp (26, 8) | act 3 done | Taeniolabis 18, Loxolophus 19, Protictis 20 | 960 |
 | Theo #1 | Hell Creek Camp | act 3 done | Champsosaur 19, Loxolophus 20, Protictis 21 | 840 |
 | INGRID, isotope geochemist | Field Station (11, 4) | act 4 done | Sifrhippus 24, Hyopsodus 25, Coryphodon 26 | 1248 |
-| KEOLA, ichthyologist | Lindqvist Ranch, stock pond (19, 12) | act 5 done | Knightia 30, Heliobatis 31, Lepisosteus 32, Presbyornis 32 | 1536 |
-| OSKAR, ichnologist | Jordan (13, 10) | act 6 done | Stylemys 36, Merycoidodon 37, Mesohippus 38 | 1824 |
-| Theo #2 | Hell Creek Camp | act 6 done | Stylemys 36, Leptomeryx 37, Mesohippus 38, Hesperocyon 39 | 1560 |
-| HOLLIS, volcanologist | Jordan (3, 13) | act 7 done | Balearica 43, Hypohippus 44, Procamelus 44 | 2112 |
-| ASHA, Quaternary ecologist | Lindqvist Ranch (53, 10) | act 8 done | Equus 47, Antilocapra 48, Camelops 49, Ovibos 50 | 2400 |
-| Theo #3 | Hell Creek Camp | act 8 done | double battle with Josie's pair: Canis 47, Meleagris 48, Ovis 49, Equus 50 | 4000 |
-| Dr. Halvorsen | Interpretive Center | epilogue (`FLAG_STRATA_EPI_PEER_REVIEW_DONE`) | Chelydra 50, Teleoceras 51, Epicyon 52, Uintatherium 53, Arctodus 54, Tyrannosaur 55 | 3080 |
+| KEOLA, ichthyologist | Lindqvist Ranch, stock pond (19, 12) | act 5 done | Knightia 27, Heliobatis 28, Lepisosteus 29, Presbyornis 30 | 1440 |
+| OSKAR, ichnologist | Jordan (13, 10) | act 6 done | Stylemys 33, Merycoidodon 34, Mesohippus 35 | 1680 |
+| Theo #2 | Hell Creek Camp | act 6 done | Stylemys 32, Leptomeryx 33, Mesohippus 34, Hesperocyon 35 | 1400 |
+| HOLLIS, volcanologist | Jordan (3, 13) | act 7 done | Balearica 41, Hypohippus 42, Procamelus 42 | 2016 |
+| ASHA, Quaternary ecologist | Lindqvist Ranch (53, 10) | act 8 done | Equus 43, Antilocapra 44, Camelops 45, Bootherium 46 | 2208 |
+| Theo #3 | Hell Creek Camp | act 8 done | double battle with Josie's pair: Canis 42, Meleagris 43, Ovis 44, Equus 45 | 3600 |
+| Dr. Halvorsen | Interpretive Center | epilogue (`FLAG_STRATA_EPI_PEER_REVIEW_DONE`) | Chelydra 46, Teleoceras 47, Epicyon 48, Uintatherium 49, Arctodus 50, Tyrannosaur 52 | 2912 |
 
 **Unlocking.** Researcher N hides under `FLAG_TEMP_N` until `VAR_STRATA_STORY >= STORY_ACT_DONE(N)`;
 every hub map calls `special Strata_HideLockedReviewers` when it loads (`src/strata_review.c`).
@@ -349,7 +352,7 @@ and sets the flag on a win; the player can come back until then.
 **Prizes** are the stock formula: 4 x the last animal's level x the class multiplier
 (`gTrainerClasses`: researchers 12, Theo 10, Halvorsen 14; a double battle pays twice).
 Against the camp store (Specimen Capsule 200, Great 600, Potion 200, Super 700, Hyper 1500): a
-first researcher is worth two capsules, the act 8 one a little over three Hyper Potions.
+first researcher is worth three capsules, the act 8 one about one and a half Hyper Potions.
 
 **Survey stipend** (the renewable income): talking to Dr. Halvorsen in the Field Station pays
 `special Strata_PayStipend`: every Codex "caught" entry since the last payment
@@ -458,6 +461,11 @@ party and the PC boxes.
 - **Light** (`light=`): deep-time maps have a fixed day/night tint (day, dusk, dark,
   ash), which `UpdateTimeOfDay` uses instead of the wall clock; `none` is never tinted;
   present-day maps follow the real clock (`OW_ENABLE_DNS`).
+- **Age line** (`age=`, F5): the map-name popup shows the layer under the name ("Hell Creek,
+  66.04 Ma") in small type. Each era has a short default (`ERA_POPUP_AGE` in `gen_maps.py`;
+  the rig's longer layer names don't fit the 80 px plate); a map's own `age=` overrides it.
+  The present-day hub and epilogue have none, so their popups are unchanged.
+  `Strata_GetMapAge`; `test/strata_map.c` checks every line's width.
 
 - **Thresholds:** a branch only competes once its counter reaches its `minScore`
   (`DESCENT_MIN_SCORE` = 64 for every branch today). The highest eligible counter wins,
@@ -646,7 +654,27 @@ Keep the standard 18 types for compatibility, but assign them by ecology.
 - **Balance report:** `python3 tools/strata/balance.py` prints, per act, the wild species
   and levels, the boss fights, the era level floor and the expected starter-line party,
   with stat totals at level, and flags gaps (`--strict` exits 1 on any flag). Run it after
-  any roster, encounter or boss change.
+  any roster, encounter or boss change. Its **EXP model** (`exp_model()`) gives the level a
+  normal player has at each fight: 20 wild knockouts per act from the act's land table, Gen 9
+  scaled EXP with the party-wide Exp. Share, carried from act to act and raised to the floor.
+  From act 5 on the floors bind: a normal player arrives at the floor and reaches the boss
+  about three levels above it.
+- **Lineage resilience (F7, a game concession):** every era a lineage survives, its IVs rise
+  by 3 (4 if its species didn't change), capped at 31, so a starter carried from Hell Creek
+  reaches IV 31 by Ashfall (`Lineage_ResilientIV`, `include/lineage.h`).
+- **Balance pass (Q2):** `python3 tools/strata/playtest/run.py starter_runs --out <dir>` plays
+  each starter's line through all 29 bosses, set pieces and peer reviews (a quick-start per
+  fight: the line's animal for the act, with its inherited moves and resilience IVs, plus the
+  same typical catches for every starter, at the EXP model's level; best-damage moves, no
+  items, no switching), then `balance.py --playtest <dir>` tabulates them. The runs behind the
+  numbers below are kept in `tools/strata/playtest/q2_results/` (`before/`: the game at
+  f7eac559f5, played by the same harness; `after/`), so `balance.py --playtest
+  tools/strata/playtest/q2_results/after` works without rerunning. Targets and result
+  (3 attempts per fight): every boss and set piece is won by all three starters, the TEAM
+  ending at 18-94% HP (mean 58-61% per starter); the act reviews are won in 106 of 108 tries;
+  the tyrannosaur still beats a Lv 14 TEAM (run from it); Halvorsen's final review is hard at
+  a Lv 52 TEAM (2 and 5 of 9 won in two runs) and won 9 of 9 at Lv 55. Known: with a Sifrhippus that has Magical
+  Leaf (Lv 28), the Coryphodon (Water/Ground, x4 to Grass) is easy.
 - **Art and cries are original:** `gen_sprite.py` draws every species and `gen_cry.py`
   synthesises every cry (docs/strata_art.md). The `borrow` stock species only supplies
   leftover presentation fields; its sprites and cry would be copied in as placeholders,
@@ -723,8 +751,9 @@ set behaves the same), so there is one dex and it lists only Strata animals.
     scroll (arrows mark more rows). The box below: where it comes from ("Root of the line, at
     Hell Creek", "From Hesperocyon at Ashfall: MEAT", "No descents: a line of its own."), its
     fate ("Descends: Canis, Aenocyon or Vulpes.", "Lost at the K-Pg boundary." with the fossil
-    reason from `sStrataFossils`, "Living today." with the evidence file's `today` note, e.g.
-    *Macrochelys*, *Equus*, *Ovibos*). **Spoilers:** an animal not yet seen in the Codex is "?"
+    reason from `sStrataFossils`, "Model grade, not proven ancestry." on descending rows (outline
+    §5 M7, M8), "Living today." with the evidence file's `today` note, e.g.
+    *Macrochelys*, *Equus*). **Spoilers:** an animal not yet seen in the Codex is "?"
     in its row and in other rows' details, its fate column is "?", and its detail says "Not yet
     seen in the Codex."; its branch tag stays (the pressure chart already hints branches).
 - **Tests:** `test/strata_codex.c` (unique 001-087 numbers, no stock species, era order,

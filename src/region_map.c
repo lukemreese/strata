@@ -12,6 +12,7 @@
 #include "secret_base.h"
 #include "string_util.h"
 #include "international_string_util.h"
+#include "strata_acts.h"
 #include "strings.h"
 #include "text_window.h"
 #include "constants/songs.h"
@@ -123,10 +124,10 @@ static const u32 sRegionMapCursorLargeGfxLZ[] = INCGFX_U32("graphics/pokenav/reg
 static const u16 sRegionMapBg_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map.pal", ".gbapal");
 static const u32 sRegionMapBg_GfxLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.png", ".8bpp.smol", "-num_tiles 233 -Wnum_tiles");
 static const u32 sRegionMapBg_TilemapLZ[] = INCGFX_U32("graphics/pokenav/region_map/map.bin", ".smolTM");
-static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/pokenav/region_map/brendan_icon.png", ".gbapal");
-static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/pokenav/region_map/brendan_icon.png", ".4bpp");
-static const u16 sRegionMapPlayerIcon_MayPal[] = INCGFX_U16("graphics/pokenav/region_map/may_icon.png", ".gbapal");
-static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/pokenav/region_map/may_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_BrendanPal[] = INCGFX_U16("graphics/strata_people/player_m/region_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_BrendanGfx[] = INCGFX_U8("graphics/strata_people/player_m/region_icon.png", ".4bpp");
+static const u16 sRegionMapPlayerIcon_MayPal[] = INCGFX_U16("graphics/strata_people/player_f/region_icon.png", ".gbapal");
+static const u8 sRegionMapPlayerIcon_MayGfx[] = INCGFX_U8("graphics/strata_people/player_f/region_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_RedPal[] = INCGFX_U16("graphics/pokenav/region_map/red_icon.pal", ".gbapal");
 static const u8 sRegionMapPlayerIcon_RedGfx[] = INCGFX_U8("graphics/pokenav/region_map/red_icon.png", ".4bpp");
 static const u16 sRegionMapPlayerIcon_LeafPal[] = INCGFX_U16("graphics/pokenav/region_map/leaf_icon.pal", ".gbapal");
@@ -137,6 +138,7 @@ static const u8 sRegionMapPlayerIcon_LeafGfx[] = INCGFX_U8("graphics/pokenav/reg
 #include "data/region_map/region_map_layout_sevii123.h"
 #include "data/region_map/region_map_layout_sevii45.h"
 #include "data/region_map/region_map_layout_sevii67.h"
+#include "data/region_map/region_map_layout_west.h"
 #include "data/region_map/region_map_entries.h"
 
 static const mapsec_u16_t sRegionMap_SpecialPlaceLocations[][2] =
@@ -325,6 +327,22 @@ static const u16 ALIGNED(4) sRegionMapSevii67_Pal[] = INCGFX_U16("graphics/poken
 static const u32 sRegionMapSevii67_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.png", ".8bpp.smol");
 static const u32 sRegionMapSevii67_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_sevii_67.bin", ".smolTM");
 
+static const u16 ALIGNED(4) sRegionMapWest_Pal[] = INCGFX_U16("graphics/pokenav/region_map/map_west.pal", ".gbapal");
+// The same map in the colours of the layer the rig holds (ERA_HELL_CREEK to ERA_TRAP_CAVE).
+static const u16 ALIGNED(4) sRegionMapWestEra_Pals[][3 * 16] =
+{
+    INCGFX_U16("graphics/pokenav/region_map/map_west_1.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_2.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_3.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_4.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_5.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_6.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_7.pal", ".gbapal"),
+    INCGFX_U16("graphics/pokenav/region_map/map_west_8.pal", ".gbapal"),
+};
+static const u32 sRegionMapWest_Gfx[] = INCGFX_U32("graphics/pokenav/region_map/map_west.png", ".8bpp.smol");
+static const u32 sRegionMapWest_Tilemap[] = INCGFX_U32("graphics/pokenav/region_map/map_west.bin", ".smolTM");
+
 const struct RegionMapInfo gRegionMapInfos[] =
 {
     [REGION_MAP_HOENN]    =
@@ -376,6 +394,17 @@ const struct RegionMapInfo gRegionMapInfos[] =
         .regionMapPalette = sRegionMapSevii67_Pal,
         .regionMapGfx = sRegionMapSevii67_Gfx,
         .regionMapTilemap = sRegionMapSevii67_Tilemap,
+    },
+    [REGION_MAP_WEST]     =
+    {
+        // The Codex has no AREA screen in Strata (src/pokedex.c): the stock dex map is a stand-in.
+        .dexMapPalette = sPokedexAreaMap_Pal,
+        .dexMapGfx = sPokedexAreaMap_Gfx,
+        .dexMapTilemap = sPokedexAreaMap_Tilemap,
+        .dexMapPaletteSize = sizeof(sPokedexAreaMap_Pal),
+        .regionMapPalette = sRegionMapWest_Pal,
+        .regionMapGfx = sRegionMapWest_Gfx,
+        .regionMapTilemap = sRegionMapWest_Tilemap,
     },
 };
 
@@ -762,7 +791,14 @@ bool8 LoadRegionMapGfx(void)
     case 2:
         regionMapType = GetRegionMapType(gMapHeader.regionMapSectionId);
         if (!FreeTempTileDataBuffersIfPossible())
-            LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+        {
+            u32 act = Strata_GetCurrentAct();
+
+            if (regionMapType == REGION_MAP_WEST && act >= ERA_HELL_CREEK && act <= ERA_TRAP_CAVE)
+                LoadPalette(sRegionMapWestEra_Pals[act - ERA_HELL_CREEK], BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+            else
+                LoadPalette(gRegionMapInfos[regionMapType].regionMapPalette, BG_PLTT_ID(7), 3 * PLTT_SIZE_4BPP);
+        }
         break;
     case 3:
         DecompressDataWithHeaderWram(sRegionMapCursorSmallGfxLZ, sRegionMap->cursorSmallImage);
@@ -1160,8 +1196,17 @@ void PokedexAreaScreen_UpdateRegionMapVariablesAndVideoRegs(s16 x, s16 y)
     }
 }
 
+// Strata's sections are the last ones of region_map_sections.json (gen_maps.py appends them).
+static bool32 IsStrataMapSec(u32 mapSecId)
+{
+    return mapSecId >= MAPSEC_STRATA_FIELD_CAMP && mapSecId < MAPSEC_NONE;
+}
+
 enum RegionMapType GetRegionMapType(u32 mapSecId)
 {
+    if (IsStrataMapSec(mapSecId))
+        return REGION_MAP_WEST;
+
     switch (GetRegionForSectionId(mapSecId))
     {
     case REGION_KANTO:
@@ -1191,6 +1236,9 @@ static mapsec_u16_t GetMapSecIdAt(u16 x, u16 y)
     }
     y -= MAPCURSOR_Y_MIN;
     x -= MAPCURSOR_X_MIN;
+
+    if (IsStrataMapSec(gMapHeader.regionMapSectionId))
+        return sRegionMapSections_West[y][x];
 
     switch (GetCurrentRegion())
     {

@@ -25,46 +25,47 @@ CAT_WHISKERS = [((-6.0, 2.6), (-11.0, 1.6)), ((-6.0, 3.2), (-11.0, 4.2))]
 SPECS = {
     # Protictis, Paleocene of MT/WY (~63 Ma), ~1.5 kg, ~50 cm with tail: a
     # viverravid, one of the earliest carnivoramorphs (known mostly from teeth).
-    # Drawn as a genet/mongoose-like forest hunter: long low body, short legs,
-    # long tail, pointed muzzle. Coat speculative: spotted flanks and a ringed
-    # tail as in living genets, plus the dog-line marks (ear tips, tear streak,
-    # socks, tail tip); the spots and rings fade along the line to Leptocyon.
+    # Described as lightly built and mongoose-like, so drawn as one: long low
+    # body, short legs, small round ears, pointed muzzle, a thin tapering tail.
+    # Coat speculative: grizzled grey-olive with spotted flanks, plain tail.
     "protictis": dict(
-        ramps={**DOG_RAMPS, "fur": ramp("5a3c2a", "82593a", "a67c54", "c6a074")},
-        front=0.86, back=0.88, icon=0.43,
-        shiny={"fur": dict(deg=-8, sat=0.5, val=0.8), "pale": dict(deg=0, sat=0.6, val=0.92)},
-        body=dict(L=21.0, top_s=-6.0, top_h=-6.5, chest=9.5, waist=7.5, hip=9.0, sag=0.5),
-        leg=dict(h=6.0, fr=(2.2, 1.5, 1.1), hr=(2.5, 1.6, 1.1), digi=0.45, paw=(3.2, 1.1), thigh=0.85),
-        neck=dict(r0=4.0, r1=3.3, base=(0.5, 2.8)),
-        head=dict(dx=-7.5, dy=-4.5, cr=4.8, ml=5.4, md=3.6, mdrop=0.4, mtilt=4.0, jd=1.9, stop=0.3, taper=0.6),
-        ear=dict(kind="point", h=3.8, w=4.0, lean=18.0),
-        tail=dict(len=25.0, a0=14.0, bend=-9.0, r=(2.2, 2.2, 1.1), widest=0.3),
+        ramps={**DOG_RAMPS, "outline": ramp("201c18"), "fur": ramp("4c443a", "706656", "978a74", "bfb298"),
+               "dark": ramp("28221c", "3e352c")},
+        front=0.88, back=0.9, icon=0.44,
+        shiny={"fur": dict(deg=-12, sat=1.5, val=1.05), "pale": dict(deg=0, sat=0.6, val=0.92)},
+        body=dict(L=22.0, top_s=-5.2, top_h=-6.4, chest=8.6, waist=7.2, hip=8.8, sag=0.3),
+        leg=dict(h=5.0, fr=(2.1, 1.4, 1.1), hr=(2.4, 1.5, 1.1), digi=0.3, paw=(3.2, 1.1), thigh=0.85),
+        neck=dict(r0=3.9, r1=3.2, base=(0.5, 2.8)),
+        head=dict(dx=-7.5, dy=-3.0, cr=4.5, ml=5.6, md=3.4, mdrop=0.4, mtilt=5.0, jd=1.8, stop=0.2, taper=0.55),
+        ear=dict(kind="round", h=2.6, w=3.4, lean=20.0),
+        tail=dict(len=25.0, a0=4.0, bend=6.0, r=(2.4, 1.6, 0.7), widest=0.15),
         eye=dict(dx=-2.4, dy=-0.8, r=1.35, line=TEAR),
-        marks=[socks(2.4), tail_tip(0.88), rings((0.22, 0.31), (0.44, 0.53), (0.66, 0.75)), ear_tip(-1.5),
-               dict(on="torso", kind="spots", step=(4.0, 3.2), r=0.85, above=-1.0, x=(-10.0, 12.0), ramp="dark")],
+        marks=[dict(on="torso", kind="spots", step=(4.0, 3.0), r=0.95, above=0.6, x=(-10.0, 13.0), ramp="dark")],
         footprint=FOOTPRINTS["canid"],
-        ow_end=dict(head=2.4),
+        ow_end=dict(head=2.2, ear=0.8),
     ),
-    # Miacis, Bridger Fm (~48 Ma), ~1.5 kg, ~60 cm with tail: a miacid,
-    # stem carnivoran. Arboreal: long body and tail, short limbs, flexible
-    # ankles, larger brain than earlier forms. Coat speculative: forest agouti
-    # with a ringed tail and faint shoulder spots (fading from Protictis), the
-    # dog-line points kept; ears a little taller, muzzle a little longer.
+    # Miacis, Bridger Fm (~48 Ma), ~1.5 kg, ~60 cm with tail: a miacid, stem
+    # carnivoran. Its relative Vulpavus climbed well (Heinrich & Rose 1997,
+    # compared with a coati), though not every miacid did; drawn as a climber:
+    # crouched on short bent limbs, broad paws, the long full tail held up.
+    # Coat speculative: a forest marten's, dark chocolate with a cream bib and
+    # a boldly ringed tail.
     "miacis": dict(
-        ramps={**DOG_RAMPS, "fur": ramp("5b3e2c", "84603e", "a8825a", "c8a67a")},
-        front=0.85, back=0.87, icon=0.43,
-        shiny={"fur": dict(deg=10, sat=0.45, val=1.08), "dark": dict(deg=0, sat=0.6, val=1.3)},
-        body=dict(L=21.0, top_s=-6.5, top_h=-7.0, chest=10.0, waist=7.8, hip=9.4, sag=0.6),
-        leg=dict(h=7.0, fr=(2.3, 1.5, 1.15), hr=(2.6, 1.6, 1.15), digi=0.5, paw=(3.2, 1.15), thigh=0.88),
-        neck=dict(r0=4.2, r1=3.5, base=(0.5, 3.0)),
-        head=dict(dx=-7.8, dy=-5.2, cr=5.0, ml=5.6, md=3.8, mdrop=0.4, mtilt=4.0, jd=2.0, stop=0.45, taper=0.62),
-        ear=dict(kind="point", h=4.4, w=4.2, lean=16.0),
-        tail=dict(len=26.0, a0=12.0, bend=-11.0, r=(2.3, 2.4, 1.2), widest=0.35),
+        ramps={**DOG_RAMPS, "outline": ramp("1a100c"), "fur": ramp("3a2018", "5a3222", "7c482e", "a0663e"),
+               "pale": ramp("c49a5c", "e4c684", "f6e6b8"), "dark": ramp("1c120e", "34221a")},
+        front=0.88, back=0.9, icon=0.44,
+        shiny={"fur": dict(deg=10, sat=0.45, val=1.3), "dark": dict(deg=0, sat=0.6, val=1.3)},
+        body=dict(L=17.5, top_s=-6.0, top_h=-8.0, chest=10.6, waist=9.0, hip=11.0, sag=0.3),
+        leg=dict(h=6.4, fr=(2.7, 2.0, 1.5), hr=(3.2, 2.1, 1.5), digi=0.3, paw=(4.0, 1.4), thigh=1.0),
+        neck=dict(r0=4.4, r1=3.9, base=(0.5, 3.0)),
+        head=dict(dx=-6.6, dy=-5.0, cr=5.6, ml=3.8, md=4.2, mdrop=0.4, mtilt=3.0, jd=2.3, stop=0.7, taper=0.7),
+        ear=dict(kind="round", h=3.8, w=4.6, lean=12.0),
+        tail=dict(len=27.0, a0=62.0, bend=-26.0, r=(2.8, 4.2, 2.4), widest=0.6),
         eye=dict(dx=-2.5, dy=-0.9, r=1.4, line=TEAR),
-        marks=[socks(2.5), tail_tip(0.87), rings((0.3, 0.4), (0.52, 0.62), (0.72, 0.8)), ear_tip(-2.0),
-               dict(on="torso", kind="spots", step=(4.2, 3.4), r=0.75, above=-2.0, x=(-12.0, -2.0), ramp="dark")],
+        marks=[socks(2.5), tail_tip(0.9), rings((0.2, 0.3), (0.4, 0.5), (0.6, 0.7), (0.78, 0.84), ramp_="pale")],
         footprint=FOOTPRINTS["canid"],
-        ow_end=dict(head=2.4),
+        ow_end=dict(head=2.1, ear=1.2, body=0.85, hindfeet=False, face=(0.95, 0.95), snout=(0.12, 0.9, 1.1),
+                    tail=[(0.3, 1.5), (1.4, 1.7), (2.0, 0.9), (2.1, -0.2), (1.8, -1.0)], tail_r=(0.26, 0.32, 0.36, 0.36, 0.26)),
     ),
     # Mustela nigripes, the black-footed ferret (living; MT), ~0.9 kg. Real
     # colours: buff-yellow body with a brown-washed back, black mask across
@@ -99,9 +100,9 @@ SPECS = {
         whiskers=[((-6.0, 1.4), (-10.0, 0.6)), ((-6.0, 2.0), (-10.0, 3.0))],
         action=dict(tilt=8.0, gape=-14.0, tail=-8.0),
         teeth=dict(canine=1.2),
-        fur_dashes=None, ow_end=dict(head=2.4),
+        fur_dashes=None, ow_end=dict(head=2.2, body=0.6, hindfeet=False, neck=0.9, mask="dark", face=(0.95, 0.85),
+                    tail=[(0.3, 1.7), (1.2, 1.9), (2.0, 1.6)], tail_r=(0.2, 0.22, 0.2)),
         ow_ramps=dict(legs="dark", muzzle="pale"),
-        ow_face=[(-0.45, 0.02, ("dark", 0)), (0.45, 0.02, ("dark", 0))],
     ),
     # Hoplophoneus, Brule Fm (~32 Ma), ~50 kg: a nimravid "false sabretooth".
     # Long body, short robust legs (semi-plantigrade), long blade-like upper
@@ -268,11 +269,12 @@ SPECS = {
     # Patriofelis ferox, Bridger Fm (~48-45 Ma), ~70 kg (estimates vary): a big
     # oxyaenid, the Bridger Basin's top predator. Heavy, short-legged,
     # plantigrade, an enormous broad head with a short face, long tail. Coat
-    # speculative: drab grey-brown with darker limbs and faint dorsal bands.
+    # speculative: tawny with darker limbs and faint dorsal bands. Keep the head
+    # raised and the tail thin: low-slung and thick-tailed it read as a monitor lizard.
     "patriofelis": dict(
         ramps={
             "outline": ramp("1e1814"),
-            "fur": ramp("4a4036", "6c5e4e", "8e7e6a", "ae9e86"),
+            "fur": ramp("5a3f26", "84603a", "aa8352", "cba878"),
             "pale": ramp("a89a82", "cabea6", "e6dcc8"),
             "dark": ramp("26201a", "3c3228"),
             "skin": ramp("6e3a34"),
@@ -280,22 +282,24 @@ SPECS = {
             "eye": ramp("a88a3a"),
         },
         front=0.82, back=0.84, icon=0.41,
-        shiny={"fur": dict(deg=-14, sat=1.6, val=1.05), "dark": dict(deg=-10, sat=1.4, val=1.2)},
-        body=dict(L=24.0, top_s=-10.0, top_h=-9.5, chest=14.0, waist=12.0, hip=12.5, sag=0.2),
-        leg=dict(h=7.5, fr=(3.9, 2.9, 2.3), hr=(3.9, 2.8, 2.2), digi=0.2, paw=(5.2, 1.8), thigh=1.0,
-                 knee=2.2, hock=1.0),
-        neck=dict(r0=6.0, r1=5.6, base=(0.0, 3.6)),
-        head=dict(dx=-7.6, dy=-3.6, cr=7.2, cw=1.05, ml=3.4, md=6.4, mdrop=0.8, mtilt=8.0, jd=3.2, cheek=1.0,
-                  taper=0.8),
-        ear=dict(kind="round", h=3.0, w=3.6, lean=16.0, dx=1.8, dy=1.0),
-        tail=dict(len=24.0, a0=36.0, bend=-6.0, r=(3.2, 3.0, 1.6), widest=0.2),
-        eye=dict(dx=-3.4, dy=-1.6, r=1.4, iris="eye"),
+        shiny={"fur": dict(deg=0, sat=0.3, val=0.92), "dark": dict(deg=0, sat=0.6, val=1.1)},
+        body=dict(L=20.0, top_s=-10.5, top_h=-9.5, chest=13.0, waist=10.5, hip=12.0, sag=0.2),
+        leg=dict(h=8.5, fr=(3.9, 2.9, 2.3), hr=(3.9, 2.8, 2.2), digi=0.2, paw=(5.2, 1.8), thigh=1.0, knee=2.2,
+                 hock=1.0),
+        neck=dict(r0=5.8, r1=5.2, base=(0.0, 3.6)),
+        head=dict(dx=-7.0, dy=-6.0, cr=7.0, cw=1.05, ml=2.4, md=5.0, mdrop=0.8, mtilt=4.0, jd=2.6, cheek=0.8,
+                  taper=0.8, stop=0.8),
+        ear=dict(kind="round", h=3.8, w=4.0, lean=10.0, dx=1.4, dy=0.4),
+        tail=dict(len=26.0, a0=58.0, bends=[-4.0, -8.0, -16.0, -24.0, -24.0], r=(2.0, 1.8, 1.6), widest=0.2),
+        eye=dict(dx=-3.2, dy=-1.4, r=1.7, iris="eye"),
         marks=[socks(5.0), tail_tip(0.82),
                dict(on="torso", kind="stripes", period=4.2, width=1.4, x=(-4.0, 14.0), lean=0.35, above=-6.5,
                     ramp="dark")],
         action=dict(tilt=8.0, gape=-26.0, tail=-8.0),
         teeth=dict(canine=2.4),
         footprint=FOOTPRINTS["plantigrade"],
+        ow_end=dict(head=2.0, body=1.0, ear=1.2, hindfeet=False, face=(1.15, 0.9), muzzle=1.35, legs=1.1,
+                    tail=[(0.4, 1.3), (1.2, 1.5), (1.65, 1.1), (1.7, 0.3)], tail_r=(0.2, 0.2, 0.2, 0.2)),
     ),
     # Hyaenodon horridus, Brule Fm (~33 Ma), ~40 kg: a hyaenodont ("creodont").
     # A huge, long, narrow skull with a long muzzle and shearing teeth, a deep
@@ -345,14 +349,14 @@ SPECS = {
         },
         front=0.84, back=0.86, icon=0.42,
         shiny={"fur": dict(deg=0, sat=0.2, val=0.85), "pale": dict(deg=0, sat=0.3, val=0.95)},
-        body=dict(L=22.0, top_s=-9.0, top_h=-9.0, chest=12.5, waist=10.5, hip=11.5, sag=0.4),
-        leg=dict(h=8.5, fr=(3.3, 2.4, 1.9), hr=(3.5, 2.4, 1.9), digi=0.3, paw=(4.8, 1.6), thigh=1.0,
-                 knee=2.4, hock=1.2),
-        neck=dict(r0=5.2, r1=4.8, base=(0.0, 3.4)),
-        head=dict(dx=-7.4, dy=-4.0, cr=6.2, ml=4.6, md=5.2, mdrop=0.6, mtilt=6.0, jd=2.8, cheek=0.6, taper=0.78,
-                  stop=0.2),
-        ear=dict(kind="round", h=3.2, w=3.6, lean=14.0, dx=1.4, dy=0.6),
-        tail=dict(len=25.0, a0=34.0, bend=-6.0, r=(3.2, 2.8, 1.4), widest=0.2),
+        body=dict(L=19.0, top_s=-11.0, top_h=-9.5, chest=13.4, waist=10.8, hip=11.8, sag=0.4),
+        leg=dict(h=10.0, fr=(3.3, 2.4, 1.9), hr=(3.5, 2.4, 1.9), digi=0.3, paw=(4.8, 1.6), thigh=1.0, knee=2.4,
+                 hock=1.2),
+        neck=dict(r0=6.0, r1=5.2, base=(0.0, 3.4)),
+        head=dict(dx=-7.6, dy=-5.6, cr=6.6, ml=4.6, md=4.8, mdrop=0.6, mtilt=6.0, jd=2.8, cheek=0.6, taper=0.74,
+                  stop=0.9),
+        ear=dict(kind="round", h=4.2, w=3.8, lean=10.0, dx=1.4, dy=0.4),
+        tail=dict(len=22.0, a0=56.0, bend=-7.0, r=(2.8, 2.6, 1.4), widest=0.2),
         eye=dict(dx=-2.6, dy=-1.2, r=1.35, iris="eye"),
         marks=[socks(5.5), tail_tip(0.84), head_ell(-8.4, 1.4, 3.2, 2.0, "dark", 6),
                dict(on="torso", kind="above", line=(0.0, -7.4, 0.02), x=(-12.0, 14.0), ramp="dark")],

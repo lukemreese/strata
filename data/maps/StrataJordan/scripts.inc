@@ -61,7 +61,7 @@ StrataJordan_Movement_FaceRight:
 	face_right
 	step_end
 
-@ From (16, 7) up the street and away to the north side of town.
+@ From (22, 9) up the road and away to the north side of town.
 StrataJordan_Movement_KesslerLeave:
 	walk_up
 	walk_left
@@ -178,9 +178,10 @@ StrataJordan_Text_HollisDefeat:
 
 StrataJordan_Text_HollisNote:
 	.string "HOLLIS: Field note.\p"
-	.string "Nothing died in the eruption.\n"
-	.string "They died weeks later, slowly, at\l"
-	.string "the water, breathing fine ash.\p"
+	.string "No animal died in the eruption\n"
+	.string "itself. They died weeks later,\l"
+	.string "slowly, at the water, breathing\l"
+	.string "fine ash.\p"
 	.string "Small animals went first, rhinos\n"
 	.string "last. The bones lie in that order.$"
 

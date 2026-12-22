@@ -36,7 +36,7 @@ static const struct DescentOption sDescent_Miacis[] =
 
 static const struct DescentOption sDescent_Hesperocyon[] =
 {
-    DESCENT_DEFAULT(SPECIES_LEPTOCYON), // generalist, ancestor of all living canines
+    DESCENT_DEFAULT(SPECIES_LEPTOCYON), // generalist, near the root of all living canines
     // Bone-crushing borophagine. Steered in Act 6 (Archaeotherium's bone stash).
     DESCENT_BRANCH(SPECIES_EPICYON, PRESSURE_MEAT_DIET, DESCENT_MIN_SCORE),
     DESCENT_END,
@@ -80,14 +80,22 @@ static const struct DescentOption sDescent_Emarginachel[] =
     DESCENT_END,
 };
 
-// Window: Acts 3-6, so the PETM's heat (2 per tick, sEraHeat) counts. A turtle
-// carried in the party through the PETM may well get there; banking it in the PC
-// (which gains no pressure) keeps the common snapper.
+// Entering Ashfall. Window: Acts 3-6, so the PETM's heat (2 per tick, sEraHeat)
+// counts. No default: below the threshold the lineage stays Protochelyd, a labelled
+// stand-in, because there is no Chelydra serpentina as old as Ashfall and no Chelydra
+// at Ashfall itself (outline §5 N1). A turtle carried in the party through the PETM
+// may well reach the branch; banking it in the PC (which gains no pressure) keeps the snapper.
 static const struct DescentOption sDescent_Protochelyd[] =
 {
-    DESCENT_DEFAULT(SPECIES_CHELYDRA),
     // Alligator snapping turtle: Miocene of Nebraska, now only in the warm Southeast.
     DESCENT_BRANCH(SPECIES_MACROCHELYS, PRESSURE_HEAT, 160),
+    DESCENT_END,
+};
+
+// Entering the Ice Age: the common snapping turtle takes over, unconditionally.
+static const struct DescentOption sDescent_Protochelyd2[] =
+{
+    DESCENT_DEFAULT(SPECIES_CHELYDRA),
     DESCENT_END,
 };
 
@@ -205,6 +213,7 @@ static const struct LineageDescent sLineageDescents[] =
     { SPECIES_GALLINULOID,  ERA_TRAP_CAVE,     sDescent_Gallinuloid },
     { SPECIES_EMARGINACHEL, ERA_CORRAL_BLUFFS, sDescent_Emarginachel },
     { SPECIES_PROTOCHELYD,  ERA_ASHFALL,       sDescent_Protochelyd },
+    { SPECIES_PROTOCHELYD,  ERA_TRAP_CAVE,     sDescent_Protochelyd2 },
 };
 
 // Extinction filters: species that do not survive into an era. Applied after that
@@ -298,8 +307,9 @@ static const u16 sExtinctions_TrapCave[] =
     SPECIES_NONE,
 };
 
-// The end-Pleistocene megafauna extinction, ~13-11 ka. Horses and musk oxen
-// vanished from the lower 48 but survived elsewhere, so their lineages live on.
+// The end-Pleistocene megafauna extinction, ~13-11 ka. Horses vanished from the
+// lower 48 but survived in Asia, so their lineage lives on. The helmeted musk ox
+// (Bootherium) did not: a true extinction, unlike the living Arctic Ovibos.
 static const u16 sExtinctions_Epilogue[] =
 {
     SPECIES_AENOCYON,
@@ -308,6 +318,7 @@ static const u16 sExtinctions_Epilogue[] =
     SPECIES_PANTHERA,
     SPECIES_MAMMUTHUS,
     SPECIES_CAMELOPS,
+    SPECIES_BOOTHERIUM,
     SPECIES_NONE,
 };
 
@@ -325,21 +336,24 @@ static const u16 *const sEraExtinctions[ERA_COUNT] =
 // raised to it. A descendant arrives as a mature adult of its era, not as the
 // level the player last left its ancestor at, so a lineage kept in the PC since
 // Hell Creek is still usable in the Ice Age. Each floor is the era's lowest
-// land encounter level (tools/strata/maps.py) minus 3: below the wild mons, so
-// training still matters, but in reach of them. Fishing tables run a few levels
-// lower on purpose and are not counted. Hell Creek and the present dig start
-// the game and have no floor. The impact winter is the same animals a year
-// later; its floor only catches the low-level Hell Creek catches.
+// land encounter level (tools/strata/maps/), as docs/strata_outline.md §3.1 asks:
+// a fresh catch is always at least that, so the floor only rescues the lineages
+// the player carried. From act 5 on, a normal player arrives at the floor (the
+// EXP model in tools/strata/balance.py), so the late bosses and peer reviews are
+// tuned against it (Q2). Fishing tables run a few levels lower on purpose and
+// are not counted. Hell Creek and the present dig start the game and have no
+// floor. The impact winter is the same animals a year later; its floor only
+// catches the low-level Hell Creek catches.
 static const u8 sEraLevelFloor[ERA_COUNT] =
 {
     [ERA_PRESENT_DIG]   = 0,
     [ERA_HELL_CREEK]    = 0,
-    [ERA_IMPACT_WINTER] = 7,  // wild 10-16
-    [ERA_CORRAL_BLUFFS] = 12, // wild 15-20
-    [ERA_BIGHORN_PETM]  = 19, // wild 22-28
-    [ERA_GREEN_RIVER]   = 25, // wild 28-34
-    [ERA_WHITE_RIVER]   = 31, // wild 34-39
-    [ERA_ASHFALL]       = 37, // wild 40-45
-    [ERA_TRAP_CAVE]     = 43, // wild 46-51
-    [ERA_EPILOGUE]      = 45, // wild 48-53
+    [ERA_IMPACT_WINTER] = 10, // wild 10-16
+    [ERA_CORRAL_BLUFFS] = 14, // wild 14-21
+    [ERA_BIGHORN_PETM]  = 20, // wild 20-27
+    [ERA_GREEN_RIVER]   = 26, // wild 26-33
+    [ERA_WHITE_RIVER]   = 32, // wild 32-39
+    [ERA_ASHFALL]       = 38, // wild 38-46
+    [ERA_TRAP_CAVE]     = 44, // wild 44-51
+    [ERA_EPILOGUE]      = 46, // wild 46-54
 };

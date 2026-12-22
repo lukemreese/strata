@@ -9329,8 +9329,8 @@
       "name": "StrataFieldCamp_Layout",
       "width": 40,
       "height": 34,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_MauvillePrairie",
       "border_filepath": "data/layouts/StrataFieldCamp/border.bin",
       "blockdata_filepath": "data/layouts/StrataFieldCamp/map.bin",
       "layout_version": "emerald"
@@ -9340,8 +9340,8 @@
       "name": "StrataBadlands_Layout",
       "width": 40,
       "height": 40,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_MauvillePrairie",
       "border_filepath": "data/layouts/StrataBadlands/border.bin",
       "blockdata_filepath": "data/layouts/StrataBadlands/map.bin",
       "layout_version": "emerald"
@@ -9494,8 +9494,8 @@
       "name": "StrataPrairie_Layout",
       "width": 50,
       "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Petalburg",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_PetalburgPrairie",
       "border_filepath": "data/layouts/StrataPrairie/border.bin",
       "blockdata_filepath": "data/layouts/StrataPrairie/map.bin",
       "layout_version": "emerald"
@@ -9514,10 +9514,10 @@
     {
       "id": "LAYOUT_STRATA_JORDAN",
       "name": "StrataJordan_Layout",
-      "width": 20,
+      "width": 28,
       "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_FallarborPrairie",
       "border_filepath": "data/layouts/StrataJordan/border.bin",
       "blockdata_filepath": "data/layouts/StrataJordan/map.bin",
       "layout_version": "emerald"
@@ -9527,8 +9527,8 @@
       "name": "StrataLindqvistRanch_Layout",
       "width": 60,
       "height": 20,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_MauvillePrairie",
       "border_filepath": "data/layouts/StrataLindqvistRanch/border.bin",
       "blockdata_filepath": "data/layouts/StrataLindqvistRanch/map.bin",
       "layout_version": "emerald"
@@ -9538,8 +9538,8 @@
       "name": "StrataSandArroyo_Layout",
       "width": 40,
       "height": 27,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Mauville",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_MauvillePrairie",
       "border_filepath": "data/layouts/StrataSandArroyo/border.bin",
       "blockdata_filepath": "data/layouts/StrataSandArroyo/map.bin",
       "layout_version": "emerald"
@@ -9802,8 +9802,8 @@
       "name": "StrataColby_Layout",
       "width": 30,
       "height": 17,
-      "primary_tileset": "gTileset_GeneralIceAge",
-      "secondary_tileset": "gTileset_MauvilleIceAge",
+      "primary_tileset": "gTileset_GeneralLateGlacial",
+      "secondary_tileset": "gTileset_MauvilleLateGlacial",
       "border_filepath": "data/layouts/StrataColby/border.bin",
       "blockdata_filepath": "data/layouts/StrataColby/map.bin",
       "layout_version": "emerald"
@@ -9811,10 +9811,10 @@
     {
       "id": "LAYOUT_STRATA_MISSOURI_BREAKS",
       "name": "StrataMissouriBreaks_Layout",
-      "width": 24,
+      "width": 32,
       "height": 29,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Fallarbor",
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_FallarborPrairie",
       "border_filepath": "data/layouts/StrataMissouriBreaks/border.bin",
       "blockdata_filepath": "data/layouts/StrataMissouriBreaks/map.bin",
       "layout_version": "emerald"
@@ -9823,11 +9823,22 @@
       "id": "LAYOUT_STRATA_PRYOR",
       "name": "StrataPryor_Layout",
       "width": 31,
-      "height": 17,
-      "primary_tileset": "gTileset_General",
-      "secondary_tileset": "gTileset_Lavaridge",
+      "height": 23,
+      "primary_tileset": "gTileset_GeneralPrairie",
+      "secondary_tileset": "gTileset_LavaridgePrairie",
       "border_filepath": "data/layouts/StrataPryor/border.bin",
       "blockdata_filepath": "data/layouts/StrataPryor/map.bin",
+      "layout_version": "emerald"
+    },
+    {
+      "id": "LAYOUT_STRATA_JORDAN_STORE",
+      "name": "StrataJordanStore_Layout",
+      "width": 11,
+      "height": 8,
+      "primary_tileset": "gTileset_Building",
+      "secondary_tileset": "gTileset_ShopTimber",
+      "border_filepath": "data/layouts/StrataJordanStore/border.bin",
+      "blockdata_filepath": "data/layouts/StrataJordanStore/map.bin",
       "layout_version": "emerald"
     }
   ]

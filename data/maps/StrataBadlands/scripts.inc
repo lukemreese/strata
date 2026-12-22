@@ -143,11 +143,11 @@ StrataBadlands_Text_DigRemind:
 
 StrataBadlands_Text_DigDone:
 	.string "DALE: Let's see your notebook…\p"
-	.string "Jaw, 2.4 meters down. Bird, 5.1.\n"
+	.string "Jaw, 2.4 metres down. Bird, 5.1.\n"
 	.string "Shell, 0.8. Good, clean notes.\p"
 	.string "Now those fossils mean something.\n"
 	.string "All three lived right at the end:\l"
-	.string "the top few meters of the\l"
+	.string "the top few metres of the\l"
 	.string "Cretaceous.\p"
 	.string "Here. Camp-store quality, but they\n"
 	.string "work.$"
@@ -159,7 +159,8 @@ StrataBadlands_Text_DigDoneBoundary:
 	.string "kind made it over that line. The\l"
 	.string "tyrannosaurs didn't.\p"
 	.string "Figuring out why is the doc's job.\n"
-	.string "And now yours.$"
+	.string "And now yours: the rig's waiting\l"
+	.string "for you back at the station.$"
 
 StrataBadlands_Text_Digger:
 	.string "DALE: See this thin, pale line in\n"
@@ -191,7 +192,7 @@ StrataBadlands_Text_StakeLogged:
 StrataBadlands_Text_StakeJaw:
 	.string "Stake 1: the mammal jaw site.\p"
 	.string "Grey mudstone: old floodplain. The\n"
-	.string "boundary clay is 2.4 meters up the\l"
+	.string "boundary clay is 2.4 metres up the\l"
 	.string "slope.\p"
 	.string "Most Hell Creek mammals are known\n"
 	.string "only from teeth and jaws.\p"
@@ -201,7 +202,7 @@ StrataBadlands_Text_StakeJaw:
 StrataBadlands_Text_StakeBird:
 	.string "Stake 2: the ground bird site.\p"
 	.string "Cross-bedded sandstone: an old river\n"
-	.string "channel, 5.1 meters below the clay.\p"
+	.string "channel, 5.1 metres below the clay.\p"
 	.string "Bird bones are thin and hollow. Few\n"
 	.string "survive a tumble down a river.\p"
 	.string "{PLAYER} logged the site: Hell Creek\n"
@@ -211,7 +212,7 @@ StrataBadlands_Text_StakeShell:
 	.string "Stake 3: the snapping turtle site.\p"
 	.string "Dark mudstone from a quiet pond, full\n"
 	.string "of gar scales and shell scraps,\l"
-	.string "0.8 meters below the clay.\p"
+	.string "0.8 metres below the clay.\p"
 	.string "Turtle shell is one of the commonest\n"
 	.string "fossils in Hell Creek rock.\p"
 	.string "{PLAYER} logged the site: Hell Creek\n"

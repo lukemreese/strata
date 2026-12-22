@@ -17,7 +17,7 @@
   "object_events": [
     {
       "local_id": "LOCALID_STRATA_CAFE_OWNER",
-      "graphics_id": "OBJ_EVENT_GFX_WOMAN_5",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_CAFE_OWNER",
       "x": 8,
       "y": 2,
       "elevation": 3,
@@ -31,7 +31,7 @@
     },
     {
       "local_id": "LOCALID_STRATA_CAFE_OLDTIMER",
-      "graphics_id": "OBJ_EVENT_GFX_MAN_4",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_OLDTIMER",
       "x": 4,
       "y": 4,
       "elevation": 3,
@@ -45,7 +45,7 @@
     },
     {
       "local_id": "LOCALID_STRATA_CAFE_TOURIST",
-      "graphics_id": "OBJ_EVENT_GFX_FISHERMAN",
+      "graphics_id": "OBJ_EVENT_GFX_STRATA_TOURIST",
       "x": 7,
       "y": 4,
       "elevation": 3,

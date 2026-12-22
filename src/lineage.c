@@ -6,6 +6,7 @@
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "selection.h"
+#include "strata_descent.h"
 #include "strata_fossils.h"
 #include "string_util.h"
 #include "text.h"
@@ -209,6 +210,28 @@ bool32 Lineage_RaiseMonToLevel(struct Pokemon *mon, u32 level)
     return TRUE;
 }
 
+// Lineage resilience (F7): an IV after one more era survived.
+u32 Lineage_ResilientIV(u32 iv, bool32 descended)
+{
+    iv += RESILIENCE_IV_PER_ERA + (descended ? 0 : RESILIENCE_STASIS_BONUS);
+    return min(iv, MAX_PER_STAT_IVS);
+}
+
+// Raises every IV of a stored mon for an era it lives through. The caller recalculates a party
+// mon's stats.
+void Lineage_ApplyResilience(struct BoxPokemon *boxMon, bool32 descended)
+{
+    u32 i;
+
+    if (!GetBoxMonData(boxMon, MON_DATA_SANITY_HAS_SPECIES) || GetBoxMonData(boxMon, MON_DATA_IS_EGG))
+        return;
+    for (i = 0; i < NUM_STATS; i++)
+    {
+        u8 iv = Lineage_ResilientIV(GetBoxMonData(boxMon, MON_DATA_HP_IV + i), descended);
+        SetBoxMonData(boxMon, MON_DATA_HP_IV + i, &iv);
+    }
+}
+
 static void ApplyLevelFloor(enum StrataEra era)
 {
     u32 i, boxId, boxPos, floor = Lineage_GetEraLevelFloor(era);
@@ -317,11 +340,18 @@ static void ApplyExtinctions(enum StrataEra era)
         struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
         enum Species before = GetMonData(mon, MON_DATA_SPECIES);
         if (FilterBoxMon(&mon->box, era, TRUE))
+        {
             ZeroMonData(mon);
+            Descent_NoteTeamLost(i);
+        }
         else if (GetMonData(mon, MON_DATA_SPECIES) != before)
+        {
             CalculateMonStats(mon);
+            Descent_NoteTeamReplaced(i);
+        }
     }
     CompactPartySlots();
+    Descent_CompactTeam();
     CalculatePlayerPartyCount();
 
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
@@ -337,34 +367,57 @@ static void ApplyExtinctions(enum StrataEra era)
 }
 
 // Advances the world one era at a time up to `targetEra`, so a lineage passes
-// through every intermediate descent and extinction filter, then is raised to
-// that era's level floor (learning its moves level by level, era by era). Box
-// mons get their stats recalculated when withdrawn. Returns the number of
-// descents that happened; see Lineage_GetExtinctionCount for the losses.
+// through every intermediate descent, resilience gain and extinction filter, then
+// is raised to that era's level floor (learning its moves level by level, era by
+// era). Resilience is applied with the descent, before the filter: a lineage the
+// filter removes loses it anyway, and one replaced in Gentle Deep Time keeps it.
+// Box mons get their stats recalculated when withdrawn. Returns the number of
+// descents that happened; see Lineage_GetExtinctionCount for the losses. The TEAM's
+// descents are recorded for the descent scene (src/strata_descent.c).
 u32 Lineage_AdvanceToEra(enum StrataEra targetEra)
 {
-    u32 era, i, boxId, boxPos, count = 0;
+    u32 era, i, boxId, boxPos, count = 0, fromEra = VarGet(VAR_STRATA_ERA);
 
     sExtinctionCount = 0;
     sFirstExtinctSpecies = SPECIES_NONE;
     Fossil_ResetLosses();
+    Descent_BeginAdvance();
     if (targetEra >= ERA_COUNT)
         targetEra = ERA_COUNT - 1;
 
-    for (era = VarGet(VAR_STRATA_ERA) + 1; era <= targetEra; era++)
+    for (era = fromEra + 1; era <= targetEra; era++)
     {
         for (i = 0; i < PARTY_SIZE; i++)
-            count += Lineage_DescendMon(&gParties[B_TRAINER_PLAYER][i], era);
+        {
+            struct Pokemon *mon = &gParties[B_TRAINER_PLAYER][i];
+            bool32 descended = Lineage_DescendMon(mon, era);
+            count += descended;
+            if (descended)
+                Descent_NoteTeamDescent(i, GetMonData(mon, MON_DATA_SPECIES));
+            if (GetMonData(mon, MON_DATA_SANITY_HAS_SPECIES))
+            {
+                Lineage_ApplyResilience(&mon->box, descended);
+                CalculateMonStats(mon);
+            }
+        }
 
         for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
         {
             for (boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
-                count += Lineage_DescendBoxMon(GetBoxedMonPtr(boxId, boxPos), era);
+            {
+                struct BoxPokemon *boxMon = GetBoxedMonPtr(boxId, boxPos);
+                bool32 descended = Lineage_DescendBoxMon(boxMon, era);
+                count += descended;
+                if (descended)
+                    Descent_NotePcDescent();
+                Lineage_ApplyResilience(boxMon, descended);
+            }
         }
         ApplyExtinctions(era);
         ApplyLevelFloor(era);
         VarSet(VAR_STRATA_ERA, era);
     }
+    Descent_EndAdvance(fromEra, VarGet(VAR_STRATA_ERA));
     return count;
 }
 

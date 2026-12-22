@@ -11,6 +11,7 @@
 #include "palette.h"
 #include "region_map.h"
 #include "sound.h"
+#include "strata_acts.h"
 #include "strings.h"
 #include "text.h"
 #include "text_window.h"
@@ -218,7 +219,8 @@ static void PrintRegionMapSecName(void)
     if (sFieldRegionMapHandler->regionMap.mapSecType != MAPSECTYPE_NONE)
     {
         FillWindowPixelBuffer(WIN_MAPSEC_NAME, PIXEL_FILL(1));
-        AddTextPrinterParameterized(WIN_MAPSEC_NAME, FONT_NORMAL, sFieldRegionMapHandler->regionMap.mapSecName, 0, 1, 0, NULL);
+        const u8 *name = sFieldRegionMapHandler->regionMap.mapSecName;
+        AddTextPrinterParameterized(WIN_MAPSEC_NAME, GetFontIdToFit(name, FONT_NORMAL, 0, 12 * 8), name, 0, 1, 0, NULL);
         ScheduleBgCopyTilemapToVram(WIN_MAPSEC_NAME);
     }
     else
@@ -236,6 +238,21 @@ static void PrintTitleWindowText(void)
         region = gText_Kanto;
     else
         region = gText_Hoenn;
+    // Strata: while the rig holds a layer, the map wears its colours and the title gives its age.
+    static const u8 *const sLayerAges[ERA_COUNT] =
+    {
+        [ERA_HELL_CREEK]    = COMPOUND_STRING("66 Ma"),
+        [ERA_IMPACT_WINTER] = COMPOUND_STRING("66 Ma"),
+        [ERA_CORRAL_BLUFFS] = COMPOUND_STRING("65.5 Ma"),
+        [ERA_BIGHORN_PETM]  = COMPOUND_STRING("56 Ma"),
+        [ERA_GREEN_RIVER]   = COMPOUND_STRING("50 Ma"),
+        [ERA_WHITE_RIVER]   = COMPOUND_STRING("32 Ma"),
+        [ERA_ASHFALL]       = COMPOUND_STRING("11.9 Ma"),
+        [ERA_TRAP_CAVE]     = COMPOUND_STRING("20,000 yr"),
+    };
+    u32 act = Strata_GetCurrentAct();
+    if (act < ERA_COUNT && sLayerAges[act] != NULL)
+        region = sLayerAges[act];
     u32 hoennOffset = GetStringCenterAlignXOffset(FONT_NORMAL, region, 0x38);
     u32 flyOffset = GetStringCenterAlignXOffset(FONT_NORMAL, FlyPromptText, 0x38);
 

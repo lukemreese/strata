@@ -1749,6 +1749,8 @@ void SetPlayerAvatarFishing(enum Direction direction)
 {
     EndORASDowsing();
     ObjectEventSetGraphicsId(&gObjectEvents[gPlayerAvatar.objectEventId], GetPlayerAvatarGraphicsIdByStateId(PLAYER_AVATAR_STATE_FISHING));
+    if (gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_SURFING)
+        gSprites[gPlayerAvatar.spriteId].images++; // the waist-deep frames: see sPicTable_BrendanFishing
     StartSpriteAnim(&gSprites[gPlayerAvatar.spriteId], GetFishingDirectionAnimNum(direction));
 }
 

@@ -19,7 +19,7 @@ StrataRedBeds_EventScript_Coryphodon::
 
 StrataRedBeds_EventScript_CoryphodonAndCalf::
 	msgbox StrataRedBeds_Text_CalfAppears, MSGBOX_DEFAULT
-	setwildbattle SPECIES_CORYPHODON, 28, ITEM_NONE, SPECIES_CORYPHODON, 24
+	setwildbattle SPECIES_CORYPHODON, 28, ITEM_NONE, SPECIES_CORYPHODON, 21
 StrataRedBeds_EventScript_CoryphodonBattle::
 	dowildbattle
 	strata_boss_done
@@ -71,8 +71,8 @@ StrataRedBeds_EventScript_LandBridgeNote::
 StrataRedBeds_Text_CoryphodonAppears:
 	.string "The heat is fierce. A huge shape\n"
 	.string "heaves itself out of the shallows.\p"
-	.string "A CORYPHODON, the largest animal\n"
-	.string "in this hothouse world!$"
+	.string "A CORYPHODON, one of the biggest\n"
+	.string "animals in this hothouse world!$"
 
 StrataRedBeds_Text_CalfAppears:
 	.string "A calf splashes out of the reeds\n"

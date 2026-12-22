@@ -14,7 +14,8 @@ regenerating and testing.
 - Small and checkable: **at most 400 changed lines** of hand-written source (generated output doesn't count toward
   the intent, but does count toward the limit, so keep generator-heavy tasks tight or raise `max_changed_lines`).
 - **Verifiable by the runner's checks:** the generators leave the tree unchanged, then `make`, then `make check`
-  (0 FAILED). If correctness depends on taste (art, map layout, balance feel), it isn't a Qwen task.
+  (0 FAILED). The runner reruns only `gen_species.py`, `gen_tilesets.py` and `gen_maps.py`; CI's `check.py` reruns all nine,
+  so a brief that changes a species' `mass` must also name `gen_sprite.py` and `gen_cry.py` and list their outputs. If correctness depends on taste (art, map layout, balance feel), it isn't a Qwen task.
 - Good fits:
   - fact fixes in roster dex text, notes or numbers, Codex/field-note text, with the corrected fact quoted in the brief
     (e.g. a "likely wrong" item from the batch fact-check, *after* Claude, Grok or Muse confirmed it against PBDB or a paper)

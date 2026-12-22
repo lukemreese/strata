@@ -24,10 +24,12 @@ def get(name):
 def expand(name):
     if name == "boss_all":
         return [f"boss_{a}" for a in range(1, 9)]
+    if name == "starter_runs":   # Q2 balance playthroughs (slow, not in `all`)
+        return ["starter_run_mammal", "starter_run_bird", "starter_run_turtle"]
     if name == "all":
         return ["watchdog_selftest", "new_game_smoke", "battle_smoke", "forecast_smoke", "pressure_chart_smoke",
                 "peer_review_smoke", "act_tour", "extinction_smoke", "story_interludes"] \
-            + [f"boss_{a}" for a in range(1, 9)] + ["colby_gate", "ending_smoke", "codex_pages"]
+            + [f"boss_{a}" for a in range(1, 9)] + ["colby_gate", "ending_smoke", "codex_pages", "starter_run_smoke", "descent_smoke", "region_map"]
     if name in REGISTRY or name.endswith(".txt") or re.fullmatch(r"boss_[1-8]", name):
         return [name]
     raise SystemExit(f"unknown scenario {name} (try --list)")
@@ -59,7 +61,8 @@ def settle(g):
 # ---------------------------------------------------------------------------
 @scenario
 def new_game_smoke(g, args):
-    """Full new game: title, intro, naming, the field station, starter choice, gear gift."""
+    """Full new game: title, intro, naming, the truck arrival and the camp, the field station, starter
+    choice, gear gift."""
     g.boot()
     g.screenshot("title")
     screens = set()
@@ -67,7 +70,15 @@ def new_game_smoke(g, args):
     boxes = 0
     idle = 0
     starter_done = False
+    maps = []           # the maps the new game visits, in order (the truck, the camp, the station)
+    truck_shots = set()
     while True:
+        if g.cb2() == "CB2_Overworld" and (not maps or maps[-1] != g.map_name()):
+            maps.append(g.map_name())
+            g.log(f"map {maps[-1]}")
+            if maps[-1] == "MAP_STRATA_FIELD_CAMP":
+                g.wait(40)
+                g.screenshot("camp_arrival")
         if g.frame - start > 60 * 60 * 8:
             raise TestFailure("new game did not reach the free overworld with the starter in 8 game minutes")
         cb2 = g.cb2()
@@ -88,10 +99,22 @@ def new_game_smoke(g, args):
         if cb2 == "CB2_Overworld" and g.st["magic"] and not g.st["scriptActive"] and not g.st["fieldLocked"] \
                 and not g.text_active() and g.st["story"] >= 1:
             break
+        in_truck = cb2 == "CB2_Overworld" and g.map_name() == "MAP_INSIDE_OF_TRUCK"
+        if in_truck and g.st["magic"] and not g.st["scriptActive"] and not g.st["fieldLocked"] \
+                and not g.text_active():
+            # The door is open and the player has control: step out (the exit is the column at x=4).
+            if "truck_open" not in truck_shots:
+                truck_shots.add("truck_open")
+                g.screenshot("truck_open")
+            g.walk("right", 3)
+            continue
         if g.text_waiting():
             idle = 0
             boxes += 1
-            if boxes % 4 == 1:
+            if in_truck and "truck_text" not in truck_shots:
+                truck_shots.add("truck_text")
+                g.screenshot("truck_text")
+            elif boxes % 4 == 1:
                 g.screenshot(f"text_{boxes:03d}")
             g.press("A", 2, 4)
             continue
@@ -113,6 +136,9 @@ def new_game_smoke(g, args):
         g.step(4, 0)
     g.screenshot("after_intro")
     g.expect_map("MAP_STRATA_FIELD_STATION")
+    g.check(maps == ["MAP_INSIDE_OF_TRUCK", "MAP_STRATA_FIELD_CAMP", "MAP_STRATA_FIELD_STATION"],
+            f"the new game went truck -> camp -> station (got {maps})")
+    g.check("truck_open" in truck_shots and "truck_text" in truck_shots, "the truck door opened and the arrival text showed")
     g.expect_var("VAR_STRATA_STORY", 1)
     party = g.party()
     g.log(f"party {party}")
@@ -215,7 +241,7 @@ def peer_review_smoke(g, args):
     g.screenshot("end")
     g.check(g.trainer_defeated("TRAINER_STRATA_REVIEW_ACT1"), "Arlo's defeat flag is set")
     prize = g.money() - money0
-    g.check(prize == 4 * 9 * 12, f"the prize is 4 x Lv 9 x 12 = 432 (got {prize})")
+    g.check(prize == 4 * 13 * 12, f"the prize is 4 x Lv 13 x 12 = 624 (got {prize})")
     # Talking again does not start another battle.
     g.press("A")
     r = g.talk(stop_at_menu=False)
@@ -249,6 +275,80 @@ def peer_review_smoke(g, args):
     g.talk(stop_at_menu=False)
     g.check(g.money() - money1 == paid, "a second visit pays nothing")
     g.screenshot("after_stipend")
+
+
+# ---------------------------------------------------------------------------
+def palettes_in_use(g):
+    """Object palettes taken (of 16): the people's shared palettes must leave room."""
+    return sum(g.read("sSpritePaletteTags", 2, 2 * i) != 0xFFFF for i in range(16))
+
+
+@scenario
+def people_tour(g, args):
+    """Everybody in the hub and the Interpretive Center up close (gen_people.py's graphics), every
+    researcher out, with both players; counts the object palettes in use on every stop."""
+    worst = (0, "")
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        if args.map and name not in args.map:
+            continue
+        people = [o for o in mi.objects if o["graphics_id"].startswith("OBJ_EVENT_GFX_STRATA_")]
+        seen = []
+        for o in people:
+            if any(abs(o["x"] - x) <= 5 and abs(o["y"] - y) <= 3 for x, y in seen):
+                continue                      # already in an earlier picture
+            seen.append((o["x"], o["y"]))
+            t = mi.near((o["x"], o["y"]), 1, 4)
+            if not t:
+                g.log(f"{name}: no free tile near {o['graphics_id']}")
+                continue
+            g.quickstart(mi.id, *t, story=17, era=0, party=[(world.STARTERS[0], 50)], vars=late,
+                         female=len(seen) % 2 == 0)
+            settle(g)
+            g.screenshot(f"{name}_{o['graphics_id'].removeprefix('OBJ_EVENT_GFX_STRATA_').lower()}")
+            worst = max(worst, (palettes_in_use(g), name))
+    g.log(f"most object palettes in use: {worst[0]} of 16 ({worst[1]})")
+    g.check(worst[0] < 16, f"an object palette stays free everywhere (most: {worst[0]}, {worst[1]})")
+
+
+@scenario
+def people_battles(g, args):
+    """Every peer reviewer's battle opening: the new trainer front pic, then the player's back pic."""
+    late = [("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    opponents = [("StrataFieldCamp", "ARLO"), ("StrataLindqvistRanch", "PRIYA"), ("StrataFieldCamp", "TOMAS"),
+                 ("StrataFieldStation", "INGRID"), ("StrataLindqvistRanch", "KEOLA"), ("StrataJordan", "OSKAR"),
+                 ("StrataJordan", "HOLLIS"), ("StrataLindqvistRanch", "ASHA"), ("StrataFieldCamp", "THEO"),
+                 ("StrataInterpretive1F", "HALVORSEN")]
+    g.quickstart("MAP_STRATA_FIELD_CAMP", 22, 10, story=17, era=0, vars=late)
+    state = os.path.join(g.out, "field.state")      # a quick-start needs the field: go back there
+    g.save_state(state)
+    for i, (name, who) in enumerate(opponents):
+        mi = world.MapInfo(name)
+        o = next(o for o in mi.objects if o["graphics_id"] == f"OBJ_EVENT_GFX_STRATA_{who}")
+        t = mi.near((o["x"], o["y"]), 1, 1)
+        g.check(t is not None, f"a free tile beside {who}")
+        g.quickstart(mi.id, *t, story=18 if who == "HALVORSEN" else 17, era=0, vars=late,
+                     party=[(world.STARTERS[0], 100), (world.STARTERS[1], 100)], female=i % 2 == 1)
+        settle(g)
+        dx, dy = o["x"] - t[0], o["y"] - t[1]
+        g.face({(0, -1): "up", (0, 1): "down", (-1, 0): "left", (1, 0): "right"}[(dx, dy)])
+        g.press("A")
+        r = g.talk()
+        for _ in range(3):
+            if r == "menu":                    # "Ready?" YES
+                g.press("A", 4, 20)
+                r = g.talk()
+        g.check(r == "battle", f"{who}'s talk leads to a battle ({r})")
+        if r == "battle":
+            g.wait(230)                        # both trainers have slid in
+            g.screenshot(f"{who.lower()}_intro")
+            if i < 2:                          # the player's throw, once per gender
+                g.press("A")
+                for k in range(16):
+                    g.wait(12)
+                    g.screenshot(f"throw_{i}_{k}")
+        g.load_state(state)
 
 
 # ---------------------------------------------------------------------------
@@ -293,6 +393,28 @@ def act_tour(g, args):
                 problems.append(f"{mi.name} warp ({w['x']}, {w['y']}): {e}")
                 g.log(f"PROBLEM {problems[-1]}")
     g.check(not problems, f"tour transitions ({len(problems)} problems: {'; '.join(problems)})")
+
+
+@scenario
+def jordan_store(g, args):
+    """Jordan's general store: its front, the door opening, and the room inside."""
+    g.quickstart("MAP_STRATA_JORDAN", 15, 17, story=3, era=0)
+    g.wait_overworld()
+    g.wait(60)
+    g.screenshot("front")
+    g.press("UP", 4, 24)
+    g.press("UP", 8, 24)
+    g.press("UP", 12, 0)
+    for i in range(4):
+        g.screenshot(f"door_{i}")
+        g.wait(6)
+    g.wait_until(lambda: g.map_id() == g.const("MAP_STRATA_JORDAN_STORE"), 600, "the store")
+    g.wait_overworld()
+    g.wait(30)
+    g.screenshot("inside")
+    g.warp("MAP_STRATA_JORDAN_STORE", 5, 4)
+    g.wait(30)
+    g.screenshot("inside_middle")
 
 
 def tour_edge(g, mi, c):
@@ -518,9 +640,9 @@ def forecast_smoke(g, args):
     party = [(m["species"], m["level"]) for m in g.party()]
     g.log(f"TEAM after the load {party}")
     g.check(party == expected, f"the TEAM after the load is the forecast ({party} vs {expected})")
-    want = {"SPECIES_LEPTOCYON", "SPECIES_HYPOHIPPUS", "SPECIES_CHELYDRA", "SPECIES_GALLINULOID", "SPECIES_APHELOPS"}
+    want = {"SPECIES_LEPTOCYON", "SPECIES_HYPOHIPPUS", "SPECIES_PROTOCHELYD", "SPECIES_GALLINULOID", "SPECIES_APHELOPS"}
     g.check(sorted(s for s, _ in party) == sorted(g.const(s) for s in want),
-            "Leptocyon, Hypohippus, Chelydra, Gallinuloid and Aphelops; Ischyromys lost")
+            "Leptocyon, Hypohippus, Protochelyd, Gallinuloid and Aphelops; Ischyromys lost")
 
 
 def open_team_menu(g):
@@ -531,8 +653,9 @@ def open_team_menu(g):
     actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(n)]
     team = actions.index(1)  # MENU_ACTION_POKEMON (src/start_menu.c)
     g.screenshot("start_menu")
-    for _ in range(team):
-        g.press("DOWN", 4, 4)
+    at = g.read("sStartMenuCursorPos", 1)  # the menu keeps its cursor between openings
+    for _ in range(abs(team - at)):
+        g.press("DOWN" if team > at else "UP", 4, 4)
     g.press("A", 4, 10)
     g.wait_until(lambda: "Task_HandleChooseMonInput" in g.tasks(), 600, "the TEAM menu")
 
@@ -610,6 +733,136 @@ def play_script(g, prefix, max_shots=40):
         g.step(2, 0)
 
 
+def open_bag(g):
+    """START -> BAG from the overworld."""
+    g.press("START", 4, 30)
+    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
+    bag = 2  # MENU_ACTION_BAG: a private enum in src/start_menu.c (POKEDEX, POKEMON, BAG, ...)
+    g.check(bag in actions, f"the start menu has the bag ({actions})")
+    for _ in range(actions.index(bag) - g.read("sStartMenuCursorPos", 1)):
+        g.press("DOWN", 4, 8)
+    g.screenshot("start_menu")
+    g.press("A", 4, 10)
+    g.wait_until(lambda: "Bag" in g.cb2() or "BagMenu" in g.cb2(), 600, "the bag", keys=0)
+    g.wait(60)
+
+
+def bag_pocket(g, pocket):
+    for _ in range(8):
+        if g.read("gBagPosition", 1, 5) == pocket:
+            break
+        g.press("RIGHT", 4, 30)
+    g.wait(30)
+
+
+def start_menu_open(g, action):
+    """START, then the entry with this number (the private enum in src/start_menu.c)."""
+    g.wait_overworld()
+    g.press("START", 4, 30)
+    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
+    g.check(action in actions, f"the start menu has entry {action} ({actions})")
+    step = actions.index(action) - g.read("sStartMenuCursorPos", 1)
+    for _ in range(abs(step)):
+        g.press("DOWN" if step > 0 else "UP", 4, 8)
+    g.press("A", 4, 10)
+
+
+def back_to_field(g):
+    for _ in range(12):
+        if g.in_overworld() and not g.st["fieldLocked"] and not g.st["scriptActive"]:
+            return
+        g.press("B", 4, 50)
+    g.wait_overworld()
+
+
+@scenario
+def menu_screens(g, args):
+    """One shot of every menu a player can open in the field: the start menu, TEAM and its pages,
+    the bag, the field card, SAVE, OPTION, the PC, buying and selling."""
+    team = [("SPECIES_CIMOLESTES", 14), ("SPECIES_TYRANNOSAUR", 20), ("SPECIES_HESPEROCYON", 18)]
+    g.quickstart("MAP_STRATA_FIELD_STATION", 4, 2, story=3, era=1, party=team,
+                 items=[("ITEM_POTION", 3), ("ITEM_POKE_BALL", 5)])
+    g.wait_overworld()
+    start_menu_open(g, 1)  # TEAM
+    g.wait_until(lambda: "Party" in g.cb2(), 600, "the TEAM screen")
+    g.wait(60)
+    g.screenshot("team")
+    g.press("A", 4, 30)
+    g.screenshot("team_actions")
+    g.press("A", 4, 10)  # SUMMARY
+    g.wait_until(lambda: "Summary" in g.cb2(), 600, "the summary")
+    g.wait(90)
+    for page in ("info", "skills", "moves"):
+        g.screenshot(f"summary_{page}")
+        g.press("RIGHT", 4, 60)
+    back_to_field(g)
+    start_menu_open(g, 4)  # the player's card
+    g.wait(150)
+    g.screenshot("card_front")
+    g.press("A", 4, 90)
+    g.screenshot("card_back")
+    back_to_field(g)
+    start_menu_open(g, 6)  # OPTION
+    g.wait(90)
+    g.screenshot("option")
+    back_to_field(g)
+    start_menu_open(g, 5)  # SAVE
+    g.wait(60)
+    g.screenshot("save")
+    back_to_field(g)
+    g.run_script("StrataFieldStation_EventScript_PC")
+    for i in range(6):
+        g.wait(60)
+        g.screenshot(f"pc_{i}")
+        g.press("A", 4, 30)
+    g.wait(120)
+    g.screenshot("pc_last")
+    # The card late in the season: the emblems of the finished acts.
+    g.quickstart("MAP_STRATA_FIELD_STATION", 4, 2, story=14, era=8, party=team, female=True)
+    start_menu_open(g, 4)
+    g.wait(150)
+    g.screenshot("card_late")
+    back_to_field(g)
+    g.quickstart("MAP_STRATA_JORDAN_STORE", 3, 3, story=3, era=0, party=team,
+                 items=[("ITEM_POTION", 3), ("ITEM_POKE_BALL", 5)])
+    g.wait_overworld()
+    g.face("left")
+    g.press("A", 4, 60)
+    for i in range(6):
+        g.screenshot(f"store_{i}")
+        g.press("A", 4, 60)
+
+
+@scenario
+def bag_icons(g, args):
+    """The bag icons drawn by gen_item_art.py field_items: medicine, capsules, each forage food,
+    then the waders and the fishing kits."""
+    forage = ["FERN_FROND", "PALM_FRUIT", "LEGUME_POD", "SEED_HEAD", "BROWSE", "LARVAE", "CARRION"]
+    key = ["WADERS", "OLD_ROD", "GOOD_ROD", "SUPER_ROD"]
+    party = [("SPECIES_CIMOLESTES", 14)]
+    medicine = ["POTION", "SUPER_POTION", "HYPER_POTION", "ANTIDOTE", "PARALYZE_HEAL", "AWAKENING"]
+    for pocket, names in (("POCKET_ITEMS", medicine), ("POCKET_POKE_BALLS", ["POKE_BALL", "GREAT_BALL"]),
+                          ("POCKET_ITEMS", forage[:4]), ("POCKET_ITEMS", forage[4:]), ("POCKET_KEY_ITEMS", key)):
+        g.quickstart("MAP_STRATA_FIELD_STATION", 10, 8, story=3, era="ERA_HELL_CREEK", party=party,
+                     items=[("ITEM_" + n, 1) for n in names])
+        for n in names:
+            g.check(g.item_count("ITEM_" + n) == 1, f"the bag holds {n}")
+        open_bag(g)
+        bag_pocket(g, g.const(pocket))
+        g.check(g.read("gBagPosition", 1, 5) == g.const(pocket), f"the bag is on {pocket}")
+        for _ in names:  # the bag remembers its cursor
+            g.press("UP", 4, 8)
+        for n in names:
+            g.wait(30)
+            g.screenshot(n.lower())
+            g.press("DOWN", 4, 20)
+        g.press("B", 4, 20)  # back to the start menu, then out of it
+        g.wait_until(lambda: g.cb2() == "CB2_Overworld", 600, "the start menu")
+        g.wait(40)
+        g.press("B", 4, 20)
+        g.wait_overworld()
+
+
 @scenario
 def extinction_smoke(g, args):
     """Act 1 done with doomed dinosaurs in the team and PC: load the impact winter at the rig,
@@ -639,22 +892,9 @@ def extinction_smoke(g, args):
     g.check(g.item_count("ITEM_FOSSIL_CASE") == 1, "the Fossil Case was given")
 
     # START -> BAG -> KEY ITEMS -> Fossil Case -> USE.
-    g.press("START", 4, 30)
-    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
-    bag = 2  # MENU_ACTION_BAG: a private enum in src/start_menu.c (POKEDEX, POKEMON, BAG, ...)
-    g.check(bag in actions, f"the start menu has the bag ({actions})")
-    for _ in range(actions.index(bag) - g.read("sStartMenuCursorPos", 1)):
-        g.press("DOWN", 4, 8)
-    g.screenshot("start_menu")
-    g.press("A", 4, 10)
-    g.wait_until(lambda: "Bag" in g.cb2() or "BagMenu" in g.cb2(), 600, "the bag", keys=0)
-    g.wait(60)
+    open_bag(g)
     key_pocket = g.const("POCKET_KEY_ITEMS")
-    for _ in range(8):
-        if g.read("gBagPosition", 1, 5) == key_pocket:
-            break
-        g.press("RIGHT", 4, 30)
-    g.wait(30)
+    bag_pocket(g, key_pocket)
     g.screenshot("bag_key_items")
     g.check(g.read("gBagPosition", 1, 5) == key_pocket, "the bag is on the KEY ITEMS pocket")
     g.press("A", 4, 20)
@@ -816,7 +1056,8 @@ def ending_smoke(g, args):
     """Epilogue: the Interpretive Center with a few fossils and a mixed TEAM and PC. Beat
     Halvorsen's final peer review, read her ending lines, save, then the credits climb the column
     band by band to THE END (left there: a key would soft-reset to the title)."""
-    # The lead must carry the whole review: g.battle() can't pick a replacement after a faint.
+    # q2_battle (the Q2 policy): the best-damage move each turn and the next animal after a faint.
+    # g.battle('fight') always used move 1, the bison's Stomp, and lost to the Uintatherium (Q2).
     party = [("SPECIES_BISON", 100), ("SPECIES_CHELYDRA", 100), ("SPECIES_MELEAGRIS", 100),
              ("SPECIES_EQUUS", 100), ("SPECIES_CENTROCERCUS", 100), ("SPECIES_CANIS", 100)]
     lost =["SPECIES_TYRANNOSAUR", "SPECIES_TRICERATOPS", "SPECIES_TAENIOLABIS", "SPECIES_HYOPSODUS",
@@ -844,8 +1085,10 @@ def ending_smoke(g, args):
             break
     r = g.talk(stop_at_menu=False)
     g.check(r == "battle", f"the final peer review starts ({r})")
-    outcome = trainer_battle(g)
-    g.check(outcome == 1, f"the final peer review was won (outcome {outcome})")
+    res = q2_battle(g)
+    g.check(res["outcome"] == 1, f"the final peer review was won (outcome {res['outcome']})")
+    lead = g.party()[0]
+    g.log(f"Halvorsen review: {res['turns']} turns, the Lv 100 bison ends at {lead['hp']}/{lead['maxHP']} HP")
     g.check(g.trainer_defeated("TRAINER_STRATA_HALVORSEN"), "Halvorsen's defeat flag is set")
 
     # Her ending lines, the save prompt, then the credits.
@@ -1135,3 +1378,1236 @@ def codex_pages(g, args):
     codex_bar_open(g, 1)
     codex_wait(g, "Task_HandleCodexPageInput", "the LINEAGE page of a seen animal")
     g.screenshot("epicyon_lineage_seen_only")
+    # The list's own menu and the search page.
+    for task in ("Task_HandleInfoScreenInput", "Task_HandlePokedexInput"):
+        g.press("B", 2, 10)
+        codex_wait(g, task, "the way back to the list")
+    g.press("START", 2, 30)
+    g.screenshot("list_menu")
+    g.press("B", 2, 30)
+    g.press("SELECT", 2, 10)
+    g.wait(90)
+    g.screenshot("search")
+    g.press("A", 2, 20)
+    g.screenshot("search_open")
+
+
+# ---------------------------------------------------------------------------
+# Q2 balance pass (docs/strata_outline.md §6 M5): headless starter playthroughs.
+#
+# starter_run_mammal / _bird / _turtle walk one starter's lineage through every boss, set
+# piece and peer review in story order. Each fight is its own quick-start: the TEAM is the
+# starter's default-path descendant for that act (lead) plus the same typical catches for every
+# starter, all at the level a normal player has there (balance.exp_model: 20 wild knockouts per
+# act with the Exp. Share, carried from act to act, raised to the era floor on arrival), with
+# stats set to IV 15 and a neutral nature so the three runs differ only by the starter.
+# The policy is simple: always FIGHT with the move that does the most expected damage (power,
+# STAB, type chart, attack/defence and stages, accuracy), never switch or use items, send in
+# the next animal when one faints. Each run writes fights.csv and fights.md to its output folder;
+# tools/strata/balance.py --playtest <out> merges them into the balance report.
+# About 2 minutes each, so they are not in `all`:
+#   python3 tools/strata/playtest/run.py starter_runs --out /mnt/c/Projects/pokemon-custom/build/harness_balance
+# Environment: STRATA_Q2_REPEAT=<n> plays every fight n times (wild IVs, crits and damage rolls
+# vary; default 1); STRATA_Q2_KOS=<n> wild knockouts per act in the EXP model (default 20);
+# STRATA_Q2_ONLY=arlo,gauntlet runs only those fights.
+
+import csv  # noqa: E402
+import json  # noqa: E402
+import os  # noqa: E402
+import struct  # noqa: E402
+
+import harness  # noqa: E402
+
+Q2_REPEAT = int(os.environ.get("STRATA_Q2_REPEAT", "1"))
+Q2_KOS = int(os.environ.get("STRATA_Q2_KOS", "0")) or None
+Q2_ONLY = [f for f in os.environ.get("STRATA_Q2_ONLY", "").split(",") if f]
+Q2_ANIM = os.environ.get("STRATA_Q2_ANIM", "0") == "1"   # battle animations on (slower)
+# Halvorsen's final review: an epilogue TEAM at about Lv 50-55 (§3.1); STRATA_Q2_FINAL_LEVEL to vary.
+Q2_FINAL_LEVEL = int(os.environ.get("STRATA_Q2_FINAL_LEVEL", "52"))
+Q2_LINES = {"mammal": 0, "bird": 1, "turtle": 2}   # VAR_STARTER_MON
+# Typical catches, the same for every starter (wild in that act or carried from the last one,
+# never a starter line, mid-table BST). The TEAM size per act is balance.TEAM_SIZE (3 animals
+# in acts 1-2, 4 in 3-5, 5 in 6-8, 6 in the epilogue).
+Q2_CATCHES = {
+    0: [],
+    1: ["CHAMPSOSAUR", "DIDELPHODON"],
+    2: ["CHAMPSOSAUR", "MESODMA"],
+    3: ["CHAMPSOSAUR", "LOXOLOPHUS", "CARSIOPTYCH"],
+    4: ["SIFRHIPPUS", "DIACODEXIS", "BOREALOSUCH"],
+    5: ["EOHIPPUS", "HYRACHYUS", "PRESBYORNIS"],
+    6: ["MESOHIPPUS", "POEBROTHERE", "MERYCOIDODON", "STYLEMYS"],
+    7: ["PROTOHIPPUS", "PROCAMELUS", "COSORYX", "HYPOHIPPUS"],
+    8: ["EQUUS", "OVIS", "ANTILOCAPRA", "CAMELOPS"],
+    9: ["BISON", "EQUUS", "OVIS", "ANTILOCAPRA", "CENTROCERCUS"],
+}
+THEO0 = ["TRAINER_STRATA_THEO_ACT0_BIRD", "TRAINER_STRATA_THEO_ACT0_TURTLE", "TRAINER_STRATA_THEO_ACT0_MAMMAL"]
+# Story order: (act, id, kind, map folder, how, script). kind: setpiece | boss | survival (the
+# tyrannosaur: running is the point) | encounter (the ferret: a catch, not a fight to win) |
+# review | final. how: "trigger" (step onto a coord trigger of that script) or "talk" (A on the
+# object running it). Reviews happen at STORY_ACT_DONE(act).
+Q2_FIGHTS = [
+    (0, "theo_0", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Theo"),
+    (1, "acheroraptors", "setpiece", "StrataFernGlade", "trigger", "StrataFernGlade_EventScript_RaptorAmbush"),
+    (1, "tyrannosaur", "survival", "StrataRiver", "trigger", "StrataRiver_EventScript_Tyrannosaur"),
+    (1, "arlo", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Arlo"),
+    (2, "gauntlet", "boss", "StrataBackswampWinter", "trigger", "StrataBackswampWinter_EventScript_Gauntlet"),
+    (2, "priya", "review", "StrataLindqvistRanch", "talk", "StrataLindqvistRanch_EventScript_Priya"),
+    (3, "taeniolabis", "setpiece", "StrataConcretionBluffs", "talk", "StrataConcretionBluffs_EventScript_Taeniolabis"),
+    (3, "eoconodon", "boss", "StrataLegumeThicket", "trigger", "StrataLegumeThicket_EventScript_Eoconodon"),
+    (3, "tomas", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Tomas"),
+    (3, "theo_3", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Theo"),
+    (4, "oxyaena", "setpiece", "StrataClarksFork", "talk", "StrataClarksFork_EventScript_Oxyaena"),
+    (4, "coryphodon", "boss", "StrataRedBeds", "trigger", "StrataRedBeds_EventScript_Coryphodon"),
+    (4, "ingrid", "review", "StrataFieldStation", "talk", "StrataFieldStation_EventScript_Ingrid"),
+    (5, "patriofelis", "setpiece", "StrataOilShale", "talk", "StrataOilShale_EventScript_Patriofelis"),
+    (5, "uintatherium", "boss", "StrataLakeForest", "trigger", "StrataLakeForest_EventScript_Uintatherium"),
+    (5, "keola", "review", "StrataLindqvistRanch", "talk", "StrataLindqvistRanch_EventScript_Keola"),
+    (6, "hyaenodon", "setpiece", "StrataToadstool", "trigger", "StrataToadstool_EventScript_Hyaenodon"),
+    (6, "archaeotherium", "boss", "StrataWhiteRiver", "trigger", "StrataWhiteRiver_EventScript_Archaeotherium"),
+    (6, "oskar", "review", "StrataJordan", "talk", "StrataJordan_EventScript_Oskar"),
+    (6, "theo_6", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Theo"),
+    (7, "epicyon", "setpiece", "StrataSavanna", "talk", "StrataSavanna_EventScript_Epicyon"),
+    (7, "teleoceras", "boss", "StrataWaterhole", "trigger", "StrataWaterhole_EventScript_Teleoceras"),
+    (7, "hollis", "review", "StrataJordan", "talk", "StrataJordan_EventScript_Hollis"),
+    (8, "panthera", "setpiece", "StrataSteppe", "trigger", "StrataSteppe_EventScript_Lions"),
+    (8, "arctodus", "boss", "StrataTrapCave", "trigger", "StrataTrapCave_EventScript_Arctodus"),
+    (8, "asha", "review", "StrataLindqvistRanch", "talk", "StrataLindqvistRanch_EventScript_Asha"),
+    (8, "theo_8", "review", "StrataFieldCamp", "talk", "StrataFieldCamp_EventScript_Theo"),
+    (9, "mustela", "encounter", "StrataPrairie", "talk", "StrataPrairie_EventScript_Ferret"),
+    (9, "halvorsen", "final", "StrataInterpretive1F", "talk", "StrataInterpretive1F_EventScript_Halvorsen"),
+]
+# Theo offers the earliest review not had yet: the earlier ones must be marked as done.
+Q2_THEO_DONE = {"theo_3": THEO0, "theo_6": THEO0 + ["TRAINER_STRATA_THEO_ACT3"],
+                "theo_8": THEO0 + ["TRAINER_STRATA_THEO_ACT3", "TRAINER_STRATA_THEO_ACT6"]}
+Q2_OUTCOMES = {1: "won", 2: "lost", 3: "drew", 4: "ran", 7: "caught", 9: "forfeited"}
+
+
+def q2_data():
+    """The starter lines' default paths and the EXP model's levels, from balance.py (lineages.h,
+    the roster, the map modules and the boss scripts), so a change to a floor, a wild table or a
+    boss moves the TEAM levels too."""
+    import balance
+    descents, extinct, _floors = balance.read_lineages()
+    lines = balance.starter_lines(descents, extinct)
+    model = balance.exp_model(Q2_KOS or balance.WILD_KOS_PER_ACT)
+    return balance, lines, model
+
+
+def q2_level(act, kind, model):
+    """The TEAM level for a fight (balance.exp_model); Halvorsen's final review at Q2_FINAL_LEVEL."""
+    if kind == "final":
+        return Q2_FINAL_LEVEL
+    kind = {"survival": "boss", "encounter": "setpiece"}.get(kind, kind)
+    return model[act][kind]
+
+
+def q2_team(line, act, level, lines, starters, size):
+    """[(SPECIES_X, level)]: the line's animal for this act first, then the act's catches."""
+    start = starters[line]
+    lead = lines[start][act] if act else start
+    return [(f"SPECIES_{sp}", level) for sp in ([lead] + Q2_CATCHES[act])[:size]]
+
+
+def q2_carried_moves(g, line, act, level, lines, starters, model):
+    """The moves the carried starter line knows at this fight: a quick-started animal only gets its
+    own species' last four level-up moves, but a lineage keeps what its ancestors learned. Walks
+    the line act by act (Lv 5 at the dig, the EXP model's levels after), learning each era's
+    species' level-up moves; when four are known, a sensible player forgets the weakest (status
+    moves count as power 0) and skips a new move weaker than all four. [] before act 2."""
+    import balance
+    if act < 2:
+        return []
+    lay = q2_layout(g)
+    path = lines[starters[line]]
+    known = []
+
+    def power(name):
+        return q2_move(g, lay, g.const(f"MOVE_{name}"))[2]
+
+    def learn(name):
+        if name in known:
+            return
+        if len(known) < 4:
+            known.append(name)
+            return
+        weakest = min(known, key=power)
+        if power(name) > power(weakest):
+            known[known.index(weakest)] = name
+
+    prev = 0
+    for k in range(1, act + 1):
+        species = path[k]
+        end = level if k == act else model[k]["review"]
+        start = balance.STARTER_LEVEL if k == 1 else prev
+        for lv, mv in balance.BY_CONST[species]["moves"]:
+            if (k == 1 and lv <= start) or prev < lv <= end:
+                learn(mv)
+        prev = end
+    return known
+
+
+def q2_set_moves(g, slot, moves):
+    """Give TEAM slot `slot` exactly `moves` (names) with full PP: a setmonmove script written to
+    gStringVar4 and started with RUN_SCRIPT (no change to the playtest ROM needed)."""
+    for h in ("constants/script_commands.h",):
+        if h not in harness.Constants.HEADERS:
+            harness.Constants.HEADERS.append(h)
+    ids = [g.const(f"MOVE_{m}") for m in moves] + [g.const("MOVE_NONE")] * (4 - len(moves))
+    code = b"".join(struct.pack("<BBBH", g.const("SCR_OP_SETMONMOVE"), slot, i, mv) for i, mv in enumerate(ids))
+    code += bytes([g.const("SCR_OP_END")])
+    addr = g.sym["gStringVar4"]
+    g.runner.cmd(f"wd {addr:x} {code.hex()}")
+    g._command("RUN_SCRIPT", [addr & 0xFFFF, addr >> 16])
+    g.wait_until(lambda: not g.st["scriptActive"], 600, "the move script")
+    g.wait(4)
+
+
+def q2_ivs(line, act, lines, starters, size):
+    """IVs per TEAM slot: the starter line has been carried since act 1, so it has the lineage
+    resilience of every load since (balance.resilience_iv, from include/lineage.h); the catches
+    are fresh (15, a wild catch's average)."""
+    import balance
+    return [balance.resilience_iv(lines[starters[line]], act)] + [balance.IV] * (size - 1)
+
+
+def q2_layout(g):
+    """Battle struct offsets, move data and the type chart (read once per run)."""
+    if getattr(g, "_q2", None):
+        return g._q2
+    for h in ("pokemon.h", "move.h", "battle_main.h"):
+        if h not in harness.Constants.HEADERS:
+            harness.Constants.HEADERS.append(h)
+    c = g.const
+    lay = dict(bm=c("sizeof(struct BattlePokemon)"), mi=c("sizeof(struct MoveInfo)"),
+               mon=c("sizeof(struct Pokemon)"), mon_hp=c("offsetof(struct Pokemon, hp)"),
+               mon_level=c("offsetof(struct Pokemon, level)"),
+               moves=c("offsetof(struct BattlePokemon, moves)"), stages=c("offsetof(struct BattlePokemon, statStages)"),
+               types=c("offsetof(struct BattlePokemon, types)"), pp=c("offsetof(struct BattlePokemon, pp)"),
+               hp=c("offsetof(struct BattlePokemon, hp)"), level=c("offsetof(struct BattlePokemon, level)"),
+               maxhp=c("offsetof(struct BattlePokemon, maxHP)"), ability=c("offsetof(struct BattlePokemon, ability)"),
+               ntypes=c("NUMBER_OF_MON_TYPES"), eff_size=c("sizeof(uq4_12_t)"),
+               no_types=(c("TYPE_NONE"), c("TYPE_MYSTERY")),
+               phys=c("DAMAGE_CATEGORY_PHYSICAL"), special=c("DAMAGE_CATEGORY_SPECIAL"),
+               stat=dict(atk=c("STAT_ATK"), defn=c("STAT_DEF"), spa=c("STAT_SPATK"), spd=c("STAT_SPDEF")),
+               party=g.sym["gParties"] + c("B_TRAINER_PLAYER") * c("PARTY_SIZE") * c("sizeof(struct Pokemon)"))
+    n, es = lay["ntypes"], lay["eff_size"]
+    raw = bytes.fromhex(g.runner.cmd(f"rd {g.sym['gTypeEffectivenessTable']:x} {n * n * es}"))
+    lay["eff"] = struct.unpack(f"<{n * n}{'I' if es == 4 else 'H'}", raw)
+    lay["move_cache"] = {}
+    g._q2 = lay
+    return lay
+
+
+def q2_move(g, lay, move):
+    """(type, category, power, accuracy) of a move, from gMovesInfo (bit-fields of word 2)."""
+    if move not in lay["move_cache"]:
+        raw = bytes.fromhex(g.runner.cmd(f"rd {g.sym['gMovesInfo'] + move * lay['mi'] + 8:x} 8"))
+        w0, acc = struct.unpack_from("<IH", raw)
+        lay["move_cache"][move] = ((w0 >> 16) & 31, (w0 >> 21) & 3, w0 >> 23, acc & 127)
+    return lay["move_cache"][move]
+
+
+def q2_battler(g, lay, b):
+    bm = lay["bm"]
+    raw = bytes.fromhex(g.runner.cmd(f"rd {g.sym['gBattleMons'] + b * bm:x} {bm}"))
+    sp, atk, dfn, spe, spa, spd = struct.unpack_from("<6H", raw, 0)
+    return dict(species=sp, atk=atk, defn=dfn, spa=spa, spd=spd,
+                moves=struct.unpack_from("<4H", raw, lay["moves"]),
+                stages=struct.unpack_from("<8b", raw, lay["stages"]),
+                types=[t for t in raw[lay["types"]:lay["types"] + 3]],
+                pp=list(raw[lay["pp"]:lay["pp"] + 4]),
+                hp=struct.unpack_from("<H", raw, lay["hp"])[0], maxhp=struct.unpack_from("<H", raw, lay["maxhp"])[0],
+                level=raw[lay["level"]], ability=struct.unpack_from("<H", raw, lay["ability"])[0])
+
+
+def q2_stage(s):
+    return (2 + s - 6) / 2 if s >= 6 else 2 / (2 + 6 - s)
+
+
+def q2_damage(g, lay, move, atk, dfn):
+    """Expected damage as a share of the target's HP (capped at 1: a KO)."""
+    mtype, cat, power, acc = q2_move(g, lay, move)
+    if power == 0 or cat not in (lay["phys"], lay["special"]) or dfn["hp"] == 0:
+        return 0.0
+    power = 60 if power == 1 else power      # variable-power moves
+    st = lay["stat"]
+    if cat == lay["phys"]:
+        a = atk["atk"] * q2_stage(atk["stages"][st["atk"]])
+        d = dfn["defn"] * q2_stage(dfn["stages"][st["defn"]])
+    else:
+        a = atk["spa"] * q2_stage(atk["stages"][st["spa"]])
+        d = dfn["spd"] * q2_stage(dfn["stages"][st["spd"]])
+    dmg = (2 * atk["level"] / 5 + 2) * power * a / max(d, 1) / 50 + 2
+    if mtype in atk["types"]:
+        dmg *= 1.5
+    for t in set(dfn["types"]) - set(lay["no_types"]):
+        dmg *= lay["eff"][mtype * lay["ntypes"] + t] / 4096
+    dmg *= (acc or 100) / 100
+    return min(1.0, dmg / dfn["hp"])
+
+
+def q2_best_slot(g, lay, battler, foes):
+    me = q2_battler(g, lay, battler)
+    targets = [q2_battler(g, lay, f) for f in foes]
+    targets = [t for t in targets if t["hp"] > 0 and t["species"]] or targets[:1]
+    best, slot = -1.0, 0
+    for i, mv in enumerate(me["moves"]):
+        if not mv or not me["pp"][i]:
+            continue
+        score = max((q2_damage(g, lay, mv, me, t) for t in targets), default=0.0)
+        if score > best:
+            best, slot = score, i
+    return slot
+
+
+def q2_normalize_team(g, team, ivs):
+    """The given IVs, no EVs, neutral nature, full HP: overwrite the TEAM's calculated stats (the
+    plain, unencrypted part of struct Pokemon). Battles copy these; only a level-up recalculates them."""
+    import balance
+    lay = q2_layout(g)
+    for i, (species, _lv) in enumerate(team):
+        base = lay["party"] + i * lay["mon"]
+        level = g.read(base + lay["mon_level"], 1)
+        s, _ = balance.stats_at(species.removeprefix("SPECIES_"), level, ivs[i])
+        data = struct.pack("<7H", s["hp"], s["hp"], s["atk"], s["defn"], s["spe"], s["spa"], s["spd"])
+        g.runner.cmd(f"wd {base + lay['mon_hp']:x} {data.hex()}")
+    g.step(2)
+
+
+def q2_assert_screen(g):
+    """The freeze watchdog fired on the game's assert screen (AssertfCrashScreen: 'PRESS START TO
+    CONTINUE', a recoverable debug-build assert): press START and carry on. FALSE for a real crash."""
+    info = getattr(g, "crash_info", None) or {}
+    if "CrashScreen" not in info.get("where", ""):
+        return False
+    g.log(f"Q2 ASSERT screen ({info.get('where')}): START to continue")
+    g.crash_info = None
+    g.stalled = 0
+    g.press("START", 4, 30)
+    g.stalled = 0
+    return True
+
+
+def q2_ko_counter(g):
+    """(address, bit) of gBattleStruct->battlerKOAnimsRunning (a 3-bit field, so no offsetof): from
+    the playtest ELF's DWARF once, then cached with the harness constants."""
+    key = "__q2_battlerKOAnimsRunning_bit"
+    if key not in g.const.values:
+        import subprocess
+        out = subprocess.run(["arm-none-eabi-readelf", "--debug-dump=info", g.elf], capture_output=True,
+                             text=True).stdout
+        m = re.search(r"DW_AT_name\s*:.*: battlerKOAnimsRunning\n(?:.*\n){0,6}?.*DW_AT_data_bit_offset:\s*(\d+)", out)
+        g.const.values[key] = int(m.group(1)) if m else -1
+        try:
+            json.dump(g.const.values, open(g.const.cache_path, "w"), indent=0, sort_keys=True)
+        except OSError:
+            pass
+    bit = g.const.values[key]
+    if bit < 0:
+        return None
+    return g.read("gBattleStruct", 4) + bit // 8, bit % 8
+
+
+def q2_softlock(g):
+    """The KO-animation soft-lock (see q2_battle): TRUE if battlerKOAnimsRunning was stuck and has been
+    cleared so the battle goes on."""
+    where = q2_ko_counter(g)
+    if not where:
+        return False
+    addr, bit = where
+    byte = g.read(addr, 1)
+    count = (byte >> bit) & 7
+    if not count:
+        return False
+    g.log(f"Q2 SOFTLOCK: battlerKOAnimsRunning stuck at {count} (controllers={g.controllers()}); clearing it")
+    g.screenshot("softlock")
+    g.runner.cmd(f"wd {addr:x} {byte & ~(7 << bit) & 0xFF:02x}")
+    return True
+
+
+def q2_battle(g, timeout=60 * 60 * 8, max_turns=150):
+    """Play one battle with the best-damage policy. Returns dict(outcome, turns, foe_hp, msgs, asserts,
+    softlocks). Two engine bugs in the KO animations (B_ANIMATE_MON_AFTER_KO, launched twice per
+    faint by BtlController_HandleFaintAnimation) are worked around and counted, not hidden: the
+    debug-build assert screen ("disabled species", START continues) and a soft-lock where
+    battlerKOAnimsRunning never returns to 0 and Cmd_waitanimation waits for ever."""
+    lay = q2_layout(g)
+    s = dict(start=g.frame, turns=0, idle=0, last_msg="", foe_hp=None, msgs=[], tries=0, asserts=0, softlocks=0)
+    g.wait_battle()
+    g.wait(2)
+    double = bool(g.st["battleTypeFlags"] & g.const("BATTLE_TYPE_DOUBLE"))
+    foes = [1, 3] if double else [1]
+    while g.st["inBattle"] or "Battle" in g.cb2():
+        if g.frame - s["start"] > timeout:
+            raise TestFailure(f"battle still running after {timeout} frames (controllers={g.controllers()})")
+        if not g.st["inBattle"] and g.cb2() == "CB2_Overworld":
+            break
+        try:
+            q2_battle_step(g, lay, foes, s, max_turns)
+        except harness.GameCrash:
+            if not q2_assert_screen(g):
+                raise
+            s["asserts"] += 1
+        if s["idle"] >= 600 and q2_softlock(g):   # 1200 frames with nothing to press
+            s["softlocks"] += 1
+            s["idle"] = 0
+    outcome = g.st["battleOutcome"]
+    g.log(f"battle over: outcome {outcome} after {s['turns']} turns, {g.frame - s['start']} frames")
+    return dict(outcome=outcome, turns=s["turns"], foe_hp=s["foe_hp"] or [], msgs=s["msgs"], asserts=s["asserts"],
+                softlocks=s["softlocks"])
+
+
+def q2_foe_party_hp(g, lay):
+    """[(hp, maxHP)] of the whole opposing party (gParties[B_TRAINER_OPPONENT_A], the plain part of
+    struct Pokemon), so a loss to a trainer counts the animals not sent out yet too."""
+    base = g.sym["gParties"] + g.const("B_TRAINER_OPPONENT_A") * 6 * lay["mon"]
+    raw = bytes.fromhex(g.runner.cmd(f"rd {base:x} {6 * lay['mon']}"))
+    out = []
+    for i in range(6):
+        hp, mx = struct.unpack_from("<HH", raw, i * lay["mon"] + lay["mon_hp"])
+        if mx:
+            out.append((hp, mx))
+    return out
+
+
+def q2_battle_step(g, lay, foes, s, max_turns):
+    """One input decision of q2_battle (s: its state)."""
+    cb2 = g.cb2()
+    ctrl = g.controllers() if g.st["inBattle"] else []
+    who = next((i for i, f in enumerate(ctrl) if f in ("HandleInputChooseAction", "HandleInputChooseMove")), None)
+    if who is not None and ctrl[who] == "HandleInputChooseAction":
+        if who == 0:
+            s["turns"] += 1
+            s["foe_hp"] = q2_foe_party_hp(g, lay)
+            if s["turns"] > max_turns:
+                raise TestFailure(f"battle: more than {max_turns} turns")
+        g.press("LEFT", 2, 2); g.press("UP", 2, 2); g.press("A", 2, 10)
+        s["idle"] = s["tries"] = 0
+        return
+    if who is not None:   # HandleInputChooseMove
+        s["tries"] += 1
+        slot = q2_best_slot(g, lay, who, foes) if s["tries"] < 4 else 0
+        g.press("LEFT", 2, 2); g.press("UP", 2, 2)
+        if slot & 1:
+            g.press("RIGHT", 2, 4)
+        if slot & 2:
+            g.press("DOWN", 2, 4)
+        g.press("A", 2, 10)
+        return
+    if "HandleInputChooseTarget" in ctrl:
+        g.press("A", 2, 10)
+        return
+    msg = g.battle_text() if g.st["inBattle"] else ""
+    if msg and msg != s["last_msg"] and " " in msg.strip():
+        line = msg.replace("\n", " ").strip()
+        g.log(f"battle: {line}")
+        s["msgs"].append(line)
+        s["last_msg"] = msg
+    if "PartyMenu" in cb2 or "WaitForMonSelection" in ctrl:
+        # A faint: 'use next?' YES opened the TEAM, or a trainer battle's forced switch.
+        # Driven by the party menu's own tasks: list -> next slot, A; submenu -> SEND OUT;
+        # "no energy left" / "already in battle" -> dismiss, back to the list, next slot.
+        tasks = g.tasks()
+        if "Task_HandleSelectionMenuInput" in tasks:
+            g.press("A", 4, 20)
+        elif "Task_PrintAndWaitForText" in tasks or "Task_ReturnToChooseMonAfterText" in tasks:
+            g.press("A", 4, 20)
+        elif "Task_HandleChooseMonInput" in tasks:
+            g.press("DOWN", 4, 10)
+            g.press("A", 4, 20)
+        else:
+            g.step(2, 0)
+        return
+    if "give up on having" in msg and not g.text_active():
+        g.press("A", 2, 20)   # a level-up move prompt: YES, keep the old moves
+        s["last_msg"] = ""
+        return
+    if "Use next" in msg and not g.text_active():
+        g.press("A", 2, 20)
+        s["last_msg"] = ""
+        return
+    if g.text_waiting():
+        g.press("B", 2, 2)
+        s["idle"] = 0
+        return
+    s["idle"] += 1
+    if s["idle"] % 30 == 0:
+        g.press("B", 2, 2)
+    g.step(2, 0)
+
+
+def q2_start_tile(mi, how, script):
+    """(tile, direction): where to quick-start and which way to step or face. Grass is fine
+    (encounters are off), triggers and objects are not."""
+    def ok(t):
+        return t in mi.reachable and t not in mi.blocked_by_objects and t not in mi.trigger_tiles
+
+    if how == "talk":
+        obj = next(o for o in mi.objects if o["script"] == script)
+        ox, oy = obj["x"], obj["y"]
+        for d in ("up", "right", "left", "down"):
+            dx, dy = world.DIR_STEP[d]
+            n = (ox - dx, oy - dy)
+            if ok(n):
+                return n, d
+        raise TestFailure(f"no free tile next to {script}'s object at {(ox, oy)}")
+    tiles = [t for t, e in mi.trigger_tiles.items() if e["script"] == script]
+    best = None
+    for t in sorted(tiles):
+        for d, (dx, dy) in world.DIR_STEP.items():
+            n = (t[0] - dx, t[1] - dy)
+            if ok(n):
+                score = abs(n[0] - (mi.arrival or n)[0]) + abs(n[1] - (mi.arrival or n)[1])
+                if best is None or score < best[0]:
+                    best = (score, n, d)
+    if not best:
+        raise TestFailure(f"no free tile next to a {script} trigger")
+    return best[1], best[2]
+
+
+def q2_fight(g, line, fight, team, rows, ivs=None, lead_moves=()):
+    act, fid, kind, map_name, how, script = fight
+    ivs = ivs or [15] * len(team)
+    mi = world.map_info(map_name)
+    story = 1 if act == 0 else 18 if act == 9 else 2 * act + (1 if kind == "review" else 0)
+    tile, d = q2_start_tile(mi, how, script)
+    flags = ["FLAG_STRATA_DIG_DONE", "FLAG_STRATA_BLM_PERMIT"] + (["FLAG_STRATA_COLBY_SEEN"] if act == 9 else []) \
+        + [f"(TRAINER_FLAGS_START + {t})" for t in Q2_THEO_DONE.get(fid, [])]
+    # Subplot at its last value: no present-day interlude starts on the hub maps.
+    vars_ = [("VAR_STARTER_MON", Q2_LINES[line]), ("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")]
+    g.quickstart(mi.id, *tile, story=story, era=act, party=team, items=[("ITEM_POKE_BALL", 5)],
+                 flags=flags, vars=vars_, battle_anim=Q2_ANIM)
+    q2_normalize_team(g, team, ivs)
+    if lead_moves:
+        q2_set_moves(g, 0, lead_moves)
+    g.log(f"Q2 {line} {fid}: TEAM {team}, IVs {ivs}, lead moves {list(lead_moves) or 'its own'}")
+    if how == "talk":
+        g.face(d)
+        g.press("A")
+    else:
+        g.walk(d, 1)
+    g.wait(10)
+    battles, t0 = 0, g.frame
+    while True:
+        if g.frame - t0 > 60 * 60 * 15:
+            raise TestFailure(f"{fid}: still running after 15 game minutes (tasks={g.tasks()})")
+        if g.st["inBattle"]:
+            battles += 1
+            r = q2_battle(g)
+            g.wait_until(lambda: not g.st["inBattle"], 3000, "the end of the battle")
+            party = g.party()
+            won = r["outcome"] in (1, 7)
+            hp = sum(m["hp"] for m in party) if won else 0
+            mx = sum(m["maxHP"] for m in party) or 1
+            foe = sum(h for h, _ in r["foe_hp"]) / (sum(m for _, m in r["foe_hp"]) or 1)
+            rows.append(dict(starter=line, act=act, fight=fid + (f"_{battles}" if fid == "gauntlet" else ""),
+                             kind=kind, lead=team[0][0].removeprefix("SPECIES_"), level=team[0][1],
+                             team="/".join(s.removeprefix("SPECIES_").title() for s, _ in team),
+                             outcome=Q2_OUTCOMES.get(r["outcome"], str(r["outcome"])), turns=r["turns"],
+                             team_hp=round(100 * hp / mx),
+                             lead_hp=round(100 * party[0]["hp"] / max(1, party[0]["maxHP"])) if won else 0,
+                             fainted=sum(1 for m in party if m["hp"] == 0) if won else len(team),
+                             foe_hp_left=0 if won else round(100 * foe), engine=r["asserts"] + r["softlocks"]))
+            g.log(f"Q2 result: {rows[-1]}")
+            if kind == "final" or not won:
+                return   # the ending (credits, then a soft reset) or a whiteout: done here
+            continue
+        if g.text_waiting():
+            g.press("A", 2, 4)
+            continue
+        if field_free(g) and g.frame - t0 > 30:
+            break
+        if (g.menu_open() or "SaveGameTask" in g.tasks()) and not g.text_active():
+            g.press("A", 4, 20)
+            continue
+        g.step(2, 0)
+    if not battles:
+        raise TestFailure(f"{fid}: the script started no battle")
+
+
+Q2_FIELDS = ["starter", "act", "fight", "kind", "lead", "level", "team", "outcome", "turns", "team_hp", "lead_hp",
+             "fainted", "foe_hp_left", "engine"]
+
+
+def q2_recover(g, tries=3000):
+    """After a failed fight: B through whatever is open (a battle is run from or lost) until the
+    overworld takes input again, so the next quick-start is accepted."""
+    for i in range(tries):
+        if field_free(g) and not g.st["inBattle"]:
+            return
+        if g.st["inBattle"] and "HandleInputChooseAction" in g.controllers():
+            g.press("RIGHT", 2, 2); g.press("DOWN", 2, 2); g.press("A", 2, 10)   # RUN
+            continue
+        if g.st["inBattle"] and i % 100 == 99:
+            q2_softlock(g)
+        g.press("B" if i % 3 else "A", 2, 6)
+    raise TestFailure("could not get back to the overworld after a failed fight")
+
+
+def starter_run(g, args, line, only=None, repeat=None):
+    balance, lines, model = q2_data()
+    starters = {name: world.STARTERS[i].removeprefix("SPECIES_") for name, i in Q2_LINES.items()}
+    repeat = repeat or Q2_REPEAT
+    g.max_frames = 40_000_000 * repeat
+    rows = []
+    try:
+        q2_fights(g, line, balance, lines, model, starters, rows, only or Q2_ONLY, repeat)
+    finally:
+        q2_write(g, line, rows)
+    lost = sorted({r["fight"] for r in rows if r["outcome"] not in ("won", "caught") and r["kind"] != "survival"})
+    g.check(not lost, f"{line}: every boss, set piece and review won ({', '.join(lost) or 'all won'})")
+    return rows
+
+
+def q2_fights(g, line, balance, lines, model, starters, rows, only, repeat):
+    for fight in Q2_FIGHTS:
+        act, fid, kind = fight[:3]
+        if only and fid not in only:
+            continue
+        team = q2_team(line, act, q2_level(act, kind, model), lines, starters, balance.TEAM_SIZE[act])
+        ivs = q2_ivs(line, act, lines, starters, len(team))
+        lead_moves = q2_carried_moves(g, line, act, team[0][1], lines, starters, model)
+        for attempt in range(repeat):
+            n = len(rows)
+            try:
+                q2_fight(g, line, fight, team, rows, ivs, lead_moves)
+            except harness.GameCrash:
+                raise
+            except TestFailure as e:
+                g.log(f"Q2 {fid} error: {e}")
+                g.screenshot(f"error_{fid}")
+                q2_recover(g)
+                rows.append(dict(starter=line, act=act, fight=fid, kind=kind,
+                                 lead=team[0][0].removeprefix("SPECIES_"), level=team[0][1], team="",
+                                 outcome="error", turns=0, team_hp=0, lead_hp=0, fainted=0, foe_hp_left=0,
+                                 engine=0))
+            for r in rows[n:]:
+                r["attempt"] = attempt + 1
+
+
+def q2_write(g, line, rows):
+    """fights.csv and fights.md in the scenario's output folder."""
+    fields = Q2_FIELDS + ["attempt"]
+    with open(os.path.join(g.out, "fights.csv"), "w", newline="") as f:
+        w = csv.DictWriter(f, fields, restval="")
+        w.writeheader()
+        w.writerows(rows)
+    md = [f"# Starter run: {line} (TEAM levels from balance.exp_model, {Q2_REPEAT} attempt(s) per fight)\n",
+          "| " + " | ".join(fields) + " |", "|" + "---|" * len(fields)]
+    md += ["| " + " | ".join(str(r.get(k, "")) for k in fields) + " |" for r in rows]
+    open(os.path.join(g.out, "fights.md"), "w").write("\n".join(md) + "\n")
+
+
+@scenario
+def starter_run_mammal(g, args):
+    """Q2: the mammal line (Cimolestes) through every boss, set piece and peer review (fights.csv)."""
+    starter_run(g, args, "mammal")
+
+
+@scenario
+def starter_run_bird(g, args):
+    """Q2: the bird line (Asteriornis) through every boss, set piece and peer review (fights.csv)."""
+    starter_run(g, args, "bird")
+
+
+@scenario
+def starter_run_turtle(g, args):
+    """Q2: the turtle line (Emarginachel) through every boss, set piece and peer review (fights.csv)."""
+    starter_run(g, args, "turtle")
+
+
+@scenario
+def starter_run_smoke(g, args):
+    """Q2 harness check (in `all`, ~15 s): the bird's act 4 TEAM (inherited moves, resilience IVs)
+    through a wild set piece and a peer review with the best-damage policy; fights.csv is written."""
+    rows = starter_run(g, args, "bird", only=["oxyaena", "ingrid"], repeat=1)
+    g.check([r["fight"] for r in rows] == ["oxyaena", "ingrid"], f"both fights recorded ({[r['fight'] for r in rows]})")
+    g.check(os.path.exists(os.path.join(g.out, "fights.csv")), "fights.csv written")
+
+# ---------------------------------------------------------------------------
+# Q1/Q3: the corrected science text, for review (screenshots).
+# ---------------------------------------------------------------------------
+Q3_SPECIES = ["SPECIES_BOOTHERIUM", "SPECIES_MACROCHELYS", "SPECIES_PROTOCHELYD",
+              "SPECIES_HYPOHIPPUS", "SPECIES_AENOCYON", "SPECIES_MESODMA"]
+Q3_NOTES = ["StrataIceMargin_EventScript_NoteIce", "StrataIceMargin_EventScript_NoteEdge",
+            "StrataMeltwater_EventScript_NoteMuskOx", "StrataMeltwater_EventScript_NoteTurtle",
+            "StrataNiobrara_EventScript_NoteTurtles", "StrataSavanna_EventScript_NoteBrowsers",
+            "StrataSteppe_EventScript_NoteWolf"]
+
+
+@scenario
+def q3_codex(g, args):
+    """Codex EVIDENCE and LINEAGE pages of the animals the Q1 fact-check changed."""
+    # One animal per run: codex_goto's position count drifts over long list moves, and a second
+    # quick-start from inside the Codex hangs. STRATA_Q3_SPECIES names it (default: the first).
+    species = os.environ.get("STRATA_Q3_SPECIES", Q3_SPECIES[0])
+    name = species.replace("SPECIES_", "").lower()
+    g.quickstart("MAP_STRATA_FIELD_STATION", 6, 6, story=3, era=1, party=[(s, 30) for s in Q3_SPECIES])
+    codex_open(g)
+    codex_goto(g, species, [0])
+    codex_bar_open(g, 0)
+    codex_wait(g, "Task_HandleCodexPageInput", "the EVIDENCE page")
+    g.screenshot(f"{name}_evidence")
+    g.press("RIGHT", 2, 10)
+    codex_wait(g, "Task_HandleCodexPageInput", "the LINEAGE page")
+    g.screenshot(f"{name}_lineage")
+
+
+@scenario
+def q3_notes(g, args):
+    """The field notes the Q1 fact-check changed, a screenshot per box."""
+    g.quickstart("MAP_STRATA_FIELD_STATION", 6, 6, story=3, era=1, party=[("SPECIES_CIMOLESTES", 30)])
+    for script in Q3_NOTES:
+        g.run_script(script)
+        start = g.frame
+        msgs = read_messages(g, script.split("_")[-1], lambda: g.frame - start > 30 and not g.st["scriptActive"])
+        g.check(len(msgs) >= 1, f"{script} shows its text")
+        g.wait_overworld()
+
+
+# ---------------------------------------------------------------------------
+# F3: the descent scene (src/strata_descent.c).
+
+@scenario
+def descent_smoke(g, args):
+    """The rig after act 2 with a Cimolestes in the TEAM and another in the PC: the load plays
+    the descent scene (B pressed through the morph must not stop it), then the PC line, and lands
+    in Corral Bluffs with a Protictis in the TEAM. Screenshots: descent_intro, descent_morph_N,
+    descent_done_N."""
+    level = world.ACT_LEVEL[2]
+    team = [("SPECIES_CIMOLESTES", level)] + [("SPECIES_LEPISOSTEUS", level)] * 5
+    # Story 5 = STORY_ACT_DONE(2): the rig offers the next layer (RIG_NEXT).
+    g.quickstart("MAP_STRATA_FIELD_STATION", *RIG_STAND, story=5, era="ERA_IMPACT_WINTER", party=team)
+    g.give_mon("SPECIES_CIMOLESTES", level)  # the TEAM is full: to the PC
+    g.face("up")
+    g.press("A")
+    g.talk()
+    g.wait_until(lambda: "Task_RigForecast" in g.tasks(), 120, "the forecast window")
+    for _ in range(20):
+        g.wait(10)
+        g.press("A", 4, 10)
+        if "Task_RigForecast" not in g.tasks():
+            break
+    r = g.talk()
+    g.check(r == "menu" and any("YesNo" in t for t in g.tasks()), f"the load YES/NO follows (tasks={g.tasks()})")
+    g.press("A", 4, 10)  # YES
+
+    seen, morph_shots, b_presses, last_shot, scene_frames, done_shots = [], 0, 0, 0, 0, 0
+    t0 = g.frame
+
+    def note(msg):
+        if msg and (not seen or seen[-1] != msg):
+            seen.append(msg)
+            g.log(f"message: {msg!r}")
+            return True
+        return False
+
+    while True:
+        if g.frame - t0 > 60 * 60 * 5:
+            raise TestFailure(f"the load did not finish (cb2={g.cb2()}, tasks={g.tasks()}, seen={seen})")
+        in_scene = g.in_descent_scene()
+        if in_scene:
+            scene_frames += 1
+            if note(g.read_text("gStringVar4")) and "Deep time" in seen[-1]:
+                g.wait_until(lambda: not g.text_active(), 600, "the intro text")
+                g.screenshot("descent_intro")
+            elif seen and "became" in seen[-1] and g.text_waiting() and done_shots < 2:
+                # Two boxes: the message scrolls (\l) to its last line.
+                g.screenshot(f"descent_done_{done_shots}")
+                done_shots += 1
+        if g.text_waiting():
+            msg = g.read_text("gStringVar4")
+            if note(msg) and not in_scene:
+                g.screenshot(f"text_{len(seen):02d}")
+            g.press("A", 2, 4)
+            continue
+        if in_scene and not g.text_active():
+            intro = any("Deep time" in m for m in seen)
+            done = any("became" in m for m in seen)
+            if intro and not done:
+                # The morph: B stops a stock evolution, never a descent.
+                if morph_shots < 5 and g.frame - last_shot > 240:
+                    g.screenshot(f"descent_morph_{morph_shots}")
+                    morph_shots += 1
+                    last_shot = g.frame
+                g.press("B", 2, 4)
+                b_presses += 1
+            else:
+                g.press("A", 2, 8)
+            continue
+        if g.menu_open() and not g.text_active():
+            g.press("A", 4, 20)
+            continue
+        if not g.st["scriptActive"] and not g.st["fieldLocked"] and g.cb2() == "CB2_Overworld" \
+                and not g.st["fadeActive"] and not g.text_active():
+            break
+        g.step(2, 0)
+
+    g.wait_overworld()
+    g.screenshot("after_load")
+    g.log(f"messages {seen}")
+    g.check(scene_frames > 0, "the descent scene played")
+    g.check(b_presses > 0, f"B was pressed during the morph ({b_presses} times)")
+    g.check(not any("stopped" in m.lower() for m in seen), "the descent was not stopped")
+    done = [m for m in seen if "became" in m]
+    g.check(len(done) == 1, f"one descent scene, for the one TEAM descent ({len(done)})")
+    g.check(done and "500,000 years" in done[0] and "lineage of" in done[0] and "PROTICTIS" in done[0].upper(),
+            f"the scene tells the time and the new species ({done})")
+    g.check(any("In the PC, one more lineage" in m for m in seen), "one line for the PC descent")
+    g.expect_map("MAP_STRATA_PALM_FOREST")
+    g.expect_var("VAR_STRATA_ERA", 3)
+    party = g.party()
+    g.log(f"TEAM after the load {[(m['species'], m['level']) for m in party]}")
+    g.check(len(party) == 6, f"the whole TEAM is still there ({len(party)})")
+    g.check(party[0]["species"] == g.const("SPECIES_PROTICTIS"), "the Cimolestes is a Protictis")
+    g.check(all(m["species"] == g.const("SPECIES_LEPISOSTEUS") for m in party[1:]), "the gars stay gars")
+
+
+@scenario
+def region_map(g, args):
+    """The Field Station's wall map: read the text, see the West with the player at the Hell Creek
+    camp, move the cursor over a site of every act and an empty cell, check each name, close with B."""
+    field = {f: g.const(f"offsetof(struct RegionMap, {f})")
+             for f in ("mapSecId", "mapSecType", "mapSecName", "cursorPosX", "cursorPosY")}
+
+    def read(name, size=2):
+        return g.read(g.read("sRegionMap", 4) + field[name], size)
+
+    with open(os.path.join(harness.ROOT, "src/data/region_map/region_map_sections.json")) as f:
+        places = {s["id"]: s for s in json.load(f)["map_sections"] if s["id"].startswith("MAPSEC_STRATA_")}
+
+    def go(x, y):
+        """Moves the cursor to a grid cell (region_map_sections.json units), one press per cell."""
+        for _ in range(60):
+            dx, dy = x + 1 - read("cursorPosX"), y + 2 - read("cursorPosY")
+            if not dx and not dy:
+                break
+            g.press("RIGHT" if dx > 0 else "LEFT" if dx < 0 else "DOWN" if dy > 0 else "UP", 2, 8)
+        g.wait(8)
+
+    def open_map(story):
+        g.quickstart("MAP_STRATA_FIELD_STATION", 10, 2, story=story, era=0, party=[("SPECIES_CIMOLESTES", 10)],
+                     vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        g.face("up")
+
+    # The colours of each act's layer, then the present-day map.
+    for act in range(1, 9):
+        open_map(act * 2)
+        g.press("A")
+        for _ in range(12):
+            if g.cb2() == "MCB2_FieldUpdateRegionMap":
+                break
+            g.wait(20)
+            if act == 1 and g.text_waiting():
+                g.screenshot("tint_text")
+            if g.text_waiting():
+                g.press("A")
+        g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what=f"the map in act {act}")
+        g.wait(60)
+        g.screenshot(f"act_{act}")
+        g.press("B")
+        g.wait_overworld()
+    open_map(1)
+    g.face("up")
+    g.screenshot("wall")
+    g.press("A")
+    g.wait_until(g.text_waiting, what="the wall map's text")
+    g.screenshot("wall_text")
+    g.press("A")
+    g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what="the map screen")
+    g.wait(60)
+    g.screenshot("open")
+    g.check(read("mapSecId") == g.const("MAPSEC_STRATA_FIELD_CAMP"), "the map opens on the Hell Creek camp")
+    for short in ("JORDAN", "CORRAL_BLUFFS", "BIGHORN", "FOSSIL_LAKE", "BRIDGER_SHORE", "WHITE_RIVER", "TOADSTOOL",
+                  "ASHFALL", "TRAP_CAVE", "COLBY", "PRYOR", "PRAIRIE"):
+        place = places["MAPSEC_STRATA_" + short]
+        go(place["x"], place["y"])
+        name = g.read_text(g.read("sRegionMap", 4) + field["mapSecName"], 20).strip()
+        g.check(name == place["name"], f"the cursor at {place['x']}, {place['y']} names {place['name']} ({name})")
+        g.screenshot(short.lower())
+    go(20, 8)
+    g.check(read("mapSecType", 1) == 0, "an empty cell has no name")
+    g.screenshot("empty")
+    g.press("R")
+    g.wait(10)
+    g.check(g.cb2() == "MCB2_FieldUpdateRegionMap", "R does nothing: there is no flying")
+    g.press("B")
+    g.wait_overworld()
+    g.screenshot("closed")
+    g.expect_map("MAP_STRATA_FIELD_STATION")
+    g.walk("down", 1)
+    g.expect_pos(10, 3)
+
+
+# ---------------------------------------------------------------------------
+@scenario
+def player_gear(g, args):
+    """The player's own graphics, both genders, at a Green River lake: walking, running, fishing
+    from the bank and wading (in, along, fishing, out)."""
+    def bank_of(mi):
+        """(tile, direction) of a shore with three tiles of water ahead and land behind."""
+        water = {t for t, b in mi.behavior.items() if b in ("POND_WATER", "OCEAN_WATER", "DEEP_WATER")
+                 and not mi.collision[t]}
+        for x, y in sorted(mi.reachable):
+            for d, (dx, dy) in world.DIR_STEP.items():
+                if (dx and mi.free((x, y)) and all(mi.free((x - dx * k, y)) for k in (1, 2, 3))
+                        and all((x + dx * k, y + j) in water for k in (1, 2, 3, 4) for j in (-1, 0, 1) if (k, abs(j)) != (1, 1))):
+                    return (x, y), d
+        return None
+
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        bank = bank_of(mi) if mi.act == 5 else None
+        if bank:
+            break
+    g.check(bank is not None, "an Act 5 lake has a straight bank")
+    (x, y), ahead = bank
+    back = {"left": "right", "right": "left"}[ahead]
+    registered = g.const("__builtin_offsetof(struct SaveBlock1, registeredItem)")
+
+    def fish(tag):
+        g.press("SELECT", 4, 0)
+        for k in range(5):
+            g.wait(9)
+            g.screenshot(f"{tag}_{k}", advance=False)
+        for _ in range(60):                     # no bite, a bite missed, or a battle: let it end
+            if g.st["inBattle"] or (g.in_overworld() and not g.st["fieldLocked"]):
+                break
+            g.press("B", 2, 40)
+
+    for who, female in (("m", False), ("f", True)):
+        g.quickstart(mi.id, x, y, story=world.story_for_act(5), era=5, party=[(world.STARTERS[0], 50)], female=female,
+                     items=[("ITEM_OLD_ROD", 1), ("ITEM_WADERS", 1)], flags=["FLAG_SYS_B_DASH"])
+        settle(g)
+        for direction in (back, ahead):
+            g.hold(direction, 20)
+            g.screenshot(f"{who}_walk_{direction}", advance=False)
+            g.wait(30)
+            g.hold(direction + " B", 18)
+            g.screenshot(f"{who}_run_{direction}", advance=False)
+            g.wait(30)
+        g.warp(mi.id, x, y)
+        settle(g)
+        g.runner.cmd(f"w16 {g.read('gSaveBlock1Ptr', 4) + registered:x} {g.const('ITEM_OLD_ROD'):x}")
+        g.face(ahead)
+        fish(f"{who}_fish")
+        g.check(not g.st["inBattle"], "the first cast caught nothing")
+        g.press("A", 4, 20)
+        if g.talk() == "menu":                  # "Wade in?" YES
+            g.press("A", 4, 0)
+        for k in range(5):
+            g.press("A", 2, 10)
+            g.screenshot(f"{who}_wade_in_{k}", advance=False)
+        settle(g)
+        for direction in (ahead, "up", "down"):
+            g.walk(direction, 1)
+            g.screenshot(f"{who}_wade_{direction}", advance=False)
+        g.check(g.const("PLAYER_AVATAR_FLAG_SURFING") & g.read("gPlayerAvatar", 1) != 0, "the player is wading")
+        fish(f"{who}_wadefish")
+
+
+@scenario
+def field_views(g, args):
+    """R13: the player's art that only shows in passing, for both players. The field-move pose can't
+    be reached in Strata (no map allows escaping, so Dig never works; no badges, so Surf and
+    Waterfall stay locked): this checks that both say so in Strata's words. Then the warp arrow on
+    the Field Station's door mat and the head on the wall map."""
+    for who, female in (("m", False), ("f", True)):
+        # 1. Field moves from the TEAM menu, in the Trap Cave (an underground map).
+        g.quickstart("MAP_STRATA_TRAP_CAVE", 3, 8, story=world.story_for_act(8), era=8,
+                     party=[("SPECIES_CIMOLESTES", 30)], female=female,
+                     vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        settle(g)
+        q2_set_moves(g, 0, ["DIG", "SURF"])
+        open_team_menu(g)
+        g.wait_until(lambda: not g.st["fadeActive"], 300, "the TEAM menu fade")
+        for k, move in enumerate(("dig", "surf")):
+            for _ in range(5):
+                g.press("A", 4, 4)
+                try:
+                    g.wait_until(lambda: "Task_HandleSelectionMenuInput" in g.tasks(), 40, "the action menu")
+                    break
+                except harness.TestFailure:
+                    pass
+            if not k:
+                g.screenshot(f"{who}_team_actions", advance=False)
+            for _ in range(2 + k):                # SUMMARY, LINEAGE, then the field moves in move order
+                g.press("DOWN", 4, 4)
+            g.press("A", 4, 30)
+            g.screenshot(f"{who}_{move}_message", advance=False)
+            text = g.read_text("gStringVar4")
+            g.check("BADGE" not in text.upper(), f"{move}: no badge in {text!r}")
+            g.press("A", 4, 30)
+            g.wait_until(lambda: "Task_HandleChooseMonInput" in g.tasks(), 600, "back to the TEAM list")
+        g.press("B", 4, 0)
+        g.wait_until(lambda: g.in_overworld(), 600, "back in the cave")
+        # 2. The warp arrow: stand on the Field Station's door mat facing the door.
+        g.quickstart("MAP_STRATA_FIELD_STATION", 6, 11, story=2, era=0, party=[("SPECIES_CIMOLESTES", 10)],
+                     female=female, vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+        settle(g)
+        g.walk("down", 1)
+        g.wait(20)
+        g.screenshot(f"{who}_warp_arrow", advance=False)
+        g.expect_pos(6, 12)
+        # 3. The head on the wall map.
+        g.warp("MAP_STRATA_FIELD_STATION", 10, 2)
+        settle(g)
+        g.face("up")
+        g.press("A")
+        for _ in range(12):
+            if g.cb2() == "MCB2_FieldUpdateRegionMap":
+                break
+            g.wait(20)
+            if g.text_waiting():
+                g.press("A")
+        g.wait_until(lambda: g.cb2() == "MCB2_FieldUpdateRegionMap", what="the wall map")
+        g.wait(60)
+        g.screenshot(f"{who}_map_head", advance=False)
+        g.press("B")
+        g.wait_overworld()
+
+
+# ---------------------------------------------------------------------------
+# R16: the first twenty minutes, played as a script with no debug help.
+
+def hops_to(g, dest):
+    """Map-to-map steps from the current map to `dest` (a MAP_ id): [(map_info, kind, data)]."""
+    from collections import deque
+    start = g.map_name()
+    prev = {start: None}
+    q = deque([start])
+    while q:
+        cur = q.popleft()
+        if cur == dest:
+            break
+        mi = world.map_info(cur)
+        exits = [(w["dest_map"], "warp", w) for w in mi.warps] + \
+                [(c["map"], "edge", c) for c in mi.connections]
+        for nxt, kind, data in exits:
+            if nxt.startswith("MAP_STRATA_") and nxt not in prev:
+                prev[nxt] = (cur, kind, data)
+                q.append(nxt)
+    if dest not in prev:
+        raise TestFailure(f"no route from {start} to {dest}")
+    out = []
+    cur = dest
+    while prev[cur]:
+        p, kind, data = prev[cur]
+        out.append((world.map_info(p), kind, data))
+        cur = p
+    return out[::-1]
+
+
+def player_walk(mi):
+    """Tiles a player may cross: triggers included (what they start is played through)."""
+    return {t for t in mi.reachable if t not in mi.blocked_by_objects}
+
+
+def play_through(g, shot=None):
+    """Plays out whatever a step started: text (YES at every question), and wild battles, which
+    are run from. Returns the number of boxes and battles seen."""
+    seen = 0
+    for _ in range(60):
+        g.wait(4)
+        if g.st["inBattle"]:
+            if shot:
+                g.screenshot(f"{shot}_battle_{seen}")
+            g.battle("run", shots=False)
+            seen += 1
+            continue
+        if g.st["scriptActive"] or g.text_active():
+            if g.talk(timeout=6000) == "menu":
+                g.press("A", 4, 10)
+            seen += 1
+            continue
+        break
+    return seen
+
+
+def walk_near(g, mi, target, walk=None, tries=6):
+    """Walks to `target` over the map's free tiles, starting over after anything interrupts the
+    walk (a wild battle, a person in the way)."""
+    walk = set(walk or player_walk(mi))
+    stuck = {}
+    seen = {}
+    for _ in range(tries * 4):
+        play_through(g)
+        settle(g)
+        if g.pos() == target:
+            return True
+        runs = g.path_to(*target, walk)
+        if runs is None:
+            raise TestFailure(f"{mi.name}: no path from {g.pos()} to {target}")
+        key = (g.pos(), str(runs))
+        seen[key] = seen.get(key, 0) + 1
+        if seen[key] > 2:
+            g.log(f"walk_near: the same walk from {g.pos()} failed three times; giving up on {target}")
+            return False
+        g.log(f"walk_near: {g.pos()} -> {target}: {runs}")
+        for d, n in runs:
+            if g.walk(d, n) < n:
+                at = g.pos()
+                if not g.st["inBattle"] and not g.st["scriptActive"]:
+                    # Blocked on the spot (a ledge or rock edge the tile data calls walkable, or a
+                    # person): after the second time, plan around the tile ahead.
+                    dx, dy = world.DIR_STEP[d]
+                    ahead = (at[0] + dx, at[1] + dy)
+                    stuck[ahead] = stuck.get(ahead, 0) + 1
+                    if stuck[ahead] >= 2:
+                        walk.discard(ahead)
+                        g.log(f"walk_near: {ahead} on {mi.name} blocks the way; planning around it")
+                break
+    settle(g)
+    return g.pos() == target
+
+
+def travel(g, dest):
+    """Walks to map `dest` through doors, mats and map edges, as a player would."""
+    for mi, kind, data in hops_to(g, dest):
+        want = g.const(data["dest_map"] if kind == "warp" else data["map"])
+        if kind == "warp":
+            target = (data["x"], data["y"])
+            walk = player_walk(mi) | {target}
+            best = None
+            for d, (dx, dy) in world.DIR_STEP.items():
+                n = (target[0] - dx, target[1] - dy)
+                if n in walk and n != target and mi.free(n):
+                    pref = {"up": 0, "down": 1}.get(d, 2)
+                    if best is None or pref < best[0]:
+                        best = (pref, n, d)
+            _, n, d = best
+            walk_near(g, mi, n, walk)
+            for _ in range(2):          # arrow warps (mats) fire on the next step
+                g.walk(d, 1)
+                if g.map_id() == want:
+                    break
+        else:
+            d = data["direction"]
+            pairs = world.edge_pairs(mi, data)
+            here = g.pos()
+            # The nearest edge tile first; the tile model can join ground at two heights, so
+            # fall back to the next one when a walk goes nowhere. One tile per stretch of edge.
+            tiles = sorted((p[0] for p in pairs), key=lambda t: abs(t[0] - here[0]) + abs(t[1] - here[1]))
+            tried = []
+            for tile in tiles:
+                if any(abs(tile[0] - t[0]) + abs(tile[1] - t[1]) <= 2 for t in tried):
+                    continue
+                tried.append(tile)
+                if walk_near(g, mi, tile):
+                    break
+            else:
+                raise TestFailure(f"{mi.name}: could not reach the {d} edge (tried {tried})")
+            for _ in range(3):
+                g.walk(d, 2)
+                settle(g)
+                if g.map_id() == want:
+                    break
+        g.wait_until(lambda: g.map_id() == want and g.in_overworld(), 900, f"arriving on {g.const_name(want) if hasattr(g, 'const_name') else want}")
+        settle(g)
+        g.log(f"travel: now on {g.map_name()} at {g.pos()}")
+
+
+def stand_and_face(g, mi, targets):
+    """Walks to the nearest free tile next to any of `targets` and faces it."""
+    walk = player_walk(mi)
+    here = g.pos()
+    best = None
+    for target in targets:
+        for d, (dx, dy) in world.DIR_STEP.items():
+            n = (target[0] - dx, target[1] - dy)
+            if n in walk:
+                score = abs(n[0] - here[0]) + abs(n[1] - here[1])
+                if best is None or score < best[0]:
+                    best = (score, n, d)
+    if not best:
+        raise TestFailure(f"{mi.name}: nowhere to stand next to {targets}")
+    _, n, d = best
+    if not walk_near(g, mi, n, walk):
+        raise TestFailure(f"{mi.name}: could not walk to {n}")
+    g.face(d)
+
+
+def interact(g, mi, target):
+    """Walks next to `target` (an object or sign tile), faces it and presses A; returns talk()."""
+    stand_and_face(g, mi, [target])
+    g.press("A", 4, 10)
+    return g.talk(stop_at_menu=False, timeout=6000)
+
+
+@scenario
+def first_twenty(g, args):
+    """R16: new game to the end of act 1 with no debug help: the real intro, Halvorsen's starter,
+    Dale's three stakes, the rig, the Hell Creek layer, and the tyrant at the river (running is
+    allowed: act 1 is about surviving). Encounters are on; wild battles are run from. Shots at
+    every step, so each place the next step is unclear can be read."""
+    new_game_smoke(g, args)
+    settle(g)
+    g.screenshot("after_intro")
+    # Halvorsen: "find DALE at the outcrop in the badlands, south of camp".
+    travel(g, "MAP_STRATA_BADLANDS")
+    g.screenshot("badlands")
+    bad = world.map_info("MAP_STRATA_BADLANDS")
+    dale = next((o["x"], o["y"]) for o in bad.objects if "DALE" in o["graphics_id"])
+    interact(g, bad, dale)
+    g.expect_flag("FLAG_STRATA_DIG_STARTED")
+    stakes = [(b["x"], b["y"]) for b in bad.json["bg_events"] if "Stake" in str(b.get("script"))]
+    for k, s in enumerate(stakes):
+        interact(g, bad, s)
+        g.screenshot(f"stake_{k}")
+    for f in ("FLAG_STRATA_DIG_JAW", "FLAG_STRATA_DIG_BIRD", "FLAG_STRATA_DIG_SHELL"):
+        g.expect_flag(f)
+    interact(g, bad, dale)
+    g.expect_flag("FLAG_STRATA_DIG_DONE")
+    g.screenshot("dig_done")
+    # Back to the rig.
+    travel(g, "MAP_STRATA_FIELD_STATION")
+    st = world.map_info("MAP_STRATA_FIELD_STATION")
+    rig = next((b["x"], b["y"]) for b in st.json["bg_events"] if b.get("script") == "StrataFieldStation_EventScript_Rig")
+    stand_and_face(g, st, [(b["x"], b["y"]) for b in st.json["bg_events"]
+                           if b.get("script") == "StrataFieldStation_EventScript_Rig"])
+    g.screenshot("at_rig")
+    g.press("A", 4, 10)
+    for _ in range(20):
+        r = g.talk(timeout=6000)
+        if r == "menu":
+            g.screenshot("rig_question")
+            g.press("A", 4, 10)      # YES
+            continue
+        break
+    g.wait_until(lambda: g.in_overworld() and g.map_name() != "MAP_STRATA_FIELD_STATION", 3000, "the Hell Creek layer")
+    settle(g)
+    g.screenshot("hell_creek_arrival")
+    g.expect_var("VAR_STRATA_STORY", world.story_for_act(1))
+    # The tyrant at the river.
+    travel(g, "MAP_STRATA_RIVER")
+    river = world.map_info("MAP_STRATA_RIVER")
+    (script, value), tiles = next(((k, v) for k, v in river.story_triggers().items() if k[1] == world.story_for_act(1)))
+    walk = river.walk_set()
+    here = g.pos()
+    best = None
+    for t in tiles:
+        for d, (dx, dy) in world.DIR_STEP.items():
+            n = (t[0] - dx, t[1] - dy)
+            if n in walk:
+                score = abs(n[0] - here[0]) + abs(n[1] - here[1])
+                if best is None or score < best[0]:
+                    best = (score, n, d)
+    _, n, d = best
+    walk_near(g, river, n, walk)
+    g.screenshot("before_tyrant")
+    g.walk(d, 1)
+    for _ in range(40):
+        if g.st["inBattle"]:
+            g.screenshot("tyrant")
+            g.battle("run", shots=False)
+            continue
+        if g.st["scriptActive"] or g.st["fieldLocked"] or g.text_active():
+            r = g.talk(timeout=6000)
+            if r == "menu":
+                g.press("A", 4, 10)
+            continue
+        break
+    settle(g)
+    g.screenshot("act_1_done")
+    g.expect_var("VAR_STRATA_STORY", world.story_for_act(1) + 1)
+    g.log(f"first_twenty: act 1 done at frame {g.frame} ({g.frame / 3600:.1f} game minutes)")

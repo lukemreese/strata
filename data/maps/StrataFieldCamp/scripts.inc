@@ -5,7 +5,37 @@
 @ researchers (the ornithologist after act 1, the mammalogist after act 3) are here.
 StrataFieldCamp_MapScripts::
 	map_script MAP_SCRIPT_ON_TRANSITION, StrataFieldCamp_OnTransition
+	map_script MAP_SCRIPT_ON_FRAME_TABLE, StrataFieldCamp_OnFrame
 	.byte 0
+
+@ The new game's arrival (docs/strata_outline.md, Act 0): the truck (data/maps/InsideOfTruck) lets
+@ the player out in front of the station at story 0. Halvorsen calls from the door and the script
+@ walks them in, so nobody wanders off before the starter is chosen (the station's intro script,
+@ unchanged, is the next thing that happens).
+StrataFieldCamp_OnFrame:
+	map_script_2 VAR_STRATA_STORY, 0, StrataFieldCamp_EventScript_Arrival
+	.2byte 0
+
+StrataFieldCamp_EventScript_Arrival::
+	lockall
+	delay 20
+	msgbox StrataFieldCamp_Text_Arrival, MSGBOX_DEFAULT
+	applymovement OBJ_EVENT_ID_PLAYER, StrataFieldCamp_Movement_ToStation
+	waitmovement 0
+	@ By coordinates (just inside the door), not by warp id: a one-argument `warp` writes the dummy
+	@ x = -1 and ScrCmd_warp then VarGets 0xFFFF, a read past gSpecialVars.
+	warp MAP_STRATA_FIELD_STATION, 6, 11
+	waitstate
+	end
+
+StrataFieldCamp_Movement_ToStation:
+	walk_up
+	walk_up
+	step_end
+
+StrataFieldCamp_Text_Arrival::
+	.string "DR. HALVORSEN: {PLAYER}! Over here!\n"
+	.string "Come in to the station.$"
 
 StrataFieldCamp_OnTransition:
 	special Strata_HideLockedReviewers
@@ -303,7 +333,7 @@ StrataFieldCamp_Text_Theo6After:
 	.string "THEO: A model is useful when you\n"
 	.string "know how it's wrong.\p"
 	.string "Don't tell Halvorsen I said that.\n"
-	.string "They'll want it in writing.$"
+	.string "She'll want it in writing.$"
 
 StrataFieldCamp_Text_TheoIdle6:
 	.string "THEO: Grasslands and ash next,\n"
@@ -315,8 +345,8 @@ StrataFieldCamp_Text_Theo8Intro:
 	.string "JOSIE: Theo! You promised me a\n"
 	.string "turn. Two reviewers, one\l"
 	.string "reconstruction.\p"
-	.string "THEO: Josie's lent me her pair.\n"
-	.string "Two on two. We'll find every hole\l"
+	.string "THEO: Josie's in. Two animals each,\n"
+	.string "two on two. We'll find every hole\l"
 	.string "in the last layer.\p"
 	.string "JOSIE: I get to be nice. He\n"
 	.string "doesn't.$"
@@ -377,12 +407,12 @@ StrataFieldCamp_Text_ArloAfter:
 
 StrataFieldCamp_Text_TomasIntro:
 	.string "TOMAS: Mammalogist. Corral Bluffs\n"
-	.string "is my favourite site: palms, then\l"
-	.string "legumes, then big plant eaters,\l"
-	.string "then the first big predator.\p"
-	.string "Every step shows up in the rock.\n"
-	.string "Let's see what your rig did with\l"
-	.string "them. Peer review.$"
+	.string "is my favourite site: the first\l"
+	.string "million years after the impact.\p"
+	.string "Small mammals, empty niches, and\n"
+	.string "a race to get big.\p"
+	.string "Let's see what your rig did with\n"
+	.string "it. Peer review.$"
 
 StrataFieldCamp_Text_TomasDefeat:
 	.string "TOMAS: Not bad. Small mammals\n"
@@ -415,8 +445,8 @@ StrataFieldCamp_Text_TheoAct0:
 StrataFieldCamp_Text_TheoLater:
 	.string "THEO: Still taking the fancy diorama\n"
 	.string "for a walk?\p"
-	.string "Every reconstruction is a hypothesis.\n"
-	.string "Try to break it before you trust it.$"
+	.string "Poke at it. Find where it breaks\n"
+	.string "before you start to trust it.$"
 
 StrataFieldCamp_Text_Student:
 	.string "JOSIE: See the stripes in the hills?\n"

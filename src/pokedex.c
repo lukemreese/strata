@@ -2162,6 +2162,11 @@ void CreatePokedexList(u8 dexMode, u8 order)
             if (temp_isHoennDex)
             {
                 temp_dexNum = RegionalToNationalOrder(i + 1);
+                // Strata: REGIONAL_DEX_COUNT counts the NONE slot, so the last
+                // pass asks for number REGIONAL_DEX_COUNT, which maps to 0, and
+                // GetSetPokedexFlag(0) reads 512 MB past dexSeen (open bus).
+                if (temp_dexNum == NATIONAL_DEX_NONE)
+                    continue;
             }
             else
             {
@@ -4056,15 +4061,15 @@ enum
     CODEX_COLOR_FAINT,
 };
 
-// Dex BG palette 0 (graphics/pokedex/bg_hoenn.pal): 15 black, 7 dark blue, 13 dark green,
-// 5 slate, 4 grey; shadow 3 light grey. The LINEAGE cursor row is filled with 2.
+// Dex BG palette 0 (graphics/pokedex/bg_hoenn.pal, tools/strata/ui/codex.py): 15 ink, 7 bark,
+// 14 moss, 11 rust, 5 slate, 4 stone; shadow 3 light stone. The LINEAGE cursor row is filled with 2.
 static const u8 sCodexColors[][3] =
 {
     [CODEX_COLOR_TEXT]   = {TEXT_COLOR_TRANSPARENT, 15, 3},
     [CODEX_COLOR_TITLE]  = {TEXT_COLOR_TRANSPARENT, 7, 3},
-    [CODEX_COLOR_LIVING] = {TEXT_COLOR_TRANSPARENT, 13, 3},
-    [CODEX_COLOR_LOST]   = {TEXT_COLOR_TRANSPARENT, 5, 3},
-    [CODEX_COLOR_FAINT]  = {TEXT_COLOR_TRANSPARENT, 4, 3},
+    [CODEX_COLOR_LIVING] = {TEXT_COLOR_TRANSPARENT, 14, 3},
+    [CODEX_COLOR_LOST]   = {TEXT_COLOR_TRANSPARENT, 11, 3},
+    [CODEX_COLOR_FAINT]  = {TEXT_COLOR_TRANSPARENT, 5, 3},
 };
 #define CODEX_CURSOR_FILL 2
 #define CODEX_RULE_COLOR  4

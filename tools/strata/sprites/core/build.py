@@ -101,7 +101,8 @@ def render_overworld(sp, pal):
         # end-on views are drawn a little larger (chibi, as overworld creatures are)
         s = scale * (ow.get("end_zoom", 1.25) if view != "west" and sp.plan.overworld else 1.0)
         imgs = [render(sp.ow_model(view, st), c, s, False, (c / 2, c / 2), pal) for st in (0, 1)]
-        sheet += place(imgs, size, OW_BOTTOM[size], what=f"{sp.folder} overworld {view}")
+        middle = c // 2 if view != "west" and (sp.p.get("ow_end") or {}).get("tail") else None
+        sheet += place(imgs, size, OW_BOTTOM[size], what=f"{sp.folder} overworld {view}", middle=middle)
     wb = bbox(sheet[4])
     width = wb[2] - wb[0] + 1
     shadow = ow.get("shadow") or ("SHADOW_SIZE_L" if size == 64 else

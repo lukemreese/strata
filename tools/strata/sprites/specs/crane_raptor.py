@@ -24,28 +24,28 @@ SPECS = {
     # Presbyornis, Green River Fm (~52 Ma): a long-legged anseriform, known from
     # thousands of bones in lakeshore colonies. Duck-like head and broad flat bill
     # (a filter feeder) on a long neck, with long wader legs (Olson & Feduccia
-    # 1980). Colour is speculative: pale grey and white like many colonial shore
-    # birds, grey-brown wings, a dark bill and pinkish legs; the starter's pale
-    # eyebrow survives as a faint pale stripe. Shiny: a darker, brown-grey morph.
+    # 1980). Colour is speculative: the warm buff and brown of living whistling
+    # ducks, with a slate bill (pale grey and white, the first coat, read as a gull)
+    # and pinkish legs; the starter's pale
+    # eyebrow survives as a faint pale stripe. Shiny: a pale, greyer morph.
     "presbyornis": dict(
         ramps={
             "outline": ramp("22242a"),
-            "body": ramp("7c8088", "a2a6ac", "c8cace", "eceae6"),
-            "wing": ramp("4e4a46", "706a62", "988e82"),
-            "beak": ramp("2e2e32", "565458"),
-            "leg": ramp("9a6e6a", "c8968e"),
+            "body": ramp("7a4a2c", "a86c40", "cc9660", "ecd0a0"),
+            "wing": ramp("3a2c28", "5c463a", "8a6c52"),
+            "beak": ramp("4a4c56", "7c828c"),
+            "leg": ramp("8c5e5c", "bc8880"),
             "dark": ramp("3e3c3c"),
         },
         front=0.85, back=0.9, icon=0.42,
-        shiny={"body": dict(deg=30, sat=2.5, val=0.82), "wing": dict(deg=0, sat=1.2, val=0.85)},
-        body=[(6.0, -2.0, 13.0, 8.0, 8), (-3.0, -3.0, 8.0, 7.5, 0), (13.0, -1.0, 8.0, 6.0, 15)],
-        neck=dict(pts=[(-4.0, -7.0), (-10.0, -14.0), (-8.0, -21.0), (-10.0, -27.0)], radii=[5.0, 2.6, 2.3, 2.6],
+        shiny={"body": dict(deg=8, sat=0.35, val=1.12), "wing": dict(deg=0, sat=0.5, val=1.1)},
+        body=[(6.0, -2.0, 14.0, 9.0, 8), (-4.0, -2.6, 9.0, 8.4, 0), (14.0, -2.0, 8.0, 6.0, 10)],
+        neck=dict(pts=[(-5.0, -7.0), (-9.5, -13.0), (-8.6, -18.5), (-10.5, -24.0)], radii=[5.6, 3.5, 3.1, 3.4],
                   bend=0.4),
-        head=[(-12.0, -29.2, 4.6, 3.9, 0), (-12.8, -30.6, 3.4, 2.8, 0)],
-        beak=dict(upper=dict(pts=[(-15.5, -29.3), (-19.5, -28.6), (-23.2, -27.7)], radii=[1.7, 1.45, 1.5]),
-                  lower=dict(pts=[(-15.5, -27.9), (-22.5, -27.0)], radii=[1.1, 1.0]),
-                  hinge=(-15.5, -28.1)),
-        eye=((-12.8, -29.9), 1.3, 0.8),
+        head=[(-12.0, -26.6, 5.2, 4.6, 0), (-13.4, -27.4, 4.0, 3.6, 0)],
+        beak=dict(upper=dict(pts=[(-16.2, -26.4), (-19.6, -24.8), (-25.6, -23.8)], radii=[2.4, 1.3, 1.7]),
+                  lower=dict(pts=[(-16.0, -24.2), (-24.8, -22.6)], radii=[1.2, 1.1]), hinge=(-16.0, -24.8)),
+        eye=((-13.2, -27.8), 1.3, 0.8),
         wing=dict(coverts=[(6.0, -3.5, 11.0, 5.5, 8)],
                   primaries=dict(pts=[(10.0, -2.0), (20.0, 0.5), (25.5, 1.5)], radii=[4.0, 2.6, 1.1]),
                   root=(-2.0, -5.0)),
@@ -61,13 +61,10 @@ SPECS = {
         ],
         head_turn=10, gape=22, wing_lift=14, neck_pivot=(-4.0, -7.0),
         scallops=dict(ramps=("wing",), rows=3, period=4, shift=2),
-        marks=[
-            dict(pts=[(-15.0, -32.2), (-11.5, -33.0), (-8.5, -31.6)], color=("body", 3), on="head"),  # eyebrow
-            dict(pts=[(-12.0, -28.0), (-8.0, -28.5)], color=("dark", 0), on="head"),               # eye stripe
-            dict(pts=[(12.0, -2.0), (22.0, 0.5)], color=("dark", 0), on="wing"),                   # primaries
-            dict(pts=[(-1.0, -7.5), (6.0, -8.5), (13.0, -6.0)], color=("wing", 2), on="wing"),     # covert edge
-            dict(pts=[(-17.5, -29.4)], color=("beak", 1), on="head"),                            # nostril
-        ],
+        marks=[dict(pts=[(-16.2, -29.6), (-13.0, -30.8), (-9.0, -29.4)], color=("body", 3), on="head"),
+               dict(pts=[(-11.6, -26.6), (-8.4, -26.8)], color=("dark", 0), on="head"), dict(pts=[(-18.4, -25.8)],
+               color=("beak", 0), on="head"), dict(pts=[(12.0, -2.0), (22.0, 0.5)], color=("dark", 0), on="wing"),
+               dict(pts=[(-1.0, -7.5), (6.0, -8.5), (13.0, -6.0)], color=("wing", 2), on="wing")],
         ow=dict(end_zoom=1.1), ow_end=dict(head_dy=8.0, body_w=1.25, head_w=1.3, beak_len=2.6, beak_w=3.0,
                                             leg_len=0.7, leg_w=0.8),
     ),

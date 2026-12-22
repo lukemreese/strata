@@ -9,7 +9,8 @@
 Needs the playtest ROM (`make playtest` -> pokeemerald-playtest.gba/.elf) and the
 runner (tools/strata/playtest/runner/build_runner.sh). Each scenario writes
 <out>/<scenario>/ with numbered PNGs, log.txt and result.json, and <out>/summary.json
-lists them all. Default out: /mnt/c/Projects/pokemon-custom/build/harness
+lists them all. Default out: $STRATA_HARNESS_OUT, else /mnt/c/Projects/pokemon-custom/build/harness if that
+workspace exists, else build/harness
 (Windows: C:\\Projects\\pokemon-custom\\build\\harness).
 """
 
@@ -26,7 +27,21 @@ sys.path.insert(0, HERE)
 import harness  # noqa: E402
 import scenarios  # noqa: E402
 
-DEFAULT_OUT = "/mnt/c/Projects/pokemon-custom/build/harness"
+# The Windows workspace when it exists (so the PNGs open from Windows), else build/harness in the repo.
+_WINDOWS_OUT = "/mnt/c/Projects/pokemon-custom/build"
+DEFAULT_OUT = os.environ.get("STRATA_HARNESS_OUT") or (
+    os.path.join(_WINDOWS_OUT, "harness") if os.path.isdir(_WINDOWS_OUT)
+    else os.path.abspath(os.path.join(os.path.dirname(__file__), "..", "..", "..", "build", "harness")))
+
+# A "Bad memory Load/Store" the emulator logs fails an otherwise passing scenario,
+# unless a substring of the log line (usually the function, e.g. "(SomeFunc+") is
+# listed here for that scenario ("*" = every scenario). Keep it empty: fix the read.
+BAD_MEMORY_OK = {}
+
+
+def unexpected_bad_memory(name, errors):
+    ok = BAD_MEMORY_OK.get(name, []) + BAD_MEMORY_OK.get("*", [])
+    return [e for e in errors if "Bad memory" in e and not any(s in e for s in ok)]
 
 
 def run_one(name, args):
@@ -58,6 +73,14 @@ def run_one(name, args):
             g.screenshot("failure")
         except Exception:
             pass
+    if status == "pass":
+        try:
+            g._drain_log()
+        except Exception:
+            pass
+        bad = unexpected_bad_memory(os.path.basename(name), g.errors)
+        if bad:
+            status, error = "fail", f"{len(bad)} bad memory access(es), first: {bad[0]}"
     res = g.close(status, error)
     res["out"] = out
     return res

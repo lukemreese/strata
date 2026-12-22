@@ -153,7 +153,7 @@ TEST("Each lineage branch needs its pressure to reach its threshold")
         { SPECIES_ASTERIORNIS,  ERA_BIGHORN_PETM, PRESSURE_WATER,      64, SPECIES_GALLINULOID, SPECIES_PRESBYORNIS },
         { SPECIES_ASTERIORNIS,  ERA_BIGHORN_PETM, PRESSURE_PLANT_DIET, 64, SPECIES_GALLINULOID, SPECIES_GASTORNIS },
         { SPECIES_GALLINULOID,  ERA_TRAP_CAVE,    PRESSURE_OPEN,       96, SPECIES_MELEAGRIS,   SPECIES_CENTROCERCUS },
-        { SPECIES_PROTOCHELYD,  ERA_ASHFALL,      PRESSURE_HEAT,      160, SPECIES_CHELYDRA,    SPECIES_MACROCHELYS },
+        { SPECIES_PROTOCHELYD,  ERA_ASHFALL,      PRESSURE_HEAT,      160, SPECIES_PROTOCHELYD, SPECIES_MACROCHELYS },
         { SPECIES_MESOHIPPUS,   ERA_ASHFALL,      PRESSURE_FOREST,     64, SPECIES_PROTOHIPPUS, SPECIES_HYPOHIPPUS },
         { SPECIES_SUBHYRACODON, ERA_ASHFALL,      PRESSURE_OPEN,       64, SPECIES_TELEOCERAS,  SPECIES_APHELOPS },
     };
@@ -187,6 +187,9 @@ TEST("Single-path lineages descend by default")
     EXPECT_EQ(Lineage_GetDescendant(SPECIES_PARAMYS, ERA_WHITE_RIVER, pressures), SPECIES_ISCHYROMYS);
     EXPECT_EQ(Lineage_GetDescendant(SPECIES_DOUGLASSCIUR, ERA_TRAP_CAVE, pressures), SPECIES_CYNOMYS);
     EXPECT_EQ(Lineage_GetDescendant(SPECIES_COSORYX, ERA_TRAP_CAVE, pressures), SPECIES_ANTILOCAPRA);
+    // The real snapper waits for the Ice Age: no C. serpentina record as old as Ashfall.
+    EXPECT_EQ(Lineage_GetDescendant(SPECIES_PROTOCHELYD, ERA_ASHFALL, pressures), SPECIES_PROTOCHELYD);
+    EXPECT_EQ(Lineage_GetDescendant(SPECIES_PROTOCHELYD, ERA_TRAP_CAVE, pressures), SPECIES_CHELYDRA);
 }
 
 TEST("A rhino lineage from the Bridger Basin dies out by the Ice Age on either branch")
@@ -379,7 +382,8 @@ TEST("An extinction brings a survivor from the PC rather than leave the party em
 
     EXPECT_EQ(CalculatePlayerPartyCount(), 1);
     EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_SPECIES), SPECIES_LEPISOSTEUS);
-    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), 8);
+    // Lv 8 in the PC, raised to the impact winter's floor (10) like any carried lineage.
+    EXPECT_EQ(GetMonData(&gParties[B_TRAINER_PLAYER][0], MON_DATA_LEVEL), Lineage_GetEraLevelFloor(ERA_IMPACT_WINTER));
     EXPECT_EQ(GetBoxMonData(GetBoxedMonPtr(3, 5), MON_DATA_SPECIES), SPECIES_NONE);
 }
 

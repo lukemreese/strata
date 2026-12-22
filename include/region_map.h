@@ -12,7 +12,8 @@ enum RegionMapType
     REGION_MAP_KANTO,
     REGION_MAP_SEVII123,
     REGION_MAP_SEVII45,
-    REGION_MAP_SEVII67
+    REGION_MAP_SEVII67,
+    REGION_MAP_WEST, // Strata: the American West (tools/strata/gen_region_map.py)
 };
 
 enum

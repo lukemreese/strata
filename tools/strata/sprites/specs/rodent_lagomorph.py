@@ -167,7 +167,8 @@ SPECS = {
         claws=True,
         action=dict(tilt=8.0, gape=0.0, tail=12.0, ear=-6.0),
         ow_side=dict(body=dict(rear=0.0)),
-        ow_end=dict(head=2.3, tail_up=True),
+        ow_end=dict(head=2.2, ear=1.1, body=0.8, hindfeet=False, face=(0.9, 0.9),
+                    tail=[(0.2, 1.5), (0.9, 1.4), (1.25, 0.4), (1.2, -0.6), (1.6, -1.2)], tail_r=(0.25, 0.4, 0.48, 0.48, 0.3)),
         ow_face=[(0.0, 0.88, "enamel")],
     ),
     # Cynomys ludovicianus, the black-tailed prairie dog (living; MT), ~1 kg.

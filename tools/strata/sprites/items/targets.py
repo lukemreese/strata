@@ -296,6 +296,12 @@ def key_items(written):
     K.fossil_case(written, path)
 
 
+def field_items(written):
+    """graphics/items/icons/strata_*.png + palettes: forage, waders, fishing kits (field_items.py)."""
+    from . import field_items as F
+    F.build(written, path)
+
+
 def scenes(written):
     from . import scenes as S
     S.starter_case(written)
@@ -307,6 +313,7 @@ TARGETS = [
     ("baton_pass", baton_pass), ("party_menu", party_menu), ("bag", bag), ("codex", codex),
     ("heal_machine", heal_machine), ("transition_capsule", transition_capsule),
     ("starter_selection", starter_selection), ("scenes", scenes), ("key_items", key_items),
+    ("field_items", field_items),
 ]
 
 

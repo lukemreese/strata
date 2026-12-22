@@ -1,7 +1,7 @@
 @ Strata: the new-game speech is given by Dr. Halvorsen, who runs the Hell Creek dig.
 
 gText_Birch_Welcome::
-	.string "Hello! Sorry to keep you waiting!\p"
+	.string "You made it. The road in is rough.\p"
 	.string "Welcome to the HELL CREEK dig, in\n"
 	.string "the badlands of eastern Montana.\p"
 	.string "My name is HALVORSEN.\p"
@@ -30,8 +30,8 @@ gText_Birch_AndYouAre::
 	.string "And you are?$"
 
 gText_Birch_BoyOrGirl::
-	.string "Are you a boy?\n"
-	.string "Or are you a girl?$"
+	.string "Boy or girl?\n"
+	.string "It's for the crew list.$"
 
 gText_Birch_WhatsYourName::
 	.string "All right.\n"
@@ -48,8 +48,8 @@ gText_Birch_YourePlayer::
 
 gText_Birch_AreYouReady::
 	.string "All right, are you ready?\p"
-	.string "The rocks here hold 66 million years\n"
-	.string "of history.\p"
+	.string "From the last dinosaurs to today is\n"
+	.string "66 million years of rock.\p"
 	.string "Each layer up is a step forward in\n"
 	.string "time, and every lineage you meet\l"
 	.string "will have to survive it.\p"

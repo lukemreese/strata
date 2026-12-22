@@ -36,6 +36,7 @@
 #include "pokerus.h"
 #include "region_map.h"
 #include "scanline_effect.h"
+#include "selection.h"
 #include "sound.h"
 #include "sprite.h"
 #include "string_util.h"
@@ -3808,19 +3809,15 @@ static void PrintHeldItemName(void)
 
 static void PrintRibbonCount(void)
 {
-    const u8 *text;
+    // Strata: there are no ribbons. The box shows what the animal eats (the roster's diet).
+    static const u8 *const sDietNames[] =
+    {
+        [DIET_HERBIVORE] = COMPOUND_STRING("PLANTS"),
+        [DIET_OMNIVORE]  = COMPOUND_STRING("BOTH"),
+        [DIET_CARNIVORE] = COMPOUND_STRING("ANIMALS"),
+    };
+    const u8 *text = sDietNames[Selection_GetSpeciesDiet(sMonSummaryScreen->summary.species)];
     int x;
-
-    if (sMonSummaryScreen->summary.ribbonCount == 0)
-    {
-        text = gText_None;
-    }
-    else
-    {
-        ConvertIntToDecimalStringN(gStringVar1, sMonSummaryScreen->summary.ribbonCount, STR_CONV_MODE_RIGHT_ALIGN, 2);
-        StringExpandPlaceholders(gStringVar4, gText_RibbonsVar1);
-        text = gStringVar4;
-    }
 
     x = GetStringCenterAlignXOffset(FONT_NORMAL, text, 70) + 6;
     PrintTextOnWindow(AddWindowFromTemplateList(sPageSkillsTemplate, PSS_DATA_WINDOW_SKILLS_RIBBON_COUNT), text, x, 1, 0, 0);

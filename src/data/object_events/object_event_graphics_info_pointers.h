@@ -401,6 +401,36 @@ extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvi
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_UnusedMauvilleOldMan2;
 extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_ApricornTree;
 
+// BEGIN STRATA PEOPLE EXTERNS
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataHalvorsen;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataTheo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataJosie;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataDale;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataBea;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataKessler;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataOrtiz;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataMarge;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataWren;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataArlo;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataPriya;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataTomas;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataIngrid;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataKeola;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataOskar;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataHollis;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataAsha;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataRancher;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataLocal;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataClerk;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataShopper;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataCafeOwner;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataOldtimer;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataTourist;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataHand;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataDocent;
+extern const struct ObjectEventGraphicsInfo gObjectEventGraphicsInfo_StrataStudent;
+// END STRATA PEOPLE EXTERNS
+
 const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM_OBJ_EVENT_GFX] = {
     [OBJ_EVENT_GFX_BRENDAN_NORMAL] =           &gObjectEventGraphicsInfo_BrendanNormal,
     [OBJ_EVENT_GFX_BRENDAN_MACH_BIKE] =        &gObjectEventGraphicsInfo_BrendanMachBike,
@@ -645,6 +675,35 @@ const struct ObjectEventGraphicsInfo *const gObjectEventGraphicsInfoPointers[NUM
     [OBJ_EVENT_GFX_OW_MON] =                   &gObjectEventGraphicsInfo_Follower,
     [OBJ_EVENT_GFX_LIGHT_SPRITE] =             &gObjectEventGraphicsInfo_BallLight,
     [OBJ_EVENT_GFX_APRICORN_TREE] =            &gObjectEventGraphicsInfo_ApricornTree,
+    // BEGIN STRATA PEOPLE POINTERS
+    [OBJ_EVENT_GFX_STRATA_HALVORSEN] =         &gObjectEventGraphicsInfo_StrataHalvorsen,
+    [OBJ_EVENT_GFX_STRATA_THEO] =              &gObjectEventGraphicsInfo_StrataTheo,
+    [OBJ_EVENT_GFX_STRATA_JOSIE] =             &gObjectEventGraphicsInfo_StrataJosie,
+    [OBJ_EVENT_GFX_STRATA_DALE] =              &gObjectEventGraphicsInfo_StrataDale,
+    [OBJ_EVENT_GFX_STRATA_BEA] =               &gObjectEventGraphicsInfo_StrataBea,
+    [OBJ_EVENT_GFX_STRATA_KESSLER] =           &gObjectEventGraphicsInfo_StrataKessler,
+    [OBJ_EVENT_GFX_STRATA_ORTIZ] =             &gObjectEventGraphicsInfo_StrataOrtiz,
+    [OBJ_EVENT_GFX_STRATA_MARGE] =             &gObjectEventGraphicsInfo_StrataMarge,
+    [OBJ_EVENT_GFX_STRATA_WREN] =              &gObjectEventGraphicsInfo_StrataWren,
+    [OBJ_EVENT_GFX_STRATA_ARLO] =              &gObjectEventGraphicsInfo_StrataArlo,
+    [OBJ_EVENT_GFX_STRATA_PRIYA] =             &gObjectEventGraphicsInfo_StrataPriya,
+    [OBJ_EVENT_GFX_STRATA_TOMAS] =             &gObjectEventGraphicsInfo_StrataTomas,
+    [OBJ_EVENT_GFX_STRATA_INGRID] =            &gObjectEventGraphicsInfo_StrataIngrid,
+    [OBJ_EVENT_GFX_STRATA_KEOLA] =             &gObjectEventGraphicsInfo_StrataKeola,
+    [OBJ_EVENT_GFX_STRATA_OSKAR] =             &gObjectEventGraphicsInfo_StrataOskar,
+    [OBJ_EVENT_GFX_STRATA_HOLLIS] =            &gObjectEventGraphicsInfo_StrataHollis,
+    [OBJ_EVENT_GFX_STRATA_ASHA] =              &gObjectEventGraphicsInfo_StrataAsha,
+    [OBJ_EVENT_GFX_STRATA_RANCHER] =           &gObjectEventGraphicsInfo_StrataRancher,
+    [OBJ_EVENT_GFX_STRATA_LOCAL] =             &gObjectEventGraphicsInfo_StrataLocal,
+    [OBJ_EVENT_GFX_STRATA_CLERK] =             &gObjectEventGraphicsInfo_StrataClerk,
+    [OBJ_EVENT_GFX_STRATA_SHOPPER] =           &gObjectEventGraphicsInfo_StrataShopper,
+    [OBJ_EVENT_GFX_STRATA_CAFE_OWNER] =        &gObjectEventGraphicsInfo_StrataCafeOwner,
+    [OBJ_EVENT_GFX_STRATA_OLDTIMER] =          &gObjectEventGraphicsInfo_StrataOldtimer,
+    [OBJ_EVENT_GFX_STRATA_TOURIST] =           &gObjectEventGraphicsInfo_StrataTourist,
+    [OBJ_EVENT_GFX_STRATA_HAND] =              &gObjectEventGraphicsInfo_StrataHand,
+    [OBJ_EVENT_GFX_STRATA_DOCENT] =            &gObjectEventGraphicsInfo_StrataDocent,
+    [OBJ_EVENT_GFX_STRATA_STUDENT] =           &gObjectEventGraphicsInfo_StrataStudent,
+    // END STRATA PEOPLE POINTERS
 #if IS_FRLG
     [OBJ_EVENT_GFX_RED_NORMAL] =               &gObjectEventGraphicsInfo_RedNormal,
     [OBJ_EVENT_GFX_RED_BIKE] =                 &gObjectEventGraphicsInfo_RedBike,
