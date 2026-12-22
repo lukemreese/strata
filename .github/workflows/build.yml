@@ -132,6 +132,39 @@ jobs:
           TEST: 1
         run: make -j$(nproc) check
 
+  # Two short scripted playtests in a headless emulator: a new game to the end of act 1, and a
+  # wild battle with a capture (tools/strata/playtest). On failure the screenshots are kept.
+  playtest:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Install binutils
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y --no-install-recommends binutils-arm-none-eabi gcc-arm-none-eabi libnewlib-arm-none-eabi libpng-dev zlib1g-dev python3
+
+      - name: Emulator
+        run: bash tools/strata/playtest/runner/build_runner.sh
+
+      - name: Playtest ROM
+        env:
+          GAME_VERSION: EMERALD
+          UNUSED_ERROR: 0
+          DEPRECATED_ERROR: 0
+        run: make -j$(nproc) -O playtest
+
+      - name: Play
+        run: python3 tools/strata/playtest/run.py battle_smoke first_twenty --quiet --out playtest-out
+
+      - name: Screenshots
+        if: failure()
+        uses: actions/upload-artifact@v4
+        with:
+          name: playtest
+          path: playtest-out
+
   # Strata's Python tooling: its unit tests, own-art and map reachability checks, the
   # docs/SUMMARY.md listing, and generator drift (every generator rerun; the tree must stay
   # clean). No ROM build.
