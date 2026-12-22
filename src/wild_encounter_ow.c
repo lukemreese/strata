@@ -20,6 +20,7 @@
 #include "sprite.h"
 #include "sound.h"
 #include "strata_art.h"
+#include "strata_groups.h"
 #include "task.h"
 #include "trainer_hill.h"
 #include "wild_encounter.h"
@@ -29,6 +30,7 @@
 #include "constants/layouts.h"
 #include "constants/item.h"
 #include "constants/map_types.h"
+#include "constants/metatile_behaviors.h"
 #include "constants/trainer_types.h"
 #include "constants/songs.h"
 #include "constants/vars.h"
@@ -403,6 +405,9 @@ void StartWildBattleWithOWE(struct ScriptContext *ctx)
         return;
     
     if (StartWildBattleWithOWE_CheckMassOutbreak(category, speciesId, level))
+        return;
+
+    if (Group_TryStartBattle())
         return;
 
     if (StartWildBattleWithOWE_CheckDoubleBattle(owe, headerId))
@@ -821,7 +826,8 @@ static bool32 TrySelectTileForOWE(s32* outX, s32* outY)
     if (ShouldSpawnWaterOWE() && MetatileBehavior_IsWaterWildEncounter(tileBehavior))
         isEncounterTile = TRUE;
 
-    if (!ShouldSpawnWaterOWE() && MetatileBehavior_IsLandWildEncounter(tileBehavior))
+    if (!ShouldSpawnWaterOWE() && (MetatileBehavior_IsLandWildEncounter(tileBehavior)
+     || (Roam_IsOpenGround() && (tileBehavior == MB_NORMAL || tileBehavior == MB_SAND))))
         isEncounterTile = TRUE;
 
     if (gMapHeader.mapLayoutId == LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS
@@ -881,15 +887,12 @@ static u32 GetGraphicsIdForOWE(const struct InfoOWE *info)
 
 static bool32 CheckCanLoadOWE(enum Species speciesId, bool32 isFemale, bool32 isShiny, s32 x, s32 y)
 {
-    assertf(CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y), "could not load palette for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
-    {
+    // A map with many people and animals can be out of palettes or tiles: try again later.
+    if (!CheckCanLoadOWE_Palette(speciesId, isFemale, isShiny, x, y))
         return FALSE;
-    }
 
-    assertf(CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y), "could not load sprite tiles for overworld encounter\nspecies: %d\nfemale: %d\nshiny: %d\ncoords: %d %d", speciesId, isFemale, isShiny, x, y)
-    {
+    if (!CheckCanLoadOWE_Tiles(speciesId, isFemale, isShiny, x, y))
         return FALSE;
-    }
 
     return TRUE;
 }

@@ -645,6 +645,189 @@ def forecast_smoke(g, args):
             "Leptocyon, Hypohippus, Protochelyd, Gallinuloid and Aphelops; Ischyromys lost")
 
 
+def start_menu_pick(g, action):
+    """START, then the menu entry with this MENU_ACTION_* number (src/start_menu.c)."""
+    g.wait_overworld()
+    g.press("START", 4, 20)
+    actions = [g.read("sCurrentStartMenuActions", 1, i) for i in range(g.read("sNumStartMenuActions", 1))]
+    want = actions.index(action)
+    at = g.read("sStartMenuCursorPos", 1)  # the menu keeps its cursor between openings
+    for _ in range(abs(want - at)):
+        g.press("DOWN" if want > at else "UP", 4, 4)
+    g.press("A", 4, 10)
+
+
+MENU_ACTION_OPTION, MENU_ACTION_NOTES = 6, 15
+
+
+def open_notes(g):
+    start_menu_pick(g, MENU_ACTION_NOTES)
+    g.wait_until(lambda: g.cb2() == "CB2_Notebook" and not g.st["fadeActive"], 600, "the notebook")
+
+
+def grass_pair(name):
+    """The map, and an encounter tile with another one to its right."""
+    mi = world.MapInfo(name)
+    grass = set(t for t in mi.reachable if mi.behavior[t] in ("TALL_GRASS", "LONG_GRASS", "ASHGRASS")
+                and t not in mi.trigger_tiles and t not in mi.blocked_by_objects)
+    pairs = [t for t in sorted(grass) if (t[0] + 1, t[1]) in grass]
+    return mi, pairs[len(pairs) // 2]
+
+
+@scenario
+def notebook_contracts(g, args):
+    """START -> NOTES: the animals of the map with gaps, a contract taken, met by the food web, filed."""
+    mi, (x, y) = grass_pair("StrataLevee")
+    quickstart_act(g, mi, x, y, level=50)
+    base = g.read("gSaveBlock3Ptr", 4)
+    at = lambda field: base + g.const(f"offsetof(struct SaveBlock3, {field})")
+    open_notes(g)
+    g.screenshot("seen_here")
+    g.press("RIGHT", 4, 8)
+    g.screenshot("contracts")
+    g.press("A", 4, 8)
+    g.screenshot("taken")
+    g.check(g.read(at("strataContractsTaken"), 4) == 1, "the first contract is taken")
+    hunters = at("strataWebs") + 3 * web_index(g, "MAP_STRATA_LEVEE") + 2
+    g.check(g.read(hunters, 1) == 0xFC, "taking it leaves the Levee without hunters")
+    g.press("B", 4, 10)
+    g.wait_until(lambda: not g.st["fadeActive"] and g.cb2() == "CB2_Overworld", 600, "the field")
+    g.wait(40)
+    g.press("B", 4, 30)
+    g.write(hunters, 0)
+    for i in range(40):
+        g.walk("right" if i % 2 == 0 else "left", 1)
+        if g.st["scriptActive"]:
+            break
+    g.check(g.st["scriptActive"], "the field says the contract is done")
+    g.wait_text()
+    g.screenshot("met")
+    g.talk()
+    money = g.money()
+    open_notes(g)
+    g.screenshot("done")
+    g.press("A", 4, 8)
+    g.screenshot("filed")
+    g.check(g.money() == money + 500 and g.item_count("ITEM_GREAT_BALL") >= 4, "the pay arrives")
+    g.press("B", 4, 10)
+    g.wait_until(lambda: not g.st["fadeActive"] and g.cb2() == "CB2_Overworld", 600, "the field again")
+
+
+@scenario
+def options_smoke(g, args):
+    """OPTION: the list scrolls to AUTO-RUN and CHALLENGE, both stick, and auto-run runs."""
+    mi, (x, y) = grass_pair("StrataSteppe")
+    quickstart_act(g, mi, x, y, level=50, flags=["FLAG_SYS_B_DASH"])
+    start_menu_pick(g, MENU_ACTION_OPTION)
+    g.wait_until(lambda: "Task_OptionMenuProcessInput" in g.tasks(), 600, "the options")
+    g.screenshot("options_top")
+    for _ in range(6):
+        g.press("DOWN", 4, 4)
+    g.press("RIGHT", 4, 4)
+    g.screenshot("auto_run_on")
+    g.press("DOWN", 4, 4)
+    g.press("RIGHT", 4, 4)
+    g.screenshot("challenge_strict")
+    g.press("RIGHT", 4, 4)
+    g.screenshot("challenge_relaxed")
+    g.press("DOWN", 4, 4)
+    g.screenshot("options_bottom")
+    g.press("DOWN", 4, 4)
+    g.screenshot("options_wrap")
+    g.press("B", 4, 10)
+    g.wait_until(lambda: not g.st["fadeActive"] and g.cb2() == "CB2_Overworld", 600, "the field")
+    g.press("B", 4, 20)
+    word = g.read(g.read("gSaveBlock2Ptr", 4) + g.const("offsetof(struct SaveBlock2, optionsButtonMode)") + 1, 2)
+    g.check((word >> 12) & 1 == 1, f"auto-run is saved ({word:#x})")
+    g.check((word >> 13) & 3 == 2, f"the relaxed challenge is saved ({word:#x})")
+
+
+@scenario
+def moves_page(g, args):
+    """TEAM -> an animal -> MOVES: the moves page, START to relearn, and back to the TEAM."""
+    forecast_quickstart(g)
+    open_team_menu(g)
+    g.wait_until(lambda: not g.st["fadeActive"], 300, "the TEAM menu fade")
+    for _ in range(5):
+        g.press("A", 4, 30)
+        if "Task_HandleSelectionMenuInput" in g.tasks():
+            break
+    g.press("DOWN", 4, 4)
+    g.press("DOWN", 4, 4)
+    g.screenshot("team_options")
+    g.press("A", 4, 4)
+    g.wait_until(lambda: g.cb2() == "CB2_RunSummaryScreen" or "SummaryScreen" in g.cb2(), 600, "the summary")
+    g.wait(60)
+    g.screenshot("moves_page")
+    g.press("START", 4, 90)
+    g.screenshot("relearner")
+    g.press("B", 4, 90)
+    g.screenshot("relearner_b")
+    g.press("A", 4, 120)
+    g.screenshot("back")
+
+
+@scenario
+def roaming(g, args):
+    """Animals on the map: on each era's wild maps, stand in the cover until some appear, read what is
+    left of the object palettes, and touch one to start its battle. The lead walks behind."""
+    names = [args.map] if getattr(args, "map", None) else \
+        ["StrataLevee", "StrataLeveeWinter", "StrataConcretionBluffs", "StrataRedBeds", "StrataBridgerForest",
+         "StrataWhiteRiver", "StrataGrassland", "StrataSteppe", "StrataPrairie"]
+    for name in names:
+        if name == "StrataRedBeds":  # open ground, no cover
+            mi, (x, y) = world.MapInfo(name), (24, 21)
+        else:
+            mi, (x, y) = grass_pair(name)
+        quickstart_act(g, mi, x, y, level=50, encounters=True)
+        shown = 0
+        for i in range(24):
+            if g.st["inBattle"] or g.st["scriptActive"]:
+                break
+            g.wait(45)
+            shown = max(shown, roaming_count(g))
+            if i == 12:
+                g.walk("right", 1)
+        if not g.st["inBattle"]:
+            g.screenshot(name)
+        g.check(shown > 0, f"{name}: {shown} animals on the map at once")
+        settle(g)
+
+
+@scenario
+def herds(g, args):
+    """Meet animals on two maps until a herd or pack comes: its opening line, then one driven off."""
+    for name in ("StrataPrairie", "StrataWaterhole"):
+        mi, (x, y) = grass_pair(name)
+        quickstart_act(g, mi, x, y, party=[("SPECIES_CANIS", 65), ("SPECIES_BISON", 65)], encounters=True)
+        found = False
+        for _ in range(40):
+            g.heal()
+            wild_battle(g)
+            g.wait_until(lambda: "wild " in g.battle_text() or "A pack!" in g.battle_text(), 900, "the opening line")
+            text = g.battle_text()
+            found = "A herd!" in text or "A pack!" in text
+            if found:
+                g.wait(60)
+                g.screenshot(name + "_group")
+                g.log(text)
+                g.battle("fight", max_actions=60)
+                g.screenshot(name + "_after")
+                settle(g)
+                break
+            g.battle("run", max_actions=20)
+            settle(g)
+        g.check(found, f"{name}: a group came")
+
+
+def roaming_count(g):
+    """Object events that are generated wild animals (trainerType TRAINER_TYPE_OW_WILD_ENCOUNTER)."""
+    size, typ = g.const("sizeof(struct ObjectEvent)"), g.const("offsetof(struct ObjectEvent, trainerType)")
+    want, n = g.const("TRAINER_TYPE_OW_WILD_ENCOUNTER"), g.const("OBJECT_EVENTS_COUNT")
+    base = g.sym["gObjectEvents"]
+    return sum(g.read(base + size * i, 1) & 1 and g.read(base + size * i + typ, 1) == want for i in range(n))
+
+
 def open_team_menu(g):
     """START -> TEAM; returns once the party menu takes input."""
     g.wait_overworld()

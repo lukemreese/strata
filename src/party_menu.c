@@ -113,6 +113,7 @@ enum {
     MENU_CHANGE_FORM,
     MENU_CHANGE_ABILITY,
     MENU_LINEAGE, // Strata: the pressure chart (src/strata_forecast.c)
+    MENU_LEARN_MOVES, // Strata: the summary screen's moves page, where START relearns a move
     MENU_FIELD_MOVES
 };
 
@@ -486,6 +487,7 @@ static void CursorCb_CatalogMower(u8);
 static void CursorCb_ChangeForm(u8);
 static void CursorCb_ChangeAbility(u8);
 static void CursorCb_Lineage(u8);
+static void CursorCb_LearnMoves(u8);
 void TryItemHoldFormChange(struct Pokemon *mon, s8 slotId, enum BattleTrainer trainer);
 static void ShowMoveSelectWindow(u8 slot);
 static void Task_HandleWhichMoveInput(u8 taskId);
@@ -2958,6 +2960,7 @@ static void SetPartyMonFieldSelectionActions(struct Pokemon *mons, u8 slotId)
     sPartyMenuInternal->numActions = 0;
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_SUMMARY);
     AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_LINEAGE);
+    AppendToList(sPartyMenuInternal->actions, &sPartyMenuInternal->numActions, MENU_LEARN_MOVES);
 
     // Add field moves to action list
     for (i = 0; i < MAX_MON_MOVES; i++)
@@ -3181,6 +3184,19 @@ static void CursorCb_Lineage(u8 taskId)
 {
     PlaySE(SE_SELECT);
     sPartyMenuInternal->exitCallback = CB2_ShowStrataPressureChart;
+    Task_ClosePartyMenu(taskId);
+}
+
+static void CB2_ShowMovesPage(void)
+{
+    gMoveRelearnerState = MOVE_RELEARNER_LEVEL_UP_MOVES;
+    ShowPokemonSummaryScreen(SUMMARY_MODE_RELEARNER_BATTLE, gParties[B_TRAINER_PLAYER], gPartyMenu.slotId, gPartiesCount[B_TRAINER_PLAYER] - 1, CB2_ReturnToPartyMenuFromSummaryScreen);
+}
+
+static void CursorCb_LearnMoves(u8 taskId)
+{
+    PlaySE(SE_SELECT);
+    sPartyMenuInternal->exitCallback = CB2_ShowMovesPage;
     Task_ClosePartyMenu(taskId);
 }
 

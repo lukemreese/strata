@@ -25,6 +25,7 @@
 #include "safari_zone.h"
 #include "sound.h"
 #include "sprite.h"
+#include "strata_groups.h"
 #include "string_util.h"
 #include "task.h"
 #include "test_runner.h"
@@ -6937,6 +6938,10 @@ static inline u32 CalcAttackStat(struct DamageContext *ctx)
     // apply attack stat modifiers
     modifier = UQ_4_12(1.0);
 
+    // A pack flanks until one of it is gone (src/strata_groups.c)
+    if (Group_GetBattlerKind(battlerAtk) == GROUP_PACK)
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.25));
+
     if (ctx->isSelfInflicted)
         return uq4_12_multiply_by_int_half_down(ApplyOffensiveBadgeBoost(modifier, battlerAtk, move), atkStat);
 
@@ -7213,6 +7218,10 @@ static inline u32 CalcDefenseStat(struct DamageContext *ctx)
 
     // apply defense stat modifiers
     modifier = UQ_4_12(1.0);
+
+    // A herd closes ranks until one of it is gone
+    if (Group_GetBattlerKind(battlerDef) == GROUP_HERD)
+        modifier = uq4_12_multiply_half_down(modifier, UQ_4_12(1.3));
 
     if (ctx->isSelfInflicted)
         return uq4_12_multiply_by_int_half_down(ApplyDefensiveBadgeBoost(modifier, battlerDef, move), defStat);

@@ -1256,6 +1256,7 @@ EventScript_BackupMrBrineyLocation::
 	.include "data/scripts/surf.inc"
 	.include "data/scripts/strata_gear.inc"
 	.include "data/scripts/strata_tracks.inc"
+	.include "data/scripts/strata_contracts.inc"
 	.include "data/scripts/strata_fossils.inc"
 	.include "data/scripts/strata_descent.inc"
 	.include "data/scripts/rival_graphics.inc"

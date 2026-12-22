@@ -22,6 +22,10 @@ Fields:
   note      Optional. A caveat line shown as written ("Debated: ...", "Unverified: ...").
   today     Optional. For living ends of a lineage, a status shown on the LINEAGE page
             under "Living today." Up to two lines, split with "\\n".
+  group     Optional. (kind, basis, line): HERD or PACK, met two at a time in the wild
+            (src/strata_groups.c). Basis STRONG (living, or found dead together) or DEBATED
+            (met less often). `line` goes on the page ("Groups: ..."); "" when another line
+            already says it.
 
 The wrapped body (bones, inferred, standin, note) must come to 2-4 lines;
 test/strata_codex.c checks every line's pixel width. Say less rather than guess:
@@ -60,6 +64,7 @@ EVIDENCE = {
         inferred="colour, calls, herding",
     ),
     "EDMONTOSAUR": dict(
+        group=('HERD', 'STRONG', 'Groups: herds that died together.'),
         record="well known",
         bones="Many skeletons and bonebeds, and rare mummies with skin impressions.",
         inferred="colour, calls",
@@ -80,6 +85,7 @@ EVIDENCE = {
         inferred="colour, calls, habits",
     ),
     "ACHERORAPTOR": dict(
+        group=('PACK', 'DEBATED', 'Groups: argued over, no direct proof.'),
         record="jaws and teeth only",
         bones="An upper jaw, lower jaws and many shed teeth. No skeleton yet.",
         inferred="size, feathers, colour",
@@ -166,6 +172,7 @@ EVIDENCE = {
         inferred="diet, colour, calls",
     ),
     "PRESBYORNIS": dict(
+        group=('HERD', 'STRONG', 'Groups: flocks, from the bonebeds.'),
         record="thousands of bones",
         bones="Thousands of bones and eggshell in lake-shore bonebeds.",
         inferred="colonies, colour, calls",
@@ -197,6 +204,7 @@ EVIDENCE = {
         inferred="colour, habits, diet",
     ),
     "CORYPHODON": dict(
+        group=('HERD', 'DEBATED', 'Groups: 12 died together in Colorado.'),
         record="well known",
         bones="Many skulls and skeletons from the Willwood and other beds.",
         inferred="habits, colour, skin",
@@ -289,6 +297,7 @@ EVIDENCE = {
         inferred="colour, hunting style",
     ),
     "MERYCOIDODON": dict(
+        group=('HERD', 'DEBATED', 'Groups: guessed from their numbers.'),
         record="very common",
         bones="Thousands of skulls and many skeletons from the badlands.",
         inferred="herding, colour",
@@ -359,8 +368,9 @@ EVIDENCE = {
         standin="a grade, near the Equus line",
     ),
     "TELEOCERAS": dict(
+        group=('HERD', 'STRONG', ''),
         record="100+ skeletons",
-        bones="Over 100 skeletons at Ashfall, some females with unborn young.",
+        bones="Over 100 skeletons at Ashfall, a herd: some females with unborn young.",
         inferred="skin, hair, colour",
         standin="immigrant, not a descendant",
     ),
@@ -411,6 +421,7 @@ EVIDENCE = {
     ),
     # ---- Natural Trap Cave (Ice Age) ----
     "AENOCYON": dict(
+        group=('PACK', 'DEBATED', ''),
         record="very well known",
         bones="Thousands of bones from La Brea, and ancient DNA (2021).",
         inferred="coat, pack life",
@@ -422,12 +433,14 @@ EVIDENCE = {
         inferred="little, it lives today",
     ),
     "MELEAGRIS": dict(
+        group=('HERD', 'STRONG', ''),
         record="living species",
         bones="A living bird; Ice Age turkey bones come from caves and tar pits.",
         inferred="little, it lives today",
         note="Unconfirmed at Natural Trap Cave",
     ),
     "EQUUS": dict(
+        group=('HERD', 'STRONG', 'Groups: bands, as living horses do.'),
         record="many bones",
         bones="Many bones at Natural Trap Cave, from more than one horse form.",
         inferred="coat colour, species",
@@ -449,8 +462,9 @@ EVIDENCE = {
         inferred="mane, coat, social life",
     ),
     "MAMMUTHUS": dict(
+        group=('HERD', 'STRONG', ''),
         record="well known",
-        bones="Many skeletons across the West; Wyoming has the Colby site.",
+        bones="Many skeletons. At Waco, Texas, females and young died together.",
         inferred="hair, colour",
         note="At the cave: genus only",
     ),
@@ -465,16 +479,19 @@ EVIDENCE = {
         inferred="coat, colour, habits",
     ),
     "OVIS": dict(
+        group=('HERD', 'STRONG', 'Groups: bands, seen today.'),
         record="living species",
         bones="A living species; bighorn bones are known from Ice Age caves.",
         inferred="little, it lives today",
     ),
     "ANTILOCAPRA": dict(
+        group=('HERD', 'STRONG', 'Groups: herds, seen today.'),
         record="living species",
         bones="A living species; Ice Age pronghorn fossils are known too.",
         inferred="why it is so fast",
     ),
     "CYNOMYS": dict(
+        group=('HERD', 'STRONG', 'Groups: towns, seen today.'),
         record="living species",
         bones="A living species, studied in its towns for decades.",
         inferred="little, it lives today",
@@ -493,6 +510,7 @@ EVIDENCE = {
     ),
     # ---- Today ----
     "BISON": dict(
+        group=('HERD', 'STRONG', 'Groups: herds, seen today.'),
         record="living species",
         bones="A living species; Ice Age bison fossils are abundant.",
         inferred="little, it lives today",
@@ -515,6 +533,7 @@ EVIDENCE = {
         inferred="colour, voice, diet",
     ),
     "LEPTOCERATOP": dict(
+        group=('HERD', 'DEBATED', 'Groups: hinted at by its bonebeds.'),
         record="good skeletons",
         bones="Several skeletons, and bonebeds in Montana.",
         inferred="colour, group life",
@@ -775,6 +794,7 @@ EVIDENCE = {
         note="Debated: how much cold it could bear.",
     ),
     "SMILODON": dict(
+        group=('PACK', 'DEBATED', ''),
         record="very well known",
         bones="Thousands of bones from tar pits; a few near here.",
         inferred="coat, living in groups",
@@ -818,6 +838,7 @@ EVIDENCE = {
         inferred="little, it lives today",
     ),
     "LUPUS": dict(
+        group=('PACK', 'STRONG', 'Groups: packs, seen today.'),
         record="living species",
         bones="A living species, brought back to Yellowstone in 1995.",
         inferred="its effect on the land",

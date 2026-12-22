@@ -8,6 +8,7 @@
 #include "palette.h"
 #include "scanline_effect.h"
 #include "sprite.h"
+#include "strata_challenge.h"
 #include "strings.h"
 #include "task.h"
 #include "text.h"
@@ -23,6 +24,8 @@
 #define tSound data[4]
 #define tButtonMode data[5]
 #define tWindowFrameType data[6]
+#define tAutoRun data[7]
+#define tChallenge data[8]
 
 enum
 {
@@ -32,6 +35,8 @@ enum
     MENUITEM_SOUND,
     MENUITEM_BUTTONMODE,
     MENUITEM_FRAMETYPE,
+    MENUITEM_AUTORUN,
+    MENUITEM_CHALLENGE,
     MENUITEM_CANCEL,
     MENUITEM_COUNT,
 };
@@ -42,12 +47,16 @@ enum
     WIN_OPTIONS
 };
 
-#define YPOS_TEXTSPEED    (MENUITEM_TEXTSPEED * 16)
-#define YPOS_BATTLESCENE  (MENUITEM_BATTLESCENE * 16)
-#define YPOS_BATTLESTYLE  (MENUITEM_BATTLESTYLE * 16)
-#define YPOS_SOUND        (MENUITEM_SOUND * 16)
-#define YPOS_BUTTONMODE   (MENUITEM_BUTTONMODE * 16)
-#define YPOS_FRAMETYPE    (MENUITEM_FRAMETYPE * 16)
+#define YPOS_TEXTSPEED    ItemY(MENUITEM_TEXTSPEED)
+#define YPOS_BATTLESCENE  ItemY(MENUITEM_BATTLESCENE)
+#define YPOS_BATTLESTYLE  ItemY(MENUITEM_BATTLESTYLE)
+#define YPOS_SOUND        ItemY(MENUITEM_SOUND)
+#define YPOS_BUTTONMODE   ItemY(MENUITEM_BUTTONMODE)
+#define YPOS_FRAMETYPE    ItemY(MENUITEM_FRAMETYPE)
+#define YPOS_AUTORUN      ItemY(MENUITEM_AUTORUN)
+#define YPOS_CHALLENGE    ItemY(MENUITEM_CHALLENGE)
+
+#define ITEMS_SHOWN 7 // The list scrolls when there are more
 
 static void Task_OptionMenuFadeIn(u8 taskId);
 static void Task_OptionMenuProcessInput(u8 taskId);
@@ -66,11 +75,19 @@ static u8 FrameType_ProcessInput(u8 selection);
 static void FrameType_DrawChoices(u8 selection);
 static u8 ButtonMode_ProcessInput(u8 selection);
 static void ButtonMode_DrawChoices(u8 selection);
+static s32 ItemY(u32 item);
+static void DrawAllChoices(u8 taskId);
+static void SelectItem(u8 taskId, u32 item);
+static void AutoRun_DrawChoices(u8 selection);
+static void Challenge_DrawChoices(u8 selection);
 static void DrawHeaderText(void);
+static void DrawHeaderHelp(const u8 *text);
+static void DrawOptionMenuChoice(const u8 *text, u8 x, s32 y, u8 style);
 static void DrawOptionMenuTexts(void);
 static void DrawBgWindowFrames(void);
 
 EWRAM_DATA static bool8 sArrowPressed = FALSE;
+EWRAM_DATA static u8 sTopItem = 0; // the first item on screen
 
 static const u8 gText_Option[]             = _("OPTION");
 static const u8 gText_TextSpeedSlow[]      = _("{COLOR GREEN}{SHADOW LIGHT_GREEN}SLOW");
@@ -100,8 +117,26 @@ static const u8 *const sOptionMenuItemsNames[MENUITEM_COUNT] =
     [MENUITEM_SOUND]       = COMPOUND_STRING("SOUND"),
     [MENUITEM_BUTTONMODE]  = COMPOUND_STRING("BUTTON MODE"),
     [MENUITEM_FRAMETYPE]   = COMPOUND_STRING("FRAME"),
+    [MENUITEM_AUTORUN]     = COMPOUND_STRING("AUTO-RUN"),
+    [MENUITEM_CHALLENGE]   = COMPOUND_STRING("CHALLENGE"),
     [MENUITEM_CANCEL]      = COMPOUND_STRING("CANCEL"),
 };
+
+static const u8 *const sChallengeNames[CHALLENGE_COUNT] =
+{
+    [CHALLENGE_NORMAL]  = COMPOUND_STRING("{COLOR RED}{SHADOW LIGHT_RED}NORMAL"),
+    [CHALLENGE_STRICT]  = COMPOUND_STRING("{COLOR RED}{SHADOW LIGHT_RED}STRICT"),
+    [CHALLENGE_RELAXED] = COMPOUND_STRING("{COLOR RED}{SHADOW LIGHT_RED}RELAXED"),
+};
+
+// Shown beside the title while the cursor is on the item.
+static const u8 *const sChallengeHelp[CHALLENGE_COUNT] =
+{
+    [CHALLENGE_NORMAL]  = COMPOUND_STRING("The game as designed"),
+    [CHALLENGE_STRICT]  = COMPOUND_STRING("No EXP past a boss's Lv"),
+    [CHALLENGE_RELAXED] = COMPOUND_STRING("Lower-level bosses"),
+};
+static const u8 sText_AutoRunHelp[] = _("Run always; B to walk");
 
 static const struct WindowTemplate sOptionMenuWinTemplates[] =
 {
@@ -225,6 +260,7 @@ void CB2_InitOptionMenu(void)
         break;
     case 6:
         PutWindowTilemap(WIN_HEADER);
+        sTopItem = 0;
         DrawHeaderText();
         gMain.state++;
         break;
@@ -250,14 +286,11 @@ void CB2_InitOptionMenu(void)
         gTasks[taskId].tSound = gSaveBlock2Ptr->optionsSound;
         gTasks[taskId].tButtonMode = gSaveBlock2Ptr->optionsButtonMode;
         gTasks[taskId].tWindowFrameType = gSaveBlock2Ptr->optionsWindowFrameType;
+        gTasks[taskId].tAutoRun = gSaveBlock2Ptr->optionsAutoRun;
+        gTasks[taskId].tChallenge = gSaveBlock2Ptr->optionsChallenge;
 
-        TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
-        BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
-        BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
-        Sound_DrawChoices(gTasks[taskId].tSound);
-        ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
-        FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+        DrawAllChoices(taskId);
+        HighlightOptionMenuItem(0);
 
         CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
         gMain.state++;
@@ -291,18 +324,16 @@ static void Task_OptionMenuProcessInput(u8 taskId)
     else if (JOY_NEW(DPAD_UP))
     {
         if (gTasks[taskId].tMenuSelection > 0)
-            gTasks[taskId].tMenuSelection--;
+            SelectItem(taskId, gTasks[taskId].tMenuSelection - 1);
         else
-            gTasks[taskId].tMenuSelection = MENUITEM_CANCEL;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+            SelectItem(taskId, MENUITEM_CANCEL);
     }
     else if (JOY_NEW(DPAD_DOWN))
     {
         if (gTasks[taskId].tMenuSelection < MENUITEM_CANCEL)
-            gTasks[taskId].tMenuSelection++;
+            SelectItem(taskId, gTasks[taskId].tMenuSelection + 1);
         else
-            gTasks[taskId].tMenuSelection = 0;
-        HighlightOptionMenuItem(gTasks[taskId].tMenuSelection);
+            SelectItem(taskId, 0);
     }
     else
     {
@@ -352,6 +383,23 @@ static void Task_OptionMenuProcessInput(u8 taskId)
             if (previousOption != gTasks[taskId].tWindowFrameType)
                 FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
             break;
+        case MENUITEM_AUTORUN:
+            if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+            {
+                gTasks[taskId].tAutoRun ^= TRUE;
+                AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
+                sArrowPressed = TRUE;
+            }
+            break;
+        case MENUITEM_CHALLENGE:
+            if (JOY_NEW(DPAD_LEFT | DPAD_RIGHT))
+            {
+                gTasks[taskId].tChallenge = (gTasks[taskId].tChallenge + (JOY_NEW(DPAD_RIGHT) ? 1 : CHALLENGE_COUNT - 1)) % CHALLENGE_COUNT;
+                Challenge_DrawChoices(gTasks[taskId].tChallenge);
+                DrawHeaderHelp(sChallengeHelp[gTasks[taskId].tChallenge]);
+                sArrowPressed = TRUE;
+            }
+            break;
         default:
             return;
         }
@@ -364,6 +412,63 @@ static void Task_OptionMenuProcessInput(u8 taskId)
     }
 }
 
+static s32 ItemY(u32 item)
+{
+    return ((s32)item - sTopItem) * 16;
+}
+
+static void DrawAllChoices(u8 taskId)
+{
+    TextSpeed_DrawChoices(gTasks[taskId].tTextSpeed);
+    BattleScene_DrawChoices(gTasks[taskId].tBattleSceneOff);
+    BattleStyle_DrawChoices(gTasks[taskId].tBattleStyle);
+    Sound_DrawChoices(gTasks[taskId].tSound);
+    ButtonMode_DrawChoices(gTasks[taskId].tButtonMode);
+    FrameType_DrawChoices(gTasks[taskId].tWindowFrameType);
+    AutoRun_DrawChoices(gTasks[taskId].tAutoRun);
+    Challenge_DrawChoices(gTasks[taskId].tChallenge);
+}
+
+static void SelectItem(u8 taskId, u32 item)
+{
+    u32 top = sTopItem;
+
+    gTasks[taskId].tMenuSelection = item;
+    if (item < top)
+        top = item;
+    else if (item >= top + ITEMS_SHOWN)
+        top = item - ITEMS_SHOWN + 1;
+    if (top != sTopItem)
+    {
+        sTopItem = top;
+        DrawOptionMenuTexts();
+        DrawAllChoices(taskId);
+        CopyWindowToVram(WIN_OPTIONS, COPYWIN_GFX);
+    }
+    HighlightOptionMenuItem(item - sTopItem);
+    DrawHeaderText();
+    if (item == MENUITEM_AUTORUN)
+        DrawHeaderHelp(sText_AutoRunHelp);
+    else if (item == MENUITEM_CHALLENGE)
+        DrawHeaderHelp(sChallengeHelp[gTasks[taskId].tChallenge]);
+}
+
+static void AutoRun_DrawChoices(u8 selection)
+{
+    DrawOptionMenuChoice(gText_BattleSceneOn, 104, YPOS_AUTORUN, selection == TRUE);
+    DrawOptionMenuChoice(gText_BattleSceneOff, GetStringRightAlignXOffset(FONT_NORMAL, gText_BattleSceneOff, 198), YPOS_AUTORUN, selection == FALSE);
+}
+
+static void Challenge_DrawChoices(u8 selection)
+{
+    s32 y = YPOS_CHALLENGE;
+
+    if (y < 0 || y >= ITEMS_SHOWN * 16)
+        return;
+    FillWindowPixelRect(WIN_OPTIONS, PIXEL_FILL(1), 104, y, 94, 16);
+    AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sChallengeNames[selection], 104, y + 1, TEXT_SKIP_DRAW, NULL);
+}
+
 static void Task_OptionMenuSave(u8 taskId)
 {
     gSaveBlock2Ptr->optionsTextSpeed = gTasks[taskId].tTextSpeed;
@@ -372,6 +477,8 @@ static void Task_OptionMenuSave(u8 taskId)
     gSaveBlock2Ptr->optionsSound = gTasks[taskId].tSound;
     gSaveBlock2Ptr->optionsButtonMode = gTasks[taskId].tButtonMode;
     gSaveBlock2Ptr->optionsWindowFrameType = gTasks[taskId].tWindowFrameType;
+    gSaveBlock2Ptr->optionsAutoRun = gTasks[taskId].tAutoRun;
+    gSaveBlock2Ptr->optionsChallenge = gTasks[taskId].tChallenge;
 
     BeginNormalPaletteFade(PALETTES_ALL, 0, 0, 16, RGB_BLACK);
     gTasks[taskId].func = Task_OptionMenuFadeOut;
@@ -393,10 +500,13 @@ static void HighlightOptionMenuItem(u8 index)
     SetGpuReg(REG_OFFSET_WIN0V, WIN_RANGE(index * 16 + 40, index * 16 + 56));
 }
 
-static void DrawOptionMenuChoice(const u8 *text, u8 x, u8 y, u8 style)
+static void DrawOptionMenuChoice(const u8 *text, u8 x, s32 y, u8 style)
 {
     u8 dst[16];
     u16 i;
+
+    if (y < 0 || y >= ITEMS_SHOWN * 16) // scrolled off
+        return;
 
     for (i = 0; *text != EOS && i < ARRAY_COUNT(dst) - 1; i++)
         dst[i] = *(text++);
@@ -638,13 +748,20 @@ static void DrawHeaderText(void)
     CopyWindowToVram(WIN_HEADER, COPYWIN_FULL);
 }
 
+static void DrawHeaderHelp(const u8 *text)
+{
+    FillWindowPixelRect(WIN_HEADER, PIXEL_FILL(1), 64, 0, 26 * 8 - 64, 16);
+    AddTextPrinterParameterized(WIN_HEADER, FONT_NARROW, text, GetStringRightAlignXOffset(FONT_NARROW, text, 26 * 8 - 6), 1, TEXT_SKIP_DRAW, NULL);
+    CopyWindowToVram(WIN_HEADER, COPYWIN_GFX);
+}
+
 static void DrawOptionMenuTexts(void)
 {
     u8 i;
 
     FillWindowPixelBuffer(WIN_OPTIONS, PIXEL_FILL(1));
-    for (i = 0; i < MENUITEM_COUNT; i++)
-        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, (i * 16) + 1, TEXT_SKIP_DRAW, NULL);
+    for (i = sTopItem; i < min(MENUITEM_COUNT, sTopItem + ITEMS_SHOWN); i++)
+        AddTextPrinterParameterized(WIN_OPTIONS, FONT_NORMAL, sOptionMenuItemsNames[i], 8, ItemY(i) + 1, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(WIN_OPTIONS, COPYWIN_FULL);
 }
 

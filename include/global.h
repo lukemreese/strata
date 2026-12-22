@@ -280,6 +280,9 @@ struct SaveBlock3
     s8 strataWebs[STRATA_WEB_SAVE_COUNT][3];         // food webs: [web][enum StrataWebTier] (src/strata_web.c)
     u8 strataWebSteps;
     u8 strataWebTicks;
+    u32 strataContractsTaken;                        // a bit per row of gStrataContracts (src/strata_contracts.c)
+    u32 strataContractsMet;
+    u32 strataContractsFiled;
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -610,7 +613,9 @@ struct SaveBlock2
              u16 optionsBattleStyle:1; // OPTIONS_BATTLE_STYLE_[SHIFT/SET]
              u16 optionsBattleSceneOff:1; // whether battle animations are disabled
              u16 regionMapZoom:1; // whether the map is zoomed in
-             //u16 padding1:4;
+             u16 optionsAutoRun:1; // Strata: run without holding B (B walks)
+             u16 optionsChallenge:2; // Strata: enum StrataChallenge (src/strata_challenge.c)
+             //u16 padding1:1;
              //u16 padding2;
     /*0x18*/ struct Pokedex pokedex;
     /*0x90*/ u8 filler_90[0x8];

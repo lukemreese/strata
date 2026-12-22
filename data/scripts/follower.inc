@@ -12,9 +12,10 @@ gText_WantsToFly::
 
 EventScript_Follower::
 	lock
-	bufferlivemonnickname STR_VAR_1
 	playfirstmoncry
-	getfolloweraction
+	special Strata_FollowerLook @ src/strata_follow.c; the stock moods (getfolloweraction) are not used
+	waitmoncry
+	msgbox gStringVar4, MSGBOX_DEFAULT
 EventScript_FollowerEnd::
 	waitfieldeffect FLDEFF_EMOTE
 	release

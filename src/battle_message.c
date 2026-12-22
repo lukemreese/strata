@@ -17,6 +17,7 @@
 #include "menu.h"
 #include "palette.h"
 #include "recorded_battle.h"
+#include "strata_groups.h"
 #include "string_util.h"
 #include "strings.h"
 #include "test_runner.h"
@@ -90,6 +91,8 @@ static const u8 sText_OpponentMon1Appeared[] = _("{B_OPPONENT_MON1_NAME} appeare
 static const u8 sText_WildPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_LegendaryPkmnAppeared[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!\p");
 static const u8 sText_WildPkmnAppearedPause[] = _("You encountered a wild {B_OPPONENT_MON1_NAME}!{PAUSE 127}");
+static const u8 sText_HerdAppeared[] = _("A herd! Two wild {B_OPPONENT_MON1_NAME}\nclose ranks!\p");
+static const u8 sText_PackAppeared[] = _("A pack! Two wild {B_OPPONENT_MON1_NAME}\nspread out to flank you!\p");
 static const u8 sText_TwoWildPkmnAppeared[] = _("Oh! A wild {B_OPPONENT_MON1_NAME} and {B_OPPONENT_MON2_NAME} appeared!\p");
 static const u8 sText_GhostAppearedCantId[] = _("The GHOST appeared!\pDarn!\nThe GHOST can't be ID'd!\p");
 static const u8 sText_TheGhostAppeared[] = _("The GHOST appeared!\p");
@@ -2511,7 +2514,9 @@ void BufferStringBattle(enum StringID stringID, enum BattlerId battler)
             else if (gBattleTypeFlags & BATTLE_TYPE_LEGENDARY)
                 stringPtr = sText_LegendaryPkmnAppeared;
             else if (IsDoubleBattle() && IsValidForBattle(GetBattlerMon(GetBattlerAtPosition(B_POSITION_OPPONENT_RIGHT))))
-                stringPtr = sText_TwoWildPkmnAppeared;
+                stringPtr = Group_GetActiveKind() == GROUP_HERD ? sText_HerdAppeared
+                          : Group_GetActiveKind() == GROUP_PACK ? sText_PackAppeared
+                          : sText_TwoWildPkmnAppeared;
             else if (gBattleTypeFlags & BATTLE_TYPE_CATCH_TUTORIAL)
                 stringPtr = sText_WildPkmnAppearedPause;
             else

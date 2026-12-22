@@ -662,3 +662,4 @@ gSpecials::
 	def_special Strata_TracksRead
 	def_special Strata_TracksApproach
 	def_special Strata_TracksClear
+	def_special Strata_FollowerLook

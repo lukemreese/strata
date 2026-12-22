@@ -6,6 +6,7 @@
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "selection.h"
+#include "strata_contracts.h"
 #include "strata_descent.h"
 #include "strata_fossils.h"
 #include "string_util.h"
@@ -124,6 +125,7 @@ bool32 Lineage_DescendBoxMon(struct BoxPokemon *boxMon, enum StrataEra era)
     KeepBoxMonLevel(boxMon, level);
     RenameBoxMonIfDefault(boxMon, ancestor, descendant);
     Selection_ResetBoxMonPressures(boxMon);
+    Contract_OnDescent(descendant);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(descendant), FLAG_SET_SEEN);
     GetSetPokedexFlag(SpeciesToNationalPokedexNum(descendant), FLAG_SET_CAUGHT);
     return TRUE;

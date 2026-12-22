@@ -20,6 +20,7 @@
 #include "fieldmap.h"
 #include "follower_npc.h"
 #include "follower_helper.h"
+#include "strata_follow.h"
 #include "gpu_regs.h"
 #include "graphics.h"
 #include "item.h"
@@ -2367,6 +2368,7 @@ void UpdateFollowingPokemon(void)
      || (gMapHeader.mapType == MAP_TYPE_INDOOR && SpeciesToGraphicsInfo(species, shiny, female)->oam->size > ST_OAM_SIZE_2)
      || FlagGet(FLAG_TEMP_HIDE_FOLLOWER)
      || PlayerHasFollowerNPC()
+     || !Follow_CanWalk(species)
      )
     {
         RemoveFollowingPokemon();

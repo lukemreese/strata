@@ -2,6 +2,7 @@
 #define GUARD_EVENT_SCRIPTS_H
 
 extern const u8 EventScript_Follower[];
+extern const u8 Strata_EventScript_ContractMet[];
 extern const u8 EventScript_FollowerEnd[];
 extern const u8 EventScript_FollowerGeneric[];
 extern const u8 EventScript_FollowerLovesYou[];

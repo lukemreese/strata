@@ -39,6 +39,7 @@
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
 #include "strata_field.h"
+#include "strata_contracts.h"
 #include "strata_web.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
@@ -775,6 +776,11 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
             return TRUE;
         }
     #endif
+        if (Contract_UpdateStepCounter())
+        {
+            ScriptContext_SetupScript(Strata_EventScript_ContractMet);
+            return TRUE;
+        }
         if (ShouldEggHatch())
         {
             IncrementGameStat(GAME_STAT_HATCHED_EGGS);

@@ -52,6 +52,7 @@
 #include "script.h"
 #include "sound.h"
 #include "sprite.h"
+#include "strata_groups.h"
 #include "string_util.h"
 #include "strings.h"
 #include "task.h"
@@ -5355,6 +5356,7 @@ static void FreeResetData_ReturnToOvOrDoEvolutions(void)
     {
         // Strata: a wild animal caught or driven off is out of the map's food web (src/strata_web.c).
         // Here, because the enemy party is gone by the time the field's callback runs.
+        Group_OnBattleEnd();
         if (!(gBattleTypeFlags & (BATTLE_TYPE_TRAINER | BATTLE_TYPE_FRONTIER)))
             Web_OnWildBattleEnd(GetMonData(&gParties[B_TRAINER_OPPONENT_A][0], MON_DATA_SPECIES), gBattleOutcome);
         // To account for Battle Factory and Slateport Battle Tent, enemy parties are zeroed out in the facilitites respective src/xxx.c files
