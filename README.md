@@ -6,7 +6,7 @@
 > before entering it.
 
 Strata is complete and playable: nine acts from Hell Creek (66 Ma) to the Montana prairie
-today, 87 animals with original generated sprites and cries, lineages that descend or die out
+today, 151 animals with original generated sprites and cries, lineages that descend or die out
 at each layer according to the pressures you put them under, and a present-day story about a
 fossil that might be sold out of the ground.
 

@@ -12,6 +12,7 @@
 #define STORY_LOG_HEIGHT_TILES 4
 #define STORY_LOG_WIDTH_PX     (STORY_LOG_WIDTH_TILES * 8)
 #define STORY_LOG_LINES        2
+#define STORY_LOG_WEB_HEIGHT_TILES 4 // two more lines on maps with a food web
 
 // Evidence Ortiz asks for at the pit (SUBPLOT_PIT_DOCUMENTED).
 #define STORY_EVIDENCE_COUNT   3

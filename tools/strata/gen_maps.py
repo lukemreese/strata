@@ -15,6 +15,7 @@ patched to remove anything man-made. Writes, for every map in the maps package:
   src/data/heal_locations.json              HEAL_LOCATION entries
   src/data/wild_encounters.json             wild encounters of maps with `encounters`
   src/data/strata_map_eras.h                each map's era, habitat and light (sStrataMapInfo)
+  src/data/strata_webs.h, strata_tracks.h   food webs and trackways (`web=`, `track=`)
   include/constants/strata_maps.h           arrival points
 Forage spots (`forage`) become hidden-item bg events or item-ball objects, appended
 after the map's own events, with temp flags (see maps/common.py).
@@ -31,7 +32,7 @@ import sys
 ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), "..", ".."))
 sys.path.insert(0, os.path.dirname(__file__))
 from maps import (  # noqa: E402
-    FORAGE_FLAGS, HABITATS, HEAL_LOCATIONS, LIGHTS, MAPS, MAP_SECTIONS, SECRET_BASE_SWAPS, forage_events,
+    FORAGE_FLAGS, HABITATS, HEAL_LOCATIONS, LIGHTS, MAPS, MAP_SECTIONS, SECRET_BASE_SWAPS, forage_events, track_objects,
 )
 import maprender  # noqa: E402
 
@@ -192,6 +193,7 @@ def prepare_forage(m):
     """Turns `forage` into events (m["_forage_bgs"], m["_forage_objects"]) and checks
     that the map's script leaves the forage flags alone."""
     m["_forage_bgs"], m["_forage_objects"] = forage_events(m)
+    m["_forage_objects"] += track_objects(m)
     if not m.get("forage"):
         return
     scripts = path("data/maps", m["name"], "scripts.inc")
@@ -295,6 +297,24 @@ def write_map_info():
         f.write("\n".join(lines) + "\n")
 
 
+def write_webs_and_tracks():
+    """`web=` and `track=` for src/strata_web.c and src/strata_tracks.c. The web's index is its slot
+    in the save (a food web's state is short-lived, so a changed order does no lasting harm)."""
+    webs = [GENERATED, "static const struct StrataWeb sStrataWebs[] =", "{"]
+    tracks = [GENERATED, "static const struct StrataTrackway sStrataTrackways[] =", "{"]
+    for m in MAPS:
+        if "web" in m:
+            webs.append(f"    {{ {m['id']}, SPECIES_{m['web']['lull']}, SPECIES_{m['web']['boom']} }},")
+        if "track" in m:
+            t = m["track"]
+            strides, speeds = zip(*t["gaits"])
+            tracks.append(f"    {{ {m['id']}, SPECIES_{t['species']}, {t['level']}, {t['print_cm']}, {t['hip_cm']}, "
+                          f"{{ {', '.join(map(str, strides))} }}, {{ {', '.join(map(str, speeds))} }} }},")
+    for name, lines in (("strata_webs.h", webs), ("strata_tracks.h", tracks)):
+        with open(path(f"src/data/{name}"), "w") as f:
+            f.write("\n".join(lines + ["};"]) + "\n")
+
+
 def emerald_object_graphics():
     """OBJ_EVENT_GFX_* ids that have graphics in this (Emerald) build.
 
@@ -388,6 +408,7 @@ def main():
     update_heal_locations()
     write_arrivals()
     write_map_info()
+    write_webs_and_tracks()
 
     if render_dir:
         os.makedirs(render_dir, exist_ok=True)

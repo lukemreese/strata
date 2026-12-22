@@ -2,6 +2,7 @@
 See specs/fish.py for the common keys and the plan docstring for the knobs."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Heliobatis radians, Green River Fm (~52 Ma): a small freshwater stingray
@@ -28,3 +29,14 @@ SPECS = {
         bank=-114, tilt=0.55,  # bank from `local_model.py climb` (blind test: miss -> stingray)
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Myledaphus (~12 kg): a guitarfish: small heart-shaped disc on a thick shark-like tail, no sting. Colour a guess.
+    "myledaphus": derive(
+        SPECS["heliobatis"],
+        ramps={"outline": ramp("1e2220"), "disc": ramp("4a5248", "6a7464", "8e9884", "b6bea8"), "spot": ramp("2c3430")},
+        shiny={"disc": dict(deg=-60, sat=1.6, val=0.95)}, disc_w=9.6, disc_l=11.0, snout=4.0, pelvic=1.35, tail=27.0, tail_r=4.6, spine=(0.3, 0.0),
+        spots=((-4, 3), (4, 4), (-3, -4), (3, -5), (0, 0), (0, -9)), front=1.08, back=1.2,
+    ),
+})

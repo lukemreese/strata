@@ -131,6 +131,8 @@ static const struct DescentOption sDescent_Protohippus[] =
 static const struct DescentOption sDescent_Poebrothere[] =
 {
     DESCENT_DEFAULT(SPECIES_PROCAMELUS),
+    // The giraffe-necked browser: keep it in Act 6's gallery forest. Gone by the Ice Age.
+    DESCENT_BRANCH(SPECIES_AEPYCAMELUS, PRESSURE_FOREST, DESCENT_MIN_SCORE),
     DESCENT_END,
 };
 
@@ -190,6 +192,69 @@ static const struct DescentOption sDescent_Cosoryx[] =
     DESCENT_END,
 };
 
+// ---- lines added with the 151-species roster ----
+
+// Tapir line: grades. Homogalax is a tapiromorph near the root of tapirs and rhinos; Protapirus
+// is an early true tapir. Living tapirs moved south; North America lost its own in the Ice Age.
+static const struct DescentOption sDescent_Homogalax[] =
+{
+    DESCENT_DEFAULT(SPECIES_PROTAPIRUS),
+    DESCENT_END,
+};
+
+static const struct DescentOption sDescent_Protapirus[] =
+{
+    DESCENT_DEFAULT(SPECIES_TAPIRUS),
+    DESCENT_END,
+};
+
+// Adapiforms: Cantius to Notharctus is one of the best-sampled primate sequences known,
+// from the Willwood and Bridger rocks of Wyoming.
+static const struct DescentOption sDescent_Cantius[] =
+{
+    DESCENT_DEFAULT(SPECIES_NOTHARCTUS),
+    DESCENT_END,
+};
+
+// Brontotheres: the hornless Eocene forms are a grade below the horned Chadron giants.
+static const struct DescentOption sDescent_Palaeosyops[] =
+{
+    DESCENT_DEFAULT(SPECIES_MEGACEROPS),
+    DESCENT_END,
+};
+
+// Mesonychians: grades of one family.
+static const struct DescentOption sDescent_Dissacus[] =
+{
+    DESCENT_DEFAULT(SPECIES_MESONYX),
+    DESCENT_END,
+};
+
+// Taeniodonts: stand-in. A Procerberus species has been proposed as a relative of the group.
+static const struct DescentOption sDescent_Procerberus[] =
+{
+    DESCENT_DEFAULT(SPECIES_STYLINODON),
+    DESCENT_END,
+};
+
+// Archaic hoofed mammals: stand-ins. Protungulatum's place is argued. Window: the impact winter.
+static const struct DescentOption sDescent_Protungulat[] =
+{
+    DESCENT_DEFAULT(SPECIES_LOXOLOPHUS),
+    // A heavy five-toed plant-eater: feed it plants after the impact.
+    DESCENT_BRANCH(SPECIES_ECTOCONUS, PRESSURE_PLANT_DIET, DESCENT_MIN_SCORE),
+    DESCENT_END,
+};
+
+// Beavers: stand-in. Eutypomyids are the beavers' sister family. Window: Acts 6-7.
+static const struct DescentOption sDescent_Eutypomys[] =
+{
+    DESCENT_DEFAULT(SPECIES_CASTOR),
+    // The giant of Ice Age ponds, lost with the rest of the megafauna.
+    DESCENT_BRANCH(SPECIES_CASTOROIDES, PRESSURE_WATER, DESCENT_MIN_SCORE),
+    DESCENT_END,
+};
+
 static const struct LineageDescent sLineageDescents[] =
 {
     { SPECIES_SIFRHIPPUS,   ERA_GREEN_RIVER,   sDescent_Sifrhippus },
@@ -214,6 +279,14 @@ static const struct LineageDescent sLineageDescents[] =
     { SPECIES_EMARGINACHEL, ERA_CORRAL_BLUFFS, sDescent_Emarginachel },
     { SPECIES_PROTOCHELYD,  ERA_ASHFALL,       sDescent_Protochelyd },
     { SPECIES_PROTOCHELYD,  ERA_TRAP_CAVE,     sDescent_Protochelyd2 },
+    { SPECIES_HOMOGALAX,    ERA_WHITE_RIVER,    sDescent_Homogalax },
+    { SPECIES_PROTAPIRUS,   ERA_ASHFALL,        sDescent_Protapirus },
+    { SPECIES_CANTIUS,      ERA_GREEN_RIVER,    sDescent_Cantius },
+    { SPECIES_PALAEOSYOPS,  ERA_WHITE_RIVER,    sDescent_Palaeosyops },
+    { SPECIES_DISSACUS,     ERA_GREEN_RIVER,    sDescent_Dissacus },
+    { SPECIES_PROCERBERUS,  ERA_GREEN_RIVER,    sDescent_Procerberus },
+    { SPECIES_PROTUNGULAT,  ERA_CORRAL_BLUFFS,  sDescent_Protungulat },
+    { SPECIES_EUTYPOMYS,    ERA_TRAP_CAVE,      sDescent_Eutypomys },
 };
 
 // Extinction filters: species that do not survive into an era. Applied after that
@@ -236,6 +309,18 @@ static const u16 sExtinctions_ImpactWinter[] =
     SPECIES_ACHERORAPTOR,
     SPECIES_ANZU,
     SPECIES_DIDELPHODON,
+    SPECIES_TOROSAURUS,
+    SPECIES_ORNITHOMIMUS,
+    SPECIES_LEPTOCERATOP,
+    SPECIES_DENVERSAURUS,
+    SPECIES_NANOTYRANNUS,
+    SPECIES_DAKOTARAPTOR,
+    SPECIES_TRIERARCHUNC,
+    SPECIES_PECTINODON,
+    SPECIES_INFERNODRAKO,
+    SPECIES_PALAEOSANIWA,
+    SPECIES_OBAMADON,
+    SPECIES_BRODAVIS,
     SPECIES_NONE,
 };
 
@@ -247,6 +332,11 @@ static const u16 sExtinctions_BighornPetm[] =
     SPECIES_CARSIOPTYCH,
     SPECIES_TAENIOLABIS,
     SPECIES_EOCONODON,
+    SPECIES_HABROSAURUS,
+    SPECIES_MYLEDAPHUS,
+    SPECIES_SCOTIOPHRYNE,
+    SPECIES_ECTOCONUS,
+    SPECIES_CATOPSALIS,
     SPECIES_NONE,
 };
 
@@ -274,6 +364,16 @@ static const u16 sExtinctions_WhiteRiver[] =
     SPECIES_KNIGHTIA,
     SPECIES_NOTHARCTUS,
     SPECIES_UINTATHERIUM,
+    SPECIES_AXESTEMYS,
+    SPECIES_PHENACODUS,
+    SPECIES_PALAEONICTIS,
+    SPECIES_PALAEANODON,
+    SPECIES_LIMNOFREGATA,
+    SPECIES_ICARONYCTER,
+    SPECIES_MESONYX,
+    SPECIES_STYLINODON,
+    SPECIES_DIPLOMYSTUS,
+    SPECIES_OROHIPPUS,
     SPECIES_NONE,
 };
 
@@ -289,6 +389,13 @@ static const u16 sExtinctions_Ashfall[] =
     SPECIES_LEPTOMERYX,
     SPECIES_STYLEMYS,
     SPECIES_ISCHYROMYS,
+    SPECIES_MEGACEROPS,
+    SPECIES_DINICTIS,
+    SPECIES_LEPTICTIS,
+    SPECIES_METAMYNODON,
+    SPECIES_BATHORNIS,
+    SPECIES_SANIWA,
+    SPECIES_BOAVUS,
     SPECIES_NONE,
 };
 
@@ -304,6 +411,13 @@ static const u16 sExtinctions_TrapCave[] =
     SPECIES_EPICYON,
     SPECIES_BALEARICA,
     SPECIES_ANCHIGYPS,
+    SPECIES_BARBOUROFEL,
+    SPECIES_GOMPHOTHERE,
+    SPECIES_SYNTHETOCERA,
+    SPECIES_CERATOGAULUS,
+    SPECIES_AEPYCAMELUS,
+    SPECIES_TAPIRUS,
+    SPECIES_HESPEROTEST,
     SPECIES_NONE,
 };
 
@@ -319,6 +433,10 @@ static const u16 sExtinctions_Epilogue[] =
     SPECIES_MAMMUTHUS,
     SPECIES_CAMELOPS,
     SPECIES_BOOTHERIUM,
+    SPECIES_SMILODON,
+    SPECIES_MEGALONYX,
+    SPECIES_MAMMUT,
+    SPECIES_CASTOROIDES,
     SPECIES_NONE,
 };
 

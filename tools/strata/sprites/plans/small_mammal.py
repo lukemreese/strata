@@ -581,6 +581,11 @@ def quad_side(p, phase=0, step=None):
         parts.append(Part(Tube([H(a), J(bpt) if g.get("lower") else H(bpt)], [w, w * 0.9]), g.get("ramp", "white"),
                           z=3.15, flat=0.8, shadow=False, inner=("fur", 0)))
 
+    for k, near in ((0, True), (1, False)) if p.get("horns") else ():  # paired nose horns (Ceratogaulus)
+        bx = hs["tip"][0] + 4.2 + (0 if near else 1.5)
+        parts.append(Part(Tube([H((bx, hs["tip"][1] - 1.0)), H((bx + 0.2, hs["tip"][1] - 4.0)), H((bx + 1.0, hs["tip"][1] - 7.0))],
+                               [1.5, 1.2, 0.5]), "horn", z=3.3 if near else 2.95, light=0.0 if near else -0.2, inner=("horn", 0)))
+
     eye = p["eye"]
     ec = H((hx + eye["dx"], hy + eye["dy"]))
     nose_c = H((hs["tip"][0] + 0.9, hs["tip"][1] - 0.1))

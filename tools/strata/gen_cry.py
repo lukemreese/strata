@@ -19,6 +19,7 @@ Docs: docs/strata_art.md, "Cries".
 
 import glob
 import math
+import multiprocessing
 import os
 import subprocess
 import sys
@@ -37,13 +38,25 @@ def roster():
     return sprites.roster()
 
 
+def _render_one(job):
+    folder, mass, plan, root = job
+    try:
+        levels, voice = build.render(folder, mass, plan, root)
+    except SystemExit as e:
+        return folder, str(e)
+    return folder, (levels, voice, build.wav_bytes(levels))
+
+
 def render_all(names, roster_by):
+    """One process per core (every cry has its own seeded random streams, so the order
+    doesn't matter). Reports every bad cry, not just the first."""
     root_of = build.lineages()
-    out = {}
-    for f in names:
-        sp = roster_by[f]
-        levels, voice = build.render(f, sp["mass"], SPECIES_PLAN[f], root_of(f))
-        out[f] = (levels, voice, build.wav_bytes(levels))
+    jobs = [(f, roster_by[f]["mass"], SPECIES_PLAN[f], root_of(f)) for f in names]
+    with multiprocessing.Pool() as pool:
+        out = dict(pool.map(_render_one, jobs, chunksize=2))
+    bad = [r for r in out.values() if isinstance(r, str)]
+    if bad:
+        sys.exit("\n".join(bad))
     return out
 
 

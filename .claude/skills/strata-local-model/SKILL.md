@@ -6,7 +6,7 @@ description: Using the local model on the desktop GPU (RTX 4090) for Strata — 
 # Local model (tools/strata/local_model.py)
 
 A 24 GB card runs a ~30B multimodal model for free. That is far below a frontier model at
-judgement and far above it at price, so it gets the jobs that are wide and shallow: look at 87
+judgement and far above it at price, so it gets the jobs that are wide and shallow: look at 151
 sprites, read 300 texts, scan 200 screenshots, and say which few deserve a careful look.
 
 **The rule: it sorts and flags; it never decides.** Nothing it writes ships. Nothing it says about

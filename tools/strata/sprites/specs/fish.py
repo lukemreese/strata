@@ -8,6 +8,7 @@ length=<px>, shadow="SHADOW_SIZE_S|M|L", tracks=...), `footprint`, `model`
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Knightia eocaena, Green River Fm (~51 Ma): a ~15 cm herring (Clupeidae).
@@ -98,3 +99,19 @@ SPECS = {
         ow=dict(tracks="TRACKS_NONE", end_zoom=2.0),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Diplomystus dentatus (up to 65 cm): deep belly, upturned mouth, long anal fin, forked tail. Colour a guess after herrings.
+    "diplomystus": derive(
+        SPECS["knightia"],
+        ramps={"outline": ramp("20261e"), "back": ramp("3a4a2a", "587040", "80985c", "acc084"), "flank": ramp("8a8c74", "b8baa0", "dedfc8", "f8f8e8"),
+               "fin": ramp("8a7a4c", "b8a670", "dccc9c")},
+        shiny={"back": dict(deg=100, sat=1.1, val=1.0)}, icon=0.54,
+        body=dict(x0=-26, x1=15, tilt=(-1.6, 0.4), up=[(0, 0.6), (0.05, 2.0), (0.2, 4.2), (0.42, 5.8), (0.62, 5.4), (0.85, 3.4), (1.0, 2.4)],
+                  dn=[(0, 0.6), (0.05, 2.4), (0.18, 7.4), (0.36, 11.6), (0.52, 11.4), (0.72, 7.6), (0.88, 3.8), (1.0, 2.4)]),
+        dorsal=[(-1.0, 1.2), (0.6, -7.0), (2.4, -5.4), (7.0, -1.4), (7.4, 1.2)], dorsal_rays=dict(x0=0.0, x1=6.0),
+        anal=[(-1.0, -1.0), (1.4, 5.0), (6.0, 3.4), (14.4, 2.0), (14.0, -1.0)],
+        mouth=dict(closed=[(-26.0, -0.8), (-22.0, 2.4)], open=[[(-26.0, -1.6), (-22.0, 1.6)], [(-26.0, 0.8), (-22.6, 3.0)]], gap=(-25.0, 0.4)), eye=((-19.4, -1.2), 2.4),
+    ),
+})

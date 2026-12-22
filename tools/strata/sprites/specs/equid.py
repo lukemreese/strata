@@ -23,6 +23,7 @@ horse and the ancient-DNA coat colours of Pleistocene horses (dun / bay).
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.equid import FOOTPRINT_THREE_TOED
 
 # The forest-horse base palette: rufous agouti with cream dapples.
@@ -283,3 +284,15 @@ SPECS = {
 
 for _k in ("mesohippus", "protohippus", "hypohippus", "cormohippari"):
     SPECS[_k]["footprint"] = FOOTPRINT_THREE_TOED
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Orohippus pumilus, Bridger Fm (~48 Ma), ~12 kg: a longer-faced, longer-legged Eohippus; spots fading. Coat a guess.
+    "orohippus": derive(
+        SPECS["eohippus"],
+        ramps={"fur": ramp("4c4234", "6e6048", "948462", "b8a884"), "pale": ramp("c0b494", "e6dec4")},
+        shiny={"fur": dict(deg=-16, sat=1.4, val=1.0)}, body=dict(L=17.0, sag=-0.6, chest=10.0, waist=8.4, hip=10.0),
+        leg=dict(h=13.0), neck=dict(pts=[(0.5, 4.0), (-3.0, -2.0), (-4.8, -6.4)]), head=dict(ml=9.2, face=34.0), front=1.16, back=1.22,
+        marks=[tail_hair(0.5), muzzle(-8.0, 0.5, 2.0), socks(4.0), dapples((3.6, 2.6), 0.6, (0.0, 11.0), above=-3.0)],
+    ),
+})

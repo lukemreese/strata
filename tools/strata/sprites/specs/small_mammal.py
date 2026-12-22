@@ -10,6 +10,7 @@ spots and tail rings that fade out along the line.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from .canid import DOG_RAMPS, TEAR, socks, tail_tip, ear_tip, rings
 
 
@@ -270,3 +271,79 @@ SPECS = {
                     tail=[(0.3, 1.5), (1.2, 1.6), (2.2, 1.3)], tail_r=(0.24, 0.22, 0.14)),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+_D = SPECS["didelphodon"]
+
+
+def head_stripe():
+    """A dark stripe through the eye."""
+    return dict(on="head", kind="ell", e=(-5.0, -0.6, 5.0, 1.1, 6), ramp="dark")
+
+
+SPECS.update({
+    # Procerberus (~0.25 kg): shrew-like cimolestan; pointed snout, slim tail. Coat a guess: dark with a pale throat.
+    "procerberus": derive(
+        _D, ramps={"fur": ramp("3a3036", "584a52", "7c6a72", "a08e94"), "pale": ramp("b0a09c", "d8ccc6", "f4ece8"), "skin": ramp("a06a68")},
+        shiny={"fur": dict(deg=20, sat=2.4, val=1.2)}, front=1.042, back=1.079, body=dict(L=14.0, chest=9.0, waist=8.4, hip=9.6),
+        leg=dict(h=3.6, fr=(1.8, 1.2, 1.0), hr=(2.3, 1.4, 1.0), paw=(2.6, 1.0)), head=dict(cr=4.8, ml=6.0, md=3.0, cheek=0.3, taper=0.45),
+        ear=dict(h=3.6, w=4.0, inner=True), tail=dict(len=20.0, r=(1.8, 1.4, 0.7), a0=0.0, bend=-5.0), marks=[], eye=dict(r=1.4),
+    ),
+    # Protungulatum (~0.4 kg): a plump omnivore; blunt muzzle. Coat a guess: warm brown, pale spots.
+    "protungulat": derive(
+        _D, ramps={"fur": ramp("5e3c1e", "885a2e", "b07e48", "d4a874"), "pale": ramp("d0b088", "f0dab6", "fff4de")},
+        shiny={"fur": dict(deg=0, sat=0.3, val=0.85)}, front=1.064, back=1.102, body=dict(L=14.5, chest=9.8, waist=9.6, hip=10.6),
+        leg=dict(h=5.0, fr=(1.9, 1.3, 1.1), hr=(2.4, 1.5, 1.1), paw=(2.6, 1.1)), head=dict(cr=5.0, ml=4.0, md=3.6, cheek=0.4),
+        ear=dict(h=3.2, w=3.4, inner=True), tail=dict(len=18.0, r=(2.0, 1.6, 0.8), a0=24.0),
+        marks=[dict(on="torso", kind="spots", step=(3.6, 3.0), r=0.7, above=-0.4, x=(-8.0, 12.0), ramp="pale")], eye=dict(r=1.5),
+    ),
+    # Ectoconus (~30 kg): stout five-hoofed periptychid, small head, heavy long tail. Coat a guess.
+    "ectoconus": derive(
+        _D, ramps={"fur": ramp("4c4a3a", "6c6a50", "92906c", "b8b692"), "pale": ramp("aca684", "d0cba8", "eeead0"), "dark": ramp("2a281e", "444232")},
+        shiny={"fur": dict(deg=-30, sat=1.3, val=0.9)}, icon=0.42, front=0.846, back=0.883, body=dict(L=21.0, chest=14.6, waist=15.0, hip=15.4, top_s=-10.0, top_h=-11.0),
+        leg=dict(h=5.4, fr=(3.6, 2.8, 2.4), hr=(4.2, 3.0, 2.4), paw=(4.2, 1.9)), neck=dict(r0=6.0, r1=5.0), head=dict(cr=5.4, ml=4.4, md=4.6, cheek=0.5),
+        tail=dict(len=22.0, r=(4.6, 3.6, 1.4), a0=26.0), marks=[dict(on="legs", kind="socks", h=3.0, ramp="dark")],
+    ),
+    # Catopsalis (~4 kg): a woodchuck-sized multituberculate; blunt head, orange-free white incisors. Coat a guess.
+    "catopsalis": derive(
+        SPECS["taeniolabis"],
+        ramps={"fur": ramp("3e4048", "5c5f68", "80848c", "a8acb0"), "belly": ramp("a09c94", "c6c2b8", "e8e4da")},
+        shiny={"fur": dict(deg=0, sat=4.0, val=1.0)}, front=0.8, back=0.86,
+    ),
+    # Palaeanodon (~2 kg): low digger, tube-like snout, tiny ears, big foreclaws, heavy tail. No scales: none are known.
+    "palaeanodon": derive(
+        _D, ramps={"fur": ramp("5a4636", "7e664e", "a4896a", "c8ae8c"), "skin": ramp("a87c70")},
+        shiny={"fur": dict(deg=-14, sat=1.4, val=0.9)}, front=0.938, back=0.994, body=dict(L=17.0, chest=9.4, waist=9.0, hip=9.8, sag=-1.0),
+        leg=dict(h=3.2, fr=(3.0, 2.3, 1.7), hr=(2.8, 1.8, 1.4), paw=(4.4, 1.5)), head=dict(cr=4.2, ml=7.6, md=2.6, cheek=0.2, taper=0.6, mtilt=10.0),
+        ear=dict(h=1.8, w=2.2), tail=dict(len=20.0, r=(3.6, 2.6, 1.0), a0=8.0), claws=True, eye=dict(r=1.1), marks=[],
+        action=dict(tilt=14.0, gape=0.0), teeth=dict(canine=0.0),
+    ),
+    # Stylinodon (~80 kg): short deep jaw, ever-growing front teeth, massive clawed forelimbs. Coat a guess.
+    "stylinodon": derive(
+        _D, ramps={"fur": ramp("40302c", "5e4840", "846658", "aa8a78"), "dark": ramp("241a18", "3c2c28")},
+        shiny={"fur": dict(deg=30, sat=0.8, val=1.1)}, ow=dict(end_zoom=1.05), front=0.94, back=0.98, body=dict(L=19.0, chest=15.0, waist=13.4, hip=13.4, top_s=-11.0, top_h=-9.0),
+        leg=dict(h=5.8, fr=(4.6, 3.6, 2.7), hr=(3.8, 2.6, 2.1), paw=(5.6, 2.0)), neck=dict(r0=6.8, r1=6.2), claws=True,
+        head=dict(cr=6.6, ml=3.4, md=6.4, jd=4.0, cheek=1.0, taper=0.9), ear=dict(h=2.4, w=2.8), tail=dict(len=17.0, r=(3.4, 2.6, 1.1), a0=20.0),
+        teeth=dict(canine=3.4, gnaw=dict(len=2.4, w=1.0, dx=1.4, rake=0.1, ramp="white")),
+    ),
+    # Leptictis (~0.5 kg): long mobile snout, long hind legs, long tail; sits up on its haunches. Coat a guess.
+    "leptictis": derive(
+        _D, ramps={"fur": ramp("6a4c2c", "926e42", "b89462", "dabc8e"), "pale": ramp("d4bc98", "f2e4c8", "fffaea"), "dark": ramp("30200f", "50381e")},
+        shiny={"fur": dict(deg=0, sat=0.3, val=0.95)}, front=0.986, back=1.023, body=dict(L=12.0, chest=8.6, waist=8.6, hip=10.6, top_s=-7.0, top_h=-9.0, sag=-0.8),
+        leg=dict(h=6.4, fr=(1.7, 1.2, 0.9), hr=(3.0, 1.7, 1.1), hpaw=(5.4, 1.1), digi=0.3, knee=3.6), head=dict(cr=4.6, ml=8.0, md=2.6, cheek=0.2, taper=0.45),
+        ear=dict(h=4.4, w=4.2, inner=True), tail=dict(len=26.0, r=(1.6, 1.2, 0.7), a0=10.0, bend=-8.0), eye=dict(r=1.7), teeth=dict(canine=0.0),
+        marks=[dict(on="torso", kind="above", line=(0.0, -6.6, 0.0), x=(-10.0, 12.0), ramp="dark"), head_stripe()], action=dict(tilt=12.0, gape=0.0),
+    ),
+    # Megalonyx jeffersonii (~1.1 t): ground sloth reared on its haunches, blunt face, great claws. Hair colour a guess.
+    "megalonyx": derive(
+        _D, coat="shaggy",
+        ramps={"fur": ramp("4e3420", "745030", "9c7348", "c49c6c"), "pale": ramp("b89468", "dcc094", "f4e4c2"), "dark": ramp("2a1a10", "46301e"),
+               "claw": ramp("e0d4b8")},
+        shiny={"fur": dict(deg=16, sat=0.4, val=0.9)}, front=0.92, back=0.96, icon=0.45,
+        body=dict(L=15.0, top_s=-13.0, top_h=-13.0, chest=16.0, waist=18.0, hip=20.0, rear=52.0, rear_pivot=(0.7, 0.85), head_follow=-0.1, sag=-1.0),
+        leg=dict(h=4.0, fr=(3.8, 3.0, 2.4), hr=(5.6, 4.0, 3.0), paw=(5.0, 1.9), hpaw=(8.4, 2.2), arms=(-4.0, 7.0, -7.0, 5.0), thigh=0.9),
+        neck=dict(r0=6.4, r1=5.4), head=dict(dx=-5.0, dy=-4.0, cr=5.4, ml=4.0, md=5.0, cheek=0.4, taper=0.9), ear=dict(h=2.0, w=2.6),
+        tail=dict(len=19.0, r=(7.0, 5.0, 2.2), a0=4.0, bend=0.0), claws=True, marks=[], teeth=dict(canine=0.0), action=dict(tilt=10.0, gape=0.0),
+        ow_side=dict(body=dict(rear=0.0), leg=dict(h=7.0, arms=None)),
+    ),
+})

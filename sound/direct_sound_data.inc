@@ -9566,4 +9566,388 @@ Cry_StrataMustela::
 	.incbin "sound/direct_sound_samples/cries/strata_mustela.bin"
 .endif
 
+	.align 2
+Cry_StrataTorosaurus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_torosaurus.bin"
+.endif
+
+	.align 2
+Cry_StrataOrnithomimus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_ornithomimus.bin"
+.endif
+
+	.align 2
+Cry_StrataLeptoceratop::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_leptoceratop.bin"
+.endif
+
+	.align 2
+Cry_StrataDenversaurus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_denversaurus.bin"
+.endif
+
+	.align 2
+Cry_StrataNanotyrannus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_nanotyrannus.bin"
+.endif
+
+	.align 2
+Cry_StrataDakotaraptor::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_dakotaraptor.bin"
+.endif
+
+	.align 2
+Cry_StrataTrierarchunc::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_trierarchunc.bin"
+.endif
+
+	.align 2
+Cry_StrataPectinodon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_pectinodon.bin"
+.endif
+
+	.align 2
+Cry_StrataInfernodrako::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_infernodrako.bin"
+.endif
+
+	.align 2
+Cry_StrataHabrosaurus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_habrosaurus.bin"
+.endif
+
+	.align 2
+Cry_StrataPalaeosaniwa::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_palaeosaniwa.bin"
+.endif
+
+	.align 2
+Cry_StrataObamadon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_obamadon.bin"
+.endif
+
+	.align 2
+Cry_StrataMyledaphus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_myledaphus.bin"
+.endif
+
+	.align 2
+Cry_StrataBrodavis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_brodavis.bin"
+.endif
+
+	.align 2
+Cry_StrataAxestemys::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_axestemys.bin"
+.endif
+
+	.align 2
+Cry_StrataProcerberus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_procerberus.bin"
+.endif
+
+	.align 2
+Cry_StrataProtungulat::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_protungulat.bin"
+.endif
+
+	.align 2
+Cry_StrataScotiophryne::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_scotiophryne.bin"
+.endif
+
+	.align 2
+Cry_StrataEctoconus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_ectoconus.bin"
+.endif
+
+	.align 2
+Cry_StrataCatopsalis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_catopsalis.bin"
+.endif
+
+	.align 2
+Cry_StrataPhenacodus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_phenacodus.bin"
+.endif
+
+	.align 2
+Cry_StrataPalaeonictis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_palaeonictis.bin"
+.endif
+
+	.align 2
+Cry_StrataDissacus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_dissacus.bin"
+.endif
+
+	.align 2
+Cry_StrataHomogalax::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_homogalax.bin"
+.endif
+
+	.align 2
+Cry_StrataCantius::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_cantius.bin"
+.endif
+
+	.align 2
+Cry_StrataPalaeanodon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_palaeanodon.bin"
+.endif
+
+	.align 2
+Cry_StrataBoavus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_boavus.bin"
+.endif
+
+	.align 2
+Cry_StrataSaniwa::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_saniwa.bin"
+.endif
+
+	.align 2
+Cry_StrataLimnofregata::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_limnofregata.bin"
+.endif
+
+	.align 2
+Cry_StrataIcaronycter::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_icaronycter.bin"
+.endif
+
+	.align 2
+Cry_StrataMesonyx::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_mesonyx.bin"
+.endif
+
+	.align 2
+Cry_StrataPalaeosyops::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_palaeosyops.bin"
+.endif
+
+	.align 2
+Cry_StrataStylinodon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_stylinodon.bin"
+.endif
+
+	.align 2
+Cry_StrataOrohippus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_orohippus.bin"
+.endif
+
+	.align 2
+Cry_StrataDiplomystus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_diplomystus.bin"
+.endif
+
+	.align 2
+Cry_StrataMegacerops::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_megacerops.bin"
+.endif
+
+	.align 2
+Cry_StrataDinictis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_dinictis.bin"
+.endif
+
+	.align 2
+Cry_StrataProtapirus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_protapirus.bin"
+.endif
+
+	.align 2
+Cry_StrataLeptictis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_leptictis.bin"
+.endif
+
+	.align 2
+Cry_StrataMetamynodon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_metamynodon.bin"
+.endif
+
+	.align 2
+Cry_StrataBathornis::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_bathornis.bin"
+.endif
+
+	.align 2
+Cry_StrataEutypomys::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_eutypomys.bin"
+.endif
+
+	.align 2
+Cry_StrataBarbourofel::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_barbourofel.bin"
+.endif
+
+	.align 2
+Cry_StrataGomphothere::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_gomphothere.bin"
+.endif
+
+	.align 2
+Cry_StrataSynthetocera::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_synthetocera.bin"
+.endif
+
+	.align 2
+Cry_StrataCeratogaulus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_ceratogaulus.bin"
+.endif
+
+	.align 2
+Cry_StrataAepycamelus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_aepycamelus.bin"
+.endif
+
+	.align 2
+Cry_StrataTapirus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_tapirus.bin"
+.endif
+
+	.align 2
+Cry_StrataHesperotest::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_hesperotest.bin"
+.endif
+
+	.align 2
+Cry_StrataSmilodon::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_smilodon.bin"
+.endif
+
+	.align 2
+Cry_StrataMegalonyx::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_megalonyx.bin"
+.endif
+
+	.align 2
+Cry_StrataMammut::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_mammut.bin"
+.endif
+
+	.align 2
+Cry_StrataCastoroides::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_castoroides.bin"
+.endif
+
+	.align 2
+Cry_StrataGulo::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_gulo.bin"
+.endif
+
+	.align 2
+Cry_StrataLepus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_lepus.bin"
+.endif
+
+	.align 2
+Cry_StrataCastor::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_castor.bin"
+.endif
+
+	.align 2
+Cry_StrataUrsus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_ursus.bin"
+.endif
+
+	.align 2
+Cry_StrataLupus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_lupus.bin"
+.endif
+
+	.align 2
+Cry_StrataAquila::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_aquila.bin"
+.endif
+
+	.align 2
+Cry_StrataCrotalus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_crotalus.bin"
+.endif
+
+	.align 2
+Cry_StrataAmbystoma::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_ambystoma.bin"
+.endif
+
+	.align 2
+Cry_StrataLithobates::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_lithobates.bin"
+.endif
+
+	.align 2
+Cry_StrataPhrynosoma::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_phrynosoma.bin"
+.endif
+
+	.align 2
+Cry_StrataOdocoileus::
+.if TESTING == FALSE
+	.incbin "sound/direct_sound_samples/cries/strata_odocoileus.bin"
+.endif
+
 @ END STRATA CRY_SAMPLES

@@ -659,3 +659,6 @@ gSpecials::
 	def_special Strata_GetDescentSceneCount
 	def_special Strata_StartDescentScenes, waitstate=1
 	def_special Strata_BufferPcDescents
+	def_special Strata_TracksRead
+	def_special Strata_TracksApproach
+	def_special Strata_TracksClear

@@ -11,6 +11,7 @@ of living relatives); the black-tailed prairie dog's colours are real.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.rodent_lagomorph import FOOTPRINT_RABBIT
 
 
@@ -208,3 +209,51 @@ SPECS = {
         ow_face=[(0.0, 0.9, "enamel")],
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Eutypomys (~1.5 kg): stout ground rodent, the beavers' sister family; an ordinary tail. Coat a guess.
+    "eutypomys": derive(
+        SPECS["paramys"],
+        ramps={"fur": ramp("5a3a20", "805630", "a87a4a", "cca274"), "pale": ramp("c4a884", "e6d2b0", "faf0dc")},
+        shiny={"fur": dict(deg=0, sat=0.3, val=0.8)}, body=dict(L=15.0, chest=10.8, waist=10.6, hip=12.0, top_s=-7.0, top_h=-8.6),
+        leg=dict(h=4.0), head=dict(cr=5.4, ml=2.6), ear=dict(h=2.2, w=2.6), tail=dict(len=13.0, bends=[-3.0] * 5, r=(2.6, 2.4, 1.2)), marks=[tail_tip(0.6)],
+    ),
+    # Ceratogaulus (~2 kg): marmot-like burrower, tiny eyes, long claws, two upright horns on the nose. Coat a guess.
+    "ceratogaulus": derive(
+        SPECS["paramys"],
+        ramps={"fur": ramp("54443a", "78644f", "9e886a", "c4b08c"), "pale": ramp("c0ac8c", "e2d2b4", "f8f0de"), "dark": ramp("4a3c30"), "horn": ramp("6a5a46", "d8c8a4")},
+        shiny={"fur": dict(deg=-14, sat=1.6, val=0.9)}, front=1.12, back=1.16, body=dict(L=14.0, chest=11.6, waist=11.4, hip=12.4, top_s=-8.0, top_h=-8.4, sag=-0.6),
+        leg=dict(h=3.2, fr=(3.0, 2.2, 1.7), paw=(3.6, 1.4)), neck=dict(r0=5.0, r1=4.8), head=dict(cr=5.8, ml=3.8, md=4.6, dy=-2.0),
+        ear=dict(h=1.8, w=2.4), eye=dict(r=1.1), tail=dict(len=6.0, a0=30.0, bends=[0.0] * 5, r=(2.0, 1.8, 1.0)), marks=[], horns=True,
+    ),
+    # Castoroides (~100 kg): bear-sized beaver relative; big ridged incisors, rounder narrower tail (its true shape is unknown).
+    "castoroides": derive(
+        SPECS["paramys"],
+        ramps={"fur": ramp("38241a", "54382a", "785440", "9e785c"), "pale": ramp("a08468", "c8ae90", "e8d8c0"), "dark": ramp("1e1512", "382a24")},
+        shiny={"fur": dict(deg=10, sat=0.6, val=1.5)}, front=0.92, back=0.95, icon=0.46,
+        body=dict(L=19.0, chest=16.0, waist=16.4, hip=18.0, top_s=-11.0, top_h=-14.0, sag=-1.0, rump_w=1.1),
+        leg=dict(h=4.4, fr=(3.4, 2.4, 1.9), hr=(4.4, 2.8, 2.0), paw=(3.8, 1.5), hpaw=(6.4, 1.6)), neck=dict(r0=6.8, r1=6.2),
+        head=dict(dx=-7.4, dy=-2.4, cr=7.2, ml=4.0, md=6.0), ear=dict(h=2.4, w=2.8), eye=dict(r=1.3), teeth=dict(gnaw=dict(GNAW, len=4.2, w=1.1)),
+        tail=dict(len=17.0, a0=20.0, bends=[-4.0] * 5, r=(3.4, 2.8, 1.8), widest=0.3), marks=[dict(on="tail", kind="above", line=(0.0, -99.0, 0.0), ramp="dark")],
+    ),
+    # Castor canadensis from life (~20 kg): chestnut coat, webbed hind feet, the broad flat scaly tail.
+    "castor": derive(
+        SPECS["paramys"],
+        ramps={"fur": ramp("4c2a14", "743f1e", "9c5e32", "c48a58"), "pale": ramp("b08a62", "d4b48c", "f0dcc0"), "dark": ramp("241c18", "463a32")},
+        shiny={"fur": dict(deg=20, sat=0.8, val=1.3)}, front=1.04, back=1.08,
+        body=dict(L=14.0, chest=13.4, waist=14.2, hip=15.6, top_s=-9.0, top_h=-12.0, sag=-1.6, rear=16.0, rear_pivot=(0.6, 0.85)),
+        leg=dict(h=3.4, hpaw=(5.6, 1.5), hr=(3.6, 2.2, 1.5)), neck=dict(r0=5.6, r1=5.2), head=dict(cr=6.0, ml=3.0, md=4.8, dy=-2.6), ear=dict(h=2.2, w=2.6),
+        tail=dict(len=17.0, a0=26.0, bends=[-6.0, -7.0, -6.0, -3.0, 0.0], r=(2.6, 4.8, 3.2), widest=0.62),
+        teeth=dict(gnaw=dict(GNAW, len=2.2, w=0.7)), marks=[whole("tail", "dark")],
+    ),
+    # Lepus townsendii from life (~3.4 kg): tall black-tipped ears, long legs, grey-buff coat, white tail.
+    "lepus": derive(
+        SPECS["palaeolagus"],
+        ramps={"fur": ramp("5e5648", "847a66", "aa9f86", "cec4aa"), "pale": ramp("ccc4b2", "eae4d6", "ffffff"), "dark": ramp("1e1a16", "3c342a")},
+        shiny={"fur": dict(deg=0, sat=0.15, val=1.35)}, ow=dict(scale=0.42, end_zoom=1.05), front=0.98, back=1.02,
+        body=dict(L=14.0, chest=9.0, waist=8.8, hip=12.4, top_s=-7.4, top_h=-10.6), leg=dict(h=9.6, fr=(1.9, 1.3, 1.0), hr=(3.4, 2.0, 1.3), hpaw=(6.8, 1.3), digi=0.2),
+        neck=dict(r0=4.2, r1=3.6), head=dict(dx=-6.4, dy=-6.0, ml=3.6), ear=dict(h=13.0, w=3.8, lean=20.0),
+        marks=[whole("tail", "pale"), dict(on="ear", kind="above", line=(0.0, -14.6, 0.0), ramp="dark")],
+    ),
+})

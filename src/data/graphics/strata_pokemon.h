@@ -1653,3 +1653,1219 @@ static const struct SpriteFrameImage sPicTable_Mustela[] = {
 };
 #endif //OW_POKEMON_OBJECT_EVENTS
 
+const u32 gMonFrontPic_Torosaurus[] = INCGFX_U32("graphics/pokemon/strata/torosaurus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Torosaurus[] = INCGFX_U16("graphics/pokemon/strata/torosaurus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Torosaurus[] = INCGFX_U32("graphics/pokemon/strata/torosaurus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Torosaurus[] = INCGFX_U16("graphics/pokemon/strata/torosaurus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Torosaurus[] = INCGFX_U8("graphics/pokemon/strata/torosaurus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Torosaurus[] = INCGFX_U8("graphics/pokemon/strata/torosaurus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Torosaurus[] = INCGFX_COMP("graphics/pokemon/strata/torosaurus/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Torosaurus[] = INCGFX_U16("graphics/pokemon/strata/torosaurus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Torosaurus[] = INCGFX_U16("graphics/pokemon/strata/torosaurus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Torosaurus[] = {
+    overworld_ascending_frames(gObjectEventPic_Torosaurus, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Ornithomimus[] = INCGFX_U32("graphics/pokemon/strata/ornithomimus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Ornithomimus[] = INCGFX_U16("graphics/pokemon/strata/ornithomimus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Ornithomimus[] = INCGFX_U32("graphics/pokemon/strata/ornithomimus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Ornithomimus[] = INCGFX_U16("graphics/pokemon/strata/ornithomimus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ornithomimus[] = INCGFX_U8("graphics/pokemon/strata/ornithomimus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Ornithomimus[] = INCGFX_U8("graphics/pokemon/strata/ornithomimus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ornithomimus[] = INCGFX_COMP("graphics/pokemon/strata/ornithomimus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ornithomimus[] = INCGFX_U16("graphics/pokemon/strata/ornithomimus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ornithomimus[] = INCGFX_U16("graphics/pokemon/strata/ornithomimus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Ornithomimus[] = {
+    overworld_ascending_frames(gObjectEventPic_Ornithomimus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Leptoceratop[] = INCGFX_U32("graphics/pokemon/strata/leptoceratop/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Leptoceratop[] = INCGFX_U16("graphics/pokemon/strata/leptoceratop/normal.pal", ".gbapal");
+const u32 gMonBackPic_Leptoceratop[] = INCGFX_U32("graphics/pokemon/strata/leptoceratop/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Leptoceratop[] = INCGFX_U16("graphics/pokemon/strata/leptoceratop/shiny.pal", ".gbapal");
+const u8 gMonIcon_Leptoceratop[] = INCGFX_U8("graphics/pokemon/strata/leptoceratop/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Leptoceratop[] = INCGFX_U8("graphics/pokemon/strata/leptoceratop/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Leptoceratop[] = INCGFX_COMP("graphics/pokemon/strata/leptoceratop/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Leptoceratop[] = INCGFX_U16("graphics/pokemon/strata/leptoceratop/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Leptoceratop[] = INCGFX_U16("graphics/pokemon/strata/leptoceratop/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Leptoceratop[] = {
+    overworld_ascending_frames(gObjectEventPic_Leptoceratop, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Denversaurus[] = INCGFX_U32("graphics/pokemon/strata/denversaurus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Denversaurus[] = INCGFX_U16("graphics/pokemon/strata/denversaurus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Denversaurus[] = INCGFX_U32("graphics/pokemon/strata/denversaurus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Denversaurus[] = INCGFX_U16("graphics/pokemon/strata/denversaurus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Denversaurus[] = INCGFX_U8("graphics/pokemon/strata/denversaurus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Denversaurus[] = INCGFX_U8("graphics/pokemon/strata/denversaurus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Denversaurus[] = INCGFX_COMP("graphics/pokemon/strata/denversaurus/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Denversaurus[] = INCGFX_U16("graphics/pokemon/strata/denversaurus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Denversaurus[] = INCGFX_U16("graphics/pokemon/strata/denversaurus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Denversaurus[] = {
+    overworld_ascending_frames(gObjectEventPic_Denversaurus, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Nanotyrannus[] = INCGFX_U32("graphics/pokemon/strata/nanotyrannus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Nanotyrannus[] = INCGFX_U16("graphics/pokemon/strata/nanotyrannus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Nanotyrannus[] = INCGFX_U32("graphics/pokemon/strata/nanotyrannus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Nanotyrannus[] = INCGFX_U16("graphics/pokemon/strata/nanotyrannus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Nanotyrannus[] = INCGFX_U8("graphics/pokemon/strata/nanotyrannus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Nanotyrannus[] = INCGFX_U8("graphics/pokemon/strata/nanotyrannus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Nanotyrannus[] = INCGFX_COMP("graphics/pokemon/strata/nanotyrannus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Nanotyrannus[] = INCGFX_U16("graphics/pokemon/strata/nanotyrannus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Nanotyrannus[] = INCGFX_U16("graphics/pokemon/strata/nanotyrannus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Nanotyrannus[] = {
+    overworld_ascending_frames(gObjectEventPic_Nanotyrannus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Dakotaraptor[] = INCGFX_U32("graphics/pokemon/strata/dakotaraptor/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Dakotaraptor[] = INCGFX_U16("graphics/pokemon/strata/dakotaraptor/normal.pal", ".gbapal");
+const u32 gMonBackPic_Dakotaraptor[] = INCGFX_U32("graphics/pokemon/strata/dakotaraptor/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Dakotaraptor[] = INCGFX_U16("graphics/pokemon/strata/dakotaraptor/shiny.pal", ".gbapal");
+const u8 gMonIcon_Dakotaraptor[] = INCGFX_U8("graphics/pokemon/strata/dakotaraptor/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Dakotaraptor[] = INCGFX_U8("graphics/pokemon/strata/dakotaraptor/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Dakotaraptor[] = INCGFX_COMP("graphics/pokemon/strata/dakotaraptor/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Dakotaraptor[] = INCGFX_U16("graphics/pokemon/strata/dakotaraptor/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Dakotaraptor[] = INCGFX_U16("graphics/pokemon/strata/dakotaraptor/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Dakotaraptor[] = {
+    overworld_ascending_frames(gObjectEventPic_Dakotaraptor, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Trierarchunc[] = INCGFX_U32("graphics/pokemon/strata/trierarchunc/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Trierarchunc[] = INCGFX_U16("graphics/pokemon/strata/trierarchunc/normal.pal", ".gbapal");
+const u32 gMonBackPic_Trierarchunc[] = INCGFX_U32("graphics/pokemon/strata/trierarchunc/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Trierarchunc[] = INCGFX_U16("graphics/pokemon/strata/trierarchunc/shiny.pal", ".gbapal");
+const u8 gMonIcon_Trierarchunc[] = INCGFX_U8("graphics/pokemon/strata/trierarchunc/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Trierarchunc[] = INCGFX_U8("graphics/pokemon/strata/trierarchunc/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Trierarchunc[] = INCGFX_COMP("graphics/pokemon/strata/trierarchunc/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Trierarchunc[] = INCGFX_U16("graphics/pokemon/strata/trierarchunc/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Trierarchunc[] = INCGFX_U16("graphics/pokemon/strata/trierarchunc/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Trierarchunc[] = {
+    overworld_ascending_frames(gObjectEventPic_Trierarchunc, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Pectinodon[] = INCGFX_U32("graphics/pokemon/strata/pectinodon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Pectinodon[] = INCGFX_U16("graphics/pokemon/strata/pectinodon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Pectinodon[] = INCGFX_U32("graphics/pokemon/strata/pectinodon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Pectinodon[] = INCGFX_U16("graphics/pokemon/strata/pectinodon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Pectinodon[] = INCGFX_U8("graphics/pokemon/strata/pectinodon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Pectinodon[] = INCGFX_U8("graphics/pokemon/strata/pectinodon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Pectinodon[] = INCGFX_COMP("graphics/pokemon/strata/pectinodon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Pectinodon[] = INCGFX_U16("graphics/pokemon/strata/pectinodon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Pectinodon[] = INCGFX_U16("graphics/pokemon/strata/pectinodon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Pectinodon[] = {
+    overworld_ascending_frames(gObjectEventPic_Pectinodon, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Infernodrako[] = INCGFX_U32("graphics/pokemon/strata/infernodrako/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Infernodrako[] = INCGFX_U16("graphics/pokemon/strata/infernodrako/normal.pal", ".gbapal");
+const u32 gMonBackPic_Infernodrako[] = INCGFX_U32("graphics/pokemon/strata/infernodrako/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Infernodrako[] = INCGFX_U16("graphics/pokemon/strata/infernodrako/shiny.pal", ".gbapal");
+const u8 gMonIcon_Infernodrako[] = INCGFX_U8("graphics/pokemon/strata/infernodrako/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Infernodrako[] = INCGFX_U8("graphics/pokemon/strata/infernodrako/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Infernodrako[] = INCGFX_COMP("graphics/pokemon/strata/infernodrako/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Infernodrako[] = INCGFX_U16("graphics/pokemon/strata/infernodrako/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Infernodrako[] = INCGFX_U16("graphics/pokemon/strata/infernodrako/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Infernodrako[] = {
+    overworld_ascending_frames(gObjectEventPic_Infernodrako, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Habrosaurus[] = INCGFX_U32("graphics/pokemon/strata/habrosaurus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Habrosaurus[] = INCGFX_U16("graphics/pokemon/strata/habrosaurus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Habrosaurus[] = INCGFX_U32("graphics/pokemon/strata/habrosaurus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Habrosaurus[] = INCGFX_U16("graphics/pokemon/strata/habrosaurus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Habrosaurus[] = INCGFX_U8("graphics/pokemon/strata/habrosaurus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Habrosaurus[] = INCGFX_U8("graphics/pokemon/strata/habrosaurus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Habrosaurus[] = INCGFX_COMP("graphics/pokemon/strata/habrosaurus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Habrosaurus[] = INCGFX_U16("graphics/pokemon/strata/habrosaurus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Habrosaurus[] = INCGFX_U16("graphics/pokemon/strata/habrosaurus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Habrosaurus[] = {
+    overworld_ascending_frames(gObjectEventPic_Habrosaurus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Palaeosaniwa[] = INCGFX_U32("graphics/pokemon/strata/palaeosaniwa/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Palaeosaniwa[] = INCGFX_U16("graphics/pokemon/strata/palaeosaniwa/normal.pal", ".gbapal");
+const u32 gMonBackPic_Palaeosaniwa[] = INCGFX_U32("graphics/pokemon/strata/palaeosaniwa/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Palaeosaniwa[] = INCGFX_U16("graphics/pokemon/strata/palaeosaniwa/shiny.pal", ".gbapal");
+const u8 gMonIcon_Palaeosaniwa[] = INCGFX_U8("graphics/pokemon/strata/palaeosaniwa/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Palaeosaniwa[] = INCGFX_U8("graphics/pokemon/strata/palaeosaniwa/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Palaeosaniwa[] = INCGFX_COMP("graphics/pokemon/strata/palaeosaniwa/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Palaeosaniwa[] = INCGFX_U16("graphics/pokemon/strata/palaeosaniwa/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Palaeosaniwa[] = INCGFX_U16("graphics/pokemon/strata/palaeosaniwa/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Palaeosaniwa[] = {
+    overworld_ascending_frames(gObjectEventPic_Palaeosaniwa, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Obamadon[] = INCGFX_U32("graphics/pokemon/strata/obamadon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Obamadon[] = INCGFX_U16("graphics/pokemon/strata/obamadon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Obamadon[] = INCGFX_U32("graphics/pokemon/strata/obamadon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Obamadon[] = INCGFX_U16("graphics/pokemon/strata/obamadon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Obamadon[] = INCGFX_U8("graphics/pokemon/strata/obamadon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Obamadon[] = INCGFX_U8("graphics/pokemon/strata/obamadon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Obamadon[] = INCGFX_COMP("graphics/pokemon/strata/obamadon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Obamadon[] = INCGFX_U16("graphics/pokemon/strata/obamadon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Obamadon[] = INCGFX_U16("graphics/pokemon/strata/obamadon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Obamadon[] = {
+    overworld_ascending_frames(gObjectEventPic_Obamadon, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Myledaphus[] = INCGFX_U32("graphics/pokemon/strata/myledaphus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Myledaphus[] = INCGFX_U16("graphics/pokemon/strata/myledaphus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Myledaphus[] = INCGFX_U32("graphics/pokemon/strata/myledaphus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Myledaphus[] = INCGFX_U16("graphics/pokemon/strata/myledaphus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Myledaphus[] = INCGFX_U8("graphics/pokemon/strata/myledaphus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Myledaphus[] = INCGFX_U8("graphics/pokemon/strata/myledaphus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Myledaphus[] = INCGFX_COMP("graphics/pokemon/strata/myledaphus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Myledaphus[] = INCGFX_U16("graphics/pokemon/strata/myledaphus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Myledaphus[] = INCGFX_U16("graphics/pokemon/strata/myledaphus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Myledaphus[] = {
+    overworld_ascending_frames(gObjectEventPic_Myledaphus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Brodavis[] = INCGFX_U32("graphics/pokemon/strata/brodavis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Brodavis[] = INCGFX_U16("graphics/pokemon/strata/brodavis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Brodavis[] = INCGFX_U32("graphics/pokemon/strata/brodavis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Brodavis[] = INCGFX_U16("graphics/pokemon/strata/brodavis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Brodavis[] = INCGFX_U8("graphics/pokemon/strata/brodavis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Brodavis[] = INCGFX_U8("graphics/pokemon/strata/brodavis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Brodavis[] = INCGFX_COMP("graphics/pokemon/strata/brodavis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Brodavis[] = INCGFX_U16("graphics/pokemon/strata/brodavis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Brodavis[] = INCGFX_U16("graphics/pokemon/strata/brodavis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Brodavis[] = {
+    overworld_ascending_frames(gObjectEventPic_Brodavis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Axestemys[] = INCGFX_U32("graphics/pokemon/strata/axestemys/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Axestemys[] = INCGFX_U16("graphics/pokemon/strata/axestemys/normal.pal", ".gbapal");
+const u32 gMonBackPic_Axestemys[] = INCGFX_U32("graphics/pokemon/strata/axestemys/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Axestemys[] = INCGFX_U16("graphics/pokemon/strata/axestemys/shiny.pal", ".gbapal");
+const u8 gMonIcon_Axestemys[] = INCGFX_U8("graphics/pokemon/strata/axestemys/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Axestemys[] = INCGFX_U8("graphics/pokemon/strata/axestemys/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Axestemys[] = INCGFX_COMP("graphics/pokemon/strata/axestemys/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Axestemys[] = INCGFX_U16("graphics/pokemon/strata/axestemys/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Axestemys[] = INCGFX_U16("graphics/pokemon/strata/axestemys/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Axestemys[] = {
+    overworld_ascending_frames(gObjectEventPic_Axestemys, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Procerberus[] = INCGFX_U32("graphics/pokemon/strata/procerberus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Procerberus[] = INCGFX_U16("graphics/pokemon/strata/procerberus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Procerberus[] = INCGFX_U32("graphics/pokemon/strata/procerberus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Procerberus[] = INCGFX_U16("graphics/pokemon/strata/procerberus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Procerberus[] = INCGFX_U8("graphics/pokemon/strata/procerberus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Procerberus[] = INCGFX_U8("graphics/pokemon/strata/procerberus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Procerberus[] = INCGFX_COMP("graphics/pokemon/strata/procerberus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Procerberus[] = INCGFX_U16("graphics/pokemon/strata/procerberus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Procerberus[] = INCGFX_U16("graphics/pokemon/strata/procerberus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Procerberus[] = {
+    overworld_ascending_frames(gObjectEventPic_Procerberus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Protungulat[] = INCGFX_U32("graphics/pokemon/strata/protungulat/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Protungulat[] = INCGFX_U16("graphics/pokemon/strata/protungulat/normal.pal", ".gbapal");
+const u32 gMonBackPic_Protungulat[] = INCGFX_U32("graphics/pokemon/strata/protungulat/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Protungulat[] = INCGFX_U16("graphics/pokemon/strata/protungulat/shiny.pal", ".gbapal");
+const u8 gMonIcon_Protungulat[] = INCGFX_U8("graphics/pokemon/strata/protungulat/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Protungulat[] = INCGFX_U8("graphics/pokemon/strata/protungulat/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Protungulat[] = INCGFX_COMP("graphics/pokemon/strata/protungulat/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Protungulat[] = INCGFX_U16("graphics/pokemon/strata/protungulat/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Protungulat[] = INCGFX_U16("graphics/pokemon/strata/protungulat/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Protungulat[] = {
+    overworld_ascending_frames(gObjectEventPic_Protungulat, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Scotiophryne[] = INCGFX_U32("graphics/pokemon/strata/scotiophryne/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Scotiophryne[] = INCGFX_U16("graphics/pokemon/strata/scotiophryne/normal.pal", ".gbapal");
+const u32 gMonBackPic_Scotiophryne[] = INCGFX_U32("graphics/pokemon/strata/scotiophryne/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Scotiophryne[] = INCGFX_U16("graphics/pokemon/strata/scotiophryne/shiny.pal", ".gbapal");
+const u8 gMonIcon_Scotiophryne[] = INCGFX_U8("graphics/pokemon/strata/scotiophryne/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Scotiophryne[] = INCGFX_U8("graphics/pokemon/strata/scotiophryne/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Scotiophryne[] = INCGFX_COMP("graphics/pokemon/strata/scotiophryne/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Scotiophryne[] = INCGFX_U16("graphics/pokemon/strata/scotiophryne/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Scotiophryne[] = INCGFX_U16("graphics/pokemon/strata/scotiophryne/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Scotiophryne[] = {
+    overworld_ascending_frames(gObjectEventPic_Scotiophryne, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Ectoconus[] = INCGFX_U32("graphics/pokemon/strata/ectoconus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Ectoconus[] = INCGFX_U16("graphics/pokemon/strata/ectoconus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Ectoconus[] = INCGFX_U32("graphics/pokemon/strata/ectoconus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Ectoconus[] = INCGFX_U16("graphics/pokemon/strata/ectoconus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ectoconus[] = INCGFX_U8("graphics/pokemon/strata/ectoconus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Ectoconus[] = INCGFX_U8("graphics/pokemon/strata/ectoconus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ectoconus[] = INCGFX_COMP("graphics/pokemon/strata/ectoconus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ectoconus[] = INCGFX_U16("graphics/pokemon/strata/ectoconus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ectoconus[] = INCGFX_U16("graphics/pokemon/strata/ectoconus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Ectoconus[] = {
+    overworld_ascending_frames(gObjectEventPic_Ectoconus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Catopsalis[] = INCGFX_U32("graphics/pokemon/strata/catopsalis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Catopsalis[] = INCGFX_U16("graphics/pokemon/strata/catopsalis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Catopsalis[] = INCGFX_U32("graphics/pokemon/strata/catopsalis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Catopsalis[] = INCGFX_U16("graphics/pokemon/strata/catopsalis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Catopsalis[] = INCGFX_U8("graphics/pokemon/strata/catopsalis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Catopsalis[] = INCGFX_U8("graphics/pokemon/strata/catopsalis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Catopsalis[] = INCGFX_COMP("graphics/pokemon/strata/catopsalis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Catopsalis[] = INCGFX_U16("graphics/pokemon/strata/catopsalis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Catopsalis[] = INCGFX_U16("graphics/pokemon/strata/catopsalis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Catopsalis[] = {
+    overworld_ascending_frames(gObjectEventPic_Catopsalis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Phenacodus[] = INCGFX_U32("graphics/pokemon/strata/phenacodus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Phenacodus[] = INCGFX_U16("graphics/pokemon/strata/phenacodus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Phenacodus[] = INCGFX_U32("graphics/pokemon/strata/phenacodus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Phenacodus[] = INCGFX_U16("graphics/pokemon/strata/phenacodus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Phenacodus[] = INCGFX_U8("graphics/pokemon/strata/phenacodus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Phenacodus[] = INCGFX_U8("graphics/pokemon/strata/phenacodus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Phenacodus[] = INCGFX_COMP("graphics/pokemon/strata/phenacodus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Phenacodus[] = INCGFX_U16("graphics/pokemon/strata/phenacodus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Phenacodus[] = INCGFX_U16("graphics/pokemon/strata/phenacodus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Phenacodus[] = {
+    overworld_ascending_frames(gObjectEventPic_Phenacodus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Palaeonictis[] = INCGFX_U32("graphics/pokemon/strata/palaeonictis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Palaeonictis[] = INCGFX_U16("graphics/pokemon/strata/palaeonictis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Palaeonictis[] = INCGFX_U32("graphics/pokemon/strata/palaeonictis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Palaeonictis[] = INCGFX_U16("graphics/pokemon/strata/palaeonictis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Palaeonictis[] = INCGFX_U8("graphics/pokemon/strata/palaeonictis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Palaeonictis[] = INCGFX_U8("graphics/pokemon/strata/palaeonictis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Palaeonictis[] = INCGFX_COMP("graphics/pokemon/strata/palaeonictis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Palaeonictis[] = INCGFX_U16("graphics/pokemon/strata/palaeonictis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Palaeonictis[] = INCGFX_U16("graphics/pokemon/strata/palaeonictis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Palaeonictis[] = {
+    overworld_ascending_frames(gObjectEventPic_Palaeonictis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Dissacus[] = INCGFX_U32("graphics/pokemon/strata/dissacus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Dissacus[] = INCGFX_U16("graphics/pokemon/strata/dissacus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Dissacus[] = INCGFX_U32("graphics/pokemon/strata/dissacus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Dissacus[] = INCGFX_U16("graphics/pokemon/strata/dissacus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Dissacus[] = INCGFX_U8("graphics/pokemon/strata/dissacus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Dissacus[] = INCGFX_U8("graphics/pokemon/strata/dissacus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Dissacus[] = INCGFX_COMP("graphics/pokemon/strata/dissacus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Dissacus[] = INCGFX_U16("graphics/pokemon/strata/dissacus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Dissacus[] = INCGFX_U16("graphics/pokemon/strata/dissacus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Dissacus[] = {
+    overworld_ascending_frames(gObjectEventPic_Dissacus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Homogalax[] = INCGFX_U32("graphics/pokemon/strata/homogalax/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Homogalax[] = INCGFX_U16("graphics/pokemon/strata/homogalax/normal.pal", ".gbapal");
+const u32 gMonBackPic_Homogalax[] = INCGFX_U32("graphics/pokemon/strata/homogalax/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Homogalax[] = INCGFX_U16("graphics/pokemon/strata/homogalax/shiny.pal", ".gbapal");
+const u8 gMonIcon_Homogalax[] = INCGFX_U8("graphics/pokemon/strata/homogalax/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Homogalax[] = INCGFX_U8("graphics/pokemon/strata/homogalax/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Homogalax[] = INCGFX_COMP("graphics/pokemon/strata/homogalax/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Homogalax[] = INCGFX_U16("graphics/pokemon/strata/homogalax/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Homogalax[] = INCGFX_U16("graphics/pokemon/strata/homogalax/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Homogalax[] = {
+    overworld_ascending_frames(gObjectEventPic_Homogalax, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Cantius[] = INCGFX_U32("graphics/pokemon/strata/cantius/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Cantius[] = INCGFX_U16("graphics/pokemon/strata/cantius/normal.pal", ".gbapal");
+const u32 gMonBackPic_Cantius[] = INCGFX_U32("graphics/pokemon/strata/cantius/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Cantius[] = INCGFX_U16("graphics/pokemon/strata/cantius/shiny.pal", ".gbapal");
+const u8 gMonIcon_Cantius[] = INCGFX_U8("graphics/pokemon/strata/cantius/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Cantius[] = INCGFX_U8("graphics/pokemon/strata/cantius/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Cantius[] = INCGFX_COMP("graphics/pokemon/strata/cantius/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Cantius[] = INCGFX_U16("graphics/pokemon/strata/cantius/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Cantius[] = INCGFX_U16("graphics/pokemon/strata/cantius/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Cantius[] = {
+    overworld_ascending_frames(gObjectEventPic_Cantius, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Palaeanodon[] = INCGFX_U32("graphics/pokemon/strata/palaeanodon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Palaeanodon[] = INCGFX_U16("graphics/pokemon/strata/palaeanodon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Palaeanodon[] = INCGFX_U32("graphics/pokemon/strata/palaeanodon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Palaeanodon[] = INCGFX_U16("graphics/pokemon/strata/palaeanodon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Palaeanodon[] = INCGFX_U8("graphics/pokemon/strata/palaeanodon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Palaeanodon[] = INCGFX_U8("graphics/pokemon/strata/palaeanodon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Palaeanodon[] = INCGFX_COMP("graphics/pokemon/strata/palaeanodon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Palaeanodon[] = INCGFX_U16("graphics/pokemon/strata/palaeanodon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Palaeanodon[] = INCGFX_U16("graphics/pokemon/strata/palaeanodon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Palaeanodon[] = {
+    overworld_ascending_frames(gObjectEventPic_Palaeanodon, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Boavus[] = INCGFX_U32("graphics/pokemon/strata/boavus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Boavus[] = INCGFX_U16("graphics/pokemon/strata/boavus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Boavus[] = INCGFX_U32("graphics/pokemon/strata/boavus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Boavus[] = INCGFX_U16("graphics/pokemon/strata/boavus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Boavus[] = INCGFX_U8("graphics/pokemon/strata/boavus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Boavus[] = INCGFX_U8("graphics/pokemon/strata/boavus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Boavus[] = INCGFX_COMP("graphics/pokemon/strata/boavus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Boavus[] = INCGFX_U16("graphics/pokemon/strata/boavus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Boavus[] = INCGFX_U16("graphics/pokemon/strata/boavus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Boavus[] = {
+    overworld_ascending_frames(gObjectEventPic_Boavus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Saniwa[] = INCGFX_U32("graphics/pokemon/strata/saniwa/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Saniwa[] = INCGFX_U16("graphics/pokemon/strata/saniwa/normal.pal", ".gbapal");
+const u32 gMonBackPic_Saniwa[] = INCGFX_U32("graphics/pokemon/strata/saniwa/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Saniwa[] = INCGFX_U16("graphics/pokemon/strata/saniwa/shiny.pal", ".gbapal");
+const u8 gMonIcon_Saniwa[] = INCGFX_U8("graphics/pokemon/strata/saniwa/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Saniwa[] = INCGFX_U8("graphics/pokemon/strata/saniwa/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Saniwa[] = INCGFX_COMP("graphics/pokemon/strata/saniwa/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Saniwa[] = INCGFX_U16("graphics/pokemon/strata/saniwa/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Saniwa[] = INCGFX_U16("graphics/pokemon/strata/saniwa/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Saniwa[] = {
+    overworld_ascending_frames(gObjectEventPic_Saniwa, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Limnofregata[] = INCGFX_U32("graphics/pokemon/strata/limnofregata/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Limnofregata[] = INCGFX_U16("graphics/pokemon/strata/limnofregata/normal.pal", ".gbapal");
+const u32 gMonBackPic_Limnofregata[] = INCGFX_U32("graphics/pokemon/strata/limnofregata/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Limnofregata[] = INCGFX_U16("graphics/pokemon/strata/limnofregata/shiny.pal", ".gbapal");
+const u8 gMonIcon_Limnofregata[] = INCGFX_U8("graphics/pokemon/strata/limnofregata/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Limnofregata[] = INCGFX_U8("graphics/pokemon/strata/limnofregata/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Limnofregata[] = INCGFX_COMP("graphics/pokemon/strata/limnofregata/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Limnofregata[] = INCGFX_U16("graphics/pokemon/strata/limnofregata/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Limnofregata[] = INCGFX_U16("graphics/pokemon/strata/limnofregata/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Limnofregata[] = {
+    overworld_ascending_frames(gObjectEventPic_Limnofregata, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Icaronycter[] = INCGFX_U32("graphics/pokemon/strata/icaronycter/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Icaronycter[] = INCGFX_U16("graphics/pokemon/strata/icaronycter/normal.pal", ".gbapal");
+const u32 gMonBackPic_Icaronycter[] = INCGFX_U32("graphics/pokemon/strata/icaronycter/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Icaronycter[] = INCGFX_U16("graphics/pokemon/strata/icaronycter/shiny.pal", ".gbapal");
+const u8 gMonIcon_Icaronycter[] = INCGFX_U8("graphics/pokemon/strata/icaronycter/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Icaronycter[] = INCGFX_U8("graphics/pokemon/strata/icaronycter/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Icaronycter[] = INCGFX_COMP("graphics/pokemon/strata/icaronycter/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Icaronycter[] = INCGFX_U16("graphics/pokemon/strata/icaronycter/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Icaronycter[] = INCGFX_U16("graphics/pokemon/strata/icaronycter/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Icaronycter[] = {
+    overworld_ascending_frames(gObjectEventPic_Icaronycter, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Mesonyx[] = INCGFX_U32("graphics/pokemon/strata/mesonyx/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Mesonyx[] = INCGFX_U16("graphics/pokemon/strata/mesonyx/normal.pal", ".gbapal");
+const u32 gMonBackPic_Mesonyx[] = INCGFX_U32("graphics/pokemon/strata/mesonyx/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Mesonyx[] = INCGFX_U16("graphics/pokemon/strata/mesonyx/shiny.pal", ".gbapal");
+const u8 gMonIcon_Mesonyx[] = INCGFX_U8("graphics/pokemon/strata/mesonyx/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Mesonyx[] = INCGFX_U8("graphics/pokemon/strata/mesonyx/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Mesonyx[] = INCGFX_COMP("graphics/pokemon/strata/mesonyx/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Mesonyx[] = INCGFX_U16("graphics/pokemon/strata/mesonyx/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Mesonyx[] = INCGFX_U16("graphics/pokemon/strata/mesonyx/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Mesonyx[] = {
+    overworld_ascending_frames(gObjectEventPic_Mesonyx, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Palaeosyops[] = INCGFX_U32("graphics/pokemon/strata/palaeosyops/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Palaeosyops[] = INCGFX_U16("graphics/pokemon/strata/palaeosyops/normal.pal", ".gbapal");
+const u32 gMonBackPic_Palaeosyops[] = INCGFX_U32("graphics/pokemon/strata/palaeosyops/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Palaeosyops[] = INCGFX_U16("graphics/pokemon/strata/palaeosyops/shiny.pal", ".gbapal");
+const u8 gMonIcon_Palaeosyops[] = INCGFX_U8("graphics/pokemon/strata/palaeosyops/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Palaeosyops[] = INCGFX_U8("graphics/pokemon/strata/palaeosyops/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Palaeosyops[] = INCGFX_COMP("graphics/pokemon/strata/palaeosyops/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Palaeosyops[] = INCGFX_U16("graphics/pokemon/strata/palaeosyops/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Palaeosyops[] = INCGFX_U16("graphics/pokemon/strata/palaeosyops/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Palaeosyops[] = {
+    overworld_ascending_frames(gObjectEventPic_Palaeosyops, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Stylinodon[] = INCGFX_U32("graphics/pokemon/strata/stylinodon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Stylinodon[] = INCGFX_U16("graphics/pokemon/strata/stylinodon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Stylinodon[] = INCGFX_U32("graphics/pokemon/strata/stylinodon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Stylinodon[] = INCGFX_U16("graphics/pokemon/strata/stylinodon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Stylinodon[] = INCGFX_U8("graphics/pokemon/strata/stylinodon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Stylinodon[] = INCGFX_U8("graphics/pokemon/strata/stylinodon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Stylinodon[] = INCGFX_COMP("graphics/pokemon/strata/stylinodon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Stylinodon[] = INCGFX_U16("graphics/pokemon/strata/stylinodon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Stylinodon[] = INCGFX_U16("graphics/pokemon/strata/stylinodon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Stylinodon[] = {
+    overworld_ascending_frames(gObjectEventPic_Stylinodon, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Orohippus[] = INCGFX_U32("graphics/pokemon/strata/orohippus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Orohippus[] = INCGFX_U16("graphics/pokemon/strata/orohippus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Orohippus[] = INCGFX_U32("graphics/pokemon/strata/orohippus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Orohippus[] = INCGFX_U16("graphics/pokemon/strata/orohippus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Orohippus[] = INCGFX_U8("graphics/pokemon/strata/orohippus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Orohippus[] = INCGFX_U8("graphics/pokemon/strata/orohippus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Orohippus[] = INCGFX_COMP("graphics/pokemon/strata/orohippus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Orohippus[] = INCGFX_U16("graphics/pokemon/strata/orohippus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Orohippus[] = INCGFX_U16("graphics/pokemon/strata/orohippus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Orohippus[] = {
+    overworld_ascending_frames(gObjectEventPic_Orohippus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Diplomystus[] = INCGFX_U32("graphics/pokemon/strata/diplomystus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Diplomystus[] = INCGFX_U16("graphics/pokemon/strata/diplomystus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Diplomystus[] = INCGFX_U32("graphics/pokemon/strata/diplomystus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Diplomystus[] = INCGFX_U16("graphics/pokemon/strata/diplomystus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Diplomystus[] = INCGFX_U8("graphics/pokemon/strata/diplomystus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Diplomystus[] = INCGFX_U8("graphics/pokemon/strata/diplomystus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Diplomystus[] = INCGFX_COMP("graphics/pokemon/strata/diplomystus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Diplomystus[] = INCGFX_U16("graphics/pokemon/strata/diplomystus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Diplomystus[] = INCGFX_U16("graphics/pokemon/strata/diplomystus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Diplomystus[] = {
+    overworld_ascending_frames(gObjectEventPic_Diplomystus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Megacerops[] = INCGFX_U32("graphics/pokemon/strata/megacerops/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Megacerops[] = INCGFX_U16("graphics/pokemon/strata/megacerops/normal.pal", ".gbapal");
+const u32 gMonBackPic_Megacerops[] = INCGFX_U32("graphics/pokemon/strata/megacerops/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Megacerops[] = INCGFX_U16("graphics/pokemon/strata/megacerops/shiny.pal", ".gbapal");
+const u8 gMonIcon_Megacerops[] = INCGFX_U8("graphics/pokemon/strata/megacerops/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Megacerops[] = INCGFX_U8("graphics/pokemon/strata/megacerops/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Megacerops[] = INCGFX_COMP("graphics/pokemon/strata/megacerops/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Megacerops[] = INCGFX_U16("graphics/pokemon/strata/megacerops/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Megacerops[] = INCGFX_U16("graphics/pokemon/strata/megacerops/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Megacerops[] = {
+    overworld_ascending_frames(gObjectEventPic_Megacerops, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Dinictis[] = INCGFX_U32("graphics/pokemon/strata/dinictis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Dinictis[] = INCGFX_U16("graphics/pokemon/strata/dinictis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Dinictis[] = INCGFX_U32("graphics/pokemon/strata/dinictis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Dinictis[] = INCGFX_U16("graphics/pokemon/strata/dinictis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Dinictis[] = INCGFX_U8("graphics/pokemon/strata/dinictis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Dinictis[] = INCGFX_U8("graphics/pokemon/strata/dinictis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Dinictis[] = INCGFX_COMP("graphics/pokemon/strata/dinictis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Dinictis[] = INCGFX_U16("graphics/pokemon/strata/dinictis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Dinictis[] = INCGFX_U16("graphics/pokemon/strata/dinictis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Dinictis[] = {
+    overworld_ascending_frames(gObjectEventPic_Dinictis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Protapirus[] = INCGFX_U32("graphics/pokemon/strata/protapirus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Protapirus[] = INCGFX_U16("graphics/pokemon/strata/protapirus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Protapirus[] = INCGFX_U32("graphics/pokemon/strata/protapirus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Protapirus[] = INCGFX_U16("graphics/pokemon/strata/protapirus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Protapirus[] = INCGFX_U8("graphics/pokemon/strata/protapirus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Protapirus[] = INCGFX_U8("graphics/pokemon/strata/protapirus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Protapirus[] = INCGFX_COMP("graphics/pokemon/strata/protapirus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Protapirus[] = INCGFX_U16("graphics/pokemon/strata/protapirus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Protapirus[] = INCGFX_U16("graphics/pokemon/strata/protapirus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Protapirus[] = {
+    overworld_ascending_frames(gObjectEventPic_Protapirus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Leptictis[] = INCGFX_U32("graphics/pokemon/strata/leptictis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Leptictis[] = INCGFX_U16("graphics/pokemon/strata/leptictis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Leptictis[] = INCGFX_U32("graphics/pokemon/strata/leptictis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Leptictis[] = INCGFX_U16("graphics/pokemon/strata/leptictis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Leptictis[] = INCGFX_U8("graphics/pokemon/strata/leptictis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Leptictis[] = INCGFX_U8("graphics/pokemon/strata/leptictis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Leptictis[] = INCGFX_COMP("graphics/pokemon/strata/leptictis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Leptictis[] = INCGFX_U16("graphics/pokemon/strata/leptictis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Leptictis[] = INCGFX_U16("graphics/pokemon/strata/leptictis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Leptictis[] = {
+    overworld_ascending_frames(gObjectEventPic_Leptictis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Metamynodon[] = INCGFX_U32("graphics/pokemon/strata/metamynodon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Metamynodon[] = INCGFX_U16("graphics/pokemon/strata/metamynodon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Metamynodon[] = INCGFX_U32("graphics/pokemon/strata/metamynodon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Metamynodon[] = INCGFX_U16("graphics/pokemon/strata/metamynodon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Metamynodon[] = INCGFX_U8("graphics/pokemon/strata/metamynodon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Metamynodon[] = INCGFX_U8("graphics/pokemon/strata/metamynodon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Metamynodon[] = INCGFX_COMP("graphics/pokemon/strata/metamynodon/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Metamynodon[] = INCGFX_U16("graphics/pokemon/strata/metamynodon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Metamynodon[] = INCGFX_U16("graphics/pokemon/strata/metamynodon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Metamynodon[] = {
+    overworld_ascending_frames(gObjectEventPic_Metamynodon, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Bathornis[] = INCGFX_U32("graphics/pokemon/strata/bathornis/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Bathornis[] = INCGFX_U16("graphics/pokemon/strata/bathornis/normal.pal", ".gbapal");
+const u32 gMonBackPic_Bathornis[] = INCGFX_U32("graphics/pokemon/strata/bathornis/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Bathornis[] = INCGFX_U16("graphics/pokemon/strata/bathornis/shiny.pal", ".gbapal");
+const u8 gMonIcon_Bathornis[] = INCGFX_U8("graphics/pokemon/strata/bathornis/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Bathornis[] = INCGFX_U8("graphics/pokemon/strata/bathornis/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Bathornis[] = INCGFX_COMP("graphics/pokemon/strata/bathornis/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Bathornis[] = INCGFX_U16("graphics/pokemon/strata/bathornis/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Bathornis[] = INCGFX_U16("graphics/pokemon/strata/bathornis/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Bathornis[] = {
+    overworld_ascending_frames(gObjectEventPic_Bathornis, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Eutypomys[] = INCGFX_U32("graphics/pokemon/strata/eutypomys/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Eutypomys[] = INCGFX_U16("graphics/pokemon/strata/eutypomys/normal.pal", ".gbapal");
+const u32 gMonBackPic_Eutypomys[] = INCGFX_U32("graphics/pokemon/strata/eutypomys/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Eutypomys[] = INCGFX_U16("graphics/pokemon/strata/eutypomys/shiny.pal", ".gbapal");
+const u8 gMonIcon_Eutypomys[] = INCGFX_U8("graphics/pokemon/strata/eutypomys/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Eutypomys[] = INCGFX_U8("graphics/pokemon/strata/eutypomys/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Eutypomys[] = INCGFX_COMP("graphics/pokemon/strata/eutypomys/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Eutypomys[] = INCGFX_U16("graphics/pokemon/strata/eutypomys/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Eutypomys[] = INCGFX_U16("graphics/pokemon/strata/eutypomys/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Eutypomys[] = {
+    overworld_ascending_frames(gObjectEventPic_Eutypomys, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Barbourofel[] = INCGFX_U32("graphics/pokemon/strata/barbourofel/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Barbourofel[] = INCGFX_U16("graphics/pokemon/strata/barbourofel/normal.pal", ".gbapal");
+const u32 gMonBackPic_Barbourofel[] = INCGFX_U32("graphics/pokemon/strata/barbourofel/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Barbourofel[] = INCGFX_U16("graphics/pokemon/strata/barbourofel/shiny.pal", ".gbapal");
+const u8 gMonIcon_Barbourofel[] = INCGFX_U8("graphics/pokemon/strata/barbourofel/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Barbourofel[] = INCGFX_U8("graphics/pokemon/strata/barbourofel/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Barbourofel[] = INCGFX_COMP("graphics/pokemon/strata/barbourofel/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Barbourofel[] = INCGFX_U16("graphics/pokemon/strata/barbourofel/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Barbourofel[] = INCGFX_U16("graphics/pokemon/strata/barbourofel/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Barbourofel[] = {
+    overworld_ascending_frames(gObjectEventPic_Barbourofel, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Gomphothere[] = INCGFX_U32("graphics/pokemon/strata/gomphothere/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Gomphothere[] = INCGFX_U16("graphics/pokemon/strata/gomphothere/normal.pal", ".gbapal");
+const u32 gMonBackPic_Gomphothere[] = INCGFX_U32("graphics/pokemon/strata/gomphothere/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Gomphothere[] = INCGFX_U16("graphics/pokemon/strata/gomphothere/shiny.pal", ".gbapal");
+const u8 gMonIcon_Gomphothere[] = INCGFX_U8("graphics/pokemon/strata/gomphothere/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Gomphothere[] = INCGFX_U8("graphics/pokemon/strata/gomphothere/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Gomphothere[] = INCGFX_COMP("graphics/pokemon/strata/gomphothere/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Gomphothere[] = INCGFX_U16("graphics/pokemon/strata/gomphothere/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Gomphothere[] = INCGFX_U16("graphics/pokemon/strata/gomphothere/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Gomphothere[] = {
+    overworld_ascending_frames(gObjectEventPic_Gomphothere, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Synthetocera[] = INCGFX_U32("graphics/pokemon/strata/synthetocera/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Synthetocera[] = INCGFX_U16("graphics/pokemon/strata/synthetocera/normal.pal", ".gbapal");
+const u32 gMonBackPic_Synthetocera[] = INCGFX_U32("graphics/pokemon/strata/synthetocera/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Synthetocera[] = INCGFX_U16("graphics/pokemon/strata/synthetocera/shiny.pal", ".gbapal");
+const u8 gMonIcon_Synthetocera[] = INCGFX_U8("graphics/pokemon/strata/synthetocera/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Synthetocera[] = INCGFX_U8("graphics/pokemon/strata/synthetocera/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Synthetocera[] = INCGFX_COMP("graphics/pokemon/strata/synthetocera/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Synthetocera[] = INCGFX_U16("graphics/pokemon/strata/synthetocera/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Synthetocera[] = INCGFX_U16("graphics/pokemon/strata/synthetocera/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Synthetocera[] = {
+    overworld_ascending_frames(gObjectEventPic_Synthetocera, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Ceratogaulus[] = INCGFX_U32("graphics/pokemon/strata/ceratogaulus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Ceratogaulus[] = INCGFX_U16("graphics/pokemon/strata/ceratogaulus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Ceratogaulus[] = INCGFX_U32("graphics/pokemon/strata/ceratogaulus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Ceratogaulus[] = INCGFX_U16("graphics/pokemon/strata/ceratogaulus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ceratogaulus[] = INCGFX_U8("graphics/pokemon/strata/ceratogaulus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Ceratogaulus[] = INCGFX_U8("graphics/pokemon/strata/ceratogaulus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ceratogaulus[] = INCGFX_COMP("graphics/pokemon/strata/ceratogaulus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ceratogaulus[] = INCGFX_U16("graphics/pokemon/strata/ceratogaulus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ceratogaulus[] = INCGFX_U16("graphics/pokemon/strata/ceratogaulus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Ceratogaulus[] = {
+    overworld_ascending_frames(gObjectEventPic_Ceratogaulus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Aepycamelus[] = INCGFX_U32("graphics/pokemon/strata/aepycamelus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Aepycamelus[] = INCGFX_U16("graphics/pokemon/strata/aepycamelus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Aepycamelus[] = INCGFX_U32("graphics/pokemon/strata/aepycamelus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Aepycamelus[] = INCGFX_U16("graphics/pokemon/strata/aepycamelus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Aepycamelus[] = INCGFX_U8("graphics/pokemon/strata/aepycamelus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Aepycamelus[] = INCGFX_U8("graphics/pokemon/strata/aepycamelus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Aepycamelus[] = INCGFX_COMP("graphics/pokemon/strata/aepycamelus/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Aepycamelus[] = INCGFX_U16("graphics/pokemon/strata/aepycamelus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Aepycamelus[] = INCGFX_U16("graphics/pokemon/strata/aepycamelus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Aepycamelus[] = {
+    overworld_ascending_frames(gObjectEventPic_Aepycamelus, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Tapirus[] = INCGFX_U32("graphics/pokemon/strata/tapirus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Tapirus[] = INCGFX_U16("graphics/pokemon/strata/tapirus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Tapirus[] = INCGFX_U32("graphics/pokemon/strata/tapirus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Tapirus[] = INCGFX_U16("graphics/pokemon/strata/tapirus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Tapirus[] = INCGFX_U8("graphics/pokemon/strata/tapirus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Tapirus[] = INCGFX_U8("graphics/pokemon/strata/tapirus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Tapirus[] = INCGFX_COMP("graphics/pokemon/strata/tapirus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Tapirus[] = INCGFX_U16("graphics/pokemon/strata/tapirus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Tapirus[] = INCGFX_U16("graphics/pokemon/strata/tapirus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Tapirus[] = {
+    overworld_ascending_frames(gObjectEventPic_Tapirus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Hesperotest[] = INCGFX_U32("graphics/pokemon/strata/hesperotest/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Hesperotest[] = INCGFX_U16("graphics/pokemon/strata/hesperotest/normal.pal", ".gbapal");
+const u32 gMonBackPic_Hesperotest[] = INCGFX_U32("graphics/pokemon/strata/hesperotest/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Hesperotest[] = INCGFX_U16("graphics/pokemon/strata/hesperotest/shiny.pal", ".gbapal");
+const u8 gMonIcon_Hesperotest[] = INCGFX_U8("graphics/pokemon/strata/hesperotest/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Hesperotest[] = INCGFX_U8("graphics/pokemon/strata/hesperotest/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Hesperotest[] = INCGFX_COMP("graphics/pokemon/strata/hesperotest/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Hesperotest[] = INCGFX_U16("graphics/pokemon/strata/hesperotest/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Hesperotest[] = INCGFX_U16("graphics/pokemon/strata/hesperotest/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Hesperotest[] = {
+    overworld_ascending_frames(gObjectEventPic_Hesperotest, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Smilodon[] = INCGFX_U32("graphics/pokemon/strata/smilodon/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Smilodon[] = INCGFX_U16("graphics/pokemon/strata/smilodon/normal.pal", ".gbapal");
+const u32 gMonBackPic_Smilodon[] = INCGFX_U32("graphics/pokemon/strata/smilodon/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Smilodon[] = INCGFX_U16("graphics/pokemon/strata/smilodon/shiny.pal", ".gbapal");
+const u8 gMonIcon_Smilodon[] = INCGFX_U8("graphics/pokemon/strata/smilodon/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Smilodon[] = INCGFX_U8("graphics/pokemon/strata/smilodon/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Smilodon[] = INCGFX_COMP("graphics/pokemon/strata/smilodon/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Smilodon[] = INCGFX_U16("graphics/pokemon/strata/smilodon/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Smilodon[] = INCGFX_U16("graphics/pokemon/strata/smilodon/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Smilodon[] = {
+    overworld_ascending_frames(gObjectEventPic_Smilodon, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Megalonyx[] = INCGFX_U32("graphics/pokemon/strata/megalonyx/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Megalonyx[] = INCGFX_U16("graphics/pokemon/strata/megalonyx/normal.pal", ".gbapal");
+const u32 gMonBackPic_Megalonyx[] = INCGFX_U32("graphics/pokemon/strata/megalonyx/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Megalonyx[] = INCGFX_U16("graphics/pokemon/strata/megalonyx/shiny.pal", ".gbapal");
+const u8 gMonIcon_Megalonyx[] = INCGFX_U8("graphics/pokemon/strata/megalonyx/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Megalonyx[] = INCGFX_U8("graphics/pokemon/strata/megalonyx/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Megalonyx[] = INCGFX_COMP("graphics/pokemon/strata/megalonyx/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Megalonyx[] = INCGFX_U16("graphics/pokemon/strata/megalonyx/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Megalonyx[] = INCGFX_U16("graphics/pokemon/strata/megalonyx/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Megalonyx[] = {
+    overworld_ascending_frames(gObjectEventPic_Megalonyx, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Mammut[] = INCGFX_U32("graphics/pokemon/strata/mammut/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Mammut[] = INCGFX_U16("graphics/pokemon/strata/mammut/normal.pal", ".gbapal");
+const u32 gMonBackPic_Mammut[] = INCGFX_U32("graphics/pokemon/strata/mammut/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Mammut[] = INCGFX_U16("graphics/pokemon/strata/mammut/shiny.pal", ".gbapal");
+const u8 gMonIcon_Mammut[] = INCGFX_U8("graphics/pokemon/strata/mammut/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Mammut[] = INCGFX_U8("graphics/pokemon/strata/mammut/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Mammut[] = INCGFX_COMP("graphics/pokemon/strata/mammut/overworld.png", ".4bpp", "-mwidth 8 -mheight 8");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Mammut[] = INCGFX_U16("graphics/pokemon/strata/mammut/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Mammut[] = INCGFX_U16("graphics/pokemon/strata/mammut/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Mammut[] = {
+    overworld_ascending_frames(gObjectEventPic_Mammut, 8, 8),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Castoroides[] = INCGFX_U32("graphics/pokemon/strata/castoroides/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Castoroides[] = INCGFX_U16("graphics/pokemon/strata/castoroides/normal.pal", ".gbapal");
+const u32 gMonBackPic_Castoroides[] = INCGFX_U32("graphics/pokemon/strata/castoroides/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Castoroides[] = INCGFX_U16("graphics/pokemon/strata/castoroides/shiny.pal", ".gbapal");
+const u8 gMonIcon_Castoroides[] = INCGFX_U8("graphics/pokemon/strata/castoroides/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Castoroides[] = INCGFX_U8("graphics/pokemon/strata/castoroides/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Castoroides[] = INCGFX_COMP("graphics/pokemon/strata/castoroides/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Castoroides[] = INCGFX_U16("graphics/pokemon/strata/castoroides/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Castoroides[] = INCGFX_U16("graphics/pokemon/strata/castoroides/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Castoroides[] = {
+    overworld_ascending_frames(gObjectEventPic_Castoroides, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Gulo[] = INCGFX_U32("graphics/pokemon/strata/gulo/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Gulo[] = INCGFX_U16("graphics/pokemon/strata/gulo/normal.pal", ".gbapal");
+const u32 gMonBackPic_Gulo[] = INCGFX_U32("graphics/pokemon/strata/gulo/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Gulo[] = INCGFX_U16("graphics/pokemon/strata/gulo/shiny.pal", ".gbapal");
+const u8 gMonIcon_Gulo[] = INCGFX_U8("graphics/pokemon/strata/gulo/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Gulo[] = INCGFX_U8("graphics/pokemon/strata/gulo/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Gulo[] = INCGFX_COMP("graphics/pokemon/strata/gulo/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Gulo[] = INCGFX_U16("graphics/pokemon/strata/gulo/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Gulo[] = INCGFX_U16("graphics/pokemon/strata/gulo/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Gulo[] = {
+    overworld_ascending_frames(gObjectEventPic_Gulo, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Lepus[] = INCGFX_U32("graphics/pokemon/strata/lepus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Lepus[] = INCGFX_U16("graphics/pokemon/strata/lepus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Lepus[] = INCGFX_U32("graphics/pokemon/strata/lepus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Lepus[] = INCGFX_U16("graphics/pokemon/strata/lepus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Lepus[] = INCGFX_U8("graphics/pokemon/strata/lepus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Lepus[] = INCGFX_U8("graphics/pokemon/strata/lepus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Lepus[] = INCGFX_COMP("graphics/pokemon/strata/lepus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Lepus[] = INCGFX_U16("graphics/pokemon/strata/lepus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Lepus[] = INCGFX_U16("graphics/pokemon/strata/lepus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Lepus[] = {
+    overworld_ascending_frames(gObjectEventPic_Lepus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Castor[] = INCGFX_U32("graphics/pokemon/strata/castor/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Castor[] = INCGFX_U16("graphics/pokemon/strata/castor/normal.pal", ".gbapal");
+const u32 gMonBackPic_Castor[] = INCGFX_U32("graphics/pokemon/strata/castor/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Castor[] = INCGFX_U16("graphics/pokemon/strata/castor/shiny.pal", ".gbapal");
+const u8 gMonIcon_Castor[] = INCGFX_U8("graphics/pokemon/strata/castor/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Castor[] = INCGFX_U8("graphics/pokemon/strata/castor/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Castor[] = INCGFX_COMP("graphics/pokemon/strata/castor/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Castor[] = INCGFX_U16("graphics/pokemon/strata/castor/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Castor[] = INCGFX_U16("graphics/pokemon/strata/castor/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Castor[] = {
+    overworld_ascending_frames(gObjectEventPic_Castor, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Ursus[] = INCGFX_U32("graphics/pokemon/strata/ursus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Ursus[] = INCGFX_U16("graphics/pokemon/strata/ursus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Ursus[] = INCGFX_U32("graphics/pokemon/strata/ursus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Ursus[] = INCGFX_U16("graphics/pokemon/strata/ursus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ursus[] = INCGFX_U8("graphics/pokemon/strata/ursus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Ursus[] = INCGFX_U8("graphics/pokemon/strata/ursus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ursus[] = INCGFX_COMP("graphics/pokemon/strata/ursus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ursus[] = INCGFX_U16("graphics/pokemon/strata/ursus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ursus[] = INCGFX_U16("graphics/pokemon/strata/ursus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Ursus[] = {
+    overworld_ascending_frames(gObjectEventPic_Ursus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Lupus[] = INCGFX_U32("graphics/pokemon/strata/lupus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Lupus[] = INCGFX_U16("graphics/pokemon/strata/lupus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Lupus[] = INCGFX_U32("graphics/pokemon/strata/lupus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Lupus[] = INCGFX_U16("graphics/pokemon/strata/lupus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Lupus[] = INCGFX_U8("graphics/pokemon/strata/lupus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Lupus[] = INCGFX_U8("graphics/pokemon/strata/lupus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Lupus[] = INCGFX_COMP("graphics/pokemon/strata/lupus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Lupus[] = INCGFX_U16("graphics/pokemon/strata/lupus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Lupus[] = INCGFX_U16("graphics/pokemon/strata/lupus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Lupus[] = {
+    overworld_ascending_frames(gObjectEventPic_Lupus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Aquila[] = INCGFX_U32("graphics/pokemon/strata/aquila/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Aquila[] = INCGFX_U16("graphics/pokemon/strata/aquila/normal.pal", ".gbapal");
+const u32 gMonBackPic_Aquila[] = INCGFX_U32("graphics/pokemon/strata/aquila/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Aquila[] = INCGFX_U16("graphics/pokemon/strata/aquila/shiny.pal", ".gbapal");
+const u8 gMonIcon_Aquila[] = INCGFX_U8("graphics/pokemon/strata/aquila/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Aquila[] = INCGFX_U8("graphics/pokemon/strata/aquila/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Aquila[] = INCGFX_COMP("graphics/pokemon/strata/aquila/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Aquila[] = INCGFX_U16("graphics/pokemon/strata/aquila/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Aquila[] = INCGFX_U16("graphics/pokemon/strata/aquila/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Aquila[] = {
+    overworld_ascending_frames(gObjectEventPic_Aquila, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Crotalus[] = INCGFX_U32("graphics/pokemon/strata/crotalus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Crotalus[] = INCGFX_U16("graphics/pokemon/strata/crotalus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Crotalus[] = INCGFX_U32("graphics/pokemon/strata/crotalus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Crotalus[] = INCGFX_U16("graphics/pokemon/strata/crotalus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Crotalus[] = INCGFX_U8("graphics/pokemon/strata/crotalus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Crotalus[] = INCGFX_U8("graphics/pokemon/strata/crotalus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Crotalus[] = INCGFX_COMP("graphics/pokemon/strata/crotalus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Crotalus[] = INCGFX_U16("graphics/pokemon/strata/crotalus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Crotalus[] = INCGFX_U16("graphics/pokemon/strata/crotalus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Crotalus[] = {
+    overworld_ascending_frames(gObjectEventPic_Crotalus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Ambystoma[] = INCGFX_U32("graphics/pokemon/strata/ambystoma/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Ambystoma[] = INCGFX_U16("graphics/pokemon/strata/ambystoma/normal.pal", ".gbapal");
+const u32 gMonBackPic_Ambystoma[] = INCGFX_U32("graphics/pokemon/strata/ambystoma/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Ambystoma[] = INCGFX_U16("graphics/pokemon/strata/ambystoma/shiny.pal", ".gbapal");
+const u8 gMonIcon_Ambystoma[] = INCGFX_U8("graphics/pokemon/strata/ambystoma/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Ambystoma[] = INCGFX_U8("graphics/pokemon/strata/ambystoma/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Ambystoma[] = INCGFX_COMP("graphics/pokemon/strata/ambystoma/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Ambystoma[] = INCGFX_U16("graphics/pokemon/strata/ambystoma/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Ambystoma[] = INCGFX_U16("graphics/pokemon/strata/ambystoma/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Ambystoma[] = {
+    overworld_ascending_frames(gObjectEventPic_Ambystoma, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Lithobates[] = INCGFX_U32("graphics/pokemon/strata/lithobates/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Lithobates[] = INCGFX_U16("graphics/pokemon/strata/lithobates/normal.pal", ".gbapal");
+const u32 gMonBackPic_Lithobates[] = INCGFX_U32("graphics/pokemon/strata/lithobates/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Lithobates[] = INCGFX_U16("graphics/pokemon/strata/lithobates/shiny.pal", ".gbapal");
+const u8 gMonIcon_Lithobates[] = INCGFX_U8("graphics/pokemon/strata/lithobates/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Lithobates[] = INCGFX_U8("graphics/pokemon/strata/lithobates/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Lithobates[] = INCGFX_COMP("graphics/pokemon/strata/lithobates/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Lithobates[] = INCGFX_U16("graphics/pokemon/strata/lithobates/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Lithobates[] = INCGFX_U16("graphics/pokemon/strata/lithobates/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Lithobates[] = {
+    overworld_ascending_frames(gObjectEventPic_Lithobates, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Phrynosoma[] = INCGFX_U32("graphics/pokemon/strata/phrynosoma/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Phrynosoma[] = INCGFX_U16("graphics/pokemon/strata/phrynosoma/normal.pal", ".gbapal");
+const u32 gMonBackPic_Phrynosoma[] = INCGFX_U32("graphics/pokemon/strata/phrynosoma/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Phrynosoma[] = INCGFX_U16("graphics/pokemon/strata/phrynosoma/shiny.pal", ".gbapal");
+const u8 gMonIcon_Phrynosoma[] = INCGFX_U8("graphics/pokemon/strata/phrynosoma/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Phrynosoma[] = INCGFX_U8("graphics/pokemon/strata/phrynosoma/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Phrynosoma[] = INCGFX_COMP("graphics/pokemon/strata/phrynosoma/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Phrynosoma[] = INCGFX_U16("graphics/pokemon/strata/phrynosoma/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Phrynosoma[] = INCGFX_U16("graphics/pokemon/strata/phrynosoma/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Phrynosoma[] = {
+    overworld_ascending_frames(gObjectEventPic_Phrynosoma, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+
+const u32 gMonFrontPic_Odocoileus[] = INCGFX_U32("graphics/pokemon/strata/odocoileus/anim_front.png", ".4bpp.smol");
+const u16 gMonPalette_Odocoileus[] = INCGFX_U16("graphics/pokemon/strata/odocoileus/normal.pal", ".gbapal");
+const u32 gMonBackPic_Odocoileus[] = INCGFX_U32("graphics/pokemon/strata/odocoileus/back.png", ".4bpp.smol");
+const u16 gMonShinyPalette_Odocoileus[] = INCGFX_U16("graphics/pokemon/strata/odocoileus/shiny.pal", ".gbapal");
+const u8 gMonIcon_Odocoileus[] = INCGFX_U8("graphics/pokemon/strata/odocoileus/icon.png", ".4bpp");
+#if P_FOOTPRINTS
+const u8 gMonFootprint_Odocoileus[] = INCGFX_U8("graphics/pokemon/strata/odocoileus/footprint.png", ".1bpp");
+#endif //P_FOOTPRINTS
+#if OW_POKEMON_OBJECT_EVENTS
+const u32 gObjectEventPic_Odocoileus[] = INCGFX_COMP("graphics/pokemon/strata/odocoileus/overworld.png", ".4bpp", "-mwidth 4 -mheight 4");
+#if OW_PKMN_OBJECTS_SHARE_PALETTES == FALSE
+const u16 gOverworldPalette_Odocoileus[] = INCGFX_U16("graphics/pokemon/strata/odocoileus/normal.pal", ".gbapal");
+const u16 gShinyOverworldPalette_Odocoileus[] = INCGFX_U16("graphics/pokemon/strata/odocoileus/shiny.pal", ".gbapal");
+#endif //OW_PKMN_OBJECTS_SHARE_PALETTES
+static const struct SpriteFrameImage sPicTable_Odocoileus[] = {
+    overworld_ascending_frames(gObjectEventPic_Odocoileus, 4, 4),
+};
+#endif //OW_POKEMON_OBJECT_EVENTS
+

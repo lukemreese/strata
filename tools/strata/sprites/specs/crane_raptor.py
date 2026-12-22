@@ -5,6 +5,7 @@ keys and plans/bird_ground.py for the bird geometry keys."""
 import math
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 
 def spray(cx, cy, n, a0, a1, length, r=0.55, ramp_name="crest", z=3.6, on="head", jitter=(1.0, 0.8)):
@@ -191,3 +192,24 @@ SPECS = {
         ow=dict(end_zoom=1.05), ow_end=dict(head_dy=5.0, body_w=1.25, head_w=1.25, beak_len=3.0, belly="ruff"),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Brodavis (~3 kg): a toothed river diver, drawn like a big grebe or cormorant: long bill, long neck, tiny wings,
+    # feet far back. Only foot bones are known. Colour a guess after loons.
+    "brodavis": derive(
+        SPECS["presbyornis"],
+        ramps={"body": ramp("1e2a30", "34464e", "566c74", "8aa0a4"), "wing": ramp("c8ccc4", "e6e8e0", "fafaf4"), "beak": ramp("5a4a34", "a08a5c"), "leg": ramp("4a4a40", "7c7c68")},
+        shiny={"body": dict(deg=0, sat=0.3, val=1.5)}, front=0.92, back=0.96,
+        body=[(6.0, 6.0, 15.0, 7.6, 10), (-5.0, 5.0, 8.4, 7.4, 0), (15.0, 9.0, 8.0, 5.0, 14)], wing_ramp="body",
+        neck=dict(pts=[(-6.0, 1.0), (-11.0, -5.0), (-9.6, -12.0), (-11.0, -18.0)], radii=[5.6, 3.6, 3.0, 3.0]), head=[(-12.6, -20.4, 4.6, 3.6, 0)],
+        beak=dict(upper=dict(pts=[(-16.0, -20.6), (-22.0, -19.8), (-29.0, -19.0)], radii=[1.9, 1.1, 0.5]), lower=dict(pts=[(-16.0, -18.6), (-28.0, -18.0)], radii=[1.1, 0.5]), hinge=(-16.0, -19.0)),
+        eye=((-14.0, -21.2), 1.3, 0.8), regions=[dict(ramp="wing", below=(8.6, 0.1), on="body"), dict(ramp="wing", below=(-18.8, 0.0), on="head")],
+        wing=dict(coverts=[(3.0, 3.4, 5.0, 2.4, 14)], primaries=dict(pts=[(4.0, 3.4), (10.0, 5.4)], radii=[2.0, 0.7]), root=(0.0, 2.0)),
+        tail=[[(20.0, 7.0), (26.0, 9.0), (25.0, 11.6), (19.0, 12.0)]], tail_root=(19.0, 9.0), neck_pivot=(-6.0, 1.0),
+        legs=[dict(near=False, swing=-1, hip=(15.0, 11.0), ankle=(18.0, 16.0), foot=(14.0, 20.5), toes=[(8.0, 21.4), (9.6, 22.0)], hallux=(16.0, 21.4), tibia_r=(3.0, 1.5), tarsus_r=(1.3, 1.1), tibia_ramp="body"),
+              dict(near=True, swing=1, hip=(10.0, 11.5), ankle=(14.0, 16.0), foot=(9.0, 20.5), toes=[(2.6, 21.4), (4.2, 22.2)], hallux=(11.0, 21.4), tibia_r=(3.2, 1.6), tarsus_r=(1.4, 1.2), tibia_ramp="body")],
+        marks=[dict(pts=[(-24.0, -18.9)], color=("wing", 2), on="head", phase=1), dict(pts=[(-20.0, -18.9)], color=("wing", 2), on="head", phase=1)],
+        scallops=dict(ramps=("body",), rows=3, period=4, shift=2),
+    ),
+})

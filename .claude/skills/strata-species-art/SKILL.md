@@ -21,7 +21,7 @@ description: Adding or changing Strata species and their art and cries — roste
   insert or reorder: species IDs, dex numbers and saves depend on order.
 - **Codex numbers are derived** (`codex_order()` in `gen_species.py`): sorted by `first_era`,
   then roster position, written into `pokedex.h` (`FOREACH_STRATA_CODEX_ORDER`;
-  the engine counts it into `HOENN_DEX_COUNT`). The player only sees these (001-087); the National number is just the
+  the engine counts it into `HOENN_DEX_COUNT`). The player only sees these (001-151); the National number is just the
   save-flag index, so appending keeps saves valid while a new species shifts later Codex
   numbers. A species needs a correct `first_era`, `mass` (kg) and `length` (m): the Codex
   shows mass and length exactly and metric (`50 g`, `2.2 kg`, `450 kg`, `9.0 t`, `10 cm`, `1.5 m`)
@@ -41,6 +41,15 @@ description: Adding or changing Strata species and their art and cries — roste
   may have several tables (one per era); name the extras with a digit suffix (`sDescent_Protochelyd2`):
   `cries/build.py` strips it to find the lineage, `balance.py` skips tables with no default, and
   the pressure chart says "Stays as it is by default."
+- **Adding species costs these too** (learned going from 87 to 151): `evidence.py`, a cry spec, an
+  extinction-list entry and an **appended** `sStrataFossils` row if it dies out, a map slot, the
+  stand-in list in `test/strata_codex.c`, keywords in `localmodel/sprites.py`. A species has at most
+  one ancestor. A changed land table moves the EXP model by a level: rerun `starter_runs`, and look
+  for a fight that hangs on one move learned at exactly that level.
+- **A variant of an existing animal** starts from `derive(BASE, key=dict(...))`
+  (`sprites/core/derive.py`), which merges nested keys. Give it its own proportions and coat.
+- **Speculative or debated reconstructions are welcome** (user, 2026-12-21) when the EVIDENCE page
+  says so in a `note="Debated: ..."` line.
 - **Renaming a species in place** (keeps its ID): edit the roster entry and `evidence.py`, `git mv`
   its `graphics/pokemon/strata/<old>` folder and `strata_<old>.wav`, rename the keys in
   `cries/specs.py`, `sprites/taxonomy.py`, `sprites/specs/`, then `gen_sprite.py <new>`,
@@ -85,7 +94,7 @@ Read `docs/strata_art.md` first: package layout, taxonomy table, formats and the
 (the quality bar: profile + 3/4 cues for fronts, ramps, outlines, 1×/3× judging, science of colour).
 
 - `sprites/core/` is the plan-independent machinery (rasteriser, palettes, writers, previews);
-  `sprites/taxonomy.py` is the one species → body-plan table (20 plans, checked against the roster
+  `sprites/taxonomy.py` is the one species → body-plan table (24 plans, checked against the roster
   on every run); `sprites/plans/<plan>.py` is a parametric template and `sprites/specs/<plan>.py`
   holds its species data. Working templates: `fish` (Knightia), `small_mammal` (Mesodma); the other
   18 are stubs whose docstrings list species and anatomy. **An artist agent owns its plans' two
@@ -123,7 +132,7 @@ Read `docs/strata_art.md` first: package layout, taxonomy table, formats and the
 - Refactors of the core must keep existing art byte-identical (`cmp` the PNG/pal files against a
   copy taken before) unless the change is a deliberate improvement you looked at.
 - Coats and body blending are in `core/raster.py` (`COATS`, `BLEND`) and `core/build.py`
-  (`COAT_OF_PLAN`); a spec's `coat="shaggy"` overrides the plan's. A core change redraws all 87:
+  (`COAT_OF_PLAN`); a spec's `coat="shaggy"` overrides the plan's. A core change redraws all 151:
   look at every one (contact sheet, then 3x) before committing.
 - The landscape behind battles is `gen_scenery.py` (one scene per art set; strata_art.md
   "Battle scenery"). It wraps at 256 px; preview it with `--preview DIR`.

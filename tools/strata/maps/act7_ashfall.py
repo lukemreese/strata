@@ -135,10 +135,12 @@ GRASSLAND = dict(
         forage=[forage(20, 3, "SEED_HEAD"), forage(45, 6, "BROWSE"), forage(11, 13, "SEED_HEAD"), forage(48, 13, "LARVAE")],
         arrival=(5, 11),
         coords=[trigger(7, y, "VAR_UNUSED_0x40FD", 0, "StrataGrassland_EventScript_Haze") for y in range(10, 15)],
+        track=trackway("BARBOUROFEL", 46, print_cm=12, hip_cm=70, at=[(6, 6), (13, 6), (20, 6)]),
+        web=dict(lull="AEPYCAMELUS", boom="BARBOUROFEL"),
         encounters=dict(
-            land_mons=mons(("PROTOHIPPUS", 40, 42), ("CORMOHIPPARI", 38, 40), ("PROCAMELUS", 40, 42), ("CORMOHIPPARI", 40, 42),
-                           ("LEPTOCYON", 40, 42), ("COSORYX", 38, 40), ("BALEARICA", 41, 43), ("COSORYX", 40, 42),
-                           ("PROCAMELUS", 41, 43), ("CORMOHIPPARI", 41, 43), ("ANCHIGYPS", 42, 44), ("EPICYON", 43, 45)),
+            land_mons=mons(("PROTOHIPPUS", 40, 42), ("CORMOHIPPARI", 38, 40), ("PROCAMELUS", 40, 42), ("CERATOGAULUS", 40, 42),
+                           ("LEPTOCYON", 40, 42), ("COSORYX", 38, 40), ("BALEARICA", 41, 43), ("SYNTHETOCERA", 40, 42),
+                           ("GOMPHOTHERE", 41, 43), ("HESPEROTEST", 41, 43), ("ANCHIGYPS", 42, 44), ("EPICYON", 43, 45)),
         ),
     ),
     ash=dict(
@@ -187,9 +189,10 @@ WATERHOLE = dict(
             obj("LOCALID_STRATA_WATERHOLE_CAMEL", "OBJ_EVENT_GFX_SPECIES(PROCAMELUS)", 19, 11,
                 "StrataWaterhole_EventScript_Camel", "MOVEMENT_TYPE_FACE_DOWN"),
         ],
+        web=dict(lull="GOMPHOTHERE", boom="EPICYON"),
         encounters=dict(
             land_mons=mons(("PROTOHIPPUS", 41, 43), ("PROCAMELUS", 41, 43), ("TELEOCERAS", 42, 44), ("CORMOHIPPARI", 41, 43),
-                           ("BALEARICA", 41, 43), ("TELEOCERAS", 43, 45), ("PROCAMELUS", 42, 44), ("ANCHIGYPS", 42, 44),
+                           ("BALEARICA", 41, 43), ("GOMPHOTHERE", 43, 45), ("AEPYCAMELUS", 42, 44), ("HESPEROTEST", 42, 44),
                            ("COSORYX", 41, 43), ("MACROCHELYS", 42, 44), ("TELEOCERAS", 42, 44), ("APHELOPS", 43, 45)),
             water_mons=mons(("MACROCHELYS", 39, 42), ("LEPISOSTEUS", 38, 42), ("MACROCHELYS", 38, 41),
                             ("MACROCHELYS", 40, 43), ("MACROCHELYS", 40, 42)),
@@ -250,10 +253,11 @@ SAVANNA = dict(
             obj("LOCALID_STRATA_SAVANNA_EPICYON", "OBJ_EVENT_GFX_SPECIES(EPICYON)", 15, 14,
                 "StrataSavanna_EventScript_Epicyon", "MOVEMENT_TYPE_FACE_LEFT", flag="FLAG_UNUSED_0x294"),
         ],
+        web=dict(lull="SYNTHETOCERA", boom="BARBOUROFEL"),
         encounters=dict(
-            land_mons=mons(("HYPOHIPPUS", 39, 41), ("PROCAMELUS", 40, 42), ("LEPTOCYON", 40, 42), ("HYPOHIPPUS", 40, 42),
-                           ("COSORYX", 38, 40), ("ANCHIGYPS", 41, 43), ("PROCAMELUS", 41, 43), ("HYPOHIPPUS", 41, 43),
-                           ("COSORYX", 40, 42), ("BALEARICA", 41, 43), ("PROTOHIPPUS", 41, 43), ("ANCHIGYPS", 42, 44)),
+            land_mons=mons(("HYPOHIPPUS", 39, 41), ("PROCAMELUS", 40, 42), ("LEPTOCYON", 40, 42), ("AEPYCAMELUS", 40, 42),
+                           ("COSORYX", 38, 40), ("ANCHIGYPS", 41, 43), ("PROCAMELUS", 41, 43), ("TAPIRUS", 41, 43),
+                           ("CERATOGAULUS", 40, 42), ("BALEARICA", 41, 43), ("PROTOHIPPUS", 41, 43), ("ANCHIGYPS", 42, 44)),
         ),
     ),
     ash=dict(
@@ -301,10 +305,11 @@ NIOBRARA = dict(
     clear=dict(
         light="day", weather="WEATHER_SHADE", music="MUS_ROUTE104",
         forage=[forage(28, 3, "SEED_HEAD"), forage(28, 14, "LARVAE"), forage(11, 29, "BROWSE"), forage(20, 6, "CARRION")],
+        web=dict(lull="TAPIRUS", boom="EPICYON"),
         encounters=dict(
             land_mons=mons(("MACROCHELYS", 40, 42), ("BALEARICA", 40, 42), ("APHELOPS", 40, 42), ("PROCAMELUS", 40, 42),
-                           ("MACROCHELYS", 41, 43), ("APHELOPS", 41, 43), ("BALEARICA", 41, 43), ("TELEOCERAS", 42, 44),
-                           ("APHELOPS", 42, 44), ("MACROCHELYS", 42, 44), ("TELEOCERAS", 43, 45), ("APHELOPS", 43, 44)),
+                           ("TAPIRUS", 41, 43), ("GOMPHOTHERE", 41, 43), ("BALEARICA", 41, 43), ("TELEOCERAS", 42, 44),
+                           ("TAPIRUS", 42, 44), ("MACROCHELYS", 42, 44), ("TELEOCERAS", 43, 45), ("APHELOPS", 43, 44)),
             water_mons=mons(("LEPISOSTEUS", 38, 42), ("MACROCHELYS", 38, 40), ("MACROCHELYS", 39, 42),
                             ("MACROCHELYS", 40, 42), ("LEPISOSTEUS", 40, 43)),
             fishing_mons=mons(("LEPISOSTEUS", 38, 40), ("LEPISOSTEUS", 38, 40), ("LEPISOSTEUS", 39, 41), ("MACROCHELYS", 39, 41),

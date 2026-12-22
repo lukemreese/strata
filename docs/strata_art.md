@@ -193,7 +193,7 @@ python3 tools/strata/gen_sprite.py mesodma knightia      # species (art folder n
 python3 tools/strata/gen_sprite.py --plan small_mammal   # every spec of one body plan
 python3 tools/strata/gen_sprite.py --all                 # every species with a spec (also: no args)
 #   add --preview DIR for review images (Windows: /mnt/c/Users/lukem/AppData/Local/Temp/<you>_png)
-python3 tools/strata/gen_sprite.py --contact OUT.png [--scale 2]   # all 87 front sprites on one sheet
+python3 tools/strata/gen_sprite.py --contact OUT.png [--scale 2]   # all 151 front sprites on one sheet
 python3 tools/strata/gen_sprite.py --borrowed [--strict]  # art status per plan; --strict exits 1 if any borrowed
 python3 tools/strata/gen_sprite.py --plans                # taxonomy table and suggested artist lanes
 python3 tools/strata/gen_species.py [--strict-art]        # then make
@@ -286,7 +286,7 @@ original (*Cries*, below).
 ### Borrowed art (strict mode)
 
 - `gen_sprite.py --borrowed` prints, per plan, own vs borrowed, stub vs template,
-  specs without output, and overworld sheets that are side-only. Today: **0 of 87
+  specs without output, and overworld sheets that are side-only. Today: **0 of 151
   borrowed**. `--strict` exits 1 while any remain.
 - `strata_families.h` states the count in its header comment.
 - `gen_species.py --strict-art` (one run) or `ART_STRICT = True` (permanent) makes
@@ -807,7 +807,7 @@ Order: `gen_cry.py`, then `gen_species.py`, then `make`.
   about 0.52 bytes per sample. Big jumps (high, loud frequencies, noise) overload the
   deltas, so the mastering low-passes at 5.6 kHz and the report measures the decoded
   signal, not the wav.
-- Length 0.35-1.6 s (enforced; total about 74 s, ~0.5 MB of ROM for all 87). The
+- Length 0.35-1.6 s (enforced; total about 74 s, ~0.5 MB of ROM for the first 87). The
   engine plays ~3.5 s in normal mode but only about the first 0.3 s in double battles
   (`CRY_MODE_DOUBLES`), so each program puts its signature sound first.
 - Marker: `strata_cries.txt` (same folder) lists each generated wav with its SHA-1.

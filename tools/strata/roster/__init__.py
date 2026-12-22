@@ -46,7 +46,7 @@ list is
 the concatenation of the modules in PARTS, in that order. The existing modules
 hold the species that already exist, grouped by act, but their order is frozen:
 do not insert, remove or reorder species in them (editing a species' fields in
-place is fine). A new species belongs in PART3 (roster/part3.py, appended at the
+place is fine). A new species belongs in PART4 (roster/part4.py, appended at the
 end), even when it belongs to an early act; its `site`/`age`/`first_era` fields
 say where it lives, not its position in the file. If several agents add species
 in parallel, give each their own file (part4.py, part5.py, ...) and append it to
@@ -56,12 +56,12 @@ Modules:
   starters.py           the dog, bird and snapping-turtle starter lines
   act1_2_hell_creek.py  Hell Creek (Act 1) and impact-winter survivors (Act 2)
   act3_corral_bluffs.py ... act8_ice_age.py, epilogue.py   Cenozoic acts, present day
-  part3.py              new species, append-only
+  part3.py, part4.py    new species, append-only (add to part4.py)
 """
 
 from . import (
     starters, act1_2_hell_creek, act3_corral_bluffs, act4_bighorn, act5_green_river,
-    act6_white_river, act7_ashfall, act8_ice_age, epilogue, part3,
+    act6_white_river, act7_ashfall, act8_ice_age, epilogue, part3, part4,
 )
 
 # Do not reorder. Append new parts at the END.
@@ -69,6 +69,7 @@ PARTS = [
     starters, act1_2_hell_creek, act3_corral_bluffs, act4_bighorn, act5_green_river,
     act6_white_river, act7_ashfall, act8_ice_age, epilogue,
     part3,
+    part4,
 ]
 
 SPECIES = [sp for part in PARTS for sp in part.SPECIES]

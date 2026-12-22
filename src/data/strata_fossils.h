@@ -1,8 +1,9 @@
 // Fossil slots, Gentle Deep Time replacements and loss reasons (src/strata_fossils.c).
 //
-// APPEND ONLY: slot i is save flag FLAG_STRATA_FOSSIL_BASE + i, so reordering or removing a
+// APPEND ONLY: slot i is a saved bit (src/strata_fossils.c: slots 0-63 are save flags
+// FLAG_STRATA_FOSSIL_BASE + i, later ones are in SaveBlock3), so reordering or removing a
 // row reassigns old saves' fossils. Every species in an extinction list of src/data/lineages.h
-// needs a row (test/strata_fossils.c checks it, and that slots fit STRATA_FOSSIL_FLAG_COUNT).
+// needs a row (test/strata_fossils.c checks it, and that slots fit STRATA_FOSSIL_SLOT_COUNT).
 //
 // reason: one or two short lines joined by \l, shown under the animal's name in the rig's loss
 //   list and under the fossil in the Fossil Case. Why that era's filter took it, from the record.
@@ -99,6 +100,68 @@ static const struct StrataFossil sStrataFossils[] =
     { SPECIES_CAMELOPS,     SPECIES_ANTILOCAPRA, COMPOUND_STRING("Camels began here, but North\lAmerica's last ones died out.") },
     // Bovids of the same steppe: bighorn is the closest living relative left in the roster. Appended (slots are saves).
     { SPECIES_BOOTHERIUM,   SPECIES_OVIS,        COMPOUND_STRING("The helmeted musk ox died out\lat the end of the Ice Age.") },
+
+    // ======== appended with the 151-species roster (slots 64 and up are in SaveBlock3) ========
+    // ---- K-Pg impact winter (ERA_IMPACT_WINTER) ----
+    { SPECIES_TOROSAURUS,   SPECIES_ASTERIORNIS,  COMPOUND_STRING("The longest frill of its age. It\lstarved when the plants failed.") },
+    { SPECIES_ORNITHOMIMUS, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Fast and feathered, but still too\lbig to live on seeds and grubs.") },
+    { SPECIES_LEPTOCERATOP, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Small for a horned dinosaur, yet\ltoo big to wait out the dark.") },
+    { SPECIES_DENVERSAURUS, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Spikes stopped teeth, not hunger.\lIts low plants died in the dark.") },
+    { SPECIES_NANOTYRANNUS, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Quick or not, a hunter needs\lprey, and the prey was gone.") },
+    { SPECIES_DAKOTARAPTOR, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Wings of feathers, no flight. Its\lfood chain broke beneath it.") },
+    { SPECIES_TRIERARCHUNC, SPECIES_ASTERIORNIS,  COMPOUND_STRING("Small and odd. No dinosaur but\lthe birds came through.") },
+    { SPECIES_PECTINODON,   SPECIES_ASTERIORNIS,  COMPOUND_STRING("Large-brained for a dinosaur.\lIt was no help in the dark.") },
+    // No pterosaur survived anywhere: the bird is the flying stand-in.
+    { SPECIES_INFERNODRAKO, SPECIES_ASTERIORNIS,  COMPOUND_STRING("The last pterosaurs were large.\lNone lived through the winter.") },
+    // No lizard of the roster survives the impact: the turtle is the reptile stand-in.
+    // No lizard of the roster crosses the boundary: the champsosaur, a reptile that did, stands in.
+    { SPECIES_PALAEOSANIWA, SPECIES_CHAMPSOSAUR,  COMPOUND_STRING("Big lizards did worst: the\llargest that lived were small.") },
+    { SPECIES_OBAMADON,     SPECIES_CHAMPSOSAUR,  COMPOUND_STRING("Its polyglyphanodont group was\lwiped out in North America.") },
+    { SPECIES_BRODAVIS,     SPECIES_ASTERIORNIS,  COMPOUND_STRING("The toothed diving birds ended\lhere. Toothless birds lived on.") },
+    // ---- Paleocene losses (ERA_BIGHORN_PETM) ----
+    // No other amphibian or ray is alive in the roster: freshwater stand-ins.
+    { SPECIES_HABROSAURUS,  SPECIES_PROTOCHELYD,  COMPOUND_STRING("A giant siren. It outlived the\limpact by about 5 million years.") },
+    { SPECIES_MYLEDAPHUS,   SPECIES_LEPISOSTEUS,  COMPOUND_STRING("A river ray that came through the\limpact, then faded away.") },
+    { SPECIES_SCOTIOPHRYNE, SPECIES_PROTOCHELYD,  COMPOUND_STRING("Frogs got through the impact.\lThis one is last known near it.") },
+    { SPECIES_ECTOCONUS,    SPECIES_PHENACODUS,   COMPOUND_STRING("A stout early plant-eater. Its\lfamily was gone within 5 Ma.") },
+    { SPECIES_CATOPSALIS,   SPECIES_MESODMA,      COMPOUND_STRING("A big multituberculate. Smaller\lkinds lasted much longer.") },
+    // ---- Eocene losses (ERA_WHITE_RIVER) ----
+    { SPECIES_AXESTEMYS,    SPECIES_PROTOCHELYD,  COMPOUND_STRING("A giant softshell. The great warm\lrivers and lakes shrank.") },
+    { SPECIES_PHENACODUS,   SPECIES_MESOHIPPUS,   COMPOUND_STRING("Common once, then crowded out by\lhorses and other hoofed mammals.") },
+    { SPECIES_PALAEONICTIS, SPECIES_HYAENODON,    COMPOUND_STRING("A short-faced oxyaenid. Its kind\lwas gone by the mid-Eocene.") },
+    // Palaeanodonts may be near the pangolins; no relative is in the roster. Insect-eater for insect-eater.
+    { SPECIES_PALAEANODON,  SPECIES_LEPTICTIS,    COMPOUND_STRING("A digger near the pangolins.\lIts line did not last here.") },
+    { SPECIES_LIMNOFREGATA, SPECIES_GALLINULOID,  COMPOUND_STRING("A lake frigatebird. Fossil Lake\ldried up; frigatebirds went to sea.") },
+    { SPECIES_ICARONYCTER,  SPECIES_DOUGLASSCIUR, COMPOUND_STRING("An early bat. Its family ended,\lbut bats did very well.") },
+    { SPECIES_MESONYX,      SPECIES_HYAENODON,    COMPOUND_STRING("A wolf with hooves, in a way.\lTrue carnivorans took over.") },
+    { SPECIES_STYLINODON,   SPECIES_ISCHYROMYS,   COMPOUND_STRING("The last taeniodonts were gone\lby the end of the mid-Eocene.") },
+    { SPECIES_DIPLOMYSTUS,  SPECIES_LEPISOSTEUS,  COMPOUND_STRING("A fish of Fossil Lake. When the\llake went, so did it.") },
+    // ---- White River losses (ERA_ASHFALL) ----
+    { SPECIES_MEGACEROPS,   SPECIES_SUBHYRACODON, COMPOUND_STRING("Brontotheres fed on soft leaves.\lThey vanished as it cooled.") },
+    { SPECIES_DINICTIS,     SPECIES_EPICYON,      COMPOUND_STRING("A lighter false sabertooth. The\lnimravids faded in the Oligocene.") },
+    { SPECIES_LEPTICTIS,    SPECIES_DOUGLASSCIUR, COMPOUND_STRING("The last of an old insect-eating\lgroup. It left no descendants.") },
+    { SPECIES_METAMYNODON,  SPECIES_TELEOCERAS,   COMPOUND_STRING("A river rhino of another family.\lThe big rivers dwindled.") },
+    { SPECIES_BATHORNIS,    SPECIES_BALEARICA,    COMPOUND_STRING("A flightless hunting bird. Mammal\lhunters took the open ground.") },
+    // No later lizard or snake is alive in the roster at Ashfall: the snapper is the reptile stand-in.
+    { SPECIES_SANIWA,       SPECIES_MACROCHELYS,  COMPOUND_STRING("Monitors left North America as it\lcooled. They thrive elsewhere.") },
+    { SPECIES_BOAVUS,       SPECIES_MACROCHELYS,  COMPOUND_STRING("This genus ended. Small boas\lstill live in the West.") },
+    // ---- Miocene and Pliocene losses (ERA_TRAP_CAVE) ----
+    { SPECIES_BARBOUROFEL,  SPECIES_MIRACINONYX,  COMPOUND_STRING("A sabertooth, but not a cat. Its\lline ended about 7 Ma.") },
+    { SPECIES_GOMPHOTHERE,  SPECIES_MAMMUTHUS,    COMPOUND_STRING("Four tusks. Its genus gave way to\lother elephant kin.") },
+    { SPECIES_SYNTHETOCERA, SPECIES_ANTILOCAPRA,  COMPOUND_STRING("A protoceratid with a forked nose\lhorn. None of its group survives.") },
+    { SPECIES_CERATOGAULUS, SPECIES_CYNOMYS,      COMPOUND_STRING("A horned burrower. Its whole\lfamily died out here.") },
+    { SPECIES_AEPYCAMELUS,  SPECIES_CAMELOPS,     COMPOUND_STRING("It browsed treetops. The trees\lgave way to open grass.") },
+    // Tapirs lasted in the warm South; the genus leaves this region's record.
+    { SPECIES_TAPIRUS,      SPECIES_EQUUS,        COMPOUND_STRING("As it cooled, tapirs kept to the\lSouth. They still live there.") },
+    { SPECIES_HESPEROTEST,  SPECIES_CHELYDRA,     COMPOUND_STRING("A giant tortoise needs mild\lwinters. It kept to the South.") },
+    // ---- End of the Ice Age (ERA_EPILOGUE) ----
+    { SPECIES_SMILODON,     SPECIES_CANIS,        COMPOUND_STRING("Its big prey vanished, and the\llast sabertooths went with it.") },
+    // No sloth is left in North America's wild; the beaver is the browsing stand-in.
+    { SPECIES_MEGALONYX,    SPECIES_CASTOR,       COMPOUND_STRING("Ground sloths died out here about\l13,000 years ago.") },
+    { SPECIES_MAMMUT,       SPECIES_BISON,        COMPOUND_STRING("A browser of wet woods. Climate,\lpeople, or both ended it.") },
+    { SPECIES_CASTOROIDES,  SPECIES_CASTOR,       COMPOUND_STRING("It ate water plants and built no\ldams we know of. Wetlands shrank.") },
+    // ---- Appended late (slots are saves): an ERA_WHITE_RIVER loss ----
+    { SPECIES_OROHIPPUS,    SPECIES_MESOHIPPUS,   COMPOUND_STRING("A forest horse of the Bridger\lbeds. Close kin carried on.") },
 };
 
 // Per filter: the short age in the Fossil Case list, the sentence on a fossil, and the

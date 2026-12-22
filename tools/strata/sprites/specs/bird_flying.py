@@ -2,6 +2,7 @@
 shared bird template in plans/bird_ground.py). See specs/fish.py for the common keys."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Avisaurus archibaldi, Hell Creek Fm (~66 Ma): an enantiornithine ("opposite
@@ -64,3 +65,38 @@ SPECS = {
         ow=dict(tracks="TRACKS_NONE", length=22),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+_CLIFF = {"wood": ramp("7e6248", "a88a66")}
+SPECS.update({
+    # Limnofregata: a small frigatebird; long wings, forked tail, long hooked bill. Colour a guess after frigatebirds and gulls.
+    "limnofregata": derive(
+        SPECS["avisaurus"],
+        ramps={"body": ramp("22262e", "3a404c", "58606e", "808a98"), "belly": ramp("b4b8bc", "dce0e2", "fafcfc"), "wing": ramp("181a20", "2c3038", "464c58"),
+               "beak": ramp("6a6460", "a8a098"), **_CLIFF},
+        shiny={"body": dict(deg=0, sat=0.3, val=1.9), "wing": dict(deg=0, sat=0.3, val=1.8)}, front=0.94, back=0.94,
+        beak=dict(upper=dict(pts=[(-11.0, -14.0), (-17.0, -13.4), (-21.0, -12.8), (-21.6, -10.8)], radii=[1.6, 1.0, 0.9, 0.4]),
+                  lower=dict(pts=[(-11.0, -12.2), (-19.4, -11.8)], radii=[1.1, 0.5]), hinge=(-11.0, -12.6)),
+        spread=dict(root=(0.0, -4.0), far=(3.0, -3.5), poly=[(-1.0, -5.0), (3.0, -15.0), (9.0, -21.0), (20.0, -27.0), (30.0, -29.0), (24.0, -23.0), (19.0, -17.0),
+                                                              (15.0, -11.0), (11.0, -5.0), (5.0, 1.0)], coverts=(5.0, -9.0, 5.0, 3.6, -48), claw=None),
+        feather_lines=[[(10.0, -18.0), (24.0, -26.0)], [(9.0, -12.0), (18.0, -19.0)]],
+        tail=[[(8.0, 4.0), (22.0, 13.0), (15.0, 12.0), (16.0, 19.0), (6.0, 9.0)]], marks=[dict(pts=[(-15.0, -13.9)], color="outline", on="head")],
+    ),
+    # Aquila chrysaetos from life: dark brown, golden nape, yellow cere and feet, hooked bill, broad fingered wings.
+    "aquila": derive(
+        SPECS["avisaurus"],
+        ramps={"body": ramp("2e1c10", "4c301c", "704a2c", "9c7046"), "belly": ramp("a8702a", "d49a44", "f2c878"), "wing": ramp("22150c", "3a2516", "5a3c24"),
+               "beak": ramp("2a2828", "e8b838"), **_CLIFF},
+        shiny={"body": dict(deg=0, sat=0.5, val=1.5), "wing": dict(deg=0, sat=0.4, val=1.6)}, front=0.92, back=0.92,
+        body=[(3.0, 1.0, 11.0, 8.4, 40), (-2.0, -2.0, 8.0, 7.6, 0)], head=[(-7.5, -13.5, 5.0, 4.4, 0)],
+        beak=dict(upper=dict(pts=[(-11.0, -14.2), (-14.4, -14.0), (-16.4, -12.4), (-16.2, -10.2)], radii=[2.2, 1.8, 1.2, 0.4]),
+                  lower=dict(pts=[(-11.0, -11.8), (-14.0, -11.4)], radii=[1.1, 0.5]), hinge=(-11.0, -12.4)),
+        regions=[dict(ramp="belly", ellipse=(-3.4, -12.4, 3.6, 4.6), on="head")], eye_hi=("belly", 2), eye_ring=("body", 3),
+        spread=dict(root=(0.0, -4.0), far=(3.0, -3.5), poly=[(-1.0, -5.0), (3.0, -15.0), (8.0, -21.0), (18.0, -27.0), (19.0, -23.4), (24.0, -24.0), (22.4, -19.6), (27.0, -18.4),
+                                                              (23.0, -14.6), (26.0, -11.6), (20.0, -9.0), (12.0, -2.0), (5.0, 1.0)], coverts=(6.0, -9.0, 7.0, 4.8, -44), claw=None),
+        feather_lines=[[(8.0, -17.0), (17.0, -24.0)], [(9.0, -13.0), (21.0, -20.0)], [(9.0, -9.0), (21.0, -14.0)]],
+        legs=[dict(near=False, swing=-1, hip=(5.0, 6.0), ankle=(7.0, 11.0), foot=(5.0, 14.5), toes=[(1.0, 15.5), (2.0, 17.0)], hallux=(8.4, 16.0), tibia_r=(4.2, 2.4), tarsus_r=(1.3, 1.1), toe_r=0.9, tibia_ramp="body"),
+              dict(near=True, swing=1, hip=(2.0, 6.0), ankle=(4.0, 11.0), foot=(2.0, 14.5), toes=[(-2.0, 15.5), (-1.0, 17.0)], hallux=(5.4, 16.0), tibia_r=(4.6, 2.6), tarsus_r=(1.4, 1.2), toe_r=0.95, tibia_ramp="body")],
+        leg_ramp="belly", marks=[dict(pts=[(-11.4, -14.8), (-11.8, -13.4)], color=("belly", 1), on="head")],
+    ),
+})

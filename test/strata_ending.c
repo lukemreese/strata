@@ -38,7 +38,7 @@ extern const u8 StrataColby_Text_NoteEvidence[];
 
 static void ResetStrata(void)
 {
-    u32 boxId, boxPos, i;
+    u32 boxId, boxPos;
     VarSet(VAR_STRATA_ERA, ERA_PRESENT_DIG);
     VarSet(VAR_STRATA_STORY, 0);
     ZeroPlayerPartyMons();
@@ -47,8 +47,7 @@ static void ResetStrata(void)
         for (boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
             ZeroBoxMonData(GetBoxedMonPtr(boxId, boxPos));
     }
-    for (i = 0; i < STRATA_FOSSIL_FLAG_COUNT; i++)
-        FlagClear(FLAG_STRATA_FOSSIL_BASE + i);
+    Fossil_ClearAll();
     FlagClear(FLAG_STRATA_GENTLE_DEEP_TIME);
     FlagClear(FLAG_STRATA_COLBY_SEEN);
 }

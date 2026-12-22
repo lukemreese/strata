@@ -62,6 +62,7 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `peer_review_smoke` | Camp at story 3 (act 1 done): checks the researcher gating flags, talks to Arlo, plays the peer review (Lv 100 starters), checks the 432 prize and defeat flag, then gets the survey stipend from Halvorsen (5 entries x 175) |
 | `people_tour` / `people_battles` / `player_gear` | `gen_people.py`'s art in game: everyone on the hub maps and the Interpretive Center (and the object palettes in use), every peer reviewer's battle opening and the player's throw, the player walking, running, fishing and wading (both genders) |
 | `boss_1` .. `boss_8`, `boss_all` | Quick-start beside the act's boss line, walk onto it, play the script and every battle (three Lv 100 starters), assert `STORY_ACT_DONE` |
+| `food_web` / `trackways` | The Levee's web tips after a battle, the field log says so, the shy visitor comes; every trail read, the right approach starts the battle, a wrong one loses it |
 | `watchdog_selftest` | Forces a freeze and a bad jump; both must be caught |
 | `extinction_smoke` | Act 1 done with dinosaurs in the team and PC: rig to the impact winter, the loss list (a shot per message), fossil flags, then START > BAG > KEY ITEMS > Fossil Case > a fossil's label |
 | `bag_icons` | A shot of every Strata bag icon `gen_item_art.py field_items` draws (forage, waders, fishing kits), selected in the bag |
@@ -75,6 +76,10 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `starter_run_mammal` / `_bird` / `_turtle` (`starter_runs` = all three; **not in `all`**, ~3 min each) | Q2 balance: one starter's line through all 29 bosses, set pieces and peer reviews in story order, each a quick-start with a TEAM at the EXP model's level; writes `fights.csv`/`fights.md`. Env: `STRATA_Q2_REPEAT=3`, `STRATA_Q2_ONLY=arlo,coryphodon`, `STRATA_Q2_KOS`, `STRATA_Q2_FINAL_LEVEL`, `STRATA_Q2_ANIM=1`. Then `python3 tools/strata/balance.py --playtest <out>` |
 | `starter_run_smoke` | The Q2 machinery on two fights (in `all`) |
 | `first_twenty` | R16: new game to the end of act 1 with **no debug help**: the real intro, Dale's three stakes, the rig, the Hell Creek layer, the tyrant (run from). Walks between maps with `travel()`; ~15 s |
+
+`g.write(addr, value, size)` pokes state a scenario can't reach quickly. Traps: `inBattle` is true before
+`gBattleMons` is filled (wait for `battle_text()`); the enemy party is wiped before the field callback
+runs, so a hook on the battle's end belongs in `src/battle_main.c`.
 
 ## Writing a scenario
 

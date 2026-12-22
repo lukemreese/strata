@@ -197,7 +197,7 @@ TEST("The stipend rate starts at 150 and grows by 25 for every act done")
     EXPECT_EQ(Strata_StipendAmount(0, STORY_IN_ACT(ERA_EPILOGUE)), 0);
     EXPECT_EQ(Strata_StipendAmount(4, 1), 600);
     // The grant keeps pace with the shop: by the end one entry pays for nearly two capsules,
-    // and the whole Codex (87 species) is worth about 21,000.
+    // and the whole Codex (151 species) is worth about 36,000.
     EXPECT_GE(Strata_StipendRate(STORY_IN_ACT(ERA_EPILOGUE)), gItemsInfo[ITEM_POKE_BALL].price);
 }
 

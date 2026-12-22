@@ -358,7 +358,7 @@ first researcher is worth three capsules, the act 8 one about one and a half Hyp
 `special Strata_PayStipend`: every Codex "caught" entry since the last payment
 (`VAR_STRATA_STIPEND_COUNT`) at **150 + 25 per act finished** (150 at the start, 350 once the Ice
 Age is done). The starter doesn't count (`Strata_StipendBaseline` in the intro). Fully
-completing the Codex (87 entries) is worth about 21,000 (the rate rises as acts are done); peer review adds about 21,000.
+completing the Codex (151 entries) is worth about 36,000 (the rate rises as acts are done); peer review adds about 21,000.
 That keeps capsules (200 each) affordable at 2 to 3 per new species without making money
 free, since most of it comes from catching and from fighting.
 
@@ -756,7 +756,7 @@ set behaves the same), so there is one dex and it lists only Strata animals.
     *Macrochelys*, *Equus*). **Spoilers:** an animal not yet seen in the Codex is "?"
     in its row and in other rows' details, its fate column is "?", and its detail says "Not yet
     seen in the Codex."; its branch tag stays (the pressure chart already hints branches).
-- **Tests:** `test/strata_codex.c` (unique 001-087 numbers, no stock species, era order,
+- **Tests:** `test/strata_codex.c` (unique 001-151 numbers, no stock species, era order,
   sort orders, unit formatting for g/kg/t and every species' width; an evidence entry of 2-4
   lines for every species with one `Inferred:` line, `Stand-in:` on every grade, every page row
   in the normal font within 224 px; the lineage builder for the dog line from Hesperocyon
@@ -802,6 +802,44 @@ set behaves the same), so there is one dex and it lists only Strata animals.
 - **Tests:** `test/strata_ending.c` (gate states, rig message and every ending/Colby text width,
   lineage roots, the fate list from given fossil flags + TEAM + PC, overflow, every roll line
   width); harness `colby_gate`, `ending_smoke` (`gStrataCreditsState`: 1 roll, 2 THE END).
+
+### 7.10 Living food webs (`src/strata_web.c`)
+
+The strategy layer over wild encounters: what to take from a map, and when. Not a puzzle; a player
+who ignores it loses nothing.
+
+- **State:** per map, three numbers from -4 to +4: small game (under 10 kg), plant-eaters, hunters
+  (carnivores of 750 g and up). 0 is balance, and a balanced map uses its encounter table as written.
+- **Tipping it:** an animal caught costs its tier 2, one driven off 1. Only animals of the map's
+  land table, or its visitors, count.
+- **Recovery:** every 96 steps, on all maps at once. Prey moves towards the opposite of the
+  hunters' state; hunters, every second tick, towards the prey's. All states settle on 0 (tested).
+- **Encounters:** each slot's rate is multiplied by 5 + its tier's state, so a thinned tier is rarer
+  and never gone. One encounter in six is a visitor: the `lull` animal while hunters are at -2 or
+  below, else the `boom` hunter while prey is at +2 or above.
+- **Where:** `web=dict(lull=, boom=)` in the map modules. None in the impact winter or the ash
+  fall: there the web itself has come apart, and its absence is the point.
+- **Feedback:** two lines in the START field log; Halvorsen explains it when she hands out capsules.
+- **The simplification:** a real cascade is slower, messier and has more levels. The direction of
+  each effect is the lesson, not the rates.
+
+### 7.11 Trackways (`src/strata_tracks.c`)
+
+- `track=trackway(...)` puts three prints on a map. The first gives the foot and hip height (about
+  four times the foot for a dinosaur; our estimate for each mammal), the second the stride and speed,
+  the third a choice.
+- Speed is Alexander's (1976) v = 0.25 g^0.5 s^1.67 h^-1.17, worked out by `gen_maps.py`. Stride over
+  hip height sets the gait: 1.4 walk, 2.2 trot, 3.0 run. The formula is an estimate for real trails too.
+- A walking animal is waited for, a trotting one headed off, a running one followed from far back.
+  Right: a wild battle with the maker. Wrong: the trail goes cold until the next visit, and the
+  text says why. The approaches are a field craft simplification, not a finding.
+- Nothing is saved: the prints share `FLAG_TEMP_C`, the gait is in `VAR_TEMP_D`.
+
+### 7.12 What the save holds
+
+SaveBlock1 must not change size or order. The dex flags sit in its middle, so species past the first
+1120 dex numbers keep theirs in SaveBlock3 (`GetDexFlagByte`), with fossil slots 64-127 and the
+webs. SaveBlock3 only grows at its end (`test/save.c`).
 
 ## 8. Scientific integrity rules
 

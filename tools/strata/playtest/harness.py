@@ -116,12 +116,13 @@ class Constants:
     HEADERS = ["global.h", "constants/map_groups.h", "constants/species.h", "constants/items.h",
                "constants/flags.h", "constants/vars.h", "constants/strata.h", "constants/event_objects.h",
                "constants/battle.h", "strata_forecast.h", "constants/strata_act_flags.h", "constants/item.h",
-               "constants/opponents.h", "region_map.h"]
+               "constants/opponents.h", "region_map.h", "bg.h", "window.h", "pokedex_common.h"]
 
-    def __init__(self, cache_path):
+    def __init__(self, cache_path, elf):
         self.cache_path = cache_path
         self.values = {}
-        if os.path.exists(cache_path):
+        # A cache older than the ELF belongs to an earlier build, whose enums may have moved.
+        if os.path.exists(cache_path) and os.path.getmtime(cache_path) >= os.path.getmtime(elf):
             try:
                 self.values = json.load(open(cache_path))
             except ValueError:
@@ -226,7 +227,7 @@ class Game:
         self.rom, self.elf, self.out, self.name = rom, elf, out_dir, name
         os.makedirs(out_dir, exist_ok=True)
         self.sym = Symbols(elf)
-        self.const = Constants(os.path.splitext(elf)[0] + ".playtest_constants.json")
+        self.const = Constants(os.path.splitext(elf)[0] + ".playtest_constants.json", elf)
         if self.sym.size.get("gStrataPlaytestStatus", STATUS_SIZE) != STATUS_SIZE:
             raise TestFailure(f"gStrataPlaytestStatus is {self.sym.size['gStrataPlaytestStatus']} bytes, "
                               f"harness expects {STATUS_SIZE}: update STATUS_FMT")
@@ -784,6 +785,10 @@ class Game:
     def read(self, symbol_or_addr, size=4, offset=0):
         a = (self.sym[symbol_or_addr] if isinstance(symbol_or_addr, str) else symbol_or_addr) + offset
         return int.from_bytes(bytes.fromhex(self.runner.cmd(f"rd {a:x} {size}")), "little")
+
+    def write(self, addr, value, size=1):
+        """Poke 1, 2 or 4 bytes (state a scenario can't reach quickly, e.g. a food web)."""
+        self.runner.cmd(f"w{size * 8} {addr:x} {value:x}")
 
     def var(self, name):
         """A var's value (save vars 0x4000+, special vars 0x8000+), via the game's VarGet."""

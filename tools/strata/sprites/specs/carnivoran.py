@@ -7,6 +7,7 @@ black-footed ferret colours are real.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.carnivoran import FOOTPRINTS
 from .canid import DOG_RAMPS, TEAR, socks, tail_tip, ear_tip, rings
 
@@ -365,3 +366,95 @@ SPECS = {
         footprint=FOOTPRINTS["plantigrade"],
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Palaeonictis wingi, PETM (~8 kg): a small, short-faced oxyaenid. Coat a guess: rusty with a masked face.
+    "palaeonictis": derive(
+        SPECS["patriofelis"],
+        ramps={"fur": ramp("6a3018", "984a26", "c06c3a", "dc9a64"), "pale": ramp("b8a088", "dcc8b0", "f4e8d8"), "dark": ramp("2a1812", "482a1e")},
+        shiny={"fur": dict(deg=-20, sat=0.4, val=0.8)}, front=0.94, back=0.98,
+        body=dict(L=18.0, chest=11.0, waist=9.0, hip=10.2, top_s=-8.4, top_h=-8.4), leg=dict(h=7.0, fr=(3.0, 2.2, 1.7), hr=(3.2, 2.2, 1.7), paw=(4.0, 1.5)),
+        head=dict(cr=6.2, ml=1.8, dy=-5.0), tail=dict(len=22.0, a0=20.0, bends=[-6.0, -8.0, -8.0, -6.0, -4.0], r=(2.2, 2.8, 1.8), widest=0.5),
+        marks=[socks(4.0), rings((0.4, 0.5), (0.62, 0.72), (0.84, 1.0)), head_ell(-3.0, -1.0, 3.4, 2.0, "dark", -10)],
+    ),
+    # Dissacus praenuntius (~14 kg): a small mesonychian on hoof-like toes, big head, long tail. Coat a guess.
+    "dissacus": derive(
+        SPECS["hyaenodon"],
+        ramps={"fur": ramp("5c4a30", "84704a", "ab9668", "cdbb90"), "pale": ramp("bcae8c", "ddd2b4", "f4eedc"), "dark": ramp("2a2218", "463a28")},
+        shiny={"fur": dict(deg=-24, sat=1.1, val=0.8)}, front=0.893, back=0.931,
+        body=dict(L=20.0, chest=11.0, waist=8.6, hip=9.6), leg=dict(h=10.0, fr=(2.6, 1.7, 1.3), hr=(2.9, 1.7, 1.3), paw=(2.6, 1.6)),
+        head=dict(cr=5.4, ml=7.4, md=4.6), ear=dict(kind="round", h=3.0, w=3.2, inner=True), tail=dict(len=23.0, a0=40.0, r=(2.4, 1.8, 1.0)),
+        marks=[socks(3.0), dict(on="torso", kind="spots", step=(4.4, 3.2), r=1.0, above=-1.0, x=(-9.0, 13.0), ramp="pale")],
+    ),
+    # Mesonyx obtusidens (~40 kg): wolf-like build, long low skull with a high crest, tiny hooves. Coat a guess.
+    "mesonyx": derive(
+        SPECS["hyaenodon"],
+        ramps={"fur": ramp("2e2a2a", "484342", "68615e", "8e8680"), "pale": ramp("8a7f74", "b0a598", "d6ccc0"), "dark": ramp("161414", "2a2626"),
+               "eye": ramp("d0a040")},
+        shiny={"fur": dict(deg=0, sat=1.0, val=1.5)}, front=0.86, back=0.9,
+        body=dict(L=22.0, top_s=-11.0, top_h=-9.0, chest=14.0, waist=10.0, hip=11.0, hump=(2.0, 2.0, 6.0, 3.4)),
+        leg=dict(h=12.5, fr=(3.0, 2.0, 1.5), hr=(3.3, 1.9, 1.5), paw=(2.8, 2.0)),
+        head=dict(cr=6.4, ml=9.8, md=5.4, cheek=0.7, stop=0.0), ear=dict(kind="round", h=3.2, w=3.4, lean=16.0), tail=dict(len=22.0, r=(2.2, 1.7, 1.0)),
+        marks=[socks(5.0), dict(on="torso", kind="above", line=(0.0, -8.0, 0.05), x=(-14.0, 14.0), ramp="dark"),
+               head_ell(-9.0, 2.6, 3.4, 1.6, "pale")],
+    ),
+    # Dinictis felina (~20 kg): lighter than Hoplophoneus, longer legs, shorter sabres, small flange. Coat a guess.
+    "dinictis": derive(
+        SPECS["hoplophoneus"],
+        ramps={"fur": ramp("7e5a2a", "a87e3e", "cca45e", "e8cc90"), "pale": ramp("ccb48c", "eadab8", "fcf4e2"), "dark": ramp("38240e", "5a3e1c")},
+        shiny={"fur": dict(deg=0, sat=0.3, val=0.95)}, front=0.865, back=0.902,
+        body=dict(L=21.0, chest=11.4, waist=9.0, hip=10.2, top_s=-8.6, top_h=-8.6), leg=dict(h=10.5, fr=(2.7, 1.8, 1.4), hr=(3.1, 1.8, 1.4), digi=0.8),
+        head=dict(cr=5.4, ml=2.8), tail=dict(len=26.0, a0=50.0), teeth=dict(sabre=(3.8, 0.3), flange=(0.2, 1.4)),
+        marks=[tail_tip(0.84), dict(on="tail", kind="rings", bands=[(0.4, 0.47), (0.56, 0.63), (0.7, 0.77)], ramp="dark"),
+               dict(on="torso", kind="spots", step=(3.6, 3.0), r=0.7, above=0.4, x=(-11.0, 14.0), ramp="dark"), socks(1.6)],
+    ),
+    # Barbourofelis (~100 kg): bear-like build, short legs, the longest sabres and chin flanges. Coat a guess.
+    "barbourofel": derive(
+        SPECS["hoplophoneus"],
+        ramps={"fur": ramp("4a3c34", "6c5a4c", "927c68", "b8a28a"), "pale": ramp("b0a08a", "d4c6b0", "f0e6d6"), "dark": ramp("241a16", "3e302a")},
+        shiny={"fur": dict(deg=14, sat=1.7, val=1.1)}, front=0.84, back=0.88,
+        body=dict(L=22.0, top_s=-12.0, top_h=-10.0, chest=16.5, waist=13.0, hip=13.5, chest_w=1.05),
+        leg=dict(h=8.0, fr=(4.6, 3.2, 2.4), hr=(4.0, 2.8, 2.2), digi=0.25, paw=(5.0, 2.0)), neck=dict(r0=7.0, r1=6.0),
+        head=dict(cr=6.8, ml=3.2, md=6.0, dy=-5.0, cheek=0.7), tail=dict(len=8.0, a0=60.0, r=(2.4, 2.2, 1.6)),
+        teeth=dict(sabre=(9.4, 0.3), flange=(0.2, 6.0)),
+        marks=[dict(on="torso", kind="stripes", period=4.6, width=1.4, x=(-6.0, 14.0), lean=0.3, above=-3.0, ramp="dark"), socks(2.0)],
+    ),
+    # Smilodon fatalis (~220 kg): heavy forequarters, long neck, bobtail, long sabres without flanges.
+    # Coat a guess: plain lion-tan with faint spotting.
+    "smilodon": derive(
+        SPECS["hoplophoneus"],
+        ramps={"fur": ramp("70482a", "9c6c40", "c49460", "e2bc8c"), "pale": ramp("d0b494", "eedcc0", "fff6e8"), "dark": ramp("38200f", "5c3a20")},
+        shiny={"fur": dict(deg=0, sat=0.25, val=1.1)}, front=0.84, back=0.88,
+        body=dict(L=22.0, top_s=-14.0, top_h=-9.5, chest=17.0, waist=11.5, hip=12.5, chest_w=1.1, hump=(1.5, 2.5, 7.0, 4.0)),
+        leg=dict(h=11.0, fr=(4.8, 3.2, 2.4), hr=(3.8, 2.4, 2.0), digi=0.6, paw=(5.0, 2.0)), neck=dict(r0=7.4, r1=5.8, base=(-0.5, 4.5)),
+        head=dict(dx=-9.0, dy=-4.0, cr=6.6, ml=3.8, md=5.8), tail=dict(len=8.0, a0=50.0, bend=6.0, r=(2.4, 2.4, 1.8)),
+        teeth=dict(sabre=(8.6, 0.32), flange=None),
+        marks=[tail_tip(0.7), dict(on="torso", kind="spots", step=(4.6, 3.8), r=0.8, above=-4.0, x=(-6.0, 14.0), ramp="dark"),
+               head_ell(-7.0, 2.6, 3.0, 1.8, "pale")],
+    ),
+    # Gulo gulo from life (~14 kg): dark brown, a pale band along each side meeting over the tail, bushy tail, pale brow.
+    "gulo": derive(
+        SPECS["arctodus"],
+        ramps={"fur": ramp("2c1c14", "46301f", "684a32", "8c6a4a"), "pale": ramp("a8804e", "cca870", "ecd4a0"), "dark": ramp("160e0a", "281a12")},
+        shiny={"fur": dict(deg=0, sat=0.5, val=1.6)}, front=1.02, back=1.06, icon=0.52,
+        body=dict(L=20.0, top_s=-9.0, top_h=-11.0, chest=12.5, waist=11.5, hip=13.0, sag=-1.0, hump=None),
+        leg=dict(h=6.0, fr=(3.4, 2.6, 2.2), hr=(3.8, 2.8, 2.2), paw=(5.2, 1.7)), neck=dict(r0=5.2, r1=4.6, base=(0.0, 3.4)),
+        head=dict(dx=-6.6, dy=-1.2, cr=5.4, ml=3.0, md=4.2, mdrop=0.8, mtilt=8.0, jd=2.0), ear=dict(h=2.8, w=3.4),
+        tail=dict(len=15.0, a0=34.0, bend=6.0, r=(2.8, 4.2, 2.6), widest=0.55), eye=dict(dx=-2.6, dy=-0.9, r=1.2),
+        marks=[head_ell(0.0, -3.6, 3.4, 1.6, "pale", -10), dict(on="torso", kind="ell", e=(6.0, -2.0, 14.0, 2.2, -8), ramp="pale"),
+               whole("legs", "dark"), tail_tip(0.4)], ow_end=dict(head=1.9, ear=1.0),
+    ),
+    # Ursus arctos horribilis from life (~180 kg): shoulder hump, dished face, small round ears, grizzled coat, long pale claws.
+    "ursus": derive(
+        SPECS["arctodus"],
+        ramps={"fur": ramp("4c301c", "70492a", "9a6c42", "c89c68"), "pale": ramp("b88c58", "dcb880", "f6e0b4"), "dark": ramp("24160e", "3c2618"),
+               "claw": ramp("e4dcc8")},
+        shiny={"fur": dict(deg=6, sat=0.7, val=1.35), "pale": dict(deg=0, sat=0.6, val=1.05)}, front=1.02, back=1.06,
+        body=dict(L=21.0, top_s=-13.0, top_h=-13.5, chest=17.5, waist=16.5, hip=17.0, hump=(1.5, 0.0, 7.0, 6.0)),
+        leg=dict(h=9.0, fr=(4.6, 3.8, 3.2), hr=(5.0, 3.8, 3.2)),
+        head=dict(dx=-8.4, dy=1.0, cr=6.8, ml=4.6, md=4.8, mdrop=1.4, stop=1.4, mtilt=10.0),
+        marks=[dict(on="torso", kind="above", line=(0.0, -13.0, 0.0), x=(-20.0, 6.0), ramp="pale"), whole("legs", "dark"),
+               head_ell(-7.0, 1.4, 3.0, 2.2, "pale")], action=dict(tilt=16.0, gape=-26.0),
+    ),
+})

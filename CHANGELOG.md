@@ -4,10 +4,21 @@ Newest first. The release note for each version is in `docs/` (v1.0: [docs/strat
 
 ## Unreleased
 
+- **151 animals:** 64 new ones, from *Torosaurus*, *Ornithomimus* and an azhdarchid pterosaur at
+  Hell Creek to *Smilodon*, ground sloths, mastodons, grizzlies and prairie rattlesnakes. New
+  lineages: tapirs, brontotheres, beavers, taeniodonts, mesonychids and notharctine primates.
+  Debated ones are in, with the debate on their EVIDENCE page.
+- **Living food webs:** 30 wild maps keep a balance of small game, plant-eaters and hunters. What
+  you catch or drive off tips it. Thin the hunters and shy animals come out; let prey build up and
+  a big hunter moves in; keep walking and it settles. The field log on START says how it stands.
+- **Trackways:** a trail of prints in eight maps. Size gives the maker's height, stride its gait and
+  speed, and you choose how to close in. Read it right and you find the animal.
+- **Saves:** the layout of a v1.0 save is unchanged; the new Codex entries, fossils and food webs are
+  stored after the old data.
 - **Battle scenery:** every outdoor battle now has its layer's landscape behind it, from the
   Hell Creek forest to today's badlands, in place of the striped field. Ashfall's ash maps have
   their own, under falling ash.
-- **Animals redrawn:** all 87 have bodies shaded as one form, and fur, shaggy wool, hide, scales
+- **Animals redrawn:** all have bodies shaded as one form, and fur, shaggy wool, hide, scales
   or feathers.
 - **Balance:** Champsosaur, Taeniolabis, Coryphodon, Hyaenodon and Epicyon are harder. Rival
   researchers waste fewer turns, and Halvorsen's TEAM is two levels lower to make up for it.

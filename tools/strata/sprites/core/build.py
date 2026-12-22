@@ -46,7 +46,7 @@ COAT_OF_PLAN = {
     "small_mammal": "fur", "rodent_lagomorph": "fur", "primate": "fur", "bat": "fur", "canid": "fur",
     "carnivoran": "fur", "equid": "fur", "ungulate": "fur", "hoofed_giant": "hide", "rhino_brontothere": "hide",
     "proboscidean": "shaggy", "bird_ground": "feathers", "bird_flying": "feathers", "crane_raptor": "feathers",
-    "theropod": "scales", "ornithischian": "scales", "croc_champsosaur": "scales",
+    "theropod": "scales", "ornithischian": "scales", "croc_champsosaur": "scales", "sprawler": "scales", "snake": "scales",
 }
 
 

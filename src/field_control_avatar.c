@@ -39,6 +39,7 @@
 #include "wild_encounter.h"
 #include "wild_encounter_ow.h"
 #include "strata_field.h"
+#include "strata_web.h"
 #include "constants/event_bg.h"
 #include "constants/event_objects.h"
 #include "constants/field_poison.h"
@@ -763,6 +764,7 @@ static bool8 TryStartStepCountScript(u16 metatileBehavior)
     UpdateFarawayIslandStepCounter();
     UpdateFollowerStepCounter();
     Selection_UpdateStepCounter(metatileBehavior);
+    Web_UpdateStepCounter();
 
     if (!(gPlayerAvatar.flags & PLAYER_AVATAR_FLAG_FORCED_MOVE) && !MetatileBehavior_IsForcedMovementTile(metatileBehavior))
     {

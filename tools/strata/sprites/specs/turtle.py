@@ -11,6 +11,7 @@ tan with darker seams like living Gopherus.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 # shared by the snapper line; per-species ramps below shift these slightly
 _BELLY = ramp("a49c70", "cac090", "ece4bc")
@@ -117,3 +118,20 @@ SPECS = {
         rings=True, wid=0.78,
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Axestemys (~80 kg): giant softshell: a low leathery shell without scutes, long neck, snorkel snout. Colour after living softshells.
+    "axestemys": derive(
+        SPECS["protochelyd"],
+        ramps={"outline": ramp("161c14"), "shell": ramp("3a4430", "566448", "788862", "a0ae84"), "skin": ramp("48503c", "6c7656", "949e78"), "eye": ramp("d8c050")},
+        shiny={"shell": dict(deg=-50, sat=1.0, val=1.05)}, dome=5.6, dome_shape=0.75, peak=0.45, keel=0.0, serr=0, serr_len=0.0, head=0.95, hook=0.2, neck=1.5,
+        tail=0.35, crest=0.0, wid=0.95, tubercles=False, scutes=False, algae=True,
+    ),
+    # Hesperotestudo (~100 kg): giant tortoise; tall dome, column legs armoured with bony studs. Colour after gopher tortoises.
+    "hesperotest": derive(
+        SPECS["stylemys"],
+        ramps={"shell": ramp("3e342a", "5e5040", "84745c", "aa9a7e"), "skin": ramp("50463a", "786a56", "a09078")},
+        shiny={"shell": dict(deg=-10, sat=1.8, val=1.1)}, dome=17.0, dome_shape=0.46, front=0.98, back=1.14, head=0.85, tubercles=True,
+    ),
+})

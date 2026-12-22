@@ -1414,11 +1414,7 @@ void ResetPokedex(void)
     gSaveBlock2Ptr->pokedex.spindaPersonality = 0;
     gSaveBlock2Ptr->pokedex.unknown3 = 0;
     DisableNationalPokedex();
-    for (i = 0; i < NUM_DEX_FLAG_BYTES; i++)
-    {
-        gSaveBlock1Ptr->dexCaught[i] = 0;
-        gSaveBlock1Ptr->dexSeen[i] = 0;
-    }
+    ClearPokedexFlags();
 }
 
 void ResetPokedexScrollPositions(void)
@@ -4861,6 +4857,24 @@ static u8* ConvertMeasurementToMetricString(u32 num, u32* index)
     return string;
 }
 
+STATIC_ASSERT(NUM_DEX_FLAG_BYTES <= NUM_DEX_FLAG_BYTES_SAVEBLOCK1 + NUM_DEX_FLAG_BYTES_EXTRA, DexFlagsFitTheSave);
+
+static u8 *GetDexFlagByte(u32 index, bool32 caught)
+{
+    if (index < NUM_DEX_FLAG_BYTES_SAVEBLOCK1)
+        return caught ? &gSaveBlock1Ptr->dexCaught[index] : &gSaveBlock1Ptr->dexSeen[index];
+    index -= NUM_DEX_FLAG_BYTES_SAVEBLOCK1;
+    return caught ? &gSaveBlock3Ptr->dexCaughtExtra[index] : &gSaveBlock3Ptr->dexSeenExtra[index];
+}
+
+void ClearPokedexFlags(void)
+{
+    memset(gSaveBlock1Ptr->dexSeen, 0, sizeof(gSaveBlock1Ptr->dexSeen));
+    memset(gSaveBlock1Ptr->dexCaught, 0, sizeof(gSaveBlock1Ptr->dexCaught));
+    memset(gSaveBlock3Ptr->dexSeenExtra, 0, sizeof(gSaveBlock3Ptr->dexSeenExtra));
+    memset(gSaveBlock3Ptr->dexCaughtExtra, 0, sizeof(gSaveBlock3Ptr->dexCaughtExtra));
+}
+
 s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
 {
     u32 index, bit, mask;
@@ -4874,16 +4888,16 @@ s8 GetSetPokedexFlag(enum NationalDexOrder nationalDexNo, u8 caseID)
     switch (caseID)
     {
     case FLAG_GET_SEEN:
-        retVal = ((gSaveBlock1Ptr->dexSeen[index] & mask) != 0);
+        retVal = ((*GetDexFlagByte(index, FALSE) & mask) != 0);
         break;
     case FLAG_GET_CAUGHT:
-         retVal = ((gSaveBlock1Ptr->dexCaught[index] & mask) != 0);
+         retVal = ((*GetDexFlagByte(index, TRUE) & mask) != 0);
         break;
     case FLAG_SET_SEEN:
-        gSaveBlock1Ptr->dexSeen[index] |= mask;
+        *GetDexFlagByte(index, FALSE) |= mask;
         break;
     case FLAG_SET_CAUGHT:
-        gSaveBlock1Ptr->dexCaught[index] |= mask;
+        *GetDexFlagByte(index, TRUE) |= mask;
         break;
     }
 

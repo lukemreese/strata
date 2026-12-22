@@ -22,7 +22,8 @@ This file is short on purpose. Read all of it before any change. Details live in
 6. Never run a generator while `make` or `make check` is running in the same worktree.
 7. Never skip, disable or loosen a test to make it pass.
 8. Claude sessions may push any branch, `strata` included, without asking, once the checks under
-   "Done means" pass. Every other agent pushes only when asked. No agent force-pushes, moves a
+   "Done means" pass, and may merge their own work without approval. When GitHub Actions can't
+   run, the local run of those checks is the gate. Every other agent pushes only when asked. No agent force-pushes, moves a
    tag, or deletes a branch or worktree it didn't create unless the person asked for it.
 
 ## The loop
@@ -53,13 +54,13 @@ make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 | A creature's sprite | `tools/strata/sprites/specs/<plan>.py`, `plans/<plan>.py` | `gen_sprite.py` then `gen_species.py` |
 | A cry | `tools/strata/cries/specs.py` | `gen_cry.py` then `gen_species.py` |
 | A person: overworld sprite, trainer pic, the player | `tools/strata/people/cast.py` (who wears what), `figure.py`, `portrait.py`, `palettes.py` | `gen_people.py` (then `gen_maps.py` if a map uses a new person) |
-| A map's layout, encounters, signs, objects | `tools/strata/maps/<act>.py` | `gen_maps.py` |
+| A map's layout, encounters, signs, objects, food web (`web=`), trackway (`track=`) | `tools/strata/maps/<act>.py` | `gen_maps.py` |
 | The region map: a site's coordinates, the drawing, the wall map | `tools/strata/gen_region_map.py` (`SITES`, `SHARES`), `west_geo.py` | `gen_region_map.py` |
 | What a sign or person says, a boss level | `data/maps/Strata*/scripts.inc` (hand-written) | none |
 | Era colours and ground cover | `tools/strata/gen_tilesets.py`, `gen_era_tiles.py` | `gen_tilesets.py` |
 | Menu screens (Codex) and the town store | `tools/strata/ui/*.py` (stock originals in `ui/stock/`) | `gen_ui_art.py`, then `gen_tilesets.py` |
 | The title screen | `tools/strata/gen_title.py` | itself |
-| Game rules (lineages, pressures, rig) | `src/lineage.c`, `src/selection.c`, `src/strata_*.c`, `src/data/lineages.h` | none |
+| Game rules (lineages, pressures, rig) | `src/lineage.c`, `src/selection.c`, `src/strata_*.c` (food webs `strata_web.c`, trackways `strata_tracks.c`), `src/data/lineages.h` | none |
 
 Generated, do not edit: `graphics/pokemon/strata/`, `sound/direct_sound_samples/cries/strata_*`,
 `src/data/strata_*.h` and the Strata splices in species, pokedex and cry tables,

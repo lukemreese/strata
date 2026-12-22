@@ -186,6 +186,10 @@ x/y of every section; the game shows it for any `MAPSEC_STRATA_*` (`REGION_MAP_W
   alive in the map's era (`test/strata_region.c` checks `first_era`, `last_era`, extinctions,
   descents). Levels: era floor `sEraLevelFloor` in `src/data/lineages.h`; wild ranges per act in
   the design doc.
+- `web=dict(lull="SPECIES", boom="SPECIES")`: a living food web (design doc 7.10). Both visitors must
+  live in the map's era, and `boom` must be a hunter (`test/strata_web.c`).
+- `track=trackway("SPECIES", level, print_cm=, hip_cm=, at=[3 tiles])`: a trail (design doc 7.11), on
+  open walkable tiles 3 or more from any event. Run the `trackways` scenario.
 - `forage=[forage(x, y, "ITEM")]`: the generator rejects food that doesn't fit the era.
 - `habitat="forest"|"open"|"water"|None` and `light="day"|"dusk"|"dark"|"ash"|"none"|"dns"` on every
   map (present-day maps use `"dns"`, the real clock).

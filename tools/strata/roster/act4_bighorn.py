@@ -17,7 +17,7 @@ SPECIES = [
         types=("NORMAL", "GRASS"), abilities=("RUN_AWAY", "QUICK_FEET"),
         category="Dawn Horse", color="BROWN", growth="MEDIUM_SLOW", catch=120, gender=50,
         borrow="ponyta",
-        moves=[(1, "TACKLE"), (1, "TAIL_WHIP"), (20, "DOUBLE_KICK"), (24, "QUICK_ATTACK"), (28, "MAGICAL_LEAF"),
+        moves=[(1, "TACKLE"), (1, "TAIL_WHIP"), (20, "DOUBLE_KICK"), (22, "QUICK_ATTACK"), (25, "MAGICAL_LEAF"),
                (32, "AGILITY"), (36, "STOMP")],
         dex="The earliest horse in North America, about the size of a cat. It shrank by a third as the PETM heat peaked, then grew again.",
         notes="Dwarfing during the PETM: Secord et al. 2012.",

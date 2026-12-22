@@ -11,6 +11,7 @@ habitat (noted per species); coyote and swift fox colours are real.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 # The dog-line base palette: agouti brown, cream underside, charcoal points.
 DOG_RAMPS = {
@@ -216,3 +217,18 @@ SPECS = {
                dict(on="ear", kind="below", line=(0.0, -99.0, 0.0), ramp="tawny")],
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Canis lupus occidentalis, living (MT, WY), ~45 kg. From life: grizzled grey, black-tipped saddle, pale
+    # legs and cheeks, amber eyes; longer legs and a narrower chest than the dire wolf.
+    "lupus": derive(
+        SPECS["aenocyon"],
+        ramps={"outline": ramp("1c1e22"), "fur": ramp("4e525a", "747a82", "9ca2a8", "c6cacc"), "tawny": ramp("9a9486", "c8c2b2"),
+               "dark": ramp("22242a", "3c4048"), "pale": ramp("b0b0ac", "d8d8d4", "f6f6f2")},
+        shiny={"fur": dict(deg=0, sat=0.5, val=0.45), "tawny": dict(deg=0, sat=0.4, val=0.45), "pale": dict(deg=0, sat=0.4, val=0.62)},
+        body=dict(L=21.0, chest=13.0, waist=9.0, hip=10.6), leg=dict(h=16.5, fr=(2.9, 1.8, 1.4), hr=(3.2, 1.8, 1.4)),
+        head=dict(cr=6.0, ml=7.0, md=4.6, dy=-6.0), ear=dict(h=5.8, w=4.6), tail=dict(len=21.0, r=(2.8, 4.2, 2.0)),
+        front=0.8, back=0.84,
+    ),
+})

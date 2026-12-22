@@ -308,7 +308,15 @@ StrataFieldStation_Text_Lineages:
 	.string "with it, shaped by how it lived.$"
 
 StrataFieldStation_Text_Capsules:
-	.string "Here, take some specimen capsules.$"
+	.string "Here, take some specimen capsules.\p"
+	.string "Every layer has its balance of\n"
+	.string "hunters and prey, and each animal\l"
+	.string "you take tips it.\p"
+	.string "Thin the hunters and shy animals\n"
+	.string "come out. Let prey build up and\l"
+	.string "bigger hunters follow.\p"
+	.string "Your field log, on START, says how\n"
+	.string "the land around you stands.$"
 
 StrataFieldStation_Text_WaterGear:
 	.string "DALE left you some field gear,\n"

@@ -980,6 +980,10 @@ static const struct SpriteFrameImage sPicTable_GroudonSide[] = {
     overworld_frame(gObjectEventPic_GroudonOld, 4, 4, 3),
 };
 
+static const struct SpriteFrameImage sPicTable_StrataTracks[] = {
+    obj_frame_tiles(gObjectEventPic_StrataTracks),
+};
+
 static const struct SpriteFrameImage sPicTable_Fossil[] = {
     obj_frame_tiles(gObjectEventPic_Fossil),
 };

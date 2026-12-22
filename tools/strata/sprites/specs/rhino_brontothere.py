@@ -9,6 +9,7 @@ rhinos are reconstructions from living rhinos and tapirs (noted per species).
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.hoofed_giant import FOOTPRINTS
 
 
@@ -182,3 +183,79 @@ SPECS = {
         footprint=FOOTPRINTS["rhino"],
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+
+
+# The proboscis of the tapir line: a drooping tube over the lip, longer in each step.
+def _trunk(x, y, n, r=1.9):
+    return dict(kind="tube", on="head", pts=[(x + 2.4, y - 1.0), (x, y), (x - 0.6, y + n * 0.6), (x - 0.2, y + n)],
+                radii=[r, r, r * 0.8, r * 0.6], ramp="fur", z=3.36,
+                alt=dict(pts=[(x + 2.4, y - 1.0), (x, y), (x - n * 0.5, y + 0.6), (x - n * 0.9, y - 0.4)]))
+
+
+SPECS.update({
+    # Homogalax (~12 kg): like the dawn horses, no trunk. Coat a guess: striped and spotted as young tapirs are.
+    "homogalax": derive(
+        SPECS["hyrachyus"],
+        ramps={"fur": ramp("4c3222", "6e4a32", "94684a", "b88e6a"), "pale": ramp("c0a07c", "e4cca6", "f8ecd0")},
+        shiny={"fur": dict(deg=-14, sat=0.5, val=0.85)}, body=dict(L=16.5, chest=9.6, waist=8.4, hip=10.2, sag=-0.8),
+        leg=dict(h=9.0, fr=(2.1, 1.35, 1.15), hr=(2.6, 1.45, 1.15), foot=dict(l=2.6, h=1.5)), head=dict(cr=4.0, ml=6.0, md=3.4, lumps=[]),
+        ear=dict(h=3.4, w=2.6), front=1.3, back=1.36,
+        marks=[socks(2.6), dict(on="torso", kind="spots", step=(3.4, 3.0), r=0.8, above=1.6, x=(-10.0, 13.0), ramp="pale")],
+    ),
+    # Palaeosyops (~400 kg): hornless brontothere, tapir-like, stout canines. Hide a guess.
+    "palaeosyops": derive(
+        SPECS["subhyracodon"],
+        ramps={"fur": ramp("46382a", "685440", "8c745a", "b09678"), "dark": ramp("241a12", "3c2e22")},
+        shiny={"fur": dict(deg=60, sat=0.6, val=0.95)}, front=0.98, back=1.0,
+        body=dict(chest=17.0, waist=16.0, hip=15.5, top_s=-13.0, top_h=-13.5, hump=(2.0, 2.0, 6.0, 2.4)), leg=dict(h=8.0),
+        head=dict(cr=6.0, ml=6.4, md=5.2, mtilt=16.0, lumps=[(0.6, -2.6, 2.6, 1.6, -10)]), ear=dict(kind="round", h=3.4, w=3.4, lean=10.0),
+        marks=[socks(4.0), dict(on="torso", kind="ell", e=(7.0, -4.0, 9.0, 8.0, 0), ramp="fur")], wrinkles=[],
+    ),
+    # Megacerops (~3 t): slab-sided giant, tall shoulder hump, a pair of blunt bony horns side by side on the nose.
+    "megacerops": derive(
+        SPECS["subhyracodon"],
+        ramps={"fur": ramp("3e3a3c", "5e585a", "827a7a", "a69c9a"), "dark": ramp("201c1e", "363032"), "horn": ramp("5e5450", "a0948a")},
+        shiny={"fur": dict(deg=20, sat=2.4, val=0.95)}, front=0.84, back=0.86, icon=0.41,
+        body=dict(L=27.0, top_s=-18.0, top_h=-13.0, chest=21.0, waist=17.0, hip=16.0, hump=(3.0, 0.0, 9.0, 7.0), paunch=1.6),
+        leg=dict(h=11.5, fr=(5.0, 3.8, 3.4), hr=(5.4, 3.8, 3.4), foot=dict(l=6.0, h=2.6)), neck=dict(r0=8.0, r1=6.6, base=(0.0, 6.0)),
+        head=dict(dx=-11.0, dy=4.0, cr=6.4, ml=9.6, md=5.6, mtilt=16.0, lumps=[(-8.6, -2.0, 3.4, 2.4, -20)]),
+        ear=dict(kind="round", h=3.0, w=3.0, lean=30.0), marks=[socks(3.0)], wrinkles=folds(-13.0, 13.0, -13.0, -1.0),
+        extras=[dict(kind="tube", on="head", pts=[(-9.6, -1.6), (-11.4, -6.4), (-12.0, -9.6)], radii=[2.9, 2.3, 2.2], ramp="horn", z=3.5,
+                     far=(2.8, -0.8), far_z=2.9)],
+        action=dict(tilt=-12.0, gape=0.0), ow=dict(size=64, end_zoom=1.4),
+        ow_extras=dict(south=[dict(kind="tube", pts=[(0.24, 0.5), (0.42, -0.1)], radii=[0.24, 0.2], ramp="horn", z=3.5, mirror=True)]),
+    ),
+    # Protapirus (~150 kg): tapir-sized, the trunk just beginning. Coat a guess.
+    "protapirus": derive(
+        SPECS["hyrachyus"],
+        ramps={"fur": ramp("4a2e26", "6c463a", "906654", "b48c78"), "pale": ramp("b0948a", "d6beb0", "f0e2d6")},
+        shiny={"fur": dict(deg=30, sat=0.6, val=0.9)}, front=1.08, back=1.12, icon=0.54,
+        body=dict(L=20.0, top_s=-9.6, top_h=-11.4, chest=13.4, waist=12.6, hip=13.6, sag=-1.0),
+        leg=dict(h=8.6, fr=(3.0, 2.1, 1.7), hr=(3.6, 2.2, 1.7), foot=dict(l=3.6, h=1.8, nails=3)), neck=dict(r0=5.6, r1=5.0),
+        head=dict(cr=5.0, ml=6.2, md=4.6), ear=dict(kind="round", h=3.8, w=3.2, lean=6.0), extras=[_trunk(-11.4, 2.2, 2.6)],
+        marks=[ear_rim(-8.6, "pale"), socks(3.0)],
+    ),
+    # Metamynodon planifrons (~1.8 t): hippo-like amynodont, barrel body on short legs, broad muzzle, big canines.
+    "metamynodon": derive(
+        SPECS["subhyracodon"],
+        ramps={"fur": ramp("463c42", "685a62", "8c7c84", "b09ea4"), "pale": ramp("b0908c", "d0b0a8", "e8d0c6"), "dark": ramp("281f24", "40343a"),
+               "tusk": ramp("e4d8bc")},
+        shiny={"fur": dict(deg=60, sat=1.4, val=0.95)}, icon=0.42, front=0.874, back=0.902,
+        body=dict(L=27.0, top_s=-13.0, top_h=-12.5, chest=20.0, waist=20.0, hip=18.0, paunch=2.6, hump=None), leg=dict(h=5.6, fr=(4.6, 3.6, 3.2), hr=(5.0, 3.6, 3.2)),
+        neck=dict(r0=7.6, r1=6.6), head=dict(dx=-11.0, dy=1.0, cr=6.6, ml=8.0, md=7.0, taper=1.0, mtilt=12.0, lumps=[(-8.0, 0.6, 3.6, 3.2, 0)]),
+        ear=dict(kind="round", h=2.4, w=2.6, lean=10.0), marks=[head_ell(-9.0, 4.2, 6.0, 2.6, "pale")], wrinkles=folds(-13.0, 14.0, -9.0, 2.0),
+        extras=[dict(kind="tube", on="head", pts=[(-10.4, 5.4), (-10.8, 8.8)], radii=[1.1, 0.5], ramp="tusk", z=3.5)], action=dict(tilt=18.0, gape=-32.0),
+    ),
+    # Tapirus johnsoni (~200 kg): a tapir; real tapir features (trunk, white ear rims), coat after living species.
+    "tapirus": derive(
+        SPECS["hyrachyus"],
+        ramps={"fur": ramp("2c2a2c", "464246", "666064", "8c8488"), "pale": ramp("a8a09e", "d0c8c4", "f2ecea"), "dark": ramp("1a181a", "302c30")},
+        shiny={"fur": dict(deg=20, sat=3.0, val=1.05)}, front=1.02, back=1.06, icon=0.51,
+        body=dict(L=21.0, top_s=-11.0, top_h=-13.0, chest=15.0, waist=14.4, hip=15.0, sag=-1.6),
+        leg=dict(h=8.0, fr=(3.4, 2.4, 1.9), hr=(4.0, 2.5, 1.9), foot=dict(l=4.0, h=1.9, nails=3)), neck=dict(r0=6.6, r1=5.6),
+        head=dict(cr=5.4, ml=6.4, md=5.0, lumps=[(1.0, -3.2, 3.4, 2.0, -20)]), ear=dict(kind="round", h=4.0, w=3.4, lean=4.0),
+        extras=[_trunk(-12.2, 2.6, 5.6, 2.2)], marks=[ear_rim(-9.4, "pale"), socks(2.0), head_ell(-7.0, 4.0, 5.0, 2.0, "pale")],
+    ),
+})

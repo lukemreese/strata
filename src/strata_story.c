@@ -4,6 +4,7 @@
 #include "menu.h"
 #include "pokedex.h"
 #include "strata_story.h"
+#include "strata_web.h"
 #include "string_util.h"
 #include "text.h"
 #include "text_window.h"
@@ -218,17 +219,24 @@ static const struct WindowTemplate sLogWindowTemplate =
 
 void StrataLog_Show(void)
 {
-    const u8 *line;
+    const u8 *line, *web;
+    struct WindowTemplate template = sLogWindowTemplate;
 
     if (sLogShown)
         return;
     line = Story_QuestLine(VarGet(VAR_STRATA_STORY), VarGet(VAR_STRATA_SUBPLOT));
     HideMapNamePopUpWindow();
-    sLogWindowId = AddWindow(&sLogWindowTemplate);
+    // On a map with a food web, two more lines say how it stands (src/strata_web.c).
+    web = Web_GetLogText();
+    if (web != NULL)
+        template.height += STORY_LOG_WEB_HEIGHT_TILES;
+    sLogWindowId = AddWindow(&template);
     PutWindowTilemap(sLogWindowId);
     DrawStdWindowFrame(sLogWindowId, FALSE);
     FillWindowPixelBuffer(sLogWindowId, PIXEL_FILL(1));
     AddTextPrinterParameterized(sLogWindowId, FONT_NORMAL, line, 0, 1, TEXT_SKIP_DRAW, NULL);
+    if (web != NULL)
+        AddTextPrinterParameterized(sLogWindowId, FONT_NORMAL, web, 0, 1 + STORY_LOG_HEIGHT_TILES * 8, TEXT_SKIP_DRAW, NULL);
     CopyWindowToVram(sLogWindowId, COPYWIN_GFX);
     sLogShown = TRUE;
 }

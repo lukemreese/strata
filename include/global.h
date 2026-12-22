@@ -144,6 +144,10 @@
 #define ROUND_BITS_TO_BYTES(numBits) DIV_ROUND_UP(numBits, 8)
 
 #define NUM_DEX_FLAG_BYTES ROUND_BITS_TO_BYTES(POKEMON_SLOTS_NUMBER)
+// Strata: dexSeen and dexCaught sit in the middle of SaveBlock1, so their size there is fixed (87
+// species); later species' bits are in SaveBlock3. Growing them would scramble older saves.
+#define NUM_DEX_FLAG_BYTES_SAVEBLOCK1 140
+#define NUM_DEX_FLAG_BYTES_EXTRA      16
 #define NUM_FLAG_BYTES ROUND_BITS_TO_BYTES(FLAGS_COUNT)
 #define NUM_TRENDY_SAYING_BYTES ROUND_BITS_TO_BYTES(NUM_TRENDY_SAYINGS)
 
@@ -254,6 +258,10 @@ struct NPCFollower
 #include "constants/items.h"
 #define ITEM_FLAGS_COUNT ((ITEMS_COUNT / 8) + ((ITEMS_COUNT % 8) ? 1 : 0))
 
+// Strata's arrays at the end of SaveBlock3. Changing a size moves what follows it in old saves.
+#define STRATA_FOSSIL_EXTRA_COUNT 64
+#define STRATA_WEB_SAVE_COUNT     48
+
 struct SaveBlock3
 {
 #if OW_USE_FAKE_RTC
@@ -272,6 +280,13 @@ struct SaveBlock3
 #if APRICORN_TREE_COUNT > 0
     u8 apricornTrees[NUM_APRICORN_TREE_BYTES];
 #endif
+    // Strata, appended: zero in saves from before these existed.
+    u8 strataFossils[STRATA_FOSSIL_EXTRA_COUNT / 8]; // fossil slots past the save flags (src/strata_fossils.c)
+    s8 strataWebs[STRATA_WEB_SAVE_COUNT][3];         // food webs: [web][enum StrataWebTier] (src/strata_web.c)
+    u8 strataWebSteps;
+    u8 strataWebTicks;
+    u8 dexSeenExtra[NUM_DEX_FLAG_BYTES_EXTRA];   // dex flags past SaveBlock1's (GetDexFlagByte, src/pokedex.c)
+    u8 dexCaughtExtra[NUM_DEX_FLAG_BYTES_EXTRA];
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;
@@ -1184,8 +1199,8 @@ struct SaveBlock1
 #if FREE_MYSTERY_GIFT == FALSE
     /*0x322C*/ struct MysteryGiftSave mysteryGift;
 #endif //FREE_MYSTERY_GIFT
-    /*0x3???*/ u8 dexSeen[NUM_DEX_FLAG_BYTES];
-    /*0x3???*/ u8 dexCaught[NUM_DEX_FLAG_BYTES];
+    /*0x3???*/ u8 dexSeen[NUM_DEX_FLAG_BYTES_SAVEBLOCK1];
+    /*0x3???*/ u8 dexCaught[NUM_DEX_FLAG_BYTES_SAVEBLOCK1];
 #if FREE_TRAINER_HILL == FALSE
     /*0x3???*/ u32 trainerHillTimes[NUM_TRAINER_HILL_MODES];
 #endif //FREE_TRAINER_HILL

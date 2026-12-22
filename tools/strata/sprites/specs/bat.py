@@ -2,6 +2,7 @@
 Owned by the small-mammal artist. See specs/fish.py for the common keys."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Onychonycteris finneyi, Green River Fm (~52.5 Ma), ~40 g, ~10 cm body,
@@ -48,3 +49,15 @@ SPECS = {
         ow=dict(end_zoom=0.85, tracks="TRACKS_NONE", shadow="SHADOW_SIZE_S"),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Icaronycteris (~20 g): longer, narrower wings than Onychonycteris, bigger ears (it probably echolocated),
+    # claws on the thumb and first finger only. Colour a guess.
+    "icaronycter": derive(
+        SPECS["onychonycter"],
+        ramps={"fur": ramp("5e4a34", "88704e", "b0966c"), "pale": ramp("c8b48e", "e8dab8"), "wing": ramp("2a2428", "443a40", "625660"), "skin": ramp("7c5850", "ac8274")},
+        shiny={"fur": dict(deg=-20, sat=1.5, val=0.85)}, head=dict(r=(4.4, 4.0)), ear=dict(near=(-5.0, -9.8, 2.6, 5.0, 16), far=(-8.8, -9.4, 2.3, 4.6, -8)),
+        eye=dict(r=1.1), wing=dict(tips=[(3.0, -34.0), (16.0, -31.0), (24.0, -19.0), (17.0, -6.0)], W=(-1.0, -23.0), thumb=(-4.6, -24.4)),
+    ),
+})

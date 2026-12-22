@@ -2,6 +2,7 @@
 for the common keys and plans/theropod.py for the shape data and pose groups."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Tyrannosaurus rex, Hell Creek Fm (66 Ma): 12.3 m, ~8 t. The Act 1 boss.
@@ -281,3 +282,105 @@ SPECS = {
         ),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+_REX, _ACH, _ANZ = SPECS["tyrannosaur"], SPECS["acheroraptor"], SPECS["anzu"]
+_DROP = 24.5
+
+
+def _legs_scaled(legs, k, dy=0.0):
+    """Longer or shorter shins: y below the hip scaled by k."""
+    def f(q):
+        return (q[0], q[1] * k + dy) if q[1] > 0 else q
+    out = []
+    for g in legs:
+        g = dict(g, pts=[f(q) for q in g["pts"]], foot=("T", [f(q) for q in g["foot"][1]], g["foot"][2]))
+        if "claws" in g:
+            g["claws"] = [f(q) for q in g["claws"]]
+        out.append(g)
+    return out
+
+
+SPECS.update({
+    # Nanotyrannus lancensis (~700 kg): long shallow snout, more teeth, larger arms, long shins. Feathered (as in the
+    # tyrannosauroids Dilong and Yutyrannus) only by inference. Colour a guess: slate with a pale throat.
+    "nanotyrannus": derive(
+        _REX,
+        ramps={"skin": ramp("242c34", "3c4a54", "5a6c76", "82949a"), "belly": ramp("9c9a8a", "c4c2ae", "e8e6d4"), "eye": ramp("e8c040")},
+        shiny={"skin": dict(deg=170, sat=0.8, val=1.05)}, icon=0.4, front=0.81, back=0.81,
+        body=[("E", -1.0, -4.0, 13.0, 7.6, -4), ("E", -9.0, 0.0, 6.6, 6.8, 0), ("E", 8.0, -6.0, 7.6, 7.0, 0),
+              ("T", [(-10.0, -4.0), (-15.0, -11.0), (-17.5, -16.0)], [6.0, 4.8, 4.6]),
+              ("T", [(11.0, -7.0), (20.0, -9.0), (28.0, -11.0), (34.0, -14.0), (38.0, -18.0)], [6.2, 4.4, 3.0, 2.0, 1.0])],
+        head=("L", -36.0, -15.0, [(0, 1.4), (0.15, 2.4), (0.5, 3.2), (0.75, 4.4), (1, 4.8)], [(0, 0.8), (0.3, 1.2), (0.7, 1.6), (1, 2.6)], 1.0, -19.6),
+        jaw=("L", -35.0, -13.0, [(0, 0.5), (0.5, 1.0), (1, 1.8)], [(0, 0.6), (0.3, 1.2), (0.75, 1.8), (1, 2.6)], -1.5, -15.0), jaw_pivot=(-15.0, -16.6),
+        mouth=("P", [(-34.0, -18.0), (-15.0, -17.6), (-16.0, -13.0), (-33.0, -8.0)]), neck=(-15.0, -13.0),
+        eye=dict(c=(-19.6, -21.8), r=1.5, brow=[(-22.0, -23.8), (-17.6, -23.6)]), nostril=(-33.6, -20.0), lip=[(-35.0, -17.6), (-25.0, -17.2), (-16.6, -16.6)],
+        teeth=dict(upper=[(x, -16.4) for x in (-33.0, -31.0, -29.0, -27.0, -25.0, -23.0, -21.0)], lower=[(x, -17.2) for x in (-32.0, -30.0, -28.0, -26.0, -24.0, -22.0)]),
+        extras=[], arms=[dict(near=False, pts=[(-6.0, -1.0), (-6.0, 5.0), (-12.0, 8.0)], radii=[2.0, 1.6, 1.1], z=-1),
+                         dict(near=True, pts=[(-8.0, 0.0), (-8.0, 6.6), (-15.0, 9.6)], radii=[2.3, 1.8, 1.3], z=3, claws=[(-17.0, 10.6), (-16.0, 11.6)])],
+        legs=[dict(near=False, swing=-1, z=-2, pts=[(10.0, -3.0), (7.0, 8.0), (15.0, 17.0), (13.0, 24.5)], radii=[4.4, 2.8, 1.9, 1.5], foot=("T", [(13.5, 25.5), (7.5, 26.0)], [1.6, 1.2])),
+              dict(near=True, swing=1, z=2, pts=[(7.0, -3.0), (3.0, 9.0), (10.0, 18.0), (7.0, 25.0)], radii=[4.8, 3.0, 2.0, 1.6], thigh=("E", 6.0, 0.0, 5.6, 9.0, 22), thigh_flat=0.3,
+                   foot=("T", [(8.0, 25.8), (0.5, 26.2)], [1.8, 1.3]), claws=[(-1.0, 26.6), (1.5, 27.2)])],
+        texture=[dict(kind="scales", ramp="skin", rows=3, cols=4, shift=2, levels=(1, 2))],
+        end=dict(body_w={0: 7.0, 1: 5.8, 2: 6.4}, leg_w=6.0, head_zoom=1.45),
+    ),
+    # Dakotaraptor (~300 kg): the acheroraptor plan, heavier and darker, large arm feathers (quill knobs are reported). Colour a guess.
+    "dakotaraptor": derive(
+        _ACH,
+        ramps={"plume": ramp("1e2024", "33373e", "4e545e", "727a84"), "belly": ramp("8a7a62", "b6a488", "dccdb0"), "wing": ramp("7a3a1e", "b0622c"),
+               "skin": ramp("4a443c", "7c7262"), "eye": ramp("e88a30")},
+        shiny={"plume": dict(deg=-180, sat=1.4, val=1.4), "wing": dict(deg=20, sat=0.9, val=1.2)}, icon=0.44, front=0.893, back=0.893,
+        body=[("E", 0.0, -3.0, 11.0, 7.4, -12), ("E", -6.0, -1.0, 6.8, 6.8, -10), ("E", 6.0, -4.0, 7.2, 6.8, 0),
+              ("T", [(-7.0, -5.0), (-11.0, -12.0), (-12.0, -18.0)], [5.6, 4.4, 4.0]), ("T", [(9.0, -6.0), (18.0, -9.0), (26.0, -12.0), (32.0, -15.0)], [5.2, 3.6, 2.2, 1.2])],
+        head=("L", -28.0, -8.6, [(0, 1.4), (0.3, 2.7), (0.65, 4.2), (1, 5.0)], [(0, 0.9), (0.4, 1.5), (1, 3.0)], 1.0, -20.5),
+        texture=[dict(kind="dashes", ramp="plume", rows=4, cols=6, levels=(1, 2))], end=dict(body_w={0: 6.6, 1: 6.0, 2: 6.0}),
+    ),
+    # Trierarchuncus (~3 kg): alvarezsaurid: tiny head, thin neck, one huge thumb claw on a stub arm, runner's legs. Colour a guess.
+    "trierarchunc": derive(
+        _ACH,
+        ramps={"plume": ramp("5c3c20", "865a30", "b07e48", "d6a872"), "belly": ramp("cbb48e", "e8d6b4", "fbf2de"), "wing": ramp("3a2618", "5e4028"), "eye": ramp("e8c050")},
+        shiny={"plume": dict(deg=0, sat=0.3, val=0.95)}, ow=dict(end_zoom=1.35), front=0.931, back=0.931, icon=0.5,
+        body=[("E", 1.0, -3.0, 9.0, 6.4, -6), ("E", -4.0, -2.0, 5.6, 5.6, 0), ("E", 6.0, -3.6, 6.4, 6.0, 0),
+              ("T", [(-6.0, -4.0), (-10.0, -11.0), (-10.4, -19.0)], [3.6, 2.2, 1.9]), ("T", [(9.0, -5.0), (17.0, -7.0), (25.0, -8.0), (32.0, -8.0)], [4.4, 2.8, 1.8, 0.9])],
+        head=("L", -22.0, -8.0, [(0, 0.7), (0.4, 1.5), (0.7, 3.0), (1, 3.2)], [(0, 0.6), (0.5, 1.0), (1, 2.2)], 1.6, -20.6),
+        jaw=("L", -21.4, -9.0, [(0, 0.4), (1, 1.0)], [(0, 0.5), (1, 1.4)], -0.6, -18.8), jaw_pivot=(-10.0, -19.0),
+        mouth=("P", [(-21.0, -19.2), (-10.0, -19.0), (-10.4, -17.6), (-20.0, -15.0)]), tongue=None, teeth=None,
+        eye=dict(c=(-12.4, -21.8), r=1.5), nostril=(-20.8, -19.8), lip=[(-21.6, -19.0), (-13.0, -18.8)],
+        extras=[], lines=[],
+        arms=[dict(near=False, pts=[(-6.0, 0.0), (-8.0, 2.6)], radii=[1.8, 1.4], z=-1, ramp="plume"),
+              dict(near=True, pts=[(-7.0, 0.0), (-9.4, 3.2)], radii=[2.2, 1.8], z=3, ramp="plume", parts=[
+                  dict(s=("P", [(-8.6, 2.4), (-11.0, 2.2), (-14.6, 6.4), (-11.0, 5.0)]), ramp="belly", normal=(0, -0.3, 1), z=0.2)])],
+        legs=_legs_scaled([{k: v for k, v in g.items() if k != "parts"} for g in _ACH["legs"]], 1.12), ground=_DROP,
+        end=dict(body_w={0: 5.0, 1: 4.4, 2: 5.0}, leg_w=4.0, head_zoom=1.4),
+    ),
+    # Pectinodon (~10 kg): troodontid: big forward-facing eyes, slim snout, long legs. Colour a guess: grey owl-like barring.
+    "pectinodon": derive(
+        _ACH,
+        ramps={"plume": ramp("3c3e48", "5c606c", "858a96", "b0b4bc"), "belly": ramp("b8b8b8", "dcdcda", "f8f8f4"), "wing": ramp("262832", "444854"), "eye": ramp("f0b020")},
+        shiny={"plume": dict(deg=160, sat=2.0, val=0.9)}, front=0.912, back=0.912,
+        body=[("E", 0.0, -3.0, 9.0, 5.8, -12), ("E", -5.0, -1.4, 5.4, 5.4, -10), ("E", 6.0, -4.0, 6.0, 5.6, 0),
+              ("T", [(-6.0, -5.0), (-10.0, -12.0), (-11.0, -18.4)], [4.0, 2.8, 2.8]), ("T", [(9.0, -6.0), (18.0, -8.6), (27.0, -11.0), (34.0, -13.0)], [4.4, 2.8, 1.8, 1.0])],
+        head=("L", -24.6, -7.6, [(0, 0.9), (0.35, 1.9), (0.65, 4.2), (1, 4.8)], [(0, 0.7), (0.4, 1.1), (1, 2.8)], 1.0, -21.4),
+        jaw=("L", -23.8, -9.0, [(0, 0.4), (1, 1.4)], [(0, 0.5), (1, 1.8)], -1.4, -17.6), mouth=("P", [(-23.6, -19.6), (-10.0, -19.0), (-10.6, -16.0), (-22.6, -13.0)]),
+        eye=dict(c=(-13.2, -22.6), r=2.3, brow=[(-15.6, -25.0), (-11.4, -25.2)]), nostril=(-22.8, -21.0), lip=[(-24.0, -19.4), (-12.0, -18.6)], teeth=None,
+        extras=_ACH["extras"][:-1], legs=_legs_scaled(_ACH["legs"], 1.1), ground=_DROP, end=dict(body_w={0: 4.8, 1: 4.4, 2: 4.6}, eye_r=1.7),
+    ),
+    # Ornithomimus (~170 kg): toothless ostrich mimic: small head, long neck, long arms with wing feathers in adults
+    # (feather traces, Zelenitsky et al. 2012), running legs. Colour a guess: ostrich-like dark plumage, bare pinkish legs.
+    "ornithomimus": derive(
+        _ANZ,
+        ramps={"plume": ramp("4a3a2e", "6e5a48", "988068", "c2ab90"), "belly": ramp("d0c4b0", "f0e8d8"), "skin": ramp("6a4c44", "a07c6e"), "beak": ramp("5a4a3e", "a8947c"),
+               "crest": ramp("2a2220", "443836")},
+        shiny={"plume": dict(deg=-10, sat=0.3, val=0.75)}, front=0.94, back=0.94,
+        body=[("E", 2.0, -3.0, 11.0, 7.0, -4), ("E", -5.0, -2.0, 6.2, 6.2, 0), ("E", 8.0, -4.0, 7.0, 6.2, 0),
+              ("T", [(-6.0, -5.0), (-11.0, -12.0), (-12.0, -20.0), (-11.0, -27.0)], [4.2, 2.6, 2.1, 2.1]),
+              ("T", [(12.0, -5.0), (21.0, -7.0), (29.0, -8.0), (35.0, -8.0)], [4.8, 3.2, 2.0, 1.0])],
+        neck=(-11.0, -26.0), head=("L", -23.0, -8.4, [(0, 0.7), (0.4, 1.7), (0.7, 3.0), (1, 3.0)], [(0, 0.8), (0.5, 1.2), (1, 2.0)], 0.6, -29.0),
+        jaw_pivot=(-10.0, -27.4), jaw=("L", -22.0, -9.6, [(0, 0.4), (1, 1.0)], [(0, 0.6), (1, 1.4)], 0.0, -27.0),
+        mouth=("P", [(-22.0, -28.0), (-10.0, -27.8), (-10.6, -26.0), (-20.0, -23.6)]), eye=dict(c=(-12.6, -30.0), r=1.6), lip=[(-22.6, -28.0), (-14.0, -27.6)],
+        extras=[dict(s=("L", -23.2, -17.6, [(0, 0.7), (1, 1.9)], [(0, 0.8), (1, 1.3)], 0.6, -28.6), ramp="beak", z=4.05, group="head", inner=("beak", 0))],
+        lines=[], legs=_legs_scaled(_ANZ["legs"], 1.08), ground=26.0,
+        end=dict(body_w={0: 6.6, 1: 5.4, 2: 5.8},
+                 head=[("S", -11.0, -29.0, 0.0, 3.4, 3.2, 2.8), dict(s=("S", -17.0, -28.2, 0.0, 4.0, 1.4, 1.6), ramp="beak")], eyes=(-12.0, -30.0, 2.6)),
+    ),
+})

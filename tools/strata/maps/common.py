@@ -194,3 +194,39 @@ def check_tags(m):
         if layer not in FORAGE_ITEMS[spot["item"]][1]:
             raise ValueError(f"{m['id']}: forage {spot['item']} at ({spot['x']}, {spot['y']}) doesn't "
                              f"belong in {layer} (FORAGE_ITEMS in common.py)")
+
+
+# ----------------------------------------------------------------------
+# Food webs and trackways (src/strata_web.c, src/strata_tracks.c). Per-map keys, written by
+# gen_maps.py to src/data/strata_webs.h and src/data/strata_tracks.h.
+#
+# web=dict(lull=SPECIES, boom=SPECIES)
+#     The map has a living food web. `lull` is the shy animal that shows itself while hunters
+#     are few; `boom` the hunter that moves in while prey is plentiful. Both must be alive in the
+#     map's era (test/strata_web.c). No web in the impact winter or the ash fall, on purpose.
+# track=trackway(...)
+#     Three prints of one animal, first to freshest, on open ground.
+
+def trackway(species, level, print_cm, hip_cm, at):
+    """print_cm and hip_cm are our estimates for an adult; the strides are chosen for the gait and
+    the speeds follow from R. McN. Alexander's 1976 formula, v = 0.25 g^0.5 s^1.67 h^-1.17."""
+    if len(at) != 3:
+        raise ValueError(f"trackway({species}): {len(at)} prints, expected 3")
+    gaits = []
+    for ratio in (1.4, 2.2, 3.0):   # stride / hip height: walk < 2.0 < trot < 2.9 < run
+        stride = ratio * hip_cm / 100
+        speed = 0.25 * 9.81 ** 0.5 * stride ** 1.67 * (hip_cm / 100) ** -1.17
+        gaits.append((round(stride * 100), round(speed * 3.6)))
+    return dict(species=species, level=level, print_cm=print_cm, hip_cm=hip_cm, gaits=gaits, at=at)
+
+
+def track_objects(m):
+    """The three print objects of a map's `track=`."""
+    if "track" not in m:
+        return []
+    out = []
+    for i, (x, y) in enumerate(m["track"]["at"], 1):
+        event = obj(None, "OBJ_EVENT_GFX_STRATA_TRACKS", x, y, f"Strata_EventScript_Track{i}", flag="FLAG_TEMP_C", elevation=None)
+        del event["local_id"]
+        out.append(event)
+    return out

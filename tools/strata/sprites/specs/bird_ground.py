@@ -9,6 +9,7 @@ along the line."""
 import math
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 
 def arc(cx, cy, rx, ry, a0, a1, n=12):
@@ -325,3 +326,24 @@ SPECS = {
         body_k=0.3,
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Bathornis (~25 kg for a mid-sized species): long-legged flightless hunter, hooked beak, tiny wings, seriema crest (a guess).
+    "bathornis": derive(
+        SPECS["gastornis"],
+        ramps={"body": ramp("4c4034", "6e5e4c", "948268", "bca98a"), "belly": ramp("b0a284", "d8ccae", "f2ead4"), "beak": ramp("6a4420", "b0702e", "e0a254"),
+               "leg": ramp("6e3e2c", "a8603e", "d08c60")},
+        shiny={"body": dict(deg=0, sat=0.2, val=0.8)}, front=0.8, back=0.84,
+        body=[(6.0, -1.0, 13.0, 9.0, 14), (-2.0, -3.0, 8.0, 8.0, 0), (14.0, 1.0, 8.0, 6.0, 12)],
+        neck=dict(pts=[(-4.5, -6.0), (-8.0, -14.0), (-9.0, -23.0)], radii=[6.4, 4.0, 3.6]), head=[(-10.5, -26.0, 5.0, 4.4, 0)],
+        beak=dict(upper=dict(pts=[(-13.5, -26.4), (-18.0, -26.0), (-21.4, -24.4), (-22.4, -21.6)], radii=[2.8, 2.3, 1.5, 0.5]),
+                  lower=dict(pts=[(-13.5, -23.6), (-18.0, -23.2), (-20.0, -23.0)], radii=[1.6, 1.1, 0.6]), hinge=(-13.5, -24.4)),
+        eye=((-10.6, -27.2), 1.4, 0.9), regions=[dict(ramp="belly", below=(4.0, 0.16), on="body")], marks=[dict(pts=[(-8.0, -30.0), (-5.0, -33.0)], color=("body", 1), on="head")],
+        legs=[dict(near=False, swing=-1, hip=(9.0, 5.0), ankle=(13.5, 17.0), foot=(9.5, 30.0), toes=[(3.0, 31.0), (6.0, 32.0), (12.4, 31.4)],
+                   tibia_r=(4.6, 2.0), tarsus_r=(1.5, 1.3), toe_r=1.0, tibia_ramp="body"),
+              dict(near=True, swing=1, hip=(2.0, 5.5), ankle=(6.0, 17.0), foot=(1.5, 30.0), toes=[(-5.4, 31.0), (-2.4, 32.2), (4.6, 31.6)],
+                   tibia_r=(5.0, 2.2), tarsus_r=(1.6, 1.4), toe_r=1.05, tibia_ramp="body")],
+        ow_end=dict(beak_len=6.0, beak_w=3.0, head_w=1.1, leg_len=0.9, leg_w=0.9),
+    ),
+})

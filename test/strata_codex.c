@@ -136,6 +136,22 @@ TEST("Codex sort orders list every Strata species once")
     }
 }
 
+// StringCompare puts a name after the longer names it begins (EOS is 0xFF); a reader expects
+// Castor before Castoroides.
+static s32 CompareNames(const u8 *a, const u8 *b)
+{
+    for (; *a == *b; a++, b++)
+    {
+        if (*a == EOS)
+            return 0;
+    }
+    if (*a == EOS)
+        return -1;
+    if (*b == EOS)
+        return 1;
+    return *a - *b;
+}
+
 TEST("Codex sort orders are sorted")
 {
     u32 i;
@@ -144,7 +160,7 @@ TEST("Codex sort orders are sorted")
     {
         enum Species a = NationalPokedexNumToSpecies(gPokedexOrder_Alphabetical[i - 1]);
         enum Species b = NationalPokedexNumToSpecies(gPokedexOrder_Alphabetical[i]);
-        EXPECT_LE(StringCompare(gSpeciesInfo[a].speciesName, gSpeciesInfo[b].speciesName), 0);
+        EXPECT_LT(CompareNames(gSpeciesInfo[a].speciesName, gSpeciesInfo[b].speciesName), 0);
 
         a = NationalPokedexNumToSpecies(gPokedexOrder_Weight[i - 1]);
         b = NationalPokedexNumToSpecies(gPokedexOrder_Weight[i]);
@@ -384,7 +400,9 @@ TEST("The Codex's grades and stand-ins are labelled as stand-ins")
         SPECIES_ASTERIORNIS, SPECIES_GALLINULOID, SPECIES_PROTOCHELYD, SPECIES_OMOMYS, SPECIES_PARAMYS,
         SPECIES_HYRACHYUS, SPECIES_APHELOPS, SPECIES_HYPOHIPPUS, SPECIES_DOUGLASSCIUR, SPECIES_COSORYX,
         SPECIES_VULPES, SPECIES_SUBHYRACODON, SPECIES_TELEOCERAS, SPECIES_PROTOHIPPUS, SPECIES_CENTROCERCUS,
-        SPECIES_MACROCHELYS,
+        SPECIES_MACROCHELYS, SPECIES_PROCERBERUS, SPECIES_PROTUNGULAT, SPECIES_HOMOGALAX, SPECIES_MESONYX,
+        SPECIES_STYLINODON, SPECIES_MEGACEROPS, SPECIES_PROTAPIRUS, SPECIES_EUTYPOMYS,
+        SPECIES_AEPYCAMELUS, SPECIES_TAPIRUS, SPECIES_CASTOROIDES,
     };
     enum Species species = SPECIES_NONE;
     const struct StrataEvidence *evidence;
@@ -440,10 +458,13 @@ TEST("The EVIDENCE page reads genus, site, age, record, then the evidence")
 static void SetSeen(enum Species species, bool32 seen)
 {
     u32 bit = SpeciesToNationalPokedexNum(species) - 1;
+    u32 index = bit / 8;
+    u8 *byte = index < NUM_DEX_FLAG_BYTES_SAVEBLOCK1 ? &gSaveBlock1Ptr->dexSeen[index]
+             : &gSaveBlock3Ptr->dexSeenExtra[index - NUM_DEX_FLAG_BYTES_SAVEBLOCK1];
     if (seen)
-        gSaveBlock1Ptr->dexSeen[bit / 8] |= 1 << (bit % 8);
+        *byte |= 1 << (bit % 8);
     else
-        gSaveBlock1Ptr->dexSeen[bit / 8] &= ~(1 << (bit % 8));
+        *byte &= ~(1 << (bit % 8));
 }
 
 static void SetAllSeen(bool32 seen)

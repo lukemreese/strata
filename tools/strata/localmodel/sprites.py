@@ -46,10 +46,22 @@ PLAN_ACCEPT = {
     "ornithischian": DINOSAUR,
     "croc_champsosaur": ["crocodile", "croc", "alligator", "gharial", "gavial", "caiman", "crocodilian"],
     "turtle": ["turtle", "tortoise", "terrapin"],
+    "sprawler": ["lizard", "salamander", "newt", "iguana", "monitor", "monitor lizard", "gecko", "reptile"],
+    "frog": ["frog", "toad"],
+    "snake": ["snake", "python", "boa", "serpent", "viper", "rattlesnake"],
+    "pterosaur": ["pterosaur", "pterodactyl", "pteranodon", "quetzalcoatlus"],
 }
 
 # Added to the plan's list for one species.
 SPECIES_ACCEPT = {
+    # part 4
+    "phenacodus": ["dog", "tapir", "horse", "deer"], "palaeonictis": ["cat", "civet", "weasel", "dog", "marten"],
+    "dissacus": ["wolf", "dog", "hyena", "fox"], "mesonyx": ["wolf", "dog", "hyena"],
+    "dinictis": ["cat", "sabertooth", "saber-toothed cat", "sabertooth cat", "tiger", "leopard", "cougar"], "barbourofel": ["cat", "sabertooth", "saber-toothed cat", "sabertooth cat", "tiger", "leopard", "cougar"],
+    "smilodon": ["cat", "sabertooth", "saber-toothed cat", "sabertooth cat", "tiger", "leopard", "cougar"],
+    "synthetocera": ["deer", "antelope", "pronghorn", "gazelle"], "aepycamelus": ["camel", "giraffe", "llama"],
+    "gulo": ["wolverine", "badger", "bear", "skunk"], "ursus": ["bear", "grizzly", "brown bear"],
+    "odocoileus": ["deer", "mule deer", "stag", "buck", "elk"],
     # small_mammal
     "cimolestes": ["weasel"], "didelphodon": ["badger", "otter", "tasmanian devil"],
     "loxolophus": ["raccoon", "civet", "dog", "coati"], "carsioptych": ["pig", "hog", "tapir", "peccary"],

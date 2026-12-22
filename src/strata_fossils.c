@@ -12,13 +12,30 @@
 
 // Fossils (outline §3.5, roadmap F4/S4). When the rig's extinction filter drops a party or PC
 // animal (src/lineage.c), its lineage is recorded here:
-// - a save flag per lineage (FLAG_STRATA_FOSSIL_BASE + slot), read by the Fossil Case and the
+// - a saved bit per lineage (slots 0-63: FLAG_STRATA_FOSSIL_BASE + slot; the rest: SaveBlock3),
+//   read by the Fossil Case and the
 //   Hall of Lost Lineages. The era is the filter that drops the species, so it isn't stored.
 // - the losses of the last jump (EWRAM), for the rig's loss list.
 
 #include "data/strata_fossils.h"
 
-STATIC_ASSERT(ARRAY_COUNT(sStrataFossils) <= STRATA_FOSSIL_FLAG_COUNT, StrataFossilSlotsFit);
+STATIC_ASSERT(ARRAY_COUNT(sStrataFossils) <= STRATA_FOSSIL_SLOT_COUNT, StrataFossilSlotsFit);
+
+static bool32 SlotIsSet(u32 slot)
+{
+    if (slot < STRATA_FOSSIL_FLAG_COUNT)
+        return FlagGet(FLAG_STRATA_FOSSIL_BASE + slot);
+    slot -= STRATA_FOSSIL_FLAG_COUNT;
+    return (gSaveBlock3Ptr->strataFossils[slot / 8] >> (slot % 8)) & 1;
+}
+
+void Fossil_ClearAll(void)
+{
+    u32 i;
+    for (i = 0; i < STRATA_FOSSIL_FLAG_COUNT; i++)
+        FlagClear(FLAG_STRATA_FOSSIL_BASE + i);
+    memset(gSaveBlock3Ptr->strataFossils, 0, sizeof(gSaveBlock3Ptr->strataFossils));
+}
 
 // Text width of the field message box (27 tiles, minus a margin).
 #define MESSAGE_WIDTH 208
@@ -37,21 +54,25 @@ s32 Fossil_GetSlot(enum Species species)
 bool32 Fossil_Has(enum Species species)
 {
     s32 slot = Fossil_GetSlot(species);
-    return slot >= 0 && FlagGet(FLAG_STRATA_FOSSIL_BASE + slot);
+    return slot >= 0 && SlotIsSet(slot);
 }
 
 void Fossil_Set(enum Species species)
 {
     s32 slot = Fossil_GetSlot(species);
-    if (slot >= 0)
+    if (slot < 0)
+        return;
+    if (slot < STRATA_FOSSIL_FLAG_COUNT)
         FlagSet(FLAG_STRATA_FOSSIL_BASE + slot);
+    else
+        gSaveBlock3Ptr->strataFossils[(slot - STRATA_FOSSIL_FLAG_COUNT) / 8] |= 1 << ((slot - STRATA_FOSSIL_FLAG_COUNT) % 8);
 }
 
 u32 Fossil_Count(void)
 {
     u32 i, count = 0;
     for (i = 0; i < ARRAY_COUNT(sStrataFossils); i++)
-        count += FlagGet(FLAG_STRATA_FOSSIL_BASE + i) ? 1 : 0;
+        count += SlotIsSet(i) ? 1 : 0;
     return count;
 }
 
@@ -72,7 +93,7 @@ u32 Fossil_CountForEra(enum StrataEra era)
     u32 i, count = 0;
     for (i = 0; i < ARRAY_COUNT(sStrataFossils); i++)
     {
-        if (FlagGet(FLAG_STRATA_FOSSIL_BASE + i) && Fossil_GetEra(sStrataFossils[i].species) == era)
+        if (SlotIsSet(i) && Fossil_GetEra(sStrataFossils[i].species) == era)
             count++;
     }
     return count;
@@ -298,7 +319,7 @@ void Strata_PushFossilList(void)
             u8 *name, *end;
             enum Species species = sStrataFossils[i].species;
 
-            if (!FlagGet(FLAG_STRATA_FOSSIL_BASE + i) || Fossil_GetEra(species) != era)
+            if (!SlotIsSet(i) || Fossil_GetEra(species) != era)
                 continue;
             // The menu frees the names.
             name = Alloc(40);
@@ -363,7 +384,7 @@ bool32 Fossil_BufferHallText(enum StrataEra era, u8 *dest)
         u8 word[48];
         u8 *end;
 
-        if (!FlagGet(FLAG_STRATA_FOSSIL_BASE + i) || Fossil_GetEra(species) != era)
+        if (!SlotIsSet(i) || Fossil_GetEra(species) != era)
             continue;
         n++;
         word[0] = EOS;

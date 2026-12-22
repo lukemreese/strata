@@ -22,6 +22,14 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Log
 
+### 2026-12-21 (151 animals, food webs, trackways)
+- 64 species (`roster/part4.py`), living food webs on 30 maps, trackways on 8 (design doc 7.10-7.12).
+- Balance: smaller act 4 animals gave less EXP, so TEAMs met Coryphodon at 27, not 28, one level short
+  of Sifrhippus' Magical Leaf, and lost 3 of 3. It is now learned at 25: 9 wins in 9.
+- Local gate (GitHub Actions is disabled): check.py all passed; make check 5686 passed, 0 failed, 19
+  known failing, 9 expected failing, 419 to do, 6133 total; 36 scenario runs, all passed.
+- Not verified: loading a real v1.0 save (the layout is tested, not a file); how the cries sound.
+
 ### 2026-12-21 (art, balance, expansion 1.17.3)
 - Decided by the lead: Halvorsen is "she"; the easy fights may be harder.
 - Merged pokeemerald-expansion 1.17.3. Its AI fix (stat-lowering moves were overrated in single

@@ -8,6 +8,7 @@ Branch bark is the same in every primate spec.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 BARK = ramp("54422f", "7c664c")
 EYE = ramp("c8902e")
@@ -174,3 +175,14 @@ SPECS = {
         fur_dashes=(3, 6),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Cantius (~1.5 kg): Notharctus' forerunner, smaller and shorter-tailed, the same mask starting. Coat a guess.
+    "cantius": derive(
+        SPECS["notharctus"],
+        ramps={"fur": ramp("5a4630", "806646", "a88c64", "ccb48c"), "tawny": ramp("6e4a28")},
+        shiny={"fur": dict(deg=0, sat=0.3, val=1.05)}, body=dict(L=12.0, chest=8.4, waist=7.8, hip=10.4), head=dict(cr=5.6, ml=3.2),
+        tail=dict(len=30.0, r=(1.9, 2.6, 2.0)), front=1.02, back=1.06,
+    ),
+})

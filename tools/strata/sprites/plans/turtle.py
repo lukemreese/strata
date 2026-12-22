@@ -29,7 +29,8 @@ the vertebral knobs; lateral keels follow), keel_w (knob width), serr / serr_len
 size), hook (beak hook), neck (neck length), tail (tail length), crest (tail
 saw-crest height), legs ("snapper" | "tortoise"), eye_k, gape (frame 2 jaw angle),
 lure (Macrochelys' tongue lure), rings (tortoise growth annuli on the scutes),
-tubercles (skin texture), algae (sparse lighter flecks on the carapace).
+tubercles (skin texture), algae (sparse lighter flecks on the carapace),
+scutes (False: the leathery shell of a softshell, no seams).
 
 Views:
     side()       profile, head left; frame 2 lunges and gapes (tortoise: lifts its head)
@@ -75,7 +76,7 @@ DEFAULTS = dict(
     keel=1.0, keel_w=0.07, serr=3, serr_len=2.4, wid=0.80,
     head=1.0, hook=1.0, neck=1.0, neck_up=4, tail=1.0, crest=1.0,
     legs="snapper", eye_k=1.0, gape=24, lunge=8, lure=False,
-    rings=False, tubercles=True, algae=False,
+    rings=False, tubercles=True, algae=False, scutes=True,
     far_light=-0.25, walk_swing=14,
     ow=dict(tracks="TRACKS_FOOT", end_zoom=1.3),
 )
@@ -291,7 +292,8 @@ def side(p, phase=0, step=None):
 
     def details(cv):
         big = cv.big
-        _shell_seams(cv, p, shell, big)
+        if p["scutes"]:
+            _shell_seams(cv, p, shell, big)
         if big and p["tubercles"]:  # sparse tubercles on the skin
             cv.texture("skin", lambda px, py: py % 2 == 0 and (px + py // 2 * 3) % 4 == 0, -1, 1, 3)
         if big and p["algae"]:
@@ -500,7 +502,7 @@ def topdown(p, yaw, fs, phase=0, step=None, ow=False):
             cv.polyline(ring(mf), dark)
         wv = b * 0.30
         vs = [a * (0.80 - 0.32 * k) for k in range(6)]
-        if big or ow:
+        if p["scutes"] and (big or ow):
             # vertebral row (hexagons) down the midline
             for k in range(5):
                 v0, v1 = vs[k], vs[k + 1]
@@ -515,7 +517,7 @@ def topdown(p, yaw, fs, phase=0, step=None, ow=False):
                     ang = math.atan2(su * 1.0, (v / a) * 1.15)
                     cv.line(P(su * wv * 0.8, v), P(b * mf * math.sin(ang), a * mf * math.cos(ang)), dark)
         if big:
-            for i in range(18):  # marginal seams
+            for i in range(18 if p["scutes"] else 0):  # marginal seams
                 ang = 2 * math.pi * (i + 0.5) / 18
                 cv.line(P(b * mf * math.sin(ang), a * mf * math.cos(ang)),
                         P(b * 0.98 * math.sin(ang), a * 0.98 * math.cos(ang)), dark)

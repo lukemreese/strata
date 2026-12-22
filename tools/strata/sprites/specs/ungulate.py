@@ -6,6 +6,7 @@ habitat (noted per species); pronghorn and bighorn colours are real.
 """
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.ungulate import FOOTPRINT_PAD
 
 
@@ -323,3 +324,60 @@ SPECS = {
         ow_ramps=dict(rump="pale", rump_w=0.6, muzzle="pale"),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+SPECS.update({
+    # Phenacodus (~40 kg): long body, long heavy tail, five-toed feet, small head. Coat a guess: tawny with pale stripes.
+    "phenacodus": derive(
+        SPECS["merycoidodon"],
+        ramps={"fur": ramp("5a4022", "805e34", "a8824e", "cba876"), "pale": ramp("c8b288", "ecdcb8"), "dark": ramp("2e2012", "4c3820")},
+        shiny={"fur": dict(deg=30, sat=0.7, val=0.95)}, front=1.02, back=1.08,
+        body=dict(L=21.0, top_s=-8.0, top_h=-9.6, chest=11.0, waist=10.0, hip=11.4, sag=-0.6),
+        leg=dict(h=11.0, fr=(2.6, 1.8, 1.2, 1.2), hr=(3.2, 2.0, 1.2, 1.2), toes=(4, 4), side=(0.6, 0.3)),
+        neck=dict(pts=[(0.5, 4.0), (-3.0, -0.6), (-4.8, -4.0)], r=[4.8, 4.0, 3.4]),
+        head=dict(cr=3.6, ml=7.6, md=4.6, mt=3.0, drop=0.6, jaw=1.0, face=22.0), horns=[], ear=dict(h=3.0, w=2.6, lean=24.0),
+        tail=dict(len=22.0, a0=58.0, r=(2.8, 2.2, 1.0)), eye=dict(ring=None),
+        marks=[dict(on="torso", kind="stripes", period=4.4, width=1.2, x=(-4.0, 14.0), lean=0.2, above=-2.0, ramp="pale"), socks(3.0), tail_tip(0.7)],
+    ),
+    # Synthetoceras tricornatus (~175 kg): two curved brow horns and one long forked horn on the nose. Coat a guess.
+    "synthetocera": derive(
+        SPECS["cosoryx"],
+        ramps={"fur": ramp("5e3c26", "845838", "ac7c52", "cfa67c"), "horn": ramp("3e342a", "6e6050", "a49480")},
+        shiny={"fur": dict(deg=16, sat=0.8, val=1.0)}, front=1.0, back=1.06, icon=0.48,
+        body=dict(L=19.0, top_s=-8.6, top_h=-8.4, chest=11.4, waist=9.4, hip=10.6), leg=dict(h=13.5, fr=(2.4, 1.6, 0.95, 1.0), hr=(2.9, 1.8, 1.0, 1.0)),
+        neck=dict(pts=[(0.5, 4.0), (-3.6, -2.0), (-5.4, -6.4)], r=[4.6, 3.6, 3.0]), head=dict(cr=3.4, ml=10.0, md=4.4, mt=2.6, face=30.0),
+        horns=[dict(base=(0.6, -2.6), pts=[(0, 0), (1.6, -4.0), (0.6, -7.6), (-1.6, -9.6)], r=[1.1, 1.0, 0.8, 0.4], far=(-1.6, 0.2),
+                    end=[(0, 0), (1.6, -3.4), (1.4, -7.0)], end_r=[0.9, 0.7, 0.4], spread=0.35),
+               dict(base=(-8.0, -1.4), pts=[(0, 0), (-1.6, -4.4), (-3.4, -8.4), (-6.8, -12.0)], r=[1.3, 1.1, 1.0, 0.45], far=(0.0, 0.0),
+                    end=[(0, 0), (0.0, -3.0), (1.8, -7.0)], end_r=[0.9, 0.8, 0.4], spread=0.02),
+               dict(base=(-8.0, -1.4), pts=[(-3.2, -8.0), (-2.4, -13.4)], r=[0.95, 0.42], far=(0.0, 0.0),
+                    end=[(0.0, -3.0), (1.8, -7.0)], end_r=[0.8, 0.4], spread=0.02)],
+        marks=[tail_tip(0.0, "pale"), head_ell(-8.6, 0.6, 2.0, 1.5, "pale"), dict(on="legs", kind="socks", h=5.0, ramp="dark")],
+    ),
+    # Aepycamelus (~700 kg): a camel with a giraffe's neck and legs, the head ~3 m up. Coat a guess.
+    "aepycamelus": derive(
+        SPECS["procamelus"],
+        ramps={"fur": ramp("7c5a30", "a67e48", "caa66a", "e6cc98")},
+        shiny={"fur": dict(deg=-12, sat=0.8, val=0.8)}, ow=dict(size=64), front=0.82, back=0.88, icon=0.4,
+        body=dict(L=17.0, top_s=-9.0, top_h=-7.4, chest=11.0, waist=9.0, hip=9.6),
+        leg=dict(h=23.0, fr=(2.6, 1.7, 1.1, 1.1), hr=(3.0, 1.9, 1.1, 1.1)),
+        neck=dict(pts=[(0.5, 3.6), (-4.0, -8.0), (-6.0, -18.0), (-7.0, -25.0)], r=[4.8, 3.4, 2.8, 2.6]),
+        head=dict(cr=3.0, ml=8.6), marks=[head_ell(-7.2, 0.4, 2.0, 1.8, "pale"), tail_tip(0.5),
+               dict(on="torso", kind="spots", step=(5.0, 4.0), r=1.3, above=0.0, x=(-9.0, 12.0), ramp="pale")],
+    ),
+    # Odocoileus hemionus from life (~80 kg): grey-brown, huge ears, white rump, black tail tip, forked antlers.
+    "odocoileus": derive(
+        SPECS["cosoryx"],
+        ramps={"fur": ramp("5a4a3c", "7e6a56", "a48e76", "c6b298"), "pale": ramp("d8d0c0", "faf6ee"), "horn": ramp("5a4630", "8a6e4c", "bca27a")},
+        shiny={"fur": dict(deg=0, sat=1.6, val=1.06)}, ow=dict(end_zoom=1.05, scale=0.4), front=1.0, back=1.06, icon=0.48,
+        body=dict(L=18.0, top_s=-7.8, top_h=-8.2, chest=10.6, waist=8.8, hip=10.0), leg=dict(h=14.5, fr=(2.2, 1.4, 0.8, 0.9), hr=(2.7, 1.6, 0.85, 0.9)),
+        neck=dict(pts=[(0.5, 4.0), (-3.6, -2.4), (-5.4, -8.0)], r=[4.2, 3.2, 2.7]), head=dict(cr=3.2, ml=7.8),
+        ear=dict(h=6.4, w=3.0, lean=42.0, dx=0.6),
+        horns=[dict(base=(0.2, -2.6), pts=[(0, 0), (2.8, -4.2), (2.2, -8.0), (4.8, -11.4)], r=[0.85, 0.75, 0.65, 0.35], far=(-2.0, 0.2),
+                    end=[(0, 0), (2.4, -3.4), (3.4, -7.0)], end_r=[0.8, 0.7, 0.4], spread=0.4),
+               dict(base=(0.2, -2.6), pts=[(2.3, -7.6), (-0.6, -11.4)], r=[0.6, 0.35], far=(-2.0, 0.2), end=[(2.6, -4.0), (1.0, -7.4)], end_r=[0.6, 0.35], spread=0.4),
+               dict(base=(0.2, -2.6), pts=[(2.8, -4.2), (6.6, -6.8)], r=[0.6, 0.35], far=(-2.0, 0.2), end=[(2.4, -3.4), (5.0, -5.4)], end_r=[0.6, 0.35], spread=0.4)],
+        marks=[dict(on="torso", kind="rump", e=(10.4, -3.0, 3.4, 4.4), ramp="pale"), dict(on="tail", kind="tip", f=0.0, ramp="pale"),
+               head_ell(-6.6, 0.8, 2.6, 1.8, "pale"), head_ell(-7.6, 0.0, 1.0, 0.9, "dark")],
+    ),
+})

@@ -1121,6 +1121,116 @@ def ending_smoke(g, args):
     g.check(g.cb2() == "CB2_Credits", "still on the credits (no reset)")
 
 
+# ---------------------------------------------------------------------------
+# Food webs (src/strata_web.c) and trackways (src/strata_tracks.c)
+
+@scenario
+def food_web(g, args):
+    """The Levee's food web: the field log in balance, a wild battle won tips it, hunters thinned out
+    bring the shy animal, and walking settles it again."""
+    mi = world.MapInfo("StrataLevee")
+    grass = set(t for t in mi.reachable if mi.behavior[t] in ("TALL_GRASS", "LONG_GRASS")
+                and t not in mi.trigger_tiles and t not in mi.blocked_by_objects)
+    pair = next(t for t in sorted(grass) if (t[0] + 1, t[1]) in grass)
+    quickstart_act(g, mi, pair[0], pair[1], level=50, encounters=True)
+    base = g.read("gSaveBlock3Ptr", 4)
+    webs = base + g.const("offsetof(struct SaveBlock3, strataWebs)")
+    index = web_index(g, "MAP_STRATA_LEVEE")
+
+    def web():
+        raw = [g.read(webs + 3 * index + i, 1) for i in range(3)]
+        return [v - 256 if v > 127 else v for v in raw]
+
+    g.check(web() == [0, 0, 0], "a new game's web is in balance")
+    field_log(g, "web_balanced")
+    wild_battle(g)
+    g.battle("fight")
+    settle(g)
+    g.check(sum(web()) == -1, f"one animal driven off tips the web by one ({web()})")
+    g.write(webs + 3 * index + 2, 0xFC)      # hunters at -4
+    field_log(g, "web_lull")
+    seen = []
+    for _ in range(40):
+        for tier, value in enumerate((0, 0, 0xFC)):     # hold the state still while we look
+            g.write(webs + 3 * index + tier, value)
+        wild_battle(g)
+        g.wait_until(lambda: "wild " in g.battle_text(), 900, "the wild animal's name")
+        seen.append(g.battle_text())
+        found = "Ornithomimus" in seen[-1]
+        if found:
+            g.screenshot("shy_visitor")
+        g.battle("run", max_actions=20)
+        settle(g)
+        if found:
+            break
+    g.check(found, f"the shy visitor came within {len(seen)} encounters")
+
+
+def web_index(g, map_const):
+    """The index of a map in sStrataWebs (three u16 per row, padded to 8 bytes)."""
+    want = g.const(map_const)
+    i = 0
+    while g.read(g.sym["sStrataWebs"] + 8 * i, 2) != want:
+        i += 1
+        if i > 64:
+            raise TestFailure(f"{map_const} has no food web")
+    return i
+
+
+def wild_battle(g, limit=600):
+    steps = 0
+    while not g.st["inBattle"] and g.cb2() == "CB2_Overworld":
+        g.walk("left" if steps % 2 else "right", 1)
+        steps += 1
+        if steps > limit:
+            raise TestFailure(f"no wild encounter in {limit} steps")
+    return steps
+
+
+@scenario
+def trackways(g, args):
+    """Every trail: its three prints are reachable, the size and gait read, the approach that suits
+    the gait starts the battle with its maker, and the prints are gone afterwards. On the first
+    map a wrong approach too: the trail goes cold, with no battle."""
+    first = True
+    for name in world.strata_maps():
+        mi = world.MapInfo(name)
+        prints = [(o["x"], o["y"]) for o in mi.objects if o["graphics_id"] == "OBJ_EVENT_GFX_STRATA_TRACKS"]
+        if not prints or (args.map and name not in args.map):
+            continue
+        g.check(len(prints) == 3, f"{name}: three prints")
+        for wrong in ([True, False] if first else [False]):
+            quickstart_act(g, mi, prints[0][0], prints[0][1] + 1, level=60, encounters=False)
+            for i, pos in enumerate(prints[:2]):
+                stand_and_face(g, mi, [pos])
+                g.press("A", 4, 20)
+                g.wait_text()
+                g.screenshot(f"{name}_print{i + 1}")
+                g.talk()
+            gait = g.var("VAR_TEMP_D") - 1
+            g.check(0 <= gait < 3, f"{name}: a gait was rolled ({gait})")
+            stand_and_face(g, mi, [prints[2]])
+            g.press("A", 4, 20)
+            g.wait_until(lambda: g.menu_open(), 600, "the approach menu")
+            g.wait(20)
+            g.screenshot(f"{name}_choice")
+            for _ in range((gait + 1) % 3 if wrong else gait):
+                g.press("DOWN", 4, 8)
+            g.press("A", 4, 20)
+            result = g.talk()
+            if wrong:
+                g.check(result != "battle" and not g.st["inBattle"], f"{name}: a wrong approach finds nothing")
+            else:
+                g.check(result == "battle", f"{name}: the right approach finds the animal ({result})")
+                g.wait(200)
+                g.screenshot(f"{name}_battle")
+                g.battle("run", max_actions=20)
+                settle(g)
+            g.check(g.flag("FLAG_TEMP_C"), f"{name}: the trail is used up")
+            g.screenshot(f"{name}_after")
+        first = False
+
+
 # The present-day subplot (S1): src/strata_story.c, the hub map scripts
 
 STORY_TEAM = [("SPECIES_CIMOLESTES", 30)]
@@ -1265,7 +1375,11 @@ def codex_set_dex(g, species, caught=True):
     bit = c(species.replace("SPECIES_", "NATIONAL_DEX_")) - 1
     fields = ["dexSeen"] + (["dexCaught"] if caught else [])
     for field in fields:
-        addr = sb1 + c(f"__builtin_offsetof(struct SaveBlock1, {field})") + bit // 8
+        limit = c("NUM_DEX_FLAG_BYTES_SAVEBLOCK1")
+        if bit // 8 < limit:
+            addr = sb1 + c(f"__builtin_offsetof(struct SaveBlock1, {field})") + bit // 8
+        else:   # later species: SaveBlock3 (GetDexFlagByte, src/pokedex.c)
+            addr = g.read("gSaveBlock3Ptr", 4) + c(f"__builtin_offsetof(struct SaveBlock3, {field}Extra)") + bit // 8 - limit
         value = g.read(addr, 1) | (1 << (bit % 8))
         g.runner.cmd(f"w8 {addr:x} {value:x}")
 
@@ -1290,13 +1404,21 @@ def codex_wait(g, task, what):
 
 def codex_goto(g, species, cursor):
     """From the Codex list, move to `species`' Codex number and open its info page.
-    `cursor` is [list position], kept across calls (the list remembers it)."""
+    The position is read from the game: a press during a scroll is lost, one held a frame too
+    long scrolls twice. `cursor` is kept for the callers and updated."""
     target = g.const(species.replace("SPECIES_", "HOENN_DEX_")) - 1
-    while cursor[0] != target:
-        key = "DOWN" if target > cursor[0] else "UP"
-        g.press(key, 2, 2)
+    field = g.const("offsetof(struct PokedexView, selectedPokemon)")
+
+    def selected():
+        return g.read(g.read("sPokedexView", 4) + field, 2)
+
+    for _ in range(600):
+        if selected() == target:
+            break
+        g.press("DOWN" if target > selected() else "UP", 2, 10)
         g.wait_until(lambda: "Task_HandlePokedexInput" in g.tasks(), 300, "the list to scroll")
-        cursor[0] += 1 if key == "DOWN" else -1
+    g.check(selected() == target, f"the list reaches {species} (entry {target + 1})")
+    cursor[0] = target
     g.press("A", 4, 10)
     codex_wait(g, "Task_HandleInfoScreenInput", "the info page")
     dexnum = g.read(g.read("sPokedexListItem", 4), 2)
@@ -2038,8 +2160,7 @@ Q3_NOTES = ["StrataIceMargin_EventScript_NoteIce", "StrataIceMargin_EventScript_
 @scenario
 def q3_codex(g, args):
     """Codex EVIDENCE and LINEAGE pages of the animals the Q1 fact-check changed."""
-    # One animal per run: codex_goto's position count drifts over long list moves, and a second
-    # quick-start from inside the Codex hangs. STRATA_Q3_SPECIES names it (default: the first).
+    # One animal per run: a second quick-start from inside the Codex hangs. STRATA_Q3_SPECIES names it (default: the first).
     species = os.environ.get("STRATA_Q3_SPECIES", Q3_SPECIES[0])
     name = species.replace("SPECIES_", "").lower()
     g.quickstart("MAP_STRATA_FIELD_STATION", 6, 6, story=3, era=1, party=[(s, 30) for s in Q3_SPECIES])

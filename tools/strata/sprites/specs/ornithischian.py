@@ -3,6 +3,7 @@ specs/fish.py for the common keys and plans/theropod.py (the dinosaur kit) for
 the shape data, pose groups, limbs, extras and end-on views."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 
 SPECS = {
     # Triceratops horridus, Hell Creek Fm (66 Ma): 8.5 m, ~9 t, the commonest
@@ -422,3 +423,56 @@ SPECS = {
         ),
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+_T, _A = SPECS["triceratops"], SPECS["ankylosaurus"]
+SPECS.update({
+    # Torosaurus latus (~7 t): the longest frill of the horned dinosaurs, thin, with two holes (skin-covered in life).
+    # Colour a guess: slate body, blue-grey frill with dark eyespots over the holes.
+    "torosaurus": derive(
+        _T,
+        ramps={"skin": ramp("2c343a", "46525a", "66757c", "8c9ba0"), "belly": ramp("8a8c84", "b0b2a6", "d4d4c6"), "frill": ramp("7a3c30", "b0624a"),
+               "horn": ramp("80786a", "d8d0ba")},
+        shiny={"skin": dict(deg=160, sat=0.9, val=1.0), "frill": dict(deg=20, sat=1.1, val=1.05)},
+        extras=[dict(s=("R", ("E", -13.0, -18.5, 9.6, 18.0, 30), 0.16, 1.4), ramp="frill", z=3.5, group="head", region=("skin", [(-40, 50), (0, 50)]), inner=("skin", 0)),
+                dict(s=("E", -10.6, -21.5, 3.6, 6.6, 30), ramp="skin", z=3.55, group="head", light=-0.35, inner=("skin", 0))] + _T["extras"][1:],
+        knobs=[],
+        end=dict(extras=[dict(s=("R", ("D", -14.0, -20.0, 0.0, 18.0, 17.0, 2.0), 0.2, 1.4), ramp="frill", group="head", z=-1.0, inner=("skin", 0)),
+                         dict(s=("D", -13.0, -23.0, 7.5, 7.0, 5.0, 2.2), ramp="skin", group="head", z=-0.9, mirror=True, light=-0.3, inner=("skin", 0))]
+                 + _T["end"]["extras"][1:]),
+    ),
+    # Leptoceratops gracilis (~100 kg): hornless, short stubby frill, deep hooked beak, light enough to trot. Colour a guess.
+    "leptoceratop": derive(
+        _T,
+        ramps={"skin": ramp("4a3a20", "6e5830", "967c48", "bea26c"), "belly": ramp("b09c70", "d4c298", "f0e4c4"), "frill": ramp("38563a", "5a8250"),
+               "horn": ramp("6e6248", "c8b88e")},
+        front=0.856, back=0.856, icon=0.42, shiny={"skin": dict(deg=-20, sat=0.6, val=0.9), "frill": dict(deg=120, sat=1.0, val=1.05)},
+        body=[("E", 2.0, 1.0, 14.0, 9.0, 0), ("E", 10.0, 0.0, 8.0, 8.4, 0), ("E", -8.0, 2.0, 7.6, 7.6, 0),
+              ("T", [(-9.0, 0.0), (-15.0, -3.0)], [6.6, 6.0]), ("T", [(14.0, -1.0), (22.0, -1.0), (29.0, 2.0), (34.0, 6.0)], [6.4, 4.4, 2.8, 1.2])],
+        head=("L", -35.0, -13.0, [(0, 1.6), (0.2, 4.0), (0.5, 6.0), (0.8, 6.8), (1, 6.4)], [(0, 3.6), (0.25, 5.2), (0.6, 5.8), (1, 5.4)], 0.6, -4.0),
+        eye=dict(c=(-22.0, -7.0), r=1.6, brow=[(-24.4, -9.2), (-20.4, -9.6)]), nostril=(-30.0, -5.4), lip=[(-33.0, 0.6), (-26.0, 0.2), (-21.0, 1.0)],
+        extras=[dict(s=("R", ("E", -13.0, -9.4, 6.0, 7.6, 24), 0.2, 1.4), ramp="frill", z=3.5, group="head", inner=("skin", 0)),
+                dict(s=("L", -35.6, -29.4, [(0, 1.4), (0.5, 3.6), (1, 5.0)], [(0, 4.4), (0.5, 4.8), (1, 5.2)], 0.6, -4.0), ramp="horn", z=4.05, group="head", inner=("horn", 0))],
+        knobs=[], lines=[("head", [(-19.0, -4.0), (-15.0, -1.0)], -1, True)],
+        legs=[dict(near=False, swing=1, z=-2, pts=[(13.0, 2.0), (13.0, 10.0), (15.0, 19.0)], radii=[4.6, 3.0, 2.4], foot=("E", 14.0, 20.5, 3.4, 1.6)),
+              dict(near=False, swing=-1, z=-2, pts=[(-4.0, 4.0), (-5.0, 12.0), (-4.0, 19.0)], radii=[3.6, 2.6, 2.2], foot=("E", -4.6, 20.5, 3.0, 1.5)),
+              dict(near=True, swing=-1, z=2, pts=[(10.0, 2.0), (9.0, 10.0), (11.0, 19.0)], radii=[5.0, 3.2, 2.6], thigh=("E", 10.0, 3.0, 6.2, 7.6, 8), thigh_flat=0.35,
+                   foot=("E", 10.0, 20.5, 3.8, 1.6), claws=[(7.0, 21.6), (9.0, 21.8)]),
+              dict(near=True, swing=1, z=2.5, pts=[(-8.0, 4.0), (-9.6, 12.0), (-8.6, 19.0)], radii=[4.0, 2.8, 2.4], foot=("E", -9.4, 20.5, 3.4, 1.6), claws=[(-12.0, 21.6), (-10.2, 21.8)])],
+        end=dict(body_w={0: 9.0, 1: 7.6, 2: 7.6}, leg_w=6.4,
+                 extras=[dict(s=("R", ("D", -13.0, -10.0, 0.0, 10.0, 7.4, 2.0), 0.2, 1.4), ramp="frill", group="head", z=-1.0, inner=("skin", 0))]),
+    ),
+    # Denversaurus (~3 t): a nodosaurid: narrow, no tail club, big forward-pointing shoulder spikes. Colour a guess.
+    "denversaurus": derive(
+        _A,
+        ramps={"skin": ramp("26302a", "3e4c40", "5a6c58", "7c907a"), "belly": ramp("8c9276", "b6ba98"), "armor": ramp("5a4a34", "8a7450", "b69c70", "dcc69a")},
+        shiny={"skin": dict(deg=-70, sat=1.0, val=1.0), "armor": dict(deg=-14, sat=0.7, val=1.0)},
+        head=("L", -33.0, -17.5, [(0, 1.8), (0.3, 3.2), (1, 5.0)], [(0, 2.0), (0.5, 2.8), (1, 3.6)], 1.0, -1.0),
+        extras=_A["extras"][:7] + [
+            dict(s=("P", [(-20.0, -2.0), (-13.0, -3.0), (-23.0, 7.0)]), ramp="armor", z=3.6, normal=(-0.2, -0.2, 1), inner=("armor", 0)),
+            dict(s=("P", [(-15.0, -1.0), (-8.0, -1.0), (-17.0, 9.6)]), ramp="armor", z=3.7, normal=(-0.2, -0.2, 1), inner=("armor", 0)),
+            dict(s=("P", [(-9.0, 0.0), (-3.0, 0.4), (-9.6, 8.0)]), ramp="armor", z=3.6, normal=(-0.2, -0.2, 1), inner=("armor", 0))] + _A["extras"][10:],
+        knobs=_A["knobs"][:1],
+        end=dict(body_w={0: 13.0, 1: 11.0, 2: 10.0}),
+    ),
+})

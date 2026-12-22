@@ -22,7 +22,7 @@
 
 static void ResetStrata(void)
 {
-    u32 boxId, boxPos, i;
+    u32 boxId, boxPos;
     VarSet(VAR_STRATA_ERA, ERA_PRESENT_DIG);
     ZeroPlayerPartyMons();
     for (boxId = 0; boxId < TOTAL_BOXES_COUNT; boxId++)
@@ -30,8 +30,7 @@ static void ResetStrata(void)
         for (boxPos = 0; boxPos < IN_BOX_COUNT; boxPos++)
             ZeroBoxMonData(GetBoxedMonPtr(boxId, boxPos));
     }
-    for (i = 0; i < STRATA_FOSSIL_FLAG_COUNT; i++)
-        FlagClear(FLAG_STRATA_FOSSIL_BASE + i);
+    Fossil_ClearAll();
     FlagClear(FLAG_STRATA_GENTLE_DEEP_TIME);
 }
 
@@ -99,7 +98,7 @@ TEST("Every lineage an extinction filter drops has one fossil slot, and the slot
         }
     }
     EXPECT_EQ(count, ARRAY_COUNT(sStrataFossils));
-    EXPECT_LE(ARRAY_COUNT(sStrataFossils), STRATA_FOSSIL_FLAG_COUNT);
+    EXPECT_LE(ARRAY_COUNT(sStrataFossils), STRATA_FOSSIL_SLOT_COUNT);
     // The fossil and Gentle flags are inside the unused block 0x493..0x4E5 of flags.h.
     EXPECT_GE(FLAG_STRATA_FOSSIL_BASE, 0x493);
     EXPECT_LE(FLAG_STRATA_GENTLE_DEEP_TIME, 0x4E5);

@@ -3,6 +3,7 @@ are documented in plans/hoofed_giant.py, whose engine it uses). Owned by the
 giant-lane artist. See specs/fish.py for the common keys."""
 
 from ..core.color import ramp
+from ..core.derive import derive
 from ..plans.hoofed_giant import FOOTPRINTS
 
 SPECS = {
@@ -78,3 +79,43 @@ SPECS = {
         footprint=FOOTPRINTS["pad"],
     ),
 }
+
+# Part 4 of the roster (the 64 species that make 151): derived from the relatives above.
+_M = SPECS["mammuthus"]
+
+
+def _elephant(trunk_r, tusks, lower=None, dome=None):
+    """Extras for a low-headed proboscidean: trunk, upper tusks, optional lower tusks. No hair skirt."""
+    x = [dict(kind="tube", on="head", pts=[(-5.5, 5.0), (-8.0, 12.0), (-8.8, 20.0), (-8.6, 26.0), (-10.0, 29.6), (-12.0, 29.0)],
+              radii=[k * trunk_r for k in (3.4, 2.8, 2.3, 1.9, 1.5, 1.2)], ramp="fur", z=3.3,
+              alt=dict(pts=[(-5.5, 5.0), (-9.5, 10.5), (-14.5, 9.5), (-17.8, 4.0), (-18.2, -1.5), (-16.4, -4.4)])),
+         dict(kind="tube", on="head", pts=tusks, radii=[2.0, 1.8, 1.5, 0.6], ramp="tusk", z=3.5, far=(2.5, -1.2), far_z=2.95)]
+    if lower:
+        x.append(dict(kind="tube", on="jaw", pts=lower, radii=[2.0, 1.4, 1.1], ramp="tusk", z=2.98))
+    return x
+
+
+SPECS.update({
+    # Gomphotherium (~4.6 t): low long skull, four tusks: two slightly downcurved above, two shovel-like in the long chin.
+    "gomphothere": derive(
+        _M, coat="hide",
+        ramps={"fur": ramp("4a4240", "6a605c", "8e827c", "b2a69e"), "hair": ramp("2c2624", "443c38", "5e544e")},
+        shiny={"fur": dict(deg=10, sat=2.6, val=1.0)}, front=0.8, back=0.84,
+        body=dict(L=28.0, top_s=-17.0, top_h=-15.0, chest=21.0, waist=18.5, hip=17.0, hump=(3.0, 3.0, 8.0, 3.0)), leg=dict(h=14.5),
+        head=dict(dx=-10.0, dy=-1.0, cr=7.4, cw=1.15, chh=0.9, ml=5.0, mtilt=48.0, jd=2.8, lumps=[(0.6, -3.2, 5.0, 3.0, 0)]),
+        ear=dict(h=7.0, w=5.4), hair=None, marks=[],
+        extras=_elephant(0.95, [(-5.0, 7.0), (-10.0, 11.0), (-16.0, 13.6), (-21.0, 13.4)], lower=[(-5.0, 10.0), (-11.0, 16.0), (-15.6, 20.0)]),
+    ),
+    # Mammut americanum (~8 t): long and low, flat brow, shaggy red-brown hair (hair is known), tusks sweeping up.
+    "mammut": derive(
+        _M,
+        ramps={"fur": ramp("4a2a18", "703f22", "985e36", "c08a5a"), "hair": ramp("30180e", "4c2816", "6a3a20")},
+        shiny={"fur": dict(deg=0, sat=0.5, val=0.75), "hair": dict(deg=0, sat=0.5, val=0.75)}, front=0.79, back=0.83,
+        body=dict(L=29.0, top_s=-18.0, top_h=-15.5, chest=22.0, waist=19.5, hip=17.5, hump=(3.0, 2.0, 9.0, 4.0)), leg=dict(h=14.0),
+        head=dict(dx=-10.5, dy=-1.0, cr=7.8, cw=1.15, chh=0.9, lumps=[(1.0, -3.6, 5.4, 3.0, -4)], mtilt=62.0),
+        marks=[dict(on="torso", kind="above", line=(0.0, -13.0, 0.04), ramp="hair"), dict(on="tail", kind="tip", f=0.6, ramp="hair")],
+        extras=_elephant(1.0, [(-4.0, 7.6), (-10.0, 13.0), (-18.0, 12.0), (-23.0, 4.0)])
+        + [dict(kind="fringe", on="body", top=[(-17.0, -6.0), (-4.0, -4.0), (10.0, -4.0)], bottom=[(-17.0, 0.0), (-4.0, 1.5), (10.0, 0.5)],
+                teeth=8, depth=3.2, r=1.4, ramp="hair", z=0.5)],
+    ),
+})

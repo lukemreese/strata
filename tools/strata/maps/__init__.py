@@ -71,7 +71,7 @@ from . import (  # noqa: F401
     act0_present, act1_hell_creek, act2_impact, act3_corral_bluffs, act4_bighorn,
     act5_green_river, act6_white_river, act7_ashfall, act8_ice_age, epilogue,
 )
-from .common import ERAS, FORAGE_FLAGS, HABITATS, LIGHTS, SECRET_BASE_SWAPS, check_tags, forage_events  # noqa: F401
+from .common import ERAS, FORAGE_FLAGS, HABITATS, LIGHTS, SECRET_BASE_SWAPS, check_tags, forage_events, track_objects  # noqa: F401
 
 # Act order = map-id order. Do not reorder.
 ACT_MODULES = [

@@ -2,9 +2,12 @@
 #define GUARD_STRATA_FOSSILS_H
 
 #include "constants/strata.h"
+#include "constants/strata_act_flags.h"
+
+#define STRATA_FOSSIL_SLOT_COUNT (STRATA_FOSSIL_FLAG_COUNT + STRATA_FOSSIL_EXTRA_COUNT)
 
 // Fossils: every lineage the player loses to an extinction filter (src/lineage.c) is recorded
-// in a save flag (FLAG_STRATA_FOSSIL_BASE + slot, include/constants/strata_act_flags.h) and
+// in a saved bit (slots 0-63 are flags from FLAG_STRATA_FOSSIL_BASE, later ones SaveBlock3) and
 // listed by the Fossil Case, the rig's loss list and the Hall of Lost Lineages.
 
 // One lineage that can be lost. The era is the filter that drops it (sEraExtinctions).
@@ -21,6 +24,7 @@ struct StrataFossil
 s32 Fossil_GetSlot(enum Species species);
 bool32 Fossil_Has(enum Species species);
 void Fossil_Set(enum Species species);
+void Fossil_ClearAll(void);
 u32 Fossil_Count(void);
 u32 Fossil_CountForEra(enum StrataEra era);
 enum StrataEra Fossil_GetEra(enum Species species);

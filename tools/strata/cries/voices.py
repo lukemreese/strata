@@ -43,6 +43,10 @@ PLAN_VOICE = {
     "turtle":            (400, 0.25, 0.8),
     "fish":              (800, 0.20, 1.0),
     "ray":               (800, 0.20, 1.0),
+    "sprawler":          (700, 0.20, 1.0),
+    "frog":              (700, 0.25, 1.0),
+    "snake":             (700, 0.20, 1.0),
+    "pterosaur":         (500, 0.20, 1.6),
 }
 F0_LO, F0_HI = 55.0, 3800.0
 
@@ -639,6 +643,17 @@ def ticks(v, n=22, f=2400.0, r0=28.0, r1=70.0):
     return t.trim()
 
 
+def rattle(v, dur=0.75, rate=52.0, centre=4200.0):
+    """Rattlesnake rattle: ~50 clicks a second of loosely locked keratin rings. The real
+    energy is at 5-10 kHz; the band is moved down to what the GBA's sample rate can hold."""
+    n = int(dur * rate)
+    t = Track(dur + 0.05)
+    env = curve((0.0, 0.35), (0.2, 1.0), (0.75, 1.0), (1.0, 0.2))
+    for i in range(n):
+        t.add(i / rate + v.u(0, 0.003), v.click(centre * v.u(0.85, 1.15), 0.002, noise_amt=0.9, dur=0.011), env(i / n) * v.u(0.75, 1.0))
+    return t.trim()
+
+
 def bubble(v, f=800.0):
     t = Track(0.06)
     t.add(0, v.click(f * v.u(0.85, 1.15), 0.012, noise_amt=0.1, chirp=0.35, dur=0.05))
@@ -672,5 +687,5 @@ def splash(v, bubbles=5):
 CALLS = {f.__name__: f for f in [
     squeak, chitter, twitter, wail, yip, howl, bark, whoop, growl, roar, grunt, hiss, chirp, dook, huff,
     jaw_pop, whinny, nicker, snort, bleat, hum, groan, bellow, trumpet, rumble, echo, peep, cluck, gobble,
-    strut, boom, quack, bugle, trill, whistle, honk, hoot, knock, ticks, gulp, splash,
+    strut, boom, quack, bugle, trill, whistle, honk, hoot, knock, ticks, gulp, splash, rattle,
 ]}

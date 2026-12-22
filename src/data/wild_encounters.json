@@ -36592,7 +36592,7 @@
               {
                 "min_level": 3,
                 "max_level": 5,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_OBAMADON"
               },
               {
                 "min_level": 3,
@@ -36607,7 +36607,7 @@
               {
                 "min_level": 4,
                 "max_level": 5,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PECTINODON"
               },
               {
                 "min_level": 5,
@@ -36617,7 +36617,7 @@
               {
                 "min_level": 4,
                 "max_level": 6,
-                "species": "SPECIES_THESCELOSAUR"
+                "species": "SPECIES_LEPTOCERATOP"
               },
               {
                 "min_level": 5,
@@ -36657,7 +36657,7 @@
               {
                 "min_level": 4,
                 "max_level": 8,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_HABROSAURUS"
               },
               {
                 "min_level": 5,
@@ -36667,7 +36667,7 @@
               {
                 "min_level": 5,
                 "max_level": 8,
-                "species": "SPECIES_CHAMPSOSAUR"
+                "species": "SPECIES_BRODAVIS"
               },
               {
                 "min_level": 6,
@@ -36706,7 +36706,7 @@
               {
                 "min_level": 6,
                 "max_level": 7,
-                "species": "SPECIES_DIDELPHODON"
+                "species": "SPECIES_ORNITHOMIMUS"
               },
               {
                 "min_level": 6,
@@ -36716,7 +36716,7 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_THESCELOSAUR"
+                "species": "SPECIES_LEPTOCERATOP"
               },
               {
                 "min_level": 7,
@@ -36726,7 +36726,7 @@
               {
                 "min_level": 7,
                 "max_level": 8,
-                "species": "SPECIES_ACHERORAPTOR"
+                "species": "SPECIES_DAKOTARAPTOR"
               },
               {
                 "min_level": 7,
@@ -36761,12 +36761,12 @@
               {
                 "min_level": 6,
                 "max_level": 9,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_MYLEDAPHUS"
               },
               {
                 "min_level": 6,
                 "max_level": 10,
-                "species": "SPECIES_CHAMPSOSAUR"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 8,
@@ -36791,7 +36791,7 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_MYLEDAPHUS"
               },
               {
                 "min_level": 6,
@@ -36801,7 +36801,7 @@
               {
                 "min_level": 6,
                 "max_level": 8,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_MYLEDAPHUS"
               },
               {
                 "min_level": 7,
@@ -36816,7 +36816,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_BRODAVIS"
               },
               {
                 "min_level": 8,
@@ -36855,12 +36855,12 @@
               {
                 "min_level": 7,
                 "max_level": 8,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_OBAMADON"
               },
               {
                 "min_level": 7,
                 "max_level": 8,
-                "species": "SPECIES_DIDELPHODON"
+                "species": "SPECIES_PALAEOSANIWA"
               },
               {
                 "min_level": 7,
@@ -36885,7 +36885,7 @@
               {
                 "min_level": 8,
                 "max_level": 10,
-                "species": "SPECIES_EDMONTOSAUR"
+                "species": "SPECIES_DENVERSAURUS"
               },
               {
                 "min_level": 9,
@@ -36910,7 +36910,7 @@
               {
                 "min_level": 6,
                 "max_level": 10,
-                "species": "SPECIES_CHAMPSOSAUR"
+                "species": "SPECIES_HABROSAURUS"
               },
               {
                 "min_level": 7,
@@ -36955,7 +36955,7 @@
               {
                 "min_level": 7,
                 "max_level": 9,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_HABROSAURUS"
               },
               {
                 "min_level": 8,
@@ -37009,12 +37009,12 @@
               {
                 "min_level": 6,
                 "max_level": 7,
-                "species": "SPECIES_EDMONTOSAUR"
+                "species": "SPECIES_ORNITHOMIMUS"
               },
               {
                 "min_level": 6,
                 "max_level": 7,
-                "species": "SPECIES_THESCELOSAUR"
+                "species": "SPECIES_PECTINODON"
               },
               {
                 "min_level": 6,
@@ -37029,7 +37029,7 @@
               {
                 "min_level": 7,
                 "max_level": 8,
-                "species": "SPECIES_EDMONTOSAUR"
+                "species": "SPECIES_LEPTOCERATOP"
               },
               {
                 "min_level": 7,
@@ -37073,7 +37073,7 @@
               {
                 "min_level": 11,
                 "max_level": 12,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROCERBERUS"
               },
               {
                 "min_level": 10,
@@ -37083,7 +37083,7 @@
               {
                 "min_level": 11,
                 "max_level": 13,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROTUNGULAT"
               },
               {
                 "min_level": 11,
@@ -37113,7 +37113,7 @@
               {
                 "min_level": 12,
                 "max_level": 14,
-                "species": "SPECIES_CHAMPSOSAUR"
+                "species": "SPECIES_SCOTIOPHRYNE"
               },
               {
                 "min_level": 13,
@@ -37182,7 +37182,7 @@
               {
                 "min_level": 12,
                 "max_level": 13,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_SCOTIOPHRYNE"
               },
               {
                 "min_level": 12,
@@ -37202,7 +37202,7 @@
               {
                 "min_level": 13,
                 "max_level": 14,
-                "species": "SPECIES_CIMOLESTES"
+                "species": "SPECIES_PROTUNGULAT"
               },
               {
                 "min_level": 13,
@@ -37237,7 +37237,7 @@
               {
                 "min_level": 12,
                 "max_level": 14,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_MYLEDAPHUS"
               },
               {
                 "min_level": 12,
@@ -37277,7 +37277,7 @@
               {
                 "min_level": 11,
                 "max_level": 13,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_HABROSAURUS"
               },
               {
                 "min_level": 12,
@@ -37326,7 +37326,7 @@
               {
                 "min_level": 12,
                 "max_level": 14,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_SCOTIOPHRYNE"
               },
               {
                 "min_level": 12,
@@ -37356,7 +37356,7 @@
               {
                 "min_level": 13,
                 "max_level": 15,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROCERBERUS"
               },
               {
                 "min_level": 14,
@@ -37391,7 +37391,7 @@
               {
                 "min_level": 13,
                 "max_level": 15,
-                "species": "SPECIES_BOREALOSUCH"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 13,
@@ -37495,7 +37495,7 @@
               {
                 "min_level": 11,
                 "max_level": 13,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROCERBERUS"
               },
               {
                 "min_level": 11,
@@ -37505,7 +37505,7 @@
               {
                 "min_level": 12,
                 "max_level": 13,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROTUNGULAT"
               },
               {
                 "min_level": 12,
@@ -37564,7 +37564,7 @@
               {
                 "min_level": 15,
                 "max_level": 16,
-                "species": "SPECIES_CARSIOPTYCH"
+                "species": "SPECIES_ECTOCONUS"
               },
               {
                 "min_level": 15,
@@ -37574,7 +37574,7 @@
               {
                 "min_level": 15,
                 "max_level": 17,
-                "species": "SPECIES_ASTERIORNIS"
+                "species": "SPECIES_PROCERBERUS"
               },
               {
                 "min_level": 16,
@@ -37584,7 +37584,7 @@
               {
                 "min_level": 16,
                 "max_level": 17,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_CATOPSALIS"
               },
               {
                 "min_level": 16,
@@ -37633,7 +37633,7 @@
               {
                 "min_level": 19,
                 "max_level": 20,
-                "species": "SPECIES_CARSIOPTYCH"
+                "species": "SPECIES_ECTOCONUS"
               },
               {
                 "min_level": 19,
@@ -37643,7 +37643,7 @@
               {
                 "min_level": 18,
                 "max_level": 19,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_CATOPSALIS"
               },
               {
                 "min_level": 20,
@@ -37712,7 +37712,7 @@
               {
                 "min_level": 17,
                 "max_level": 18,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PROCERBERUS"
               },
               {
                 "min_level": 18,
@@ -37722,7 +37722,7 @@
               {
                 "min_level": 18,
                 "max_level": 20,
-                "species": "SPECIES_CARSIOPTYCH"
+                "species": "SPECIES_ECTOCONUS"
               },
               {
                 "min_level": 19,
@@ -37786,12 +37786,12 @@
               {
                 "min_level": 17,
                 "max_level": 18,
-                "species": "SPECIES_LOXOLOPHUS"
+                "species": "SPECIES_CATOPSALIS"
               },
               {
                 "min_level": 17,
                 "max_level": 18,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_SCOTIOPHRYNE"
               },
               {
                 "min_level": 17,
@@ -37826,7 +37826,7 @@
               {
                 "min_level": 17,
                 "max_level": 19,
-                "species": "SPECIES_BOREALOSUCH"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 18,
@@ -37851,7 +37851,7 @@
               {
                 "min_level": 16,
                 "max_level": 18,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_MYLEDAPHUS"
               },
               {
                 "min_level": 16,
@@ -37861,7 +37861,7 @@
               {
                 "min_level": 16,
                 "max_level": 18,
-                "species": "SPECIES_PROTOCHELYD"
+                "species": "SPECIES_HABROSAURUS"
               },
               {
                 "min_level": 17,
@@ -37920,7 +37920,7 @@
               {
                 "min_level": 23,
                 "max_level": 26,
-                "species": "SPECIES_TEILHARDINA"
+                "species": "SPECIES_HOMOGALAX"
               },
               {
                 "min_level": 22,
@@ -37930,7 +37930,7 @@
               {
                 "min_level": 23,
                 "max_level": 25,
-                "species": "SPECIES_HYOPSODUS"
+                "species": "SPECIES_PHENACODUS"
               },
               {
                 "min_level": 23,
@@ -37945,7 +37945,7 @@
               {
                 "min_level": 24,
                 "max_level": 27,
-                "species": "SPECIES_MESODMA"
+                "species": "SPECIES_PALAEANODON"
               },
               {
                 "min_level": 25,
@@ -37975,7 +37975,7 @@
               {
                 "min_level": 23,
                 "max_level": 27,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 24,
@@ -38069,7 +38069,7 @@
               {
                 "min_level": 22,
                 "max_level": 25,
-                "species": "SPECIES_PARAMYS"
+                "species": "SPECIES_CANTIUS"
               },
               {
                 "min_level": 22,
@@ -38084,7 +38084,7 @@
               {
                 "min_level": 24,
                 "max_level": 26,
-                "species": "SPECIES_DIACODEXIS"
+                "species": "SPECIES_DISSACUS"
               },
               {
                 "min_level": 23,
@@ -38094,7 +38094,7 @@
               {
                 "min_level": 24,
                 "max_level": 26,
-                "species": "SPECIES_PARAMYS"
+                "species": "SPECIES_HOMOGALAX"
               },
               {
                 "min_level": 25,
@@ -38104,7 +38104,7 @@
               {
                 "min_level": 25,
                 "max_level": 27,
-                "species": "SPECIES_DIACODEXIS"
+                "species": "SPECIES_PALAEANODON"
               },
               {
                 "min_level": 26,
@@ -38143,12 +38143,12 @@
               {
                 "min_level": 23,
                 "max_level": 25,
-                "species": "SPECIES_DIACODEXIS"
+                "species": "SPECIES_PHENACODUS"
               },
               {
                 "min_level": 24,
                 "max_level": 26,
-                "species": "SPECIES_PARAMYS"
+                "species": "SPECIES_CANTIUS"
               },
               {
                 "min_level": 24,
@@ -38198,7 +38198,7 @@
               {
                 "min_level": 23,
                 "max_level": 27,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 24,
@@ -38292,7 +38292,7 @@
               {
                 "min_level": 23,
                 "max_level": 25,
-                "species": "SPECIES_HYOPSODUS"
+                "species": "SPECIES_CANTIUS"
               },
               {
                 "min_level": 23,
@@ -38302,7 +38302,7 @@
               {
                 "min_level": 24,
                 "max_level": 26,
-                "species": "SPECIES_GASTORNIS"
+                "species": "SPECIES_PHENACODUS"
               },
               {
                 "min_level": 24,
@@ -38322,7 +38322,7 @@
               {
                 "min_level": 25,
                 "max_level": 27,
-                "species": "SPECIES_SIFRHIPPUS"
+                "species": "SPECIES_DISSACUS"
               },
               {
                 "min_level": 26,
@@ -38392,7 +38392,7 @@
               {
                 "min_level": 21,
                 "max_level": 24,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 21,
@@ -38451,7 +38451,7 @@
               {
                 "min_level": 29,
                 "max_level": 32,
-                "species": "SPECIES_HYRACHYUS"
+                "species": "SPECIES_OROHIPPUS"
               },
               {
                 "min_level": 29,
@@ -38466,12 +38466,12 @@
               {
                 "min_level": 30,
                 "max_level": 32,
-                "species": "SPECIES_HYOPSODUS"
+                "species": "SPECIES_BOAVUS"
               },
               {
                 "min_level": 30,
                 "max_level": 33,
-                "species": "SPECIES_HYRACHYUS"
+                "species": "SPECIES_SANIWA"
               },
               {
                 "min_level": 30,
@@ -38481,7 +38481,7 @@
               {
                 "min_level": 31,
                 "max_level": 33,
-                "species": "SPECIES_HYRACHYUS"
+                "species": "SPECIES_PHENACODUS"
               },
               {
                 "min_level": 32,
@@ -38511,7 +38511,7 @@
               {
                 "min_level": 30,
                 "max_level": 33,
-                "species": "SPECIES_BOREALOSUCH"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 31,
@@ -38561,7 +38561,7 @@
               {
                 "min_level": 29,
                 "max_level": 32,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_AXESTEMYS"
               },
               {
                 "min_level": 30,
@@ -38600,7 +38600,7 @@
               {
                 "min_level": 27,
                 "max_level": 29,
-                "species": "SPECIES_ONYCHONYCTER"
+                "species": "SPECIES_LIMNOFREGATA"
               },
               {
                 "min_level": 27,
@@ -38615,12 +38615,12 @@
               {
                 "min_level": 28,
                 "max_level": 30,
-                "species": "SPECIES_ONYCHONYCTER"
+                "species": "SPECIES_ICARONYCTER"
               },
               {
                 "min_level": 28,
                 "max_level": 31,
-                "species": "SPECIES_GALLINULOID"
+                "species": "SPECIES_BOAVUS"
               },
               {
                 "min_level": 29,
@@ -38635,7 +38635,7 @@
               {
                 "min_level": 30,
                 "max_level": 31,
-                "species": "SPECIES_ONYCHONYCTER"
+                "species": "SPECIES_LIMNOFREGATA"
               },
               {
                 "min_level": 30,
@@ -38655,7 +38655,7 @@
               {
                 "min_level": 27,
                 "max_level": 31,
-                "species": "SPECIES_KNIGHTIA"
+                "species": "SPECIES_DIPLOMYSTUS"
               },
               {
                 "min_level": 27,
@@ -38700,7 +38700,7 @@
               {
                 "min_level": 28,
                 "max_level": 30,
-                "species": "SPECIES_KNIGHTIA"
+                "species": "SPECIES_DIPLOMYSTUS"
               },
               {
                 "min_level": 28,
@@ -38715,7 +38715,7 @@
               {
                 "min_level": 29,
                 "max_level": 31,
-                "species": "SPECIES_KNIGHTIA"
+                "species": "SPECIES_DIPLOMYSTUS"
               },
               {
                 "min_level": 29,
@@ -38754,7 +38754,7 @@
               {
                 "min_level": 26,
                 "max_level": 28,
-                "species": "SPECIES_HYOPSODUS"
+                "species": "SPECIES_OROHIPPUS"
               },
               {
                 "min_level": 27,
@@ -38764,7 +38764,7 @@
               {
                 "min_level": 27,
                 "max_level": 30,
-                "species": "SPECIES_OMOMYS"
+                "species": "SPECIES_SANIWA"
               },
               {
                 "min_level": 27,
@@ -38774,7 +38774,7 @@
               {
                 "min_level": 28,
                 "max_level": 30,
-                "species": "SPECIES_PARAMYS"
+                "species": "SPECIES_PALAEOSYOPS"
               },
               {
                 "min_level": 29,
@@ -38789,7 +38789,7 @@
               {
                 "min_level": 29,
                 "max_level": 31,
-                "species": "SPECIES_OMOMYS"
+                "species": "SPECIES_STYLINODON"
               },
               {
                 "min_level": 29,
@@ -38823,7 +38823,7 @@
               {
                 "min_level": 29,
                 "max_level": 31,
-                "species": "SPECIES_DIACODEXIS"
+                "species": "SPECIES_OROHIPPUS"
               },
               {
                 "min_level": 29,
@@ -38833,7 +38833,7 @@
               {
                 "min_level": 29,
                 "max_level": 31,
-                "species": "SPECIES_HYOPSODUS"
+                "species": "SPECIES_SANIWA"
               },
               {
                 "min_level": 30,
@@ -38848,7 +38848,7 @@
               {
                 "min_level": 30,
                 "max_level": 32,
-                "species": "SPECIES_DIACODEXIS"
+                "species": "SPECIES_PALAEANODON"
               },
               {
                 "min_level": 30,
@@ -38863,7 +38863,7 @@
               {
                 "min_level": 31,
                 "max_level": 33,
-                "species": "SPECIES_MIACIS"
+                "species": "SPECIES_MESONYX"
               }
             ]
           },
@@ -38878,7 +38878,7 @@
               {
                 "min_level": 28,
                 "max_level": 32,
-                "species": "SPECIES_KNIGHTIA"
+                "species": "SPECIES_DIPLOMYSTUS"
               },
               {
                 "min_level": 29,
@@ -38992,7 +38992,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_STYLEMYS"
+                "species": "SPECIES_BATHORNIS"
               },
               {
                 "min_level": 35,
@@ -39002,12 +39002,12 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_HESPEROCYON"
+                "species": "SPECIES_LEPTICTIS"
               },
               {
                 "min_level": 36,
                 "max_level": 38,
-                "species": "SPECIES_SUBHYRACODON"
+                "species": "SPECIES_METAMYNODON"
               },
               {
                 "min_level": 37,
@@ -39051,17 +39051,17 @@
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_DOUGLASSCIUR"
+                "species": "SPECIES_EUTYPOMYS"
               },
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_MESOHIPPUS"
+                "species": "SPECIES_PROTAPIRUS"
               },
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_LEPTOMERYX"
+                "species": "SPECIES_LEPTICTIS"
               },
               {
                 "min_level": 34,
@@ -39071,7 +39071,7 @@
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_DOUGLASSCIUR"
+                "species": "SPECIES_BOAVUS"
               },
               {
                 "min_level": 35,
@@ -39081,7 +39081,7 @@
               {
                 "min_level": 36,
                 "max_level": 37,
-                "species": "SPECIES_HESPEROCYON"
+                "species": "SPECIES_SANIWA"
               },
               {
                 "min_level": 36,
@@ -39205,7 +39205,7 @@
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_MERYCOIDODON"
+                "species": "SPECIES_LEPTICTIS"
               },
               {
                 "min_level": 33,
@@ -39220,12 +39220,12 @@
               {
                 "min_level": 34,
                 "max_level": 36,
-                "species": "SPECIES_LEPTOMERYX"
+                "species": "SPECIES_BATHORNIS"
               },
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_POEBROTHERE"
+                "species": "SPECIES_MEGACEROPS"
               },
               {
                 "min_level": 34,
@@ -39284,12 +39284,12 @@
               {
                 "min_level": 36,
                 "max_level": 38,
-                "species": "SPECIES_SUBHYRACODON"
+                "species": "SPECIES_METAMYNODON"
               },
               {
                 "min_level": 35,
                 "max_level": 37,
-                "species": "SPECIES_HESPEROCYON"
+                "species": "SPECIES_DINICTIS"
               },
               {
                 "min_level": 33,
@@ -39338,7 +39338,7 @@
               {
                 "min_level": 40,
                 "max_level": 42,
-                "species": "SPECIES_CORMOHIPPARI"
+                "species": "SPECIES_CERATOGAULUS"
               },
               {
                 "min_level": 40,
@@ -39358,17 +39358,17 @@
               {
                 "min_level": 40,
                 "max_level": 42,
-                "species": "SPECIES_COSORYX"
+                "species": "SPECIES_SYNTHETOCERA"
               },
               {
                 "min_level": 41,
                 "max_level": 43,
-                "species": "SPECIES_PROCAMELUS"
+                "species": "SPECIES_GOMPHOTHERE"
               },
               {
                 "min_level": 41,
                 "max_level": 43,
-                "species": "SPECIES_CORMOHIPPARI"
+                "species": "SPECIES_HESPEROTEST"
               },
               {
                 "min_level": 42,
@@ -39481,12 +39481,12 @@
               {
                 "min_level": 41,
                 "max_level": 43,
-                "species": "SPECIES_MACROCHELYS"
+                "species": "SPECIES_TAPIRUS"
               },
               {
                 "min_level": 41,
                 "max_level": 43,
-                "species": "SPECIES_APHELOPS"
+                "species": "SPECIES_GOMPHOTHERE"
               },
               {
                 "min_level": 41,
@@ -39501,7 +39501,7 @@
               {
                 "min_level": 42,
                 "max_level": 44,
-                "species": "SPECIES_APHELOPS"
+                "species": "SPECIES_TAPIRUS"
               },
               {
                 "min_level": 42,
@@ -39784,7 +39784,7 @@
               {
                 "min_level": 40,
                 "max_level": 42,
-                "species": "SPECIES_HYPOHIPPUS"
+                "species": "SPECIES_AEPYCAMELUS"
               },
               {
                 "min_level": 38,
@@ -39804,12 +39804,12 @@
               {
                 "min_level": 41,
                 "max_level": 43,
-                "species": "SPECIES_HYPOHIPPUS"
+                "species": "SPECIES_TAPIRUS"
               },
               {
                 "min_level": 40,
                 "max_level": 42,
-                "species": "SPECIES_COSORYX"
+                "species": "SPECIES_CERATOGAULUS"
               },
               {
                 "min_level": 41,
@@ -39932,17 +39932,17 @@
               {
                 "min_level": 43,
                 "max_level": 45,
-                "species": "SPECIES_TELEOCERAS"
+                "species": "SPECIES_GOMPHOTHERE"
               },
               {
                 "min_level": 42,
                 "max_level": 44,
-                "species": "SPECIES_PROCAMELUS"
+                "species": "SPECIES_AEPYCAMELUS"
               },
               {
                 "min_level": 42,
                 "max_level": 44,
-                "species": "SPECIES_ANCHIGYPS"
+                "species": "SPECIES_HESPEROTEST"
               },
               {
                 "min_level": 41,
@@ -40235,7 +40235,7 @@
               {
                 "min_level": 46,
                 "max_level": 48,
-                "species": "SPECIES_EQUUS"
+                "species": "SPECIES_LEPUS"
               },
               {
                 "min_level": 46,
@@ -40329,7 +40329,7 @@
               {
                 "min_level": 45,
                 "max_level": 47,
-                "species": "SPECIES_ANTILOCAPRA"
+                "species": "SPECIES_CASTOR"
               },
               {
                 "min_level": 46,
@@ -40339,7 +40339,7 @@
               {
                 "min_level": 47,
                 "max_level": 49,
-                "species": "SPECIES_BOOTHERIUM"
+                "species": "SPECIES_MAMMUT"
               },
               {
                 "min_level": 46,
@@ -40349,12 +40349,12 @@
               {
                 "min_level": 47,
                 "max_level": 49,
-                "species": "SPECIES_EQUUS"
+                "species": "SPECIES_CASTOROIDES"
               },
               {
                 "min_level": 46,
                 "max_level": 48,
-                "species": "SPECIES_OVIS"
+                "species": "SPECIES_MEGALONYX"
               },
               {
                 "min_level": 48,
@@ -40394,7 +40394,7 @@
               {
                 "min_level": 47,
                 "max_level": 51,
-                "species": "SPECIES_CHELYDRA"
+                "species": "SPECIES_CASTOR"
               },
               {
                 "min_level": 48,
@@ -40478,12 +40478,12 @@
               {
                 "min_level": 47,
                 "max_level": 49,
-                "species": "SPECIES_BOOTHERIUM"
+                "species": "SPECIES_LEPUS"
               },
               {
                 "min_level": 47,
                 "max_level": 49,
-                "species": "SPECIES_CANIS"
+                "species": "SPECIES_GULO"
               },
               {
                 "min_level": 47,
@@ -40557,17 +40557,17 @@
               {
                 "min_level": 48,
                 "max_level": 51,
-                "species": "SPECIES_CYNOMYS"
+                "species": "SPECIES_PHRYNOSOMA"
               },
               {
                 "min_level": 48,
                 "max_level": 51,
-                "species": "SPECIES_CANIS"
+                "species": "SPECIES_CROTALUS"
               },
               {
                 "min_level": 48,
                 "max_level": 52,
-                "species": "SPECIES_MELEAGRIS"
+                "species": "SPECIES_LEPUS"
               },
               {
                 "min_level": 49,
@@ -40587,7 +40587,7 @@
               {
                 "min_level": 51,
                 "max_level": 53,
-                "species": "SPECIES_BISON"
+                "species": "SPECIES_ODOCOILEUS"
               },
               {
                 "min_level": 51,
@@ -40612,7 +40612,7 @@
               {
                 "min_level": 49,
                 "max_level": 52,
-                "species": "SPECIES_CHELYDRA"
+                "species": "SPECIES_LITHOBATES"
               },
               {
                 "min_level": 50,
@@ -40657,7 +40657,7 @@
               {
                 "min_level": 48,
                 "max_level": 51,
-                "species": "SPECIES_CHELYDRA"
+                "species": "SPECIES_AMBYSTOMA"
               },
               {
                 "min_level": 49,
@@ -40701,12 +40701,12 @@
               {
                 "min_level": 48,
                 "max_level": 52,
-                "species": "SPECIES_OVIS"
+                "species": "SPECIES_ODOCOILEUS"
               },
               {
                 "min_level": 48,
                 "max_level": 51,
-                "species": "SPECIES_MELEAGRIS"
+                "species": "SPECIES_CROTALUS"
               },
               {
                 "min_level": 48,
@@ -40716,7 +40716,7 @@
               {
                 "min_level": 49,
                 "max_level": 52,
-                "species": "SPECIES_OVIS"
+                "species": "SPECIES_LEPUS"
               },
               {
                 "min_level": 48,
@@ -40726,7 +40726,7 @@
               {
                 "min_level": 49,
                 "max_level": 52,
-                "species": "SPECIES_MELEAGRIS"
+                "species": "SPECIES_CASTOR"
               },
               {
                 "min_level": 49,
@@ -40736,7 +40736,7 @@
               {
                 "min_level": 50,
                 "max_level": 53,
-                "species": "SPECIES_OVIS"
+                "species": "SPECIES_AQUILA"
               },
               {
                 "min_level": 50,
@@ -40766,12 +40766,12 @@
               {
                 "min_level": 49,
                 "max_level": 53,
-                "species": "SPECIES_CHELYDRA"
+                "species": "SPECIES_CASTOR"
               },
               {
                 "min_level": 50,
                 "max_level": 54,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_LITHOBATES"
               },
               {
                 "min_level": 51,
@@ -40801,7 +40801,7 @@
               {
                 "min_level": 47,
                 "max_level": 50,
-                "species": "SPECIES_CHELYDRA"
+                "species": "SPECIES_LITHOBATES"
               },
               {
                 "min_level": 48,
@@ -40816,7 +40816,7 @@
               {
                 "min_level": 49,
                 "max_level": 52,
-                "species": "SPECIES_LEPISOSTEUS"
+                "species": "SPECIES_AMBYSTOMA"
               },
               {
                 "min_level": 49,
@@ -40860,7 +40860,7 @@
               {
                 "min_level": 51,
                 "max_level": 54,
-                "species": "SPECIES_EQUUS"
+                "species": "SPECIES_ODOCOILEUS"
               },
               {
                 "min_level": 51,
@@ -40875,12 +40875,12 @@
               {
                 "min_level": 50,
                 "max_level": 53,
-                "species": "SPECIES_CANIS"
+                "species": "SPECIES_PHRYNOSOMA"
               },
               {
                 "min_level": 52,
                 "max_level": 54,
-                "species": "SPECIES_EQUUS"
+                "species": "SPECIES_AQUILA"
               },
               {
                 "min_level": 52,

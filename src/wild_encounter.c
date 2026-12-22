@@ -21,6 +21,7 @@
 #include "safari_zone.h"
 #include "script.h"
 #include "tv.h"
+#include "strata_web.h"
 #include "wild_encounter.h"
 #include "battle_debug.h"
 #include "battle_pike.h"
@@ -170,6 +171,27 @@ static u16 FeebasRandom(void)
 static void FeebasSeedRng(u16 seed)
 {
     sFeebasRngValue = seed;
+}
+
+// The share of land encounters (out of ENCOUNTER_CHANCE_LAND_MONS_TOTAL) each table slot has.
+u32 GetLandMonSlotRate(u32 slot)
+{
+    static const u8 sThresholds[NUM_LAND_MONS_ENCOUNTER_SLOTS] =
+    {
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_0,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_1,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_2,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_3,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_4,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_5,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_6,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_7,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_8,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_9,
+        ENCOUNTER_CHANCE_LAND_MONS_SLOT_10,
+        ENCOUNTER_CHANCE_LAND_MONS_TOTAL,
+    };
+    return sThresholds[slot] - (slot == 0 ? 0 : sThresholds[slot - 1]);
 }
 
 // NUM_LAND_MONS_ENCOUNTER_SLOTS
@@ -529,6 +551,7 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
 {
     u8 wildMonIndex = 0;
     u8 level;
+    enum Species visitor = SPECIES_NONE;
 
     switch (area)
     {
@@ -546,7 +569,9 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         if (OW_STORM_DRAIN >= GEN_8 && TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildMonInfo->wildPokemon, TYPE_WATER, ABILITY_STORM_DRAIN, &wildMonIndex, NUM_LAND_MONS_ENCOUNTER_SLOTS))
             break;
 
-        wildMonIndex = ChooseWildMonIndex_Land();
+        // Strata: a map whose food web is out of balance picks by its state (src/strata_web.c).
+        if (!Web_ChooseLandMon(wildMonInfo, &wildMonIndex, &visitor))
+            wildMonIndex = ChooseWildMonIndex_Land();
         break;
     case WILD_AREA_WATER:
         if (TRY_GET_ABILITY_INFLUENCED_WILD_MON_INDEX(wildMonInfo->wildPokemon, TYPE_STEEL, ABILITY_MAGNET_PULL, &wildMonIndex, NUM_WATER_MONS_ENCOUNTER_SLOTS))
@@ -573,13 +598,15 @@ bool8 TryGenerateWildMon(const struct WildPokemonInfo *wildMonInfo, enum WildPok
         break;
     }
 
+    if (visitor != SPECIES_NONE) // the last slots hold the map's highest levels
+        wildMonIndex = NUM_LAND_MONS_ENCOUNTER_SLOTS - 1;
     level = ChooseWildMonLevel(wildMonInfo->wildPokemon, wildMonIndex, area);
     if (flags & WILD_CHECK_REPEL && !IsWildLevelAllowedByRepel(level))
         return FALSE;
     if (gMapHeader.mapLayoutId != LAYOUT_BATTLE_FRONTIER_BATTLE_PIKE_ROOM_WILD_MONS && flags & WILD_CHECK_KEEN_EYE && !IsAbilityAllowingEncounter(level))
         return FALSE;
 
-    CreateWildMon(wildMonInfo->wildPokemon[wildMonIndex].species, level);
+    CreateWildMon(visitor != SPECIES_NONE ? visitor : wildMonInfo->wildPokemon[wildMonIndex].species, level);
     return TRUE;
 }
 
