@@ -14,8 +14,10 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 ## Waiting on the lead
 
 - **CI has not run since 2026-12-16.** The workflow is active and triggers on pushes to
-  `strata`, but none of the 2026-12-19/20 pushes started a run (likely Actions minutes or
-  billing on the account; not checked). The last runs failed only `docs_validate`
+  `strata`, but none of the 2026-12-19/20 pushes started a run. Checked 2026-12-21: Actions is
+  enabled, no commit message skips CI, and the repo is public, so Actions minutes are not the
+  cause. The cause is still unknown. CI can now also be started by hand
+  (`gh workflow run CI -R lukemreese/strata --ref strata`). The last runs failed only `docs_validate`
   (`strata_refine.md` missing from `docs/SUMMARY.md`); fixed after the tag. The `v1.0` tag's
   commit still lacks that SUMMARY line; moving the tag needs a force-push, so it was left.
 

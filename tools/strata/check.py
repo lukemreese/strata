@@ -9,6 +9,7 @@ Checks:
     tests   unit tests of the Python tooling (tools/strata/tests)
     art     every species has its own sprite and cry (gen_sprite.py --strict)
     maps    every trigger, sign, forage spot and map edge is reachable (mapcheck.py)
+    docs    every page under docs/ is listed in docs/SUMMARY.md (CI's docs_validate job)
     drift   rerun every generator; the working tree must not change. A change means a
             source (roster, sprite spec, cry spec, person, map module) was edited and its
             output was not regenerated and committed. Fix: commit what it wrote.
@@ -70,6 +71,10 @@ def check_maps():
     return ok, tail if not ok else ""
 
 
+def check_docs():
+    return run([".github/docs_validate/inclusive_summary.py"])
+
+
 def check_drift():
     before, status_before = tree_state()
     for cmd in GENERATORS:
@@ -85,7 +90,7 @@ def check_drift():
                    + "\nfix: review `git diff --stat`, then commit the regenerated files")
 
 
-CHECKS = {"tests": check_tests, "art": check_art, "maps": check_maps, "drift": check_drift}
+CHECKS = {"tests": check_tests, "art": check_art, "maps": check_maps, "docs": check_docs, "drift": check_drift}
 
 
 def main(argv):

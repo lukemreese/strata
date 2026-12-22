@@ -5,6 +5,7 @@ on:
     branches:
       - strata
   pull_request:
+  workflow_dispatch:  # `gh workflow run CI --ref strata`, for when a push starts no run
 
 env:
   GAME_REVISION: 0
@@ -131,8 +132,9 @@ jobs:
           TEST: 1
         run: make -j$(nproc) check
 
-  # Strata's Python tooling: its unit tests, own-art and map reachability checks, and
-  # generator drift (every generator rerun; the tree must stay clean). No ROM build.
+  # Strata's Python tooling: its unit tests, own-art and map reachability checks, the
+  # docs/SUMMARY.md listing, and generator drift (every generator rerun; the tree must stay
+  # clean). No ROM build.
   tooling:
     runs-on: ubuntu-latest
     steps:

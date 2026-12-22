@@ -24,10 +24,11 @@ Run everything from `~/projects/strata` (see the strata-shell skill for how).
 Order: `gen_species.py`, `gen_ui_art.py`, `gen_tilesets.py`, `gen_people.py`, `gen_maps.py`, `gen_region_map.py`. Then `python3 tools/strata/mapcheck.py`
 (every trigger, sign, forage spot and edge reachable on foot) and `balance.py` (per-act stat report,
 the EXP model of a normal player's level, and with `--playtest <out>` the headless starter runs).
-After a merge, rerun all five; a clean tree afterwards means generated files are consistent.
+After a merge, rerun them all; a clean tree afterwards means generated files are consistent.
 
 `python3 tools/strata/check.py` does all of that in one command (unit tests of the tooling, own-art
-check, mapcheck, and `drift`: every generator rerun, tree must stay clean); `--fast` skips drift.
+check, mapcheck, `docs`: every page under `docs/` listed in `docs/SUMMARY.md`, and `drift`: every
+generator rerun, tree must stay clean); `--fast` skips drift.
 CI runs it. A roster edit that changes `mass` also changes that species' overworld sprite and cry
 (both scale with mass), so rerun `gen_sprite.py` and `gen_cry.py` too, not just `gen_species.py`:
 five species shipped stale for that reason before `drift` existed.

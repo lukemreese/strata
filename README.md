@@ -40,7 +40,7 @@ Species, sprites, cries, maps and tilesets are generated from Python sources in
 sources are in [AGENTS.md](AGENTS.md).
 
 ```bash
-python3 tools/strata/check.py                      # tooling tests, art, maps, generator drift
+python3 tools/strata/check.py                      # tooling tests, art, maps, docs list, generator drift
 make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet   # scripted headless playtests
 python3 tools/strata/local_model.py doctor         # optional: batch review on a local GPU model
 ```
