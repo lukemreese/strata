@@ -71,6 +71,9 @@ enum StrataDiet
 #define STRATA_BOSS_AI_FLAGS  7
 
 // Results of special Strata_RigQuery.
+// Set-piece fights with an animal this heavy (0.1 kg units) get the giants' music
+#define STRATA_GIANT_WEIGHT 2000
+
 #define RIG_IDLE      0 // No starter yet
 #define RIG_FIRST     1 // Load the first layer (no warning, nothing to lose)
 #define RIG_REENTER   2 // Re-enter the current layer

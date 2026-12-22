@@ -129,9 +129,9 @@ GRASSLAND = dict(
     ],
     anchor=(5, 12),
     links=[("right", "WATERHOLE", 0), ("up", "NIOBRARA", 10), ("down", "SAVANNA", 29)],
-    music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ASHFALL",
+    music="MUS_STRATA_ASH_FALLS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ASHFALL",
     clear=dict(
-        light="day", weather="WEATHER_SHADE", music="MUS_ROUTE104",
+        light="day", weather="WEATHER_SHADE", music="MUS_STRATA_ASHFALL",
         forage=[forage(20, 3, "SEED_HEAD"), forage(45, 6, "BROWSE"), forage(11, 13, "SEED_HEAD"), forage(48, 13, "LARVAE")],
         arrival=(5, 11),
         coords=[trigger(7, y, "VAR_UNUSED_0x40FD", 0, "StrataGrassland_EventScript_Haze") for y in range(10, 15)],
@@ -171,9 +171,9 @@ WATERHOLE = dict(
     ],
     anchor=(2, 12),
     links=[("left", "GRASSLAND", 0)],
-    music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WATERHOLE",
+    music="MUS_STRATA_ASH_FALLS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WATERHOLE",
     clear=dict(
-        light="day", weather="WEATHER_SHADE", music="MUS_ROUTE104",
+        light="day", weather="WEATHER_SHADE", music="MUS_STRATA_ASHFALL",
         forage=[forage(26, 11, "SEED_HEAD"), forage(16, 18, "CARRION"), forage(28, 18, "BROWSE")],
         coords=boss_triggers("ERA_ASHFALL", "StrataWaterhole_EventScript_Teleoceras", [(16, y) for y in range(7, 20)]),
         objects=[
@@ -244,9 +244,9 @@ SAVANNA = dict(
     ],
     anchor=(7, 1),
     links=[("up", "GRASSLAND", -29)],
-    music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_SAVANNA",
+    music="MUS_STRATA_ASH_FALLS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_SAVANNA",
     clear=dict(
-        light="day", weather="WEATHER_SHADE", music="MUS_ROUTE104",
+        light="day", weather="WEATHER_SHADE", music="MUS_STRATA_ASHFALL",
         forage=[forage(12, 11, "BROWSE"), forage(16, 19, "BROWSE"), forage(18, 13, "LARVAE"), forage(9, 20, "SEED_HEAD")],
         objects=[
             # The Epicyon mini-boss (Lv 44), once: a bone-cracking dog at a carcass.
@@ -301,9 +301,9 @@ NIOBRARA = dict(
     ],
     anchor=(14, 30),
     links=[("down", "GRASSLAND", -10)],
-    music="MUS_ROUTE113", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_NIOBRARA",
+    music="MUS_STRATA_ASH_FALLS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_NIOBRARA",
     clear=dict(
-        light="day", weather="WEATHER_SHADE", music="MUS_ROUTE104",
+        light="day", weather="WEATHER_SHADE", music="MUS_STRATA_ASHFALL",
         forage=[forage(28, 3, "SEED_HEAD"), forage(28, 14, "LARVAE"), forage(11, 29, "BROWSE"), forage(20, 6, "CARRION")],
         web=dict(lull="TAPIRUS", boom="EPICYON"),
         encounters=dict(

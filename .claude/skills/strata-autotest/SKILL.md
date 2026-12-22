@@ -77,6 +77,7 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `starter_run_smoke` | The Q2 machinery on two fights (in `all`) |
 | `roaming` / `herds` | Animals on screen on nine maps, open ground included; walk and fight until a herd or pack comes, on two maps |
 | `notebook_contracts` / `options_smoke` / `moves_page` | START > NOTES and a contract; the OPTION list; MOVES on the TEAM menu |
+| `music` | Every song through the game's mixer to a wav each (`STRATA_MUSIC_SECONDS`); fails on silence or clipping. In any scenario, `g.runner.cmd("wav PATH")` records and `"wav"` stops |
 | `second_column` | The rig after the ending: the offer, the new climb at the station, what carries over |
 | `first_twenty` | R16: new game to the end of act 1 with **no debug help**: the real intro, Dale's three stakes, the rig, the Hell Creek layer, the tyrant (run from). Walks between maps with `travel()`; ~15 s |
 

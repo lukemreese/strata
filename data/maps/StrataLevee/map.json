@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_LEVEE",
   "name": "StrataLevee",
   "layout": "LAYOUT_STRATA_LEVEE",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_STRATA_HELL_CREEK",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_LEVEE",
   "requires_flash": false,

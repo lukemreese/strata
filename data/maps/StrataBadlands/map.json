@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_BADLANDS",
   "name": "StrataBadlands",
   "layout": "LAYOUT_STRATA_BADLANDS",
-  "music": "MUS_ROUTE113",
+  "music": "MUS_STRATA_CAMP",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_BADLANDS",
   "requires_flash": false,

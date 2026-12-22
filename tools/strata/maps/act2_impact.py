@@ -55,7 +55,7 @@ MAPS = [
         id="MAP_STRATA_LEVEE_WINTER", name="StrataLeveeWinter", era="ERA_IMPACT_WINTER",
         habitat="open", light="dark", forage=[forage(6, 25, "CARRION"), forage(34, 12, "FERN_FROND")],
         crop=winter(LEVEE_CROP), patches=LEVEE_PATCHES + [_BURROW_MOUND] + [p for p, _ in _LEVEE_NOTES],
-        music="MUS_ABANDONED_SHIP", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_IMPACT_WINTER", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_ASHEN_LEVEE",
         connections=[connection("up", "MAP_STRATA_RIVER_WINTER")],
         coords=return_edge() + [
@@ -75,7 +75,7 @@ MAPS = [
         id="MAP_STRATA_RIVER_WINTER", name="StrataRiverWinter", era="ERA_IMPACT_WINTER",
         habitat="water", light="dark", forage=[forage(27, 15, "CARRION"), forage(34, 19, "LARVAE")],
         crop=winter(RIVER_CROP), patches=RIVER_PATCHES + [p for p, _ in _RIVER_NOTES], swap=RIVER_SWAP,
-        music="MUS_ABANDONED_SHIP", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_IMPACT_WINTER", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_ASHEN_RIVER",
         connections=[connection("down", "MAP_STRATA_LEVEE_WINTER"), connection("up", "MAP_STRATA_BACKSWAMP_WINTER")],
         bgs=[
@@ -96,7 +96,7 @@ MAPS = [
         id="MAP_STRATA_BACKSWAMP_WINTER", name="StrataBackswampWinter", era="ERA_IMPACT_WINTER",
         habitat="water", light="dark", forage=[forage(5, 2, "FERN_FROND"), forage(14, 12, "CARRION")],
         crop=winter(BACKSWAMP_CROP), patches=[p for p, _ in _SWAMP_NOTES],
-        music="MUS_ABANDONED_SHIP", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_IMPACT_WINTER", weather="WEATHER_VOLCANIC_ASH", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_ASHEN_SWAMP",
         connections=[connection("down", "MAP_STRATA_RIVER_WINTER")],
         coords=[
@@ -126,7 +126,7 @@ MAPS = [
                 forage(8, 9, "LARVAE"), forage(3, 6, "FERN_FROND")],
         crop=dict(**{"from": "LAYOUT_ISLAND_CAVE"}, rect=(0, 0, 17, 15)),
         patches=[p for p, _ in _BURROW_NOTES],
-        music="MUS_ABANDONED_SHIP", map_type="MAP_TYPE_UNDERGROUND", mapsec="MAPSEC_STRATA_BURROW",
+        music="MUS_STRATA_IMPACT_WINTER", map_type="MAP_TYPE_UNDERGROUND", mapsec="MAPSEC_STRATA_BURROW",
         arrival=(8, 10),
         # The glowing slab at the bottom is the way out: stepping down toward it offers the climb.
         coords=[trigger(x, 11, "VAR_TEMP_1", 0, "StrataBurrow_EventScript_Exit") for x in range(4, 13)],

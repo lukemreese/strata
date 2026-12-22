@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_FERN_GLADE",
   "name": "StrataFernGlade",
   "layout": "LAYOUT_STRATA_FERN_GLADE",
-  "music": "MUS_ROUTE120",
+  "music": "MUS_STRATA_HELL_CREEK",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_FERN_GLADE",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_RED_BEDS",
   "name": "StrataRedBeds",
   "layout": "LAYOUT_STRATA_RED_BEDS",
-  "music": "MUS_ROUTE110",
+  "music": "MUS_STRATA_BIGHORN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_BIGHORN",
   "requires_flash": false,

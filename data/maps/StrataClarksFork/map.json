@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_CLARKS_FORK",
   "name": "StrataClarksFork",
   "layout": "LAYOUT_STRATA_CLARKS_FORK",
-  "music": "MUS_ROUTE110",
+  "music": "MUS_STRATA_BIGHORN",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_CLARKS_FORK",
   "requires_flash": false,

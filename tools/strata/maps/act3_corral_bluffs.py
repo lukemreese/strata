@@ -58,7 +58,7 @@ MAPS = [
         # Petalburg Woods' wooden fences, arrow-warp mats and ledge logs -> plain ground
         swap={0x149: GROUND(0x001), 0x203: GROUND(0x001), 0x204: GROUND(0x001),
               0x087: GROUND(0x001), 0x0D5: GROUND(0x001), 0x0D6: GROUND(0x001)},
-        music="MUS_PETALBURG_WOODS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CORRAL_BLUFFS",
+        music="MUS_STRATA_CORRAL_BLUFFS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CORRAL_BLUFFS",
         arrival=(15, 33),
         connections=[connection("up", "MAP_STRATA_FRONT_RANGE_CREEK", 8),
                      connection("left", "MAP_STRATA_LEGUME_THICKET", -10),
@@ -88,7 +88,7 @@ MAPS = [
             dict(at=(22, 26), tiles=[[0x00F] * 3]),                                        # a shrub -> trees
             dict(at=(22, 27), tiles=[[0x0C7] * 3, [0x016] * 3], collision=1, elevation=0),
         ],
-        music="MUS_ROUTE120", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_LEGUME_THICKET",
+        music="MUS_STRATA_CORRAL_BLUFFS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_LEGUME_THICKET",
         connections=[connection("right", "MAP_STRATA_PALM_FOREST", 10)],
         objects=[
             obj("LOCALID_STRATA_THICKET_EOCONODON", "OBJ_EVENT_GFX_SPECIES(EOCONODON)", 10, 9,
@@ -122,7 +122,7 @@ MAPS = [
         ],
         # Cave mouths in the cliff face and the secret-base cave spot -> plain rock
         swap={0x0A7: (0x091, 1), 0x0AF: (0x07C, 1), 0x1B0: (0x0A9, 1)},
-        music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CONCRETION_BLUFFS",
+        music="MUS_STRATA_CORRAL_BLUFFS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CONCRETION_BLUFFS",
         connections=[connection("left", "MAP_STRATA_PALM_FOREST", -15)],
         objects=[
             # The mini-boss: a Taeniolabis cracking seeds on the flats.
@@ -161,7 +161,7 @@ MAPS = [
             # The strip the Palm Forest sees: no Fortree metatiles (its tileset is another one).
             dict(rect=(8, 19, 16, 6), swap={0x208: 0x015, 0x28B: 0x190, 0x206: 0x170, 0x28C: 0x192}),
         ],
-        music="MUS_ROUTE119", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_FRONT_RANGE_CREEK",
+        music="MUS_STRATA_CORRAL_BLUFFS", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_FRONT_RANGE_CREEK",
         connections=[connection("down", "MAP_STRATA_PALM_FOREST", -8)],
         bgs=[sign(8, 21, "StrataFrontRangeCreek_EventScript_NoteRockies"),
              sign(12, 12, "StrataFrontRangeCreek_EventScript_NoteTurtles"),

@@ -112,7 +112,7 @@ MAPS = [
         ] + [p for p, _ in _shore_signs],
         # fences, and the green mats at the ends of the path through the forest band
         swap={0x149: GROUND(0x001), 0x30E: 0x306, 0x30F: 0x306, 0x317: 0x306, 0x307: 0x306},
-        music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BRIDGER_SHORE",
+        music="MUS_STRATA_GREEN_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BRIDGER_SHORE",
         arrival=(5, 17),
         connections=[connection("up", "MAP_STRATA_FOSSIL_LAKE", 2), connection("right", "MAP_STRATA_BRIDGER_FOREST", 36)],
         objects=[
@@ -146,7 +146,7 @@ MAPS = [
                 forage(10, 10, "PALM_FRUIT"), forage(8, 20, "LARVAE")],
         crop=dict(**{"from": "LAYOUT_ROUTE103"}, rect=(0, 0, 49, 22), tilesets=GREEN_RIVER_PETALBURG),
         patches=[dict(rect=(8, 18, 6, 4), like=(9, 20))] + [p for p, _ in _fossil_signs],   # widen the way out south
-        music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_FOSSIL_LAKE",
+        music="MUS_STRATA_GREEN_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_FOSSIL_LAKE",
         connections=[connection("down", "MAP_STRATA_LAKE_FOREST", -2)],
         bgs=[anchor(9, 17)] + [s for _, s in _fossil_signs],
         # Walking the east shore for the first time: the mass-mortality scene.
@@ -171,7 +171,7 @@ MAPS = [
         crop=dict(**{"from": "LAYOUT_ROUTE116"}, rect=(0, 0, 40, 20), tilesets=GREEN_RIVER_RUSTBORO),
         patches=[dict(rect=(35, 3, 5, 8), metatile=0x001, elevation=3)]     # house and yard -> grass
         + [tree(x, y) for x, y in _forest_trees] + [p for p, _ in _forest_signs],
-        music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BRIDGER_FOREST",
+        music="MUS_STRATA_GREEN_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BRIDGER_FOREST",
         connections=[connection("left", "MAP_STRATA_LAKE_FOREST", -36), connection("right", "MAP_STRATA_OIL_SHALE", 0)],
         bgs=[anchor(3, 10)] + [s for _, s in _forest_signs],
         track=trackway("PALAEOSYOPS", 33, print_cm=16, hip_cm=95, at=[(3, 7), (4, 12), (5, 15)]),
@@ -198,7 +198,7 @@ MAPS = [
         ] + [p for p, _ in _shale_signs],
         # fences, boulders
         swap={0x148: GROUND(0x001), 0x149: GROUND(0x001), 0x139: GROUND(0x001), 0x140: GROUND(0x001), 0x0E0: GROUND(0x001)},
-        music="MUS_ROUTE104", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_OIL_SHALE",
+        music="MUS_STRATA_GREEN_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_OIL_SHALE",
         connections=[connection("left", "MAP_STRATA_BRIDGER_FOREST", 0)],
         objects=[
             # The Patriofelis set piece: a one-time wild battle (flag set once it's over).

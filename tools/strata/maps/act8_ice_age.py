@@ -103,7 +103,7 @@ MAPS = [
             dict(at=(67, 15), collision=1, elevation=0,
                  tiles=[[0x080, 0x081, 0x082], [0x088, 0x071, 0x08A], [0x090, 0x1A2, 0x092]]),
         ] + _STEPPE_NOTES[0],
-        music="MUS_ROUTE120", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ICE_AGE",
+        music="MUS_STRATA_ICE_AGE", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ICE_AGE",
         arrival=(56, 9),
         # Ice Margin up the pass at x 57..59 (its x 22..24), Meltwater River downstream, east.
         connections=[connection("right", "MAP_STRATA_MELTWATER"), connection("up", "MAP_STRATA_ICE_MARGIN", 35)],
@@ -143,7 +143,7 @@ MAPS = [
         # Granite Cave's ladders and exit glows lead nowhere here -> plain floor
         swap={0x23F: 0x211, 0x207: 0x211, 0x23C: 0x211,
               0x258: 0x209, 0x259: 0x209, 0x25A: 0x209},   # (the last three: lit cave-mouth slabs)
-        music="MUS_CAVE_OF_ORIGIN", map_type="MAP_TYPE_UNDERGROUND", mapsec="MAPSEC_STRATA_TRAP_CAVE",
+        music="MUS_STRATA_ICE_AGE", map_type="MAP_TYPE_UNDERGROUND", mapsec="MAPSEC_STRATA_TRAP_CAVE",
         arrival=(14, 3),
         bgs=[sign(14, 2, "StrataTrapCave_EventScript_Rope")] + _CAVE_NOTES[1],
         coords=boss_triggers("ERA_TRAP_CAVE", "StrataTrapCave_EventScript_Arctodus",
@@ -161,7 +161,7 @@ MAPS = [
             dict(rect=(34, 5, 5, 2), metatile=0x001, elevation=3),  # berry-soil plot -> steppe
             dict(rect=(18, 8, 10, 2), like=(16, 9)),                # a sand-bar ford across the main channel
         ] + _MELT_NOTES[0],
-        music="MUS_ROUTE120", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_MELTWATER",
+        music="MUS_STRATA_ICE_AGE", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_MELTWATER",
         connections=[connection("left", "MAP_STRATA_STEPPE")],
         bgs=_MELT_NOTES[1],
         web=dict(lull="CASTOROIDES", boom="PANTHERA"),
@@ -184,7 +184,7 @@ MAPS = [
         forage=[forage(30, 7, "SEED_HEAD"), forage(5, 8, "BROWSE"), forage(33, 17, "CARRION")],
         crop=dict(**{"from": "LAYOUT_ROUTE111"}, rect=(0, 60, 40, 24), tilesets=ICE_AGE_TILESETS),
         patches=_MARGIN_NOTES[0],
-        music="MUS_ROUTE120", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ICE_MARGIN",
+        music="MUS_STRATA_ICE_AGE", weather="WEATHER_SNOW", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_ICE_MARGIN",
         connections=[connection("down", "MAP_STRATA_STEPPE", -35)],
         bgs=_MARGIN_NOTES[1],
         web=dict(lull="MAMMUT", boom="GULO"),
@@ -203,7 +203,7 @@ MAPS = [
         forage=[forage(10, 6, "SEED_HEAD"), forage(22, 8, "BROWSE")],
         crop=dict(**{"from": "LAYOUT_ROUTE118"}, rect=(50, 3, 30, 17), tilesets=LATE_GLACIAL_TILESETS),
         patches=_COLBY_NOTES[0],
-        music="MUS_ROUTE120", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_COLBY",
+        music="MUS_STRATA_ICE_AGE", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_COLBY",
         arrival=(4, 8),
         bgs=_COLBY_NOTES[1],
         coords=[trigger(10, y, "VAR_TEMP_1", 0, "StrataColby_EventScript_Intro") for y in (6, 7, 8, 9)],

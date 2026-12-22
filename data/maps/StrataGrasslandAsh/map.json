@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_GRASSLAND_ASH",
   "name": "StrataGrasslandAsh",
   "layout": "LAYOUT_STRATA_GRASSLAND_ASH",
-  "music": "MUS_ROUTE113",
+  "music": "MUS_STRATA_ASH_FALLS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_ASHFALL",
   "requires_flash": false,

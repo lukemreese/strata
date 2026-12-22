@@ -13,6 +13,10 @@ Newest first. The release note for each version is in `docs/` (v1.0: [docs/strat
   a big hunter moves in; keep walking and it settles. The field log on START says how it stands.
 - **Trackways:** a trail of prints in eight maps. Size gives the maker's height, stride its gait and
   speed, and you choose how to close in. Read it right and you find the animal.
+- **New music:** all of it. One theme descends through the ages: each layer plays it, or a tune built
+  from it, in its own mode and instruments, and it comes home in a major key on today's prairie.
+  Wild fights, reviews and giants have their own. No stock tune is left (sound effects still are).
+- **People redrawn:** the battle portraits have proper stances, faces and builds.
 - **Animals in view:** wild animals walk the maps. Hunters come at you, small ones bolt, the
   biggest ignore you. Some still hide in the cover.
 - **Your lead walks with you.** Talk to it to see how it is doing. Fish and rays stay in their

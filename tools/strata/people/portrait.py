@@ -36,15 +36,30 @@ class Masked:
         return self.shape.q(x, y) if self.keep(x, y) else -1.0
 
 
+class Scaled:
+    """A shape drawn `k` times its size about (cx, cy)."""
+    def __init__(self, shape, k, cx, cy):
+        self.shape, self.k, self.cx, self.cy = shape, k, cx, cy
+        x0, y0, x1, y1 = shape.bbox
+        self.bbox = (cx + (x0 - cx) * k, cy + (y0 - cy) * k, cx + (x1 - cx) * k, cy + (y1 - cy) * k)
+
+    def q(self, x, y):
+        return self.shape.q(self.cx + (x - self.cx) / self.k, self.cy + (y - self.cy) / self.k)
+
+
+HEAD = 0.88     # heads are laid out about 14 px tall and drawn at this size
+
+
 class Figure:
     def __init__(self, spec):
         self.spec = spec
         self.parts = []
         self.ink = []          # painters run after shading
-        heavy = spec.build == "heavy"
         self.up = {"short": 4.0, "average": 1.5, "tall": 0.0}[spec.height]   # how far the upper body drops
-        self.sh = 10.0 if heavy else 8.2 if spec.height != "short" else 7.6     # shoulder half-width
-        self.waist = 9.4 if heavy else 6.6
+        sh, waist, hip = {"heavy": (9.6, 9.0, 8.8), "average": (8.6, 6.4, 6.6), "slim": (7.4, 5.0, 6.4)}[spec.build]
+        if spec.height == "short":
+            sh -= 0.4
+        self.sh, self.waist, self.hip = sh, waist, hip
 
     def part(self, shape, role, z, **kw):
         ramp, light = self.spec.ramp(role), kw.pop("light", 0.0)
@@ -58,28 +73,37 @@ class Figure:
 
     # ---- body ---------------------------------------------------------------
     def legs(self):
-        s, up = self.spec, self.up
-        hip = 38 + up
-        for sx, z in ((1, 10), (-1, 12)):
-            foot = sx * 5.2 + (-0.6 if sx < 0 else 0.4)
-            r = 4.3 if s.build != "heavy" else 5.0
-            self.part(Tube([(sx * 3.4, hip), (sx * 4.2, (hip + 56) / 2), (foot, 56.5)], [r, r - 0.8, r - 1.2]),
-                      "legs", z)
-            boots = "boots"
-            self.part(Tube([(foot, 56.5), (foot, 59)], [3.2, 3.0]), boots, z + 1)
-            self.part(Tube([(foot + 0.8, 59.4), (foot - 2.6, 59.8)], [2.3, 1.9]), boots, z + 2, line=False)
+        """Weight on the far leg (screen right); the near one steps out, knee eased, toe out."""
+        s, top = self.spec, 38 + self.up
+        fat = {"heavy": 1.1, "average": 0.0, "slim": -0.4}[s.build]
+        knee = (top + 57) / 2 + 0.6
+        far = [(3.0, top), (4.3, knee), (4.6, 57.4)]
+        near = [(-2.6, top), (-5.6, knee), (-7.4, 57.6)]
+        for pts, z, toe in ((far, 10, -2.2), (near, 12, -3.4)):
+            self.part(Tube(pts, [4.0 + fat, 3.0 + fat * 0.8, 2.3 + fat * 0.5]), "legs", z)
+            x, y = pts[-1]
+            self.part(Tube([(x, y - 0.2), (x, y + 1.4)], [2.5, 2.6]), "boots", z + 1)
+            self.part(Tube([(x + 1.0, 60.2), (x + toe, 60.6)], [1.8, 1.4]), "boots", z + 2, line=False)
+        legs = s.ramp("legs")
+        legs = legs[0] if isinstance(legs, tuple) else legs
+
+        def folds(cv):
+            for a, b in (((-7.4, knee + 0.6), (-5.0, knee + 1.6)), ((2.4, knee + 1.4), (5.0, knee + 0.4)),
+                         ((-1.2, top + 3.4), (-3.6, top + 4.6)), ((-8.6, 55.0), (-6.4, 55.6)), ((3.4, 55.4), (5.6, 54.8))):
+                cv.line(a, b, (legs, 0))
+        self.ink.append(lambda cv: self.only(cv, folds, lambda z: z in (10, 12)))
 
     def torso(self):
         s, up, sh, w = self.spec, self.up, self.sh, self.waist
         y0, y1 = 18.5 + up, 40 + up
-        trunk = Trunk(y0, y1, [sh * 0.45, sh * 0.92, sh * 0.97, w + 0.6, w, w + 0.3, w + 0.5])
+        trunk = Trunk(y0, y1, [sh * 0.40, sh * 0.84, sh * 0.93, sh * 0.86, (sh + w) / 2 - 0.2, w, (w + self.hip) / 2, self.hip])
         top = s.top
-        self.part(Tube([(-0.4, 15 + up), (0, 20 + up)], [2.9, 3.4]), "skin", 20, light=-0.12)
+        self.part(Tube([(-0.4, 15 + up), (0, 20 + up)], [2.1, 2.6]), "skin", 20, light=-0.3)
         outer = top in ("vest", "jacket", "coat", "blazer")
         self.part(trunk, "shirt", 22)
         if outer:
             end = 51 + up if top == "coat" else 41 + up if top != "vest" else 39 + up
-            half = [sh * 0.5, sh * 0.98, sh, w + 1.3, w + 1.0, w + 1.6, w + (2.4 if top == "coat" else 1.2)]
+            half = [sh * 0.44, sh * 0.9, sh * 0.98, sh * 0.93, (sh + w) / 2 + 0.5, w + 0.9, w + 1.2, self.hip + (1.5 if top == "coat" else 0.9)]
             gap = {"vest": 2.6, "jacket": 2.1, "coat": 2.8, "blazer": 1.4}[top]
 
             def keep(x, y):
@@ -92,40 +116,65 @@ class Figure:
                 if y < 25 + up:
                     return 2.6 < abs(x + 0.8) < 5.0
                 return True
-            self.part(Masked(Trunk(y0, y1 + 1, [sh * 0.45, sh * 0.92, sh * 0.99, w + 1, w + .6, w + 1, w + 1]), bib), "outer", 24)
+            self.part(Masked(Trunk(y0, y1 + 1, [sh * 0.4, sh * 0.86, sh * 0.95, sh * .9, (sh + w) / 2 + .2, w + .5, w + .8, self.hip + .4]), bib), "outer", 24)
 
     def arm(self, side, elbow, hand, z):
         s, up = self.spec, self.up
-        sx = side * (self.sh - 1.4)
-        shoulder = (sx, 22.5 + up)
-        elbow, hand = (elbow[0], elbow[1] + up), (hand[0], hand[1] + up)
+        sx = side * (self.sh - 2.0)
+        shoulder = (sx, 22.6 + up)
+        k = (self.sh - 8.6) * 0.8 * side     # broad people carry their arms further out
+        elbow, hand = (elbow[0] + k, elbow[1] + up), (hand[0] + k * 0.5, hand[1] + up)
         role = "outer" if s.top in ("jacket", "coat", "blazer") else "shirt"
         light = 0.10 if s.ramp(role) == "grey" else 0.0
+        fat = 0.5 if s.build == "heavy" else -0.3 if s.build == "slim" else 0.0
+        dx, dy = hand[0] - elbow[0], hand[1] - elbow[1]
+        n = max(1.0, (dx * dx + dy * dy) ** 0.5)
+        dx, dy = dx / n, dy / n
+        wrist = (hand[0] - dx * 1.6, hand[1] - dy * 1.6)
         if s.sleeves == "short":
-            mid = ((shoulder[0] + elbow[0]) / 2, (shoulder[1] + elbow[1]) / 2 + 1)
-            self.part(Tube([shoulder, elbow, hand], [2.6, 2.3, 1.9]), "skin", z, inner="outline")
-            self.part(Tube([shoulder, mid], [3.5, 3.3]), role, z + 1, light=light)
+            mid = ((shoulder[0] * 0.45 + elbow[0] * 0.55), (shoulder[1] * 0.45 + elbow[1] * 0.55))
+            self.part(Tube([shoulder, elbow, wrist], [2.3, 1.9, 1.4]), "skin", z, inner="outline")
+            self.part(Tube([shoulder, mid], [3.1 + fat, 2.9 + fat]), role, z + 1, light=light)
         else:
-            self.part(Tube([shoulder, elbow, hand], [3.4, 2.9, 2.5]), role, z, light=light, inner="outline")
-        self.part(Ellipse(hand[0], hand[1], 2.4, 2.4), "skin", z + 1, inner="outline")
+            self.part(Tube([shoulder, elbow, wrist], [3.1 + fat, 2.5 + fat, 2.0 + fat * 0.5]), role, z, light=light, inner="outline")
+            ramp = s.ramp(role)
+            name = ramp[0] if isinstance(ramp, tuple) else ramp
+
+            def crease(cv):
+                cv.line((elbow[0] - side * 0.4, elbow[1] - 1.0), (elbow[0] - side * 1.8, elbow[1] + 0.2), (name, 0))
+            self.ink.append(lambda cv: self.only(cv, crease, lambda q: q == z))
+        # a fist: the palm, then fingers curled past it, the thumb towards the body
+        self.part(Tube([(hand[0] - dx * 0.4, hand[1] - dy * 0.4), (hand[0] + dx * 1.3, hand[1] + dy * 1.3)], [1.8, 1.6]), "skin", z + 1,
+                  inner="outline")
+        self.part(Ellipse(hand[0] - side * 1.5, hand[1] + 0.2, 0.9, 1.3), "skin", z + 1.5, line=False)
 
     # ---- head ---------------------------------------------------------------
     def head(self):
         s, up = self.spec, self.up
-        hy = 10 + up
+        hy = 10.6 + up
         self.hy = hy
-        self.part(Ellipse(-0.2, hy - 0.8, 6.6, 6.8), "skin", 40, flat=0.35)
-        self.part(Ellipse(-1.0, hy + 2.9, 5.2, 5.0), "skin", 40.5, flat=0.35, line=False, shadow=False)
-        self.part(Ellipse(5.0, hy + 1.2, 1.5, 2.1), "skin", 41, light=-0.1)
+        first = len(self.parts)
+        # A three-quarter head: a round skull behind, the face tapering to the chin towards the left.
+        jaw = 5.0 if s.build == "heavy" or s.beard else 3.9 if s.build == "slim" else 4.4
+        self.part(Ellipse(0.4, hy - 1.4, 6.5, 6.6), "skin", 40, flat=0.35)
+        self.part(Trunk(hy - 4, hy + 7.6, [5.9, 6.0, 5.9, 5.7, jaw + 0.7, jaw - 0.5, 1.8], cx=lambda t: -0.5 - 1.3 * t), "skin", 40.5,
+                  flat=0.35, line=False, shadow=False)
+        self.part(Ellipse(4.9, hy + 1.0, 1.4, 2.0), "skin", 41, light=-0.1)
         getattr(self, "hair_" + s.hair_style)(hy)
         if s.hat:
             getattr(self, "hat_" + s.hat)(hy)
         if s.beard == "beard":
-            self.part(Masked(Ellipse(-0.9, hy + 3.6, 5.9, 5.4), lambda x, y: y > hy + 3.6 + (1.2 if -4 < x < 1.5 else -1.5 if x > 3 else 0)),
+            self.part(Masked(Trunk(hy, hy + 9.2, [6.0, 6.2, 6.1, 5.6, 4.6, 2.6], cx=lambda t: -0.6 - 1.2 * t),
+                             lambda x, y: y > hy + 3.9 + (1.0 if -4 < x < 1.0 else -2.6 if x > 3 else 0)),
                       "hair", 42, inner=(self.hair_ramp(), 0))
-            self.ink.append(lambda cv: cv.line((-2.8, hy + 5.3), (0.6, hy + 5.3), "outline"))
         elif s.beard == "goatee":
-            self.part(Ellipse(-1.6, hy + 6.6, 2.8, 2.0), "hair", 42, inner=(self.hair_ramp(), 0))
+            self.part(Ellipse(-1.9, hy + 6.9, 2.4, 1.9), "hair", 42, inner=(self.hair_ramp(), 0))
+        for p in self.parts[first:]:
+            p.shape = Scaled(p.shape, HEAD, 0.0, hy + 8.0)
+
+    def at(self, x, y):
+        """A point of the head's layout, on the picture."""
+        return x * HEAD, self.hy + 8.0 + (y - 8.0) * HEAD
 
     def hair_ramp(self):
         r = self.spec.ramp("hair")
@@ -173,7 +222,7 @@ class Figure:
         def plait(cv):
             for k in range(5):
                 y = hy + 8 + k * 2.8
-                cv.line((5.4, y), (7.4, y + 1.4), (self.hair_ramp(), 0))
+                cv.line((4.6, y - 1), (6.4, y + .4), (self.hair_ramp(), 0))
         self.ink.append(plait)
 
     def hair_afro(self, hy):
@@ -226,30 +275,40 @@ class Figure:
         self.no_hair_above(hy - 4)
         self.part(Masked(Ellipse(0.3, hy - 3, 8.0, 7.8), lambda x, y: y < hy - 2.6), "hat", 44, light=0.12)
         self.part(Ellipse(-2.6, hy - 2.6, 8.2, 1.6), "hat", 45, light=0.12)
-        self.ink.append(lambda cv: [cv.line((x, hy - 9), (x + 0.6, hy - 5), ("grey", 1)) for x in (-1.6, 2.4)])
+        self.ink.append(lambda cv: [cv.line(self.at(x, -9), self.at(x + 0.6, -5), ("grey", 1)) for x in (-1.6, 2.4)])
 
     # ---- painted details ----------------------------------------------------
     def face(self, cv):
-        s, hy = self.spec, self.hy
+        """Eyes, brows, nose and mouth on whole pixels, looking left: the far eye is narrower."""
+        s = self.spec
         hair = self.hair_ramp()
-        for ex in (-4.4, 0.8):
-            cv.line((ex, hy + 0.2), (ex, hy + 1.6), "outline")
-            cv.line((ex + 1, hy + 0.2), (ex + 1, hy + 1.6), ("grey", 2))
-            if not s.hat and not s.eyewear:
-                cv.line((ex - 0.6, hy - 1.6), (ex + 1.4, hy - 1.6), (hair, 0))
+        oy = round(self.at(0, 0.2)[1])
+        near, far = 0, -5            # x of the two eyes
+        for ex, w in ((near, 2), (far, 1)):
+            cv.line((ex, oy), (ex, oy + 1), "outline")
+            if w == 2:
+                cv.line((ex + 1, oy), (ex + 1, oy + 1), ("grey", 2))
+            else:
+                cv.line((ex + 1, oy + 1), (ex + 1, oy + 1), ("grey", 2))
             if s.eyewear == "glasses":
-                cv.line((ex - 1, hy - 0.8), (ex + 2, hy - 0.8), ("grey", 0))
-                cv.line((ex - 1, hy + 2.4), (ex + 2, hy + 2.4), ("grey", 0))
-                cv.line((ex - 1, hy + 0.2), (ex - 1, hy + 1.6), ("grey", 1))
+                cv.line((ex - 1, oy - 1), (ex + 2, oy - 1), ("grey", 0))
+                cv.line((ex - 1, oy + 2), (ex + 2, oy + 2), ("grey", 0))
+                cv.line((ex + 2, oy), (ex + 2, oy + 1), ("grey", 1))
+            elif not s.hat:
+                cv.line((ex, oy - 2), (ex + w, oy - 2), (hair, 0))
         if s.eyewear == "glasses":
-            cv.line((3.6, hy - 0.4), (5.0, hy - 0.4), ("grey", 0))
-        cv.line((-2.4, hy + 1.6), (-2.8, hy + 3.2), ("skin", 0))
-        if s.beard != "beard":
-            cv.line((-3.4, hy + 5.4), (-0.4, hy + 5.4), ("skin", 0))
-        if s.beard in ("moustache", "goatee"):
-            cv.line((-4.4, hy + 4.4), (0.4, hy + 4.4), (hair, 0))
-            if s.beard == "moustache":
-                cv.line((-4.0, hy + 3.5), (0.0, hy + 3.5), (hair, 1))
+            cv.line((near + 3, oy), (near + 4, oy), ("grey", 0))
+        cv.line((-3, oy + 2), (-3, oy + 2), ("skin", 0))         # the nose's shadow
+        my = oy + 4
+        if s.beard == "beard":
+            cv.line((-3, my), (-1, my), "outline")
+        else:
+            cv.line((-3, my), (-1, my), ("skin", 0))
+            cv.line((0, my - 1), (0, my - 1), ("skin", 0))        # the corner turns up
+        if s.beard == "moustache":
+            cv.line((-4, my - 1), (0, my - 1), (hair, 0))
+        elif s.beard == "goatee":
+            cv.line((-4, my - 1), (0, my - 1), (hair, 1))
 
     def clothes(self, cv):
         s, up = self.spec, self.up
@@ -262,6 +321,7 @@ class Figure:
             cv.line((-2.0, 38 + up), (-0.6, 38 + up), ("grey", 2))
         if s.top in ("vest", "shirt", "jacket", "coat"):
             cv.line((-1.2, 23 + up), (-1.2, 36 + up), (sname, 0))
+            cv.line((-4.8, 35 + up), (-3.0, 36.4 + up), (sname, 0))
             cv.line((-3.6, 20 + up), (-1.4, 23 + up), (sname, 0))
             cv.line((1.6, 20 + up), (-0.8, 23 + up), (sname, 0))
         if s.top == "vest":
@@ -378,6 +438,16 @@ class Figure:
                 else:
                     paint(cv)
         return Model(self.parts, None, details=details)
+
+    def only(self, cv, paint, keep):
+        """Paint, then restore every pixel whose part's z fails `keep`."""
+        before = [row[:] for row in cv.idx]
+        paint(cv)
+        for y in range(cv.h):
+            for x in range(cv.w):
+                i = cv.owner[y][x]
+                if i < 0 or not keep(self.parts[i].z):
+                    cv.idx[y][x] = before[y][x]
 
     def behind(self, cv, paint):
         """Garment details must not run over arms, hands, hair or props: restore those pixels."""

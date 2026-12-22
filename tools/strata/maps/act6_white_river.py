@@ -90,7 +90,7 @@ MAPS = [
         ] + [p for p, _ in _WR_NOTES],
         # secret-base rock spots and a cave door -> plain rock
         swap={0x208: 0x241, 0x259: 0x265, 0x261: (0x265, 1)},
-        music="MUS_ROUTE110", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WHITE_RIVER",
+        music="MUS_STRATA_WHITE_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WHITE_RIVER",
         arrival=(17, 3),
         connections=[connection("up", "MAP_STRATA_GALLERY_FOREST")],
         bgs=[anchor(17, 4)] + [s for _, s in _WR_NOTES],
@@ -126,7 +126,7 @@ MAPS = [
             dict(rect=(32, 6, 7, 8), metatile=LONG_GRASS),                    # thicket in the clearing
             dict(rect=(13, 34, 5, 2), metatile=LONG_GRASS),                   # reeds south of the lake
         ] + [_GF_ANCHOR[0]] + [p for p, _ in _GF_NOTES],
-        music="MUS_ROUTE110", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_GALLERY_FOREST",
+        music="MUS_STRATA_WHITE_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_GALLERY_FOREST",
         connections=[connection("down", "MAP_STRATA_WHITE_RIVER"), connection("right", "MAP_STRATA_BADLANDS_WALL")],
         bgs=[_GF_ANCHOR[1]] + [s for _, s in _GF_NOTES],
         web=dict(lull="PROTAPIRUS", boom="DINICTIS"),
@@ -155,7 +155,7 @@ MAPS = [
             dict(rect=(32, 4, 4, 2), metatile=ASH_GROUND),
         ] + [_BW_ANCHOR[0]] + [p for p, _ in _BW_NOTES],
         swap={0x20A: TALL_GRASS},                                             # ash-covered grass -> plain tall grass
-        music="MUS_ROUTE110", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BADLANDS_WALL",
+        music="MUS_STRATA_WHITE_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BADLANDS_WALL",
         connections=[connection("left", "MAP_STRATA_GALLERY_FOREST"), connection("right", "MAP_STRATA_TOADSTOOL")],
         bgs=[_BW_ANCHOR[1]] + [s for _, s in _BW_NOTES],
         objects=[
@@ -183,7 +183,7 @@ MAPS = [
         crop=dict(**{"from": "LAYOUT_ROUTE113"}, rect=(48, 0, 52, 20), tilesets=OLIGOCENE),
         patches=[] + [_TT_ANCHOR[0]] + [p for p, _ in _TT_NOTES],
         swap={0x20A: TALL_GRASS},
-        music="MUS_ROUTE110", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_TOADSTOOL",
+        music="MUS_STRATA_WHITE_RIVER", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_TOADSTOOL",
         connections=[connection("left", "MAP_STRATA_BADLANDS_WALL")],
         bgs=[_TT_ANCHOR[1]] + [s for _, s in _TT_NOTES],
         coords=[

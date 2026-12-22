@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_FRONT_RANGE_CREEK",
   "name": "StrataFrontRangeCreek",
   "layout": "LAYOUT_STRATA_FRONT_RANGE_CREEK",
-  "music": "MUS_ROUTE119",
+  "music": "MUS_STRATA_CORRAL_BLUFFS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_FRONT_RANGE_CREEK",
   "requires_flash": false,

@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_SAVANNA_ASH",
   "name": "StrataSavannaAsh",
   "layout": "LAYOUT_STRATA_SAVANNA_ASH",
-  "music": "MUS_ROUTE113",
+  "music": "MUS_STRATA_ASH_FALLS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_SAVANNA",
   "requires_flash": false,

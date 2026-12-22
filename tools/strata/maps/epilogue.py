@@ -99,7 +99,7 @@ MAPS = [
             dict(rect=(23, 2, 4, 2), metatile=0x001, elevation=3),    # berry-soil plot -> grass
             dict(rect=(24, 19, 4, 1), like=(24, 18)), dict(rect=(28, 19, 4, 1), like=(28, 18)),  # open throat
         ] + _CENTER_PATCHES + [p for p, _ in _PRAIRIE_NOTES],
-        music="MUS_ROUTE101", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRAIRIE",
+        music="MUS_STRATA_PRAIRIE", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRAIRIE",
         arrival=(2, 9),
         # East: the river breaks, through the gap in the trees (rows 10-11). South: the
         # Pryor Mountains, through the open throat of the south edge (columns 24-31).
@@ -151,7 +151,7 @@ MAPS = [
             dict(rect=(8, 17, 1, 1), metatile=0x180),                 # the river's west bank
             dict(rect=(8, 18, 1, 11), metatile=0x190),
         ] + [p for p, _ in _BREAKS_NOTES],
-        music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_MISSOURI_BREAKS",
+        music="MUS_STRATA_PRAIRIE", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_MISSOURI_BREAKS",
         connections=[connection("left", "MAP_STRATA_PRAIRIE", -3)],
         bgs=[s for _, s in _BREAKS_NOTES],
         track=trackway("URSUS", 54, print_cm=27, hip_cm=100, at=[(13, 8), (20, 8), (27, 8)]),
@@ -178,7 +178,7 @@ MAPS = [
         pad=dict(side="up", size=6, **{"from": "LAYOUT_ROUTE102"},
                  at=lambda x, y: (x + 18, 18 if 24 <= x + 18 < 32 else 18 + y % 2)),
         patches=[dict(rect=(2, 6, 1, 1), same_as=(3, 6))] + [p for p, _ in _PRYOR_NOTES],   # the stray cave door -> rock
-        music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRYOR",
+        music="MUS_STRATA_PRAIRIE", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_PRYOR",
         connections=[connection("up", "MAP_STRATA_PRAIRIE", -18)],
         objects=[
             # Feral horses: Equus came back with the Spanish, in the 1500s.
@@ -204,7 +204,7 @@ MAPS = [
         id="MAP_STRATA_INTERPRETIVE_1F", name="StrataInterpretive1F", era="ERA_EPILOGUE",
         layout="LAYOUT_LILYCOVE_CITY_LILYCOVE_MUSEUM_1F",
         habitat=None, light="dns",
-        music="MUS_LILYCOVE_MUSEUM", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_INTERPRETIVE",
+        music="MUS_STRATA_MUSEUM", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_INTERPRETIVE",
         warps=[
             warp(9, 13, "MAP_STRATA_PRAIRIE", 0), warp(10, 13, "MAP_STRATA_PRAIRIE", 0),   # 0, 1: out to the prairie
             warp(16, 1, "MAP_STRATA_INTERPRETIVE_2F", 0),                                 # 2: the stairs up
@@ -247,7 +247,7 @@ MAPS = [
         id="MAP_STRATA_INTERPRETIVE_2F", name="StrataInterpretive2F", era="ERA_EPILOGUE",
         layout="LAYOUT_LILYCOVE_CITY_LILYCOVE_MUSEUM_2F",
         habitat=None, light="dns",
-        music="MUS_LILYCOVE_MUSEUM", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_INTERPRETIVE",
+        music="MUS_STRATA_MUSEUM", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_INTERPRETIVE",
         warps=[warp(13, 1, "MAP_STRATA_INTERPRETIVE_1F", 2)],
         objects=[
             obj("LOCALID_STRATA_HALL_DOCENT", "OBJ_EVENT_GFX_STRATA_DOCENT", 10, 8,

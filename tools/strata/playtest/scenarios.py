@@ -837,6 +837,42 @@ def roaming(g, args):
 
 
 @scenario
+def music(g, args):
+    """Every song through the game's own mixer, 24 s each, to a wav per song (STRATA_MUSIC_SECONDS for
+    longer); fails on silence, clipping or a song that leaves no headroom."""
+    import array
+    import wave
+    seconds = int(os.environ.get("STRATA_MUSIC_SECONDS", "24"))
+    quickstart_act(g, world.MapInfo("StrataFieldCamp"), *next(iter(world.MapInfo("StrataFieldCamp").walk_set())))
+    with open(os.path.join(world.ROOT, "include/constants/songs.h")) as f:
+        songs = re.findall(r"#define (MUS_STRATA_\w+)", f.read()) + ["MUS_LEVEL_UP", "MUS_OBTAIN_ITEM", "MUS_OBTAIN_TMHM",
+                                                                    "MUS_EVOLVED", "MUS_HEAL", "MUS_TOO_BAD"]
+    buf = g.sym["gStringVar4"]
+    for name in songs:
+        jingle = "STRATA" not in name
+        song = g.const(name)
+        g.write(g.sym["gDisableMusic"], 0)
+        # playbgm song, FALSE / playse song; end
+        code = bytes((0x2F if jingle else 0x33, song & 0xFF, song >> 8)) + (b"" if jingle else b"\0") + b"\x02"
+        for i, b in enumerate(code):
+            g.write(buf + i, b)
+        if jingle:
+            g.write(g.sym["gStringVar4"] + len(code), 2)
+        g._command("RUN_SCRIPT", (buf & 0xFFFF, buf >> 16))
+        path = os.path.join(g.out, name.removeprefix("MUS_").lower() + ".wav")
+        g.runner.cmd(f"wav {path}")
+        g.wait(300 if jingle else seconds * 60)
+        g.runner.cmd("wav")
+        with wave.open(path) as w:
+            x = array.array("h", w.readframes(w.getnframes()))
+        peak, rms = max(map(abs, x)), (sum(v * v for v in x[::7]) / len(x[::7])) ** .5
+        clipped = sum(abs(v) >= 32700 for v in x) / len(x)
+        g.log(f"{name}: peak {peak} rms {rms:.0f} clipped {clipped:.5f}")
+        g.check(rms > 150, f"{name} sounds (rms {rms:.0f})")
+        g.check(clipped < .001, f"{name} doesn't clip ({clipped:.4%})")
+
+
+@scenario
 def herds(g, args):
     """Meet animals on two maps until a herd or pack comes: its opening line, then one driven off."""
     for name in ("StrataPrairie", "StrataWaterhole"):

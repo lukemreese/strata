@@ -1,0 +1,172 @@
+#!/usr/bin/env python3
+"""Write all of Strata's music: instruments, songs and the tables that play them.
+
+    python3 tools/strata/gen_music.py            write everything
+    python3 tools/strata/gen_music.py --check    exit 1 if a file on disk differs
+    python3 tools/strata/gen_music.py --list     lengths, tracks, and melody notes that clash
+
+Sources: music/instruments.py (synthesised sounds), music/score.py (the score language),
+music/songs.py (the songs). No stock tune ships: every stock MUS_ constant's slot in
+sound/song_table.inc plays one of ours (SLOTS below), and maps use the MUS_STRATA_ names.
+Writes sound/songs/midi/mus_strata_*.mid and their midi.cfg lines, sound/direct_sound_samples/
+strata_*.wav, sound/voicegroups/strata.inc, the STRATA MUSIC block of direct_sound_data.inc,
+the music rows of song_table.inc and the MUS_STRATA_ names in include/constants/songs.h.
+"""
+
+import os
+import re
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+ROOT = os.path.dirname(os.path.dirname(HERE))
+sys.path.insert(0, HERE)
+from music.instruments import DRUM_PROGRAM, DRUMS, PROGRAMS, build, wav_bytes  # noqa: E402
+from music.score import midi  # noqa: E402
+from music.songs import SONGS  # noqa: E402
+
+# Which song a stock slot plays: first match wins, on the constant without MUS_ (and RG_).
+SLOTS = [
+    (r"DUMMY", None),
+    (r"LEVEL_UP|EVOLUTION_INTRO|SLOTS_WIN|CAUGHT_INTRO", "jingle_level"),
+    (r"HEAL|MOVE_DELETED", "jingle_rest"),
+    (r"OBTAIN_(ITEM|BERRY)|REGISTER_MATCH_CALL|PHOTO", "jingle_item"),
+    (r"OBTAIN_|AWAKEN_LEGEND|SLOTS_JACKPOT|DEX_RATING|POKE_FLUTE|JIGGLYPUFF", "jingle_key"),
+    (r"EVOLVED", "jingle_descent"),
+    (r"TOO_BAD", "jingle_loss"),
+    (r"EVOLUTION", "descent"),
+    (r"CREDITS|HALL_OF_FAME", "credits"),
+    (r"^END$", "the_end"),
+    (r"TITLE|INTRO(?!_BATTLE)|NEW_GAME|ROUTE122|GAME_FREAK", "title"),
+    (r"VICTORY_(WILD|TRAINER|GYM_LEADER|LEAGUE|AQUA_MAGMA)|CAUGHT|CONTEST_(WINNER|RESULTS)", "victory"),
+    (r"VS_WILD", "battle_wild"),
+    (r"VS_(LEGEND|RAYQUAZA|KYOGRE|REGI|MEW|DEOXYS)|C_VS_|INTRO_FIGHT", "battle_giant"),
+    (r"VS_|INTRO_BATTLE", "battle_review"),
+    (r"ENCOUNTER|FOLLOW_ME|RIVAL_EXIT", "researcher"),
+    (r"BIRCH_LAB|OAK|POKE_CENTER|HELP|SCHOOL", "camp"),
+    (r"FALLARBOR|POKE_MART|OLDALE|SLATEPORT|VERDANTURF|RUSTBORO|CELADON|GAME_CORNER", "town"),
+    (r"MUSEUM", "museum"),
+    (r"ROUTE101", "prairie"),
+    (r"ROUTE120|ROUTE119", "hell_creek"),
+    (r"ABANDONED_SHIP|CAVE|ABNORMAL_WEATHER|SEALED|UNDERWATER", "impact_winter"),
+    (r"PETALBURG_WOODS|FORTREE|VIRIDIAN_FOREST", "corral_bluffs"),
+    (r"DESERT|MT_CHIMNEY", "bighorn"),
+    (r"ROUTE104|SURF|SAILING|DEWFORD", "green_river"),
+    (r"ROUTE110|CYCLING|SAFARI_ZONE", "white_river"),
+    (r"LILYCOVE|ROUTE1$", "ashfall"),
+    (r"ROUTE113", "ash_falls"),
+    (r"MT_PYRE|EVER_GRANDE", "ice_age"),
+    (r".", "camp"),
+]
+# The slot each song is named after in songs.h: MUS_STRATA_<SONG> is this constant.
+HOME = {"hell_creek": "ROUTE119", "impact_winter": "ABANDONED_SHIP", "corral_bluffs": "PETALBURG_WOODS",
+        "bighorn": "DESERT", "green_river": "ROUTE104", "white_river": "ROUTE110", "ashfall": "LILYCOVE",
+        "ash_falls": "ROUTE113", "ice_age": "MT_PYRE_EXTERIOR", "prairie": "ROUTE101", "camp": "BIRCH_LAB",
+        "town": "FALLARBOR", "museum": "LILYCOVE_MUSEUM", "battle_wild": "VS_WILD", "battle_review": "VS_TRAINER",
+        "battle_giant": "RG_VS_LEGEND", "victory": "VICTORY_WILD", "title": "TITLE", "credits": "CREDITS",
+        "the_end": "END", "researcher": "ENCOUNTER_MALE", "descent": "EVOLUTION"}
+
+
+def song_for(const):
+    name = re.sub(r"^(RG_|GSC_|C_)", "", const)
+    return next(s for pat, s in SLOTS if re.search(pat, name))
+
+
+def read(path):
+    with open(os.path.join(ROOT, path)) as f:
+        return f.read()
+
+
+def block(text, body, comment="@"):
+    """Replace (or append) the generated block of a file."""
+    a, b = f"{comment} BEGIN STRATA MUSIC (gen_music.py)\n", f"{comment} END STRATA MUSIC\n"
+    new = a + body + b
+    if a in text:
+        return text[:text.index(a)] + new + text[text.index(b) + len(b):]
+    return text.rstrip("\n") + "\n\n" + new
+
+
+def outputs():
+    """path -> bytes, for every file this script owns or splices."""
+    out = {}
+    by_name = {s.name: s for s in SONGS}
+    for s in SONGS:
+        out[f"sound/songs/midi/mus_strata_{s.name}.mid"] = midi(s, PROGRAMS, DRUM_PROGRAM, DRUMS)
+    samples = build()
+    data = ""
+    for name, (wave, loop) in samples.items():
+        out[f"sound/direct_sound_samples/strata_{name}.wav"] = wav_bytes(wave, loop)
+        data += f"\n\t.align 2\nDirectSoundWaveData_strata_{name}::\n\t.incbin \"sound/direct_sound_samples/strata_{name}.bin\"\n"
+    out["sound/direct_sound_data.inc"] = block(read("sound/direct_sound_data.inc"), data + "\n").encode()
+
+    empty = "\tvoice_square_1 60, 0, 0, 2, 0, 0, 15, 0\n"
+    vg = "@ Generated by tools/strata/gen_music.py from music/instruments.py. Do not edit.\n"
+    lo, hi = min(DRUMS), max(DRUMS)
+    vg += f"voice_group strata_drums, {lo}\n"
+    for k in range(lo, hi + 1):
+        vg += (f"\tvoice_directsound_no_resample 60, 64, DirectSoundWaveData_strata_{DRUMS[k]}, 255, 0, 255, 235\n"
+               if k in DRUMS else empty)
+    vg += "\nvoice_group strata\n"
+    for p in range(DRUM_PROGRAM + 1):
+        if p == DRUM_PROGRAM:
+            vg += "\tvoice_keysplit_all voicegroup_strata_drums\n"
+            continue
+        name, *adsr = PROGRAMS[p]
+        env = ", ".join(map(str, adsr))
+        vg += {"square1": f"\tvoice_square_1_alt 60, 0, 0, 1, {env}\n", "square2": f"\tvoice_square_2_alt 60, 0, 2, {env}\n"}.get(
+            name, f"\tvoice_directsound 60, 0, DirectSoundWaveData_strata_{name}, {env}\n")
+    out["sound/voicegroups/strata.inc"] = vg.encode()
+
+    cfg = [l for l in read("sound/songs/midi/midi.cfg").splitlines() if l and not l.startswith("mus_")]
+    cfg = [f"mus_strata_{s.name}.mid: -E -R{s.reverb} -G_strata -V{s.volume:03d}" + (" -P5" if s.player == "SE2" else "")
+           for s in SONGS] + cfg
+    out["sound/songs/midi/midi.cfg"] = ("\n".join(cfg) + "\n").encode()
+
+    # songs.h: names for our songs. song_table.inc: the row of every MUS_ constant, by its number.
+    h = read("include/constants/songs.h")
+    ids = {int(n): c for c, n in re.findall(r"^#define MUS_(\w+)\s+(\d+)", h, re.M)}
+    names = "".join(f"#define MUS_STRATA_{s.upper():<16} MUS_{c}\n" for s, c in HOME.items())
+    marker = "#define MUS_NONE"
+    body = block(h[:h.index(marker)] if "BEGIN STRATA MUSIC" not in h else h, names, "//")
+    if "BEGIN STRATA MUSIC" not in h:
+        body += "\n" + h[h.index(marker):]
+    out["include/constants/songs.h"] = body.encode()
+
+    rows = read("sound/song_table.inc").split("\n")
+    first = next(i for i, l in enumerate(rows) if l.startswith("\tsong "))
+    for n, const in ids.items():
+        assert rows[first + n].startswith("\tsong "), (n, const)
+        name = song_for(const)
+        if name:
+            s = by_name[name]
+            rows[first + n] = f"\tsong mus_strata_{name}, " + ("MUSIC_PLAYER_SE2, 2" if s.player == "SE2" else "MUSIC_PLAYER_BGM, 0")
+    out["sound/song_table.inc"] = "\n".join(rows).encode()
+    for s, c in HOME.items():
+        assert song_for(c) == s, f"HOME {s}: MUS_{c} plays {song_for(c)}"
+    return out
+
+
+def main(argv):
+    if "--list" in argv:
+        for s in SONGS:
+            print(f"{s.name:16} {s.title:24} {s.seconds:6.1f} s  {s.bpm} bpm  {len({n[0] for n in s.notes})} tracks",
+                  "".join("\n    clash: " + p for p in s.problems()))
+        return 0
+    bad = 0
+    for path, data in outputs().items():
+        full = os.path.join(ROOT, path)
+        old = open(full, "rb").read() if os.path.exists(full) else None
+        if old == data:
+            continue
+        if "--check" in argv:
+            print("differs:", path)
+            bad = 1
+        else:
+            with open(full, "wb") as f:
+                f.write(data)
+    if not bad:
+        print(f"music: {len(SONGS)} songs, {sum(s.seconds for s in SONGS) / 60:.1f} minutes")
+    return bad
+
+
+if __name__ == "__main__":
+    sys.exit(main(sys.argv[1:]))

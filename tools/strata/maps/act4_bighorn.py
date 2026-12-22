@@ -135,7 +135,7 @@ MAPS = [
             dict(rect=(9, 25, 6, 5), metatile=0x170, elevation=1),    # garden island -> lake
         ] + _RED_POSTS,
         swap={0x2F4: 0x279},   # the ground with a pond's edge line, also the striped 'bridge'
-        music="MUS_ROUTE110", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BIGHORN",
+        music="MUS_STRATA_BIGHORN", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_BIGHORN",
         arrival=(31, 8),
         connections=[connection("right", "MAP_STRATA_POLECAT_BENCH"), connection("down", "MAP_STRATA_WILLWOOD_SWAMP")],
         bgs=[anchor(31, 7)] + _RED_SIGNS,
@@ -163,7 +163,7 @@ MAPS = [
         patches=[
             dict(rect=(11, 14, 3, 4), like=(62, 11)),   # a trail through the trees to the river
         ] + _POLECAT_POSTS,
-        music="MUS_ROUTE110", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_POLECAT",
+        music="MUS_STRATA_BIGHORN", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_POLECAT",
         connections=[connection("left", "MAP_STRATA_RED_BEDS"), connection("down", "MAP_STRATA_CLARKS_FORK", -6)],
         bgs=[sign(6, 4, "StrataPolecatBench_EventScript_CarbonNote"),
              sign(33, 7, "StrataPolecatBench_EventScript_ImmigrantsNote")] + _POLECAT_SIGNS,
@@ -185,7 +185,7 @@ MAPS = [
             dict(rect=(25, 0, 6, 4), like=(14, 35)),    # house -> grass
             dict(rect=(29, 4, 11, 3), like=(14, 35)),   # a cut through the east mesa, to the Clarks Fork
         ] + pond(15, 3, 5, 3) + pond(14, 16, 5, 2) + _WILLWOOD_POSTS,
-        music="MUS_ROUTE110", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WILLWOOD",
+        music="MUS_STRATA_BIGHORN", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_WILLWOOD",
         connections=[connection("up", "MAP_STRATA_RED_BEDS"), connection("right", "MAP_STRATA_CLARKS_FORK", -4)],
         bgs=_WILLWOOD_SIGNS,
         web=dict(lull="CORYPHODON", boom="PALAEONICTIS"),
@@ -215,7 +215,7 @@ MAPS = [
             dict(rect=(12, 18, 8, 6), metatile=TALL_GRASS),   # tall grass for the land encounters
             dict(rect=(24, 26, 7, 3), metatile=TALL_GRASS),
         ] + _CLARKS_POSTS,
-        music="MUS_ROUTE110", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CLARKS_FORK",
+        music="MUS_STRATA_BIGHORN", weather="WEATHER_DROUGHT", map_type="MAP_TYPE_ROUTE", mapsec="MAPSEC_STRATA_CLARKS_FORK",
         connections=[connection("up", "MAP_STRATA_POLECAT_BENCH", 6), connection("left", "MAP_STRATA_WILLWOOD_SWAMP", 4)],
         objects=[
             obj("LOCALID_STRATA_CLARKS_OXYAENA", "OBJ_EVENT_GFX_SPECIES(OXYAENA)", 9, 9,

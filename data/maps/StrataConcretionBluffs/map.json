@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_CONCRETION_BLUFFS",
   "name": "StrataConcretionBluffs",
   "layout": "LAYOUT_STRATA_CONCRETION_BLUFFS",
-  "music": "MUS_ROUTE104",
+  "music": "MUS_STRATA_CORRAL_BLUFFS",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_CONCRETION_BLUFFS",
   "requires_flash": false,

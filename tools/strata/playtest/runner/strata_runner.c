@@ -14,6 +14,7 @@
  *   hash                    CRC32 of the last frame         -> "ok CRC"
  *   ss PATH | ls PATH       save / load a state file
  *   sav PATH                write the cartridge save (SRAM/flash) to PATH
+ *   wav PATH | wav          start recording the game's sound to PATH / stop
  *   regs                    -> "ok r0 .. r15 cpsr" (hex)
  *   stats                   -> "ok frame=N resets=N errors=N"
  *   log                     -> "ok [json strings]" and clears the log buffer
@@ -32,6 +33,7 @@
 #include <mgba/internal/gba/gba.h>
 #include <mgba-util/png-io.h>
 #include <mgba-util/vfs.h>
+#include <mgba/core/blip_buf.h>
 
 #include <stdarg.h>
 #include <stdio.h>
@@ -42,10 +44,13 @@
 #define W 240
 #define H 160
 #define LOG_MAX 400
+#define AUDIO_RATE 32768
 
 static struct mCore* core;
 static color_t* video;
 static unsigned resets;
+static FILE* wav;
+static uint32_t wavFrames;
 static unsigned errors;
 static char* logLines[LOG_MAX];
 static unsigned logRepeat[LOG_MAX];
@@ -149,10 +154,62 @@ static bool writePng(const char* path) {
 	return ok;
 }
 
+static void wavPut32(uint32_t v) {
+	fwrite(&v, 4, 1, wav);
+}
+
+static void wavClose(void) {
+	if (!wav) {
+		return;
+	}
+	fseek(wav, 4, SEEK_SET);
+	wavPut32(36 + wavFrames * 4);
+	fseek(wav, 40, SEEK_SET);
+	wavPut32(wavFrames * 4);
+	fclose(wav);
+	wav = NULL;
+}
+
+/* 16-bit stereo; the sizes in the header are filled in by wavClose. */
+static bool wavOpen(const char* path) {
+	wav = fopen(path, "wb");
+	if (!wav) {
+		return false;
+	}
+	wavFrames = 0;
+	fwrite("RIFF\0\0\0\0WAVEfmt \x10\0\0\0\x01\0\x02\0", 1, 24, wav);
+	wavPut32(AUDIO_RATE);
+	wavPut32(AUDIO_RATE * 4);
+	fwrite("\x04\0\x10\0" "data\0\0\0\0", 1, 12, wav);
+	for (int ch = 0; ch < 2; ch++) {
+		struct blip_t* b = core->getAudioChannel(core, ch);
+		blip_set_rates(b, core->frequency(core), AUDIO_RATE);
+		blip_clear(b);
+	}
+	return true;
+}
+
+static void wavFrame(void) {
+	int16_t buf[4096];
+	struct blip_t* l = core->getAudioChannel(core, 0);
+	struct blip_t* r = core->getAudioChannel(core, 1);
+	int n = blip_samples_avail(l);
+	if (n > 2048) {
+		n = 2048;
+	}
+	blip_read_samples(l, buf, n, true);
+	blip_read_samples(r, buf + 1, n, true);
+	fwrite(buf, 4, n, wav);
+	wavFrames += n;
+}
+
 static void runFrames(unsigned n, uint32_t keys) {
 	core->setKeys(core, keys);
 	for (unsigned i = 0; i < n; i++) {
 		core->runFrame(core);
+		if (wav) {
+			wavFrame();
+		}
 	}
 }
 
@@ -179,7 +236,8 @@ int main(int argc, char** argv) {
 	}
 	mCoreInitConfig(core, NULL);
 	mCoreConfigSetDefaultValue(&core->config, "idleOptimization", "detect");
-	core->opts.mute = true;
+	core->opts.mute = false;
+	core->opts.volume = 0x100;
 	core->opts.skipBios = true;
 	mCoreLoadConfig(core);
 	video = calloc(W * H, sizeof(color_t));
@@ -302,6 +360,11 @@ int main(int argc, char** argv) {
 			}
 			free(data);
 			puts(f ? "ok" : "err cannot write save");
+		} else if (strcmp(cmd, "wav") == 0) {
+			arg[0] = 0;
+			sscanf(rest, "%4095[^\n]", arg);
+			wavClose();
+			puts(!arg[0] || wavOpen(arg) ? "ok" : "err cannot write wav");
 		} else if (strcmp(cmd, "regs") == 0) {
 			printf("ok");
 			for (int i = 0; i < 16; i++) {

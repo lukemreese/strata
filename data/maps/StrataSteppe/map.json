@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_STEPPE",
   "name": "StrataSteppe",
   "layout": "LAYOUT_STRATA_STEPPE",
-  "music": "MUS_ROUTE120",
+  "music": "MUS_STRATA_ICE_AGE",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_ICE_AGE",
   "requires_flash": false,

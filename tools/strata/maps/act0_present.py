@@ -98,7 +98,7 @@ MAPS = [
             dict(rect=(17, 5, 8, 2), metatile=0x001, elevation=3),    # two berry-soil plots -> grass
             dict(rect=(29, 16, 3, 3), metatile=0x001, elevation=3),   # the house's pale lawn -> grass
         ] + [p for p, _ in _CAMP_NOTES],
-        music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_CAMP", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_FIELD_CAMP",
         # The ranch road west (rows 7-10) runs on to the Lindqvist Ranch.
         connections=[connection("down", "MAP_STRATA_BADLANDS"),
@@ -137,7 +137,7 @@ MAPS = [
             # The wall map of the West (metatiles drawn by gen_region_map.py, WALL_METATILES).
             dict(at=(10, 0), tiles=[[0x29E, 0x29F], [0x2A0, 0x2A1]], collision=1),
         ],
-        music="MUS_BIRCH_LAB", map_type="MAP_TYPE_INDOOR",
+        music="MUS_STRATA_CAMP", map_type="MAP_TYPE_INDOOR",
         mapsec="MAPSEC_STRATA_FIELD_CAMP",
         warps=[warp(6, 12, "MAP_STRATA_FIELD_CAMP", 0), warp(7, 12, "MAP_STRATA_FIELD_CAMP", 0)],
         objects=[
@@ -179,7 +179,7 @@ MAPS = [
         patches=[
             dict(rect=(17, 17, 5, 9), like=(24, 49)),  # Mirage Tower -> sand
         ] + [p for p, _ in _BADLANDS_NOTES + _DIG_STAKES],
-        music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_CAMP", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_BADLANDS",
         # Rows 74+ of Route 111 continue south as Sand Arroyo, so the join is seamless.
         connections=[connection("up", "MAP_STRATA_FIELD_CAMP"),
@@ -213,7 +213,7 @@ MAPS = [
             dict(rect=(13, 5, 4, 1), like=(11, 5)),
             dict(rect=(13, 6, 4, 2), like=(12, 7)),
         ],
-        music="MUS_FALLARBOR", weather="WEATHER_SUNNY", map_type="MAP_TYPE_TOWN",
+        music="MUS_STRATA_TOWN", weather="WEATHER_SUNNY", map_type="MAP_TYPE_TOWN",
         mapsec="MAPSEC_STRATA_JORDAN",
         connections=[connection("right", "MAP_STRATA_LINDQVIST_RANCH")],
         warps=[
@@ -249,7 +249,7 @@ MAPS = [
     dict(
         id="MAP_STRATA_JORDAN_STORE", name="StrataJordanStore",
         crop=dict(**{"from": "LAYOUT_MART"}, rect=(0, 0, 11, 8), tilesets=("gTileset_Building", "gTileset_ShopTimber")),
-        music="MUS_FALLARBOR", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
+        music="MUS_STRATA_TOWN", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
         warps=[warp(3, 7, "MAP_STRATA_JORDAN", 0), warp(4, 7, "MAP_STRATA_JORDAN", 0)],
         objects=[
             obj("LOCALID_STRATA_STORE_CLERK", "OBJ_EVENT_GFX_STRATA_CLERK", 1, 3,
@@ -260,7 +260,7 @@ MAPS = [
     ),
     dict(
         id="MAP_STRATA_JORDAN_CAFE", name="StrataJordanCafe", layout="LAYOUT_HOUSE2",
-        music="MUS_FALLARBOR", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
+        music="MUS_STRATA_TOWN", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
         warps=[warp(3, 7, "MAP_STRATA_JORDAN", 1), warp(4, 7, "MAP_STRATA_JORDAN", 1)],
         objects=[
             obj("LOCALID_STRATA_CAFE_OWNER", "OBJ_EVENT_GFX_STRATA_CAFE_OWNER", 8, 2,
@@ -273,7 +273,7 @@ MAPS = [
     ),
     dict(
         id="MAP_STRATA_BLM_OFFICE", name="StrataBlmOffice", layout="LAYOUT_ROUTE114_LANETTES_HOUSE",
-        music="MUS_FALLARBOR", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
+        music="MUS_STRATA_TOWN", map_type="MAP_TYPE_INDOOR", mapsec="MAPSEC_STRATA_JORDAN",
         warps=[warp(5, 7, "MAP_STRATA_JORDAN", 2), warp(6, 7, "MAP_STRATA_JORDAN", 2)],
         objects=[
             # Ranger Lucia Ortiz, BLM paleontology / law-enforcement ranger (out in the field while
@@ -294,7 +294,7 @@ MAPS = [
         id="MAP_STRATA_LINDQVIST_RANCH", name="StrataLindqvistRanch",
         crop=dict(**{"from": "LAYOUT_ROUTE117"}, rect=(0, 0, 60, 20), tilesets=PRAIRIE_MAUVILLE),
         patches=[dict(rect=(0, 0, 8, 20), swap=RANCH_WEEDS)],
-        music="MUS_ROUTE110", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_PRAIRIE", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_LINDQVIST_RANCH",
         connections=[connection("left", "MAP_STRATA_JORDAN"),
                      connection("right", "MAP_STRATA_FIELD_CAMP", 1)],
@@ -346,7 +346,7 @@ MAPS = [
             dict(rect=(30, 26, 3, 1), like=(14, 100)),
             dict(at=(31, 15), tiles=[[0x24B, 0x24C]], collision=1),   # a rock: the pit's spoil heap
         ],
-        music="MUS_ROUTE113", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
+        music="MUS_STRATA_CAMP", weather="WEATHER_SUNNY", map_type="MAP_TYPE_ROUTE",
         mapsec="MAPSEC_STRATA_SAND_ARROYO",
         connections=[connection("up", "MAP_STRATA_BADLANDS")],
         objects=[

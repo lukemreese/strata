@@ -31,11 +31,11 @@ class Person:
 
 CAST = [Person(key, **spec) for key, spec in [
     # ---- the crew -----------------------------------------------------------
-    ("halvorsen", dict(who="Dr. Halvorsen, station director, near retirement", pal="prairie", hair="grey", hair_style="bun",
+    ("halvorsen", dict(build="slim", who="Dr. Halvorsen, station director, near retirement", pal="prairie", hair="grey", hair_style="bun",
                        eyewear="glasses", top="vest", shirt="b", outer="a", legs="a", belt=True, height="average", trainer=True, pose="hold", prop="clipboard")),
-    ("theo", dict(who="Theo Okafor, PhD student", pal="dusk", hair_style="crop", eyewear="glasses", top="hoodie", shirt="a",
+    ("theo", dict(build="slim", who="Theo Okafor, PhD student", pal="dusk", hair_style="crop", eyewear="glasses", top="hoodie", shirt="a",
                   legs=("grey", -1), boots="b", height="tall", trainer=True, pose="pockets")),
-    ("josie", dict(who="Josie Lindqvist, undergrad", pal="barn", hair_style="ponytail", top="plaid", shirt="a", legs="b",
+    ("josie", dict(build="slim", who="Josie Lindqvist, undergrad", pal="barn", hair_style="ponytail", top="plaid", shirt="a", legs="b",
                    boots=("grey", -1), height="short", trainer=True, pose="raise", prop="capsule")),
     ("dale", dict(who="Dale Brekke, crew chief and preparator", pal="quarry", hair_style="short", hat="cap", hat_ramp="a", beard="beard",
                   top="jacket", shirt="grey", outer="b", legs="b", build="heavy")),
@@ -52,11 +52,11 @@ CAST = [Person(key, **spec) for key, spec in [
     # ---- visiting researchers -----------------------------------------------
     ("arlo", dict(who="Arlo, ornithologist", pal="marsh", hair_style="short", hat="bucket", hat_ramp="a", beard="goatee", top="vest",
                   shirt="grey", outer="a", legs=("grey", -1), boots=("grey", -1), extras=("binoculars",), trainer=True, pose="hold", prop="binoculars")),
-    ("priya", dict(who="Priya, palynologist", pal="berry", hair_style="braid", top="jacket", shirt="grey", outer="a", legs="b",
+    ("priya", dict(build="slim", who="Priya, palynologist", pal="berry", hair_style="braid", top="jacket", shirt="grey", outer="a", legs="b",
                    trainer=True, pose="raise", prop="jar")),
     ("tomas", dict(who="Tomas, mammalogist", pal="sage", hair_style="short", beard="moustache", top="vest", shirt="a", outer="b",
                    legs="hair", boots="a", trainer=True, pose="raise", prop="jaw")),
-    ("ingrid", dict(who="Ingrid, isotope geochemist", pal="barn", hair_style="crop", top="coat", shirt="a", outer="grey",
+    ("ingrid", dict(build="slim", who="Ingrid, isotope geochemist", pal="barn", hair_style="crop", top="coat", shirt="a", outer="grey",
                     legs="b", boots=("grey", -1), height="tall", trainer=True, pose="hold", prop="notebook")),
     ("keola", dict(who="Keola, ichthyologist", pal="sage", hair_style="curly", top="waders", shirt="grey", outer="b", legs="b",
                    boots=("b", -1), height="tall", sleeves="short", trainer=True, pose="pole", prop="net")),
@@ -64,7 +64,7 @@ CAST = [Person(key, **spec) for key, spec in [
                    outer="a", legs="hair", pack="b", trainer=True, pose="hold", prop="cast")),
     ("hollis", dict(who="Hollis, volcanologist", pal="quarry", hair_style="crop", hat="hardhat", hat_ramp="grey", top="vest",
                     shirt="grey", outer="a", legs="b", height="tall", extras=("hivis",), trainer=True, pose="raise", prop="hammer")),
-    ("asha", dict(who="Asha, Quaternary ecologist", pal="dusk", hair_style="afro", top="jacket", shirt="grey", outer="b", legs="a",
+    ("asha", dict(build="slim", who="Asha, Quaternary ecologist", pal="dusk", hair_style="afro", top="jacket", shirt="grey", outer="b", legs="a",
                   boots="hair", trainer=True, pose="hip")),
     # ---- Jordan and the ranch -----------------------------------------------
     ("rancher", dict(who="a rancher in town", pal="prairie", hair=("grey", 1), hair_style="crop", hat="cowboy", hat_ramp="hair", band="a",
@@ -90,6 +90,6 @@ CAST = [Person(key, **spec) for key, spec in [
 PLAYERS = [Person(key, **spec) for key, spec in [
     ("player_m", dict(who="the player", pal="player_m", hair_style="short", hat="brim", hat_ramp="b", band="a", top="vest", shirt="a",
                       outer="b", legs=("grey", -1), pack="b", extras=("bandana",))),
-    ("player_f", dict(who="the player", pal="player_f", hair_style="braid", hat="brim", hat_ramp="b", band="a", top="vest", shirt="a",
+    ("player_f", dict(build="slim", who="the player", pal="player_f", hair_style="braid", hat="brim", hat_ramp="b", band="a", top="vest", shirt="a",
                       outer="b", legs=("grey", -1), pack="b", extras=("bandana",))),
 ]]

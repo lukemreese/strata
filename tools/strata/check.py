@@ -33,6 +33,7 @@ PY = sys.executable
 GENERATORS = [
     ["tools/strata/gen_sprite.py", "--all"],
     ["tools/strata/gen_cry.py"],
+    ["tools/strata/gen_music.py"],
     ["tools/strata/gen_species.py"],
     ["tools/strata/gen_title.py"],
     ["tools/strata/gen_ui_art.py"],

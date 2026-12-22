@@ -2,7 +2,7 @@
   "id": "MAP_STRATA_WATERHOLE",
   "name": "StrataWaterhole",
   "layout": "LAYOUT_STRATA_WATERHOLE",
-  "music": "MUS_ROUTE104",
+  "music": "MUS_STRATA_ASHFALL",
   "region": "REGION_HOENN",
   "region_map_section": "MAPSEC_STRATA_WATERHOLE",
   "requires_flash": false,

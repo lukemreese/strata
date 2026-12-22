@@ -883,6 +883,18 @@ SaveBlock3 (`strataFossils`, `strataWebs`), with the contracts (`strataContracts
   descents or encounters of their own in the later acts; maps, signs and the epilogue still tell the
   record's story.
 
+### 7.17 Music (`tools/strata/music/`, `gen_music.py`)
+
+- 28 songs, written in scale degrees so a theme can be recast in another mode, on 15 instruments
+  synthesised by `instruments.py`. Eight sampled voices sound at once (`src/m4a.c`; stock has five).
+- Every stock `MUS_` constant's slot plays one of ours (`SLOTS`). Maps use `MUS_STRATA_*`, which are
+  names for stock slots, so song numbers stay in the ranges the engine expects.
+- Scripted fights with an animal of 200 kg or more play "Something Huge" (`GetScriptedWildSong`).
+- The `music` playtest records every song from the game to wavs and checks for silence and clipping.
+  `gen_music.py --list` names melody notes that clash with their chord. Nobody has to hear it to
+  check it is in tune, but somebody has to hear it to say it is good.
+- Sound effects are still the engine's.
+
 ## 8. Scientific integrity rules
 
 1. Every species entry cites a real fossil occurrence (formation + approximate age).

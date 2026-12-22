@@ -113,7 +113,7 @@ class Constants:
     """Values of C constants (MAP_*, SPECIES_*, ITEM_*, FLAG_*, VAR_*, enums) via the
     ARM compiler, cached per ELF so enums and expressions are always right."""
 
-    HEADERS = ["global.h", "constants/map_groups.h", "constants/species.h", "constants/items.h", "constants/trainer_types.h",
+    HEADERS = ["global.h", "constants/map_groups.h", "constants/species.h", "constants/items.h", "constants/trainer_types.h", "constants/songs.h",
                "constants/flags.h", "constants/vars.h", "constants/strata.h", "constants/event_objects.h",
                "constants/battle.h", "strata_forecast.h", "constants/strata_act_flags.h", "constants/item.h",
                "constants/opponents.h", "region_map.h", "bg.h", "window.h", "pokedex_common.h"]
