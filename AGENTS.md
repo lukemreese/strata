@@ -12,7 +12,7 @@ This file is short on purpose. Read all of it before any change. Details live in
 
 1. Never edit a generated file by hand. Edit its source and rerun the generator (table below).
 2. Never insert, remove or reorder species in `tools/strata/roster/`. New species are appended
-   to the last part file. Order is the species ID and the save format.
+   to the last part file. Order is the species ID, and generated tables follow it.
 3. Never write "Pokémon", "Poké Ball" or a stock creature name in text the player can see.
    Strata's words are animal, specimen, lineage, reconstruction, Codex, capsule, TEAM.
 4. Never use stock sprites or cries for a creature. All creature art and sound is generated
@@ -25,6 +25,9 @@ This file is short on purpose. Read all of it before any change. Details live in
    "Done means" pass, and may merge their own work without approval. When GitHub Actions can't
    run, the local run of those checks is the gate. Every other agent pushes only when asked. No agent force-pushes, moves a
    tag, or deletes a branch or worktree it didn't create unless the person asked for it.
+
+Old saves do not need to keep working (the lead, 2026-12-21). Change save data when it makes the
+code simpler, update the sizes in `test/save.c`, and say in `CHANGELOG.md` that saves break.
 
 ## The loop
 
@@ -80,7 +83,7 @@ Generated, do not edit: `graphics/pokemon/strata/`, `sound/direct_sound_samples/
 ## Stop and ask when
 
 - A test fails and the fix is not in a file you were told to edit.
-- The task needs a fact you can't source, or a change to roster order, lineages or save data.
+- The task needs a fact you can't source, or a change to roster order or lineages.
 - A command in this file fails twice the same way.
 
 Report what you ran and what it printed. Do not work around it.

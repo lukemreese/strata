@@ -837,7 +837,7 @@ who ignores it loses nothing.
 
 ### 7.12 What the save holds
 
-SaveBlock1 must not change size or order. The dex flags sit in its middle, so species past the first
+Old saves may break (AGENTS.md), so this is a description, not a rule. The dex flags sit in its middle, so species past the first
 1120 dex numbers keep theirs in SaveBlock3 (`GetDexFlagByte`), with fossil slots 64-127 and the
 webs. SaveBlock3 only grows at its end (`test/save.c`).
 
