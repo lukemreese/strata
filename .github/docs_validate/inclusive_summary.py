@@ -44,6 +44,8 @@ if not errorLines:
             pass
         elif path == Path("changelogs/template.md"):
             pass
+        elif path.parts[0] == "tasks":
+            pass # briefs for the local model, not pages of the book
         elif path in summaryContents:
             pass
         else:
