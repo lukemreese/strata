@@ -19,8 +19,7 @@ fossil that might be sold out of the ground.
 
 ## Play
 
-Grab the `strata` artifact (`pokeemerald-release.gba`) from a green CI run on the `strata`
-branch, or build it. Any GBA emulator runs it; mGBA is the one it is tested on.
+Build it (below); there is no ready-made ROM to download. Any GBA emulator runs it; mGBA is the one it is tested on.
 
 ## Build
 
@@ -50,11 +49,11 @@ How to do each kind of work is written down as skills in [`.claude/skills/`](.cl
 ## Credits
 
 Strata is built on RHH's [pokeemerald-expansion](https://github.com/rh-hideout/pokeemerald-expansion)
-1.17.1, which is built on pret's [pokeemerald](https://github.com/pret/pokeemerald). The engine's
+1.17.3, which is built on pret's [pokeemerald](https://github.com/pret/pokeemerald). The engine's
 features are listed in [FEATURES.md](FEATURES.md), its contributors in [CREDITS.md](CREDITS.md)
 and its documentation at the
 [pokeemerald-expansion documentation page](https://rh-hideout.github.io/pokeemerald-expansion/).
 
 ```
-Based off RHH's pokeemerald-expansion 1.17.1 https://github.com/rh-hideout/pokeemerald-expansion/
+Based off RHH's pokeemerald-expansion 1.17.2 https://github.com/rh-hideout/pokeemerald-expansion/
 ```

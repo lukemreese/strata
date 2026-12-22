@@ -368,13 +368,12 @@ def codex_order():
 
 
 def gen_codex_splices():
-    """Lines for the BEGIN/END STRATA CODEX and CODEX COUNT splices in constants/pokedex.h."""
+    """Lines for the BEGIN/END STRATA CODEX splice in constants/pokedex.h (the enum counts itself)."""
     order = codex_order()
     macro = ["#define FOREACH_STRATA_CODEX_ORDER(F) \\"]
     macro += [f"    F({const_name(sp)}) \\" for sp in order[:-1]]
     macro.append(f"    F({const_name(order[-1])})")
-    count = [f"#define HOENN_DEX_COUNT (HOENN_DEX_{const_name(order[-1])} + 1)"]
-    return macro, count
+    return macro
 
 
 def gen_measurements():
@@ -682,9 +681,8 @@ def main():
 
     splice("include/constants/species.h", "SPECIES", species_enum)
     splice("include/constants/pokedex.h", "SPECIES", natdex_enum)
-    codex_macro, codex_count = gen_codex_splices()
+    codex_macro = gen_codex_splices()
     splice("include/constants/pokedex.h", "CODEX", codex_macro)
-    splice("include/constants/pokedex.h", "CODEX COUNT", codex_count)
     splice("include/constants/cries.h", "CRIES", cry_enum)
     splice("sound/cry_tables.inc", "CRY_TABLE", cry_table)
     splice("sound/cry_tables.inc", "CRY_TABLE_REVERSE", cry_table_reverse)
