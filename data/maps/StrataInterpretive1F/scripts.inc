@@ -2,7 +2,7 @@
 @ summer crew found) in the round case, paleoart murals of the layers the player climbed, and the
 @ cast: Halvorsen, Josie, Bea, Dale and Theo. The stairs lead up to the Hall of Lost Lineages.
 @
-@ C13 (peer-review trainers): Halvorsen's final peer review (Lv 50-55: Chelydra, Teleoceras,
+@ C13 (peer-review trainers): Halvorsen's final peer review (Lv 42-48: Chelydra, Teleoceras,
 @ Epicyon, Uintatherium, Arctodus, Tyrannosaur) is in StrataInterpretive1F_EventScript_Halvorsen,
 @ which then sets FLAG_STRATA_EPI_PEER_REVIEW_DONE.
 @ S3 (the ending): after the review, Halvorsen gives the ending lines (outline §1.5: the theme,

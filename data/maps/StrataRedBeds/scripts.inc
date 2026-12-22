@@ -3,23 +3,23 @@ StrataRedBeds_MapScripts::
 	.byte 0
 
 @ The Coryphodon waits on the natural land bridge (y = 26), so it is met from either end.
-@ The boss is a wild double with a calf (Lv 28 + Lv 24); the +1 Defense totem boost goes
-@ to the adult only. A player with a single mon gets the adult alone: scripted doubles
+@ The boss is a wild double with a calf (Lv 31 + Lv 26); the totem boost (+1 Defense, and
+@ +1 Sp. Def against Magical Leaf at x4) goes to the adult only. A player with a single mon gets the adult alone: scripted doubles
 @ are buggy with one party member.
 StrataRedBeds_EventScript_Coryphodon::
 	lockall
 	playmoncry SPECIES_CORYPHODON, CRY_MODE_ENCOUNTER
 	msgbox StrataRedBeds_Text_CoryphodonAppears, MSGBOX_DEFAULT
 	waitmoncry
-	strata_boss_prep def=1
+	strata_boss_prep def=1, spdef=1
 	getpartysize
 	goto_if_ge VAR_RESULT, 2, StrataRedBeds_EventScript_CoryphodonAndCalf
-	setwildbattle SPECIES_CORYPHODON, 28
+	setwildbattle SPECIES_CORYPHODON, 31
 	goto StrataRedBeds_EventScript_CoryphodonBattle
 
 StrataRedBeds_EventScript_CoryphodonAndCalf::
 	msgbox StrataRedBeds_Text_CalfAppears, MSGBOX_DEFAULT
-	setwildbattle SPECIES_CORYPHODON, 28, ITEM_NONE, SPECIES_CORYPHODON, 21
+	setwildbattle SPECIES_CORYPHODON, 31, ITEM_NONE, SPECIES_CORYPHODON, 26
 StrataRedBeds_EventScript_CoryphodonBattle::
 	dowildbattle
 	strata_boss_done

@@ -1,6 +1,6 @@
 @ Act 7: the Savanna Woodland, before the ash: meadow with scattered trees, browsers and
-@ grazers side by side. A bone-cracking dog (EPICYON, Lv 44) guards a carcass (a mini-boss,
-@ once). Its ash version is StrataSavannaAsh.
+@ grazers side by side. A bone-cracking dog (EPICYON, Lv 46) guards a carcass (a mini-boss,
+@ once; +1 Defense, or two Double Kicks at x4 end it). Its ash version is StrataSavannaAsh.
 StrataSavanna_MapScripts::
 	.byte 0
 
@@ -10,7 +10,8 @@ StrataSavanna_EventScript_Epicyon::
 	playmoncry SPECIES_EPICYON, CRY_MODE_ENCOUNTER
 	msgbox StrataSavanna_Text_EpicyonAppears, MSGBOX_DEFAULT
 	waitmoncry
-	setwildbattle SPECIES_EPICYON, 44
+	settotemboost B_POSITION_OPPONENT_LEFT, def=1
+	setwildbattle SPECIES_EPICYON, 46
 	dowildbattle
 	setflag FLAG_STRATA_A7_EPICYON_GONE
 	removeobject LOCALID_STRATA_SAVANNA_EPICYON
