@@ -99,7 +99,7 @@ and has seen that the same question now applies to living species.
 
 | Character | Role | Sprite (first placeholder; all now have their own, `tools/strata/people/cast.py`) | Arc |
 |---|---|---|---|
-| **Dr. Halvorsen** | Field station director; built the rig with a university consortium. Careful, and always states uncertainty. | `SCIENTIST_1` (existing) | Retiring after this season. Tempted once by Kessler's money to keep the rig funded, and refuses. Their last act is getting the Pair into a public museum. |
+| **Dr. Halvorsen** | Field station director; built the rig with a university consortium. Careful, and always states uncertainty. | `SCIENTIST_1` (existing) | Retiring after this season. Tempted once by Kessler's money to keep the rig funded, and refuses. Her last act is getting the Pair into a public museum. |
 | **Theo Okafor** | PhD student, skeptic, and the **rival**. "How do we know that?" | `EXPERT_M` / `SCIENTIST_2` | Peer-review battles at 4 points. Goes from dismissing the rig as a toy to defending it: "the model is wrong, but it's useful." |
 | **Josie Lindqvist** | Undergrad on the crew, granddaughter of the ranch owner. | `PICNICKER` (the existing camp "Student") | The bridge between ranch and science. She will inherit the land and the decision. She chooses paleontology. |
 | **Dale Brekke** | Crew chief and preparator; ex-oilfield, local. | `HIKER` (the existing "Crew") | Teaches the dig (jacketing, context, field notes). Gives the fishing kit and waders. |
@@ -274,7 +274,7 @@ not reach the next layer."
 | **Willwood Swamp** (NEW) | NEW | `Route120` south section + PETM palette | W / F | Coryphodon, Borealosuch, Champsosaur, Lepisosteus, Protochelyd | Wallowing pantodonts. A forage (insect larvae) |
 | **Clarks Fork Crossing** (NEW, optional) | NEW | `Route110` river (trim the cycling road) | W / O | **Oxyaena** (NEW predator mini-boss), Gastornis | Mini-boss: an *Oxyaena* overworld set piece (§3.7) |
 
-**Boss: *Coryphodon*** Lv 28 on the land bridge (keep), **wild double with a calf**
+**Boss: *Coryphodon*** Lv 31 on the land bridge (keep), **wild double with a calf**
 (`setwildbattle SPECIES_CORYPHODON, 28, ITEM_NONE, SPECIES_CORYPHODON, 24`).
 **Heat:** 2/tick, the highest in the game. **Steering note for the player:** "Hot
 layers push lineages toward heat-tolerant branches. Keep a lineage in the PC if you
@@ -489,13 +489,13 @@ peer review comes after the boss, at the review level):
 | 0 | none | Theo #0 (Lv 4–5) | none | 5 | 0 (starter Lv 5) | Theo 4–5 |
 | 1 | 3–10 | Acheroraptor pair (double, 11/11) | T. rex 20 (survival) | 12 / 14 / 15 | 0 | Arlo 13 |
 | 2 | 10–16 | none | gauntlet 17/18/18 (the last with +1 Atk) | 17 / 19 / 20 | 10 | Priya 17 |
-| 3 | 14–21 | Taeniolabis 22 | Eoconodon 25 | 22 / 23 / 24 | 14 | Tomas 20, Theo 21 |
-| 4 | 20–27 | Oxyaena 28 | Coryphodon 28 + calf 21 | 26 / 28 / 28 | 20 | Ingrid 26 |
+| 3 | 14–21 | Taeniolabis 23 | Eoconodon 25 | 22 / 23 / 24 | 14 | Tomas 20, Theo 21 |
+| 4 | 20–27 | Oxyaena 28 | Coryphodon 31 + calf 26 | 26 / 28 / 28 | 20 | Ingrid 26 |
 | 5 | 26–33 | Patriofelis 32 | Uintatherium 34 | 30 / 31 / 31 | 26 | Keola 30 |
-| 6 | 32–39 | Hyaenodon 37 | Archaeotherium 39 | 33 / 35 / 35 | 32 | Oskar 35, Theo 35 |
-| 7 | 38–46 | Epicyon 44 | Teleoceras 46 + cow 42 | 39 / 41 / 41 | 38 | Hollis 42 |
+| 6 | 32–39 | Hyaenodon 38 | Archaeotherium 39 | 33 / 35 / 35 | 32 | Oskar 35, Theo 35 |
+| 7 | 38–46 | Epicyon 46 | Teleoceras 46 + cow 42 | 39 / 41 / 41 | 38 | Hollis 42 |
 | 8 | 44–51 | Panthera pair 48/48 | Arctodus 52 | 45 / 46 / 46 | 44 | Asha 46, Theo 45 (double) |
-| E | 46–54 | Mustela 48 (a catch) | Halvorsen 44–50 (final review) | 47 / 48 / 48; review tested at TEAM Lv 48 (1 of 9 won) and 52 (7 of 9) | 46 | Halvorsen 50 |
+| E | 46–54 | Mustela 48 (a catch) | Halvorsen 42–48 (final review) | 47 / 48 / 48; review tested at TEAM Lv 48 (1 of 9 won) and 52 (7 of 9) | 46 | Halvorsen 48 |
 
 The bosses sit 0–6 levels above the TEAM: from act 5 on, the floors bind (the player arrives at
 the floor and gains about three levels per act, because scaled EXP falls off once the TEAM

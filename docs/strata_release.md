@@ -10,8 +10,7 @@ checked, and what it leaves out on purpose.
 
 ## Get it
 
-- **Play:** build it at the `v1.0` tag (below), or take the `pokeemerald-release.gba` artifact
-  of a green CI run on the `strata` branch. Any GBA emulator runs it; it is tested on mGBA.
+- **Play:** build it at the `v1.0` tag (below). There is no ready-made ROM to download. Any GBA emulator runs it; it is tested on mGBA.
 - **Build:** the toolchain in [INSTALL.md](../INSTALL.md), then `make -j$(nproc) release`
   (asserts off) or `make -j$(nproc)` (`pokeemerald.gba`).
 - A new game starts in the truck at Hell Creek.

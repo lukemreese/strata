@@ -20,8 +20,8 @@ description: Adding or changing Strata species and their art and cries — roste
   new species are always appended (`part3.py` or a new `partN.py` at the end of `PARTS`). Never
   insert or reorder: species IDs, dex numbers and saves depend on order.
 - **Codex numbers are derived** (`codex_order()` in `gen_species.py`): sorted by `first_era`,
-  then roster position, written into `pokedex.h` (`FOREACH_STRATA_CODEX_ORDER`,
-  `HOENN_DEX_COUNT`). The player only sees these (001-087); the National number is just the
+  then roster position, written into `pokedex.h` (`FOREACH_STRATA_CODEX_ORDER`;
+  the engine counts it into `HOENN_DEX_COUNT`). The player only sees these (001-087); the National number is just the
   save-flag index, so appending keeps saves valid while a new species shifts later Codex
   numbers. A species needs a correct `first_era`, `mass` (kg) and `length` (m): the Codex
   shows mass and length exactly and metric (`50 g`, `2.2 kg`, `450 kg`, `9.0 t`, `10 cm`, `1.5 m`)
@@ -122,6 +122,11 @@ Read `docs/strata_art.md` first: package layout, taxonomy table, formats and the
 - Dinosaur calls are speculative closed-mouth booms, hisses and honks (not roars); say so.
 - Refactors of the core must keep existing art byte-identical (`cmp` the PNG/pal files against a
   copy taken before) unless the change is a deliberate improvement you looked at.
+- Coats and body blending are in `core/raster.py` (`COATS`, `BLEND`) and `core/build.py`
+  (`COAT_OF_PLAN`); a spec's `coat="shaggy"` overrides the plan's. A core change redraws all 87:
+  look at every one (contact sheet, then 3x) before committing.
+- The landscape behind battles is `gen_scenery.py` (one scene per art set; strata_art.md
+  "Battle scenery"). It wraps at 256 px; preview it with `--preview DIR`.
 - Era battle-background and grass-overlay palettes come from `gen_tilesets.py` transforms, selected
   by the current map's era in `src/strata_art.c`. Acts 1-5 also have their own ground-cover art
   (`gen_era_tiles.py`: tileset tiles, grass overlay frames, grass battle backgrounds and entry

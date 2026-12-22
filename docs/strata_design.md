@@ -117,9 +117,9 @@ largest extinction in the epilogue is the one humans were present for.
 | Burrow Refuge | 66.04 Ma + ~1 yr | Island Cave, top chamber | Mouth is a rock mound in the Ashen Levee; *Mesodma*/*Cimolestes*; seed cache (browse item balls), notes on burrowers |
 | Palm Forest | ~65.7–65.4 Ma | Petalburg Woods | Act 3 arrival and hub (palms, ~300 kyr after the impact); exits up (creek), left (thicket), right (bluffs) |
 | Legume Thicket | ~65.4 Ma | Route 120 (thicket and marsh) | Act 3; oldest legumes (~700 kyr); *Eoconodon* boss (Lv 22) at its carcass in the north marsh |
-| Concretion Bluffs | ~65.4 Ma | Route 116 | Act 3; *Taeniolabis* mini-boss (Lv 20), three crackable concretions (`VAR_STRATA_ACT3`) |
+| Concretion Bluffs | ~65.4 Ma | Route 116 | Act 3; *Taeniolabis* mini-boss (Lv 23), three crackable concretions (`VAR_STRATA_ACT3`) |
 | Front Range Creek | ~65.5 Ma | Route 119 upper river | Act 3; water map (waders, fishing), notes on the rising Rockies |
-| Red Beds | ~56 Ma | Route 114 north, `*_petm` palettes, drought | Act 4 (40×34), arrival; field notes (red soils, heat, dwarfing, land bridges); *Coryphodon* boss (Lv 28 + calf Lv 24, wild double) on the land bridge; east → Polecat Bench, south (the bridge) → Willwood Swamp |
+| Red Beds | ~56 Ma | Route 114 north, `*_petm` palettes, drought | Act 4 (40×34), arrival; field notes (red soils, heat, dwarfing, land bridges); *Coryphodon* boss (Lv 31 + calf Lv 26, wild double) on the land bridge; east → Polecat Bench, south (the bridge) → Willwood Swamp |
 | Bridger Shore (`StrataLakeForest`) | ~50 Ma | Route 104, whole | Act 5 arrival; Lake Gosiute shore. Gaps open the north shore (to Fossil Lake) and the east forest (to Bridger Forest). *Uintatherium* boss (Lv 34): a bull charges along the beach when the player crosses the boss line (y 61) |
 | Fossil Lake | ~52 Ma | Route 103 west half | Act 5; Fossil Butte lagerstätte, water map. Mass-mortality scene (labelled hypothesis) on the east shore; field notes on fish, the oldest bats, shorebirds |
 | Bridger Forest | ~50–47 Ma | Route 116 west half, trees planted | Act 5; canopy primates (*Omomys*, *Notharctus*), *Paramys*; plant forage |
@@ -131,7 +131,7 @@ largest extinction in the epilogue is the one humans were present for.
 | White River badlands | ~33 Ma | Route 114 south, `*_oligocene` palettes | Act 6 arrival valley; north edge joins the Gallery Forest; *Archaeotherium* boss (Lv 40) on the stash plateau (hell-pig object plus the stair triggers); 4 carrion forage spots at the stash; 3 field notes; *Palaeolagus* (common) |
 | Grassland / Grassland (ash) | ~11.9 Ma | Route 113 (x 15-69), `*_oligocene` palettes before the ash, stock ash tiles after | Act 7 arrival; the haze on the horizon (once); grazers; connects east to the Waterhole, north to the Niobrara River, south to the Savanna Woodland; field notes on teeth, seeds, cranes, ash depth, order of death |
 | Waterhole / Waterhole (ash) | ~11.9 Ma | Route 113 east end (x 70-99), the south plateau cut into a pond | Act 7 boss: *Teleoceras* bull + cow (wild double Lv 46/42); the ashfall starts in the intro text and the win fades into the ash version ("rhino barn" notes) |
-| Savanna Woodland / (ash) | ~11.9 Ma | Route 114 meadow, trees added | Act 7; *Hypohippus* (browser), the *Epicyon* mini-boss (Lv 44, once) at a carcass; ash version: scavengers |
+| Savanna Woodland / (ash) | ~11.9 Ma | Route 114 meadow, trees added | Act 7; *Hypohippus* (browser), the *Epicyon* mini-boss (Lv 46, +1 Def, once) at a carcass; ash version: scavengers |
 | Niobrara River / (ash) | ~11.9 Ma | Route 114 north lake (bridge made a gravel bar, tall grass on the banks) | Act 7; *Aphelops*, *Teleoceras*, *Macrochelys* and *Lepisosteus* (surf and fishing); notes on rhinos, turtles, river-laid ash |
 | Gallery Forest | ~33 Ma | Route 114 north (joins White River at offset 0), `*_oligocene` palettes | Act 6; forest strips along a river and lake (plank bridge replaced by a sandbar, house and berry plots removed); *Douglassciurus*, Mesohippus, Leptomeryx, Hesperocyon, gars in the water; the horse forest branch is steered here (forest habitat); 3 field notes |
 | Badlands Wall | ~33 Ma | Route 113 left half, `*_oligocene` palettes | Act 6; open red-soil flats under a banded cliff, with the Chadron / Brule contact note; oreodont herd (flavour objects), *Palaeolagus* (common), Stylemys, Merycoidodon; ash grass swapped for tall grass; east edge joins the Trackways at offset 0 |
@@ -145,7 +145,7 @@ largest extinction in the epilogue is the one humans were present for.
 | Montana Prairie | today | Route 102 | Epilogue; open once the present layer is loaded, via the highway west of Jordan. Prairie-dog town and a one-time black-footed ferret encounter (`FLAG_STRATA_EPI_FERRET_MET`), swift fox, sage-grouse, bison, pronghorn; 4 field notes; the Interpretive Center is the building in the east half (door warp); east edge opens to the Breaks, south edge to the Pryor Mountains |
 | Missouri Breaks | today | Route 114 top (river, badlands ground; house, berry plots and bridge removed) | Epilogue; water habitat: *Chelydra*, *Lepisosteus*, *Ovis*, *Meleagris*; 3 field notes (the same Hell Creek rock eroding today) |
 | Pryor Mountains | today | Route 112 south (red limestone plateau, stairs, lowland) | Epilogue, optional; feral *Equus* (3 visible horses), pronghorn, *Ovis*, sage-grouse; 3 field notes |
-| Interpretive Center | today | Lilycove Museum 1F | Epilogue; the Pair in the round case, paleoart murals of the layers, Halvorsen (the final peer review, Lv 44-50, then the ending lines, the save prompt and the credits, §7.9), Josie, Bea, Dale, Theo; stairs up |
+| Interpretive Center | today | Lilycove Museum 1F | Epilogue; the Pair in the round case, paleoart murals of the layers, Halvorsen (the final peer review, Lv 42-48, then the ending lines, the save prompt and the credits, §7.9), Josie, Bea, Dale, Theo; stairs up |
 | Hall of Lost Lineages | today | Lilycove Museum 2F | Epilogue; five cases (one plaque per extinction filter: K-Pg, Paleocene recovery, Eocene-Oligocene, Miocene grassland, Ice Age) and two statues (end-Pleistocene; the case not written yet). Generic until F4 adds fossil flags |
 
 The present-day hub sits outside time: returning to camp does not change `VAR_STRATA_ERA`.
@@ -286,7 +286,7 @@ only:
 | Act 1 *Tyrannosaurus* | 14 | +1 Atk |
 | Act 2 gauntlet, all three foes | 14 / 15 / 17 | smart AI; the last foe (old *Borealosuch*) also +1 Atk |
 | Act 3 *Eoconodon* | 22 | +1 Atk |
-| Act 4 *Coryphodon* | 28 | +1 Def |
+| Act 4 *Coryphodon* | 31 | +1 Def, +1 Sp. Def (Magical Leaf hits it at x4) |
 | Act 5 *Uintatherium* | 34 | +1 Atk |
 | Act 6 *Archaeotherium* | 40 | +1 Atk |
 | Act 7 *Teleoceras* | 46 | +1 Def |
@@ -697,7 +697,7 @@ set behaves the same), so there is one dex and it lists only Strata animals.
   first, then the act's own animals, then later additions, so the three Hell Creek starter
   animals are 001-003 and the Epilogue animals come last. `gen_species.py` writes the order
   into `include/constants/pokedex.h` (`FOREACH_STRATA_CODEX_ORDER`, which
-  `FOREACH_SPECIES_IN_HOENN_DEX_ORDER` expands to) and the size into `HOENN_DEX_COUNT`. A new
+  `FOREACH_SPECIES_IN_HOENN_DEX_ORDER` expands to); the engine counts them (`HOENN_DEX_COUNT`). A new
   species slots into its era and every later animal moves up one. The numbers are derived,
   not stored: seen/caught flags stay indexed by National number (species order), which never
   changes, so saves are unaffected.

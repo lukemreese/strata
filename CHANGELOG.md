@@ -2,6 +2,17 @@
 
 Newest first. The release note for each version is in `docs/` (v1.0: [docs/strata_release.md](docs/strata_release.md)).
 
+## Unreleased
+
+- **Battle scenery:** every outdoor battle now has its layer's landscape behind it, from the
+  Hell Creek forest to today's badlands, in place of the striped field. Ashfall's ash maps have
+  their own, under falling ash.
+- **Animals redrawn:** all 87 have bodies shaded as one form, and fur, shaggy wool, hide, scales
+  or feathers.
+- **Balance:** Champsosaur, Taeniolabis, Coryphodon, Hyaenodon and Epicyon are harder. Rival
+  researchers waste fewer turns, and Halvorsen's TEAM is two levels lower to make up for it.
+- **Engine:** pokeemerald-expansion 1.17.3.
+
 ## v1.0 (2026-12-19)
 
 The first complete release: nine acts from Hell Creek (66.04 Ma) to the Montana prairie today,

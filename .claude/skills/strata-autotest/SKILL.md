@@ -230,6 +230,15 @@ tiles, which can wall off a room (the Field Station's interlude row), so a playe
   `gBagPosition`. Static EWRAM symbols resolve like globals. `FLAG_STRATA_*` and `POCKET_*`
   resolve too (`constants/strata_act_flags.h`, `constants/item.h` are in `Constants.HEADERS`).
 
+## Measuring a difficulty change
+
+- The runner is deterministic, so one run with `STRATA_Q2_REPEAT=8` is one random sequence, and
+  two versions compared on it can differ by luck. Run several short batches at different phases
+  (wait 219 frames or more, by different amounts, before each fight; less breaks quick-start).
+- An engine merge can move the balance with no data change: 1.17.3 fixed the trainer AI's
+  scoring of stat-lowering moves in single battles, and Halvorsen went from about 8 wins in 10 to
+  4 in 10. Rerun the starter runs after every upstream merge.
+
 ## Reading a bad memory access
 
 - Map the PC: `arm-none-eabi-addr2line -f -i -e pokeemerald-playtest.elf 0x08xxxxxx` (file:line

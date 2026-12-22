@@ -13,24 +13,28 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Waiting on the lead
 
-- **CI has not run since 2026-12-16.** The workflow is active and triggers on pushes to
-  `strata`, but none of the 2026-12-19/20 pushes started a run. Checked 2026-12-21: Actions is
-  enabled, no commit message skips CI, and the repo is public, so Actions minutes are not the
-  cause. The cause is still unknown. CI can now also be started by hand
-  (`gh workflow run CI -R lukemreese/strata --ref strata`). The last runs failed only `docs_validate`
-  (`strata_refine.md` missing from `docs/SUMMARY.md`); fixed after the tag. The `v1.0` tag's
-  commit still lacks that SUMMARY line; moving the tag needs a force-push, so it was left.
-
-- **Halvorsen's pronoun.** In-game text calls Halvorsen "her" (Ortiz in the BLM office; the camp),
-  and one Theo line said "they". R15 made it "she" to match. The outline uses "their". If
-  Halvorsen should be they/them, the two "her" lines and Theo's line need changing instead.
-
-- **Easy fights (R17).** No fight is unfair, but `balance.py` flags these as TOO EASY (TEAM HP
-  left over 80 %): Coryphodon (all three lines: 91, 85, 89 %), Epicyon (mammal 82, bird 84),
-  act 2 gauntlet 1 (bird 86, turtle 93), Taeniolabis (bird 84), Hyaenodon (turtle 81). Raising
-  them is a difficulty decision; nothing was changed.
+- **GitHub Actions is off for this repository.** CI has not run since 2026-12-16. Starting it by
+  hand (2026-12-21) answers "Actions has been disabled for this repository" (HTTP 422), although
+  the API's permissions page says it is enabled. The block is on GitHub's side: look at
+  Settings > Actions, and for a notice on the account. Until then every push rests on local
+  runs. The `v1.0` tag's commit lacks one line in `docs/SUMMARY.md`; moving the tag needs a
+  force-push, so it was left.
 
 ## Log
+
+### 2026-12-21 (art, balance, expansion 1.17.3)
+- Decided by the lead: Halvorsen is "she"; the easy fights may be harder.
+- Merged pokeemerald-expansion 1.17.3. Its AI fix (stat-lowering moves were overrated in single
+  battles) made Halvorsen's final review much harder: 15 wins in 42 tries, against 35 in 42 on
+  the build before it, with the same data. Her TEAM is two levels lower (42-48): 30 wins in 45.
+- Easy fights: Champsosaur 19, Taeniolabis 23, Coryphodon 31 (calf 26), Hyaenodon 38, Epicyon 46.
+  Levels did little for Coryphodon and Epicyon, which have a x4 weakness, so Coryphodon also
+  gets +1 Sp. Def and Epicyon +1 Defense: 36 wins in 36, with 54-80 % of the TEAM's HP left.
+  Every other fight was sampled 3 times per starter; each starter wins each one at least twice,
+  apart from the act 1 tyrannosaur (0 of 9), which is meant to be run from.
+- Art: a landscape behind every outdoor battle, and all 87 animals redrawn with blended bodies
+  and coats (docs/strata_art.md).
+- CI has a playtest job; it has not run on GitHub yet (see above).
 
 ### 2026-12-20 (release)
 - Release build from clean (`make tidyrelease && make release`): `pokeemerald-release.gba`

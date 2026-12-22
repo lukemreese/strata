@@ -17,7 +17,8 @@ transform as that era's overworld tilesets. Without this they kept Hoenn colours
 | `ERA_WHITE_RIVER` | `oligocene` | White River |
 | `ERA_TRAP_CAVE` | `ice_age` | Steppe, Trap Cave, Meltwater, Ice Margin |
 | `MAP_STRATA_COLBY` (per map) | `late_glacial` | Colby, the ~13 ka coda: less frost, thawing olive-brown steppe, light still cool |
-| Ashfall's clear maps (per map) | `oligocene` (the maps use those tilesets) | Grassland, Waterhole, Savanna, Niobrara; the ash maps keep the stock tiles and art |
+| Ashfall's clear maps (per map) | art set `miocene`: the `oligocene` transform (the maps use those tilesets) with its own scenery | Grassland, Waterhole, Savanna, Niobrara |
+| Ashfall's ash maps (per map) | art set `ashfall`: stock tiles and field effects, an ashen battle palette (`BATTLE_ONLY`) and scenery | the same four maps under ash |
 | `ERA_EPILOGUE` and the outdoor Act 0 hub maps (per map) | `prairie`: Hoenn's greens dried to sage and straw | Prairie, Missouri Breaks, Pryor; Camp, Badlands, Jordan, Ranch, Sand Arroyo |
 | `ERA_HELL_CREEK`, `ERA_CORRAL_BLUFFS`, `ERA_GREEN_RIVER` | none; ground cover only (next section) | Acts 1, 3, 5 |
 | all other eras | stock | |
@@ -32,7 +33,8 @@ before) and also:
 
 - `graphics/battle_environment/strata/<transform>/<env>.pal`: the 9 outdoor
   environments (tall grass, long grass, sand, underwater, water, pond, rock, cave,
-  plain). Colour 0 of each 16-colour bank is kept.
+  plain). Colour 0 of each 16-colour bank is kept. All but cave and underwater also get
+  `<env>_scene_tiles.png` and `<env>_scene_map.bin` (see "Battle scenery").
 - `graphics/field_effects/palettes/strata/general_1_<transform>.pal`: the shared
   `FLDEFF_PAL_TAG_GENERAL_1` sprite palette.
 - `src/data/strata_era_art.h`: one art set per name (`sStrataArt_<Name>`), the era table
@@ -46,6 +48,8 @@ and not `VAR_STRATA_ERA`, so the art always matches the tileset on screen. The h
 
 - `battle_bg.c`: both battle-background palette loads go through
   `Strata_GetBattleEnvironmentPalette()`.
+- `battle_bg.c`: the tiles and the tilemap likewise, through `Strata_GetBattleEnvironmentTiles()`
+  and `Strata_GetBattleEnvironmentTilemap()`.
 - `field_effect.c`: the three field-effect palette loaders go through
   `Strata_GetFieldEffectPalette()`. So does the grass palette of the
   overworld-encounter spawn animation (`wild_encounter_ow.c`). This swaps only
@@ -68,8 +72,39 @@ each transform.
   happens on a warp. A *map connection* between maps of different eras would keep
   the old grass colour until the next warp. Today every era change is a rig warp.
 - The transforms are global colour maps. The impact-winter battle BG is almost grey,
-  matching the tileset. New background *art* (badland cliffs, ash) is still task A6/§4.1.
+  matching the tileset.
 - Stadium, building and legendary environments are untouched.
+
+## Battle scenery: a landscape for each layer (`gen_scenery.py`)
+
+Every outdoor battle has a horizon: sky, distance and plants of that layer, with ground
+instead of the stock stripes. Cave and underwater battles keep the stock drawing, recoloured.
+`gen_tilesets.py` calls `gen_scenery.compose()` for each art set and environment; the scene has
+the art set's name. Look at all of them without a build:
+`python3 tools/strata/gen_scenery.py --preview DIR`.
+
+| Scene | What it shows | Rests on |
+|---|---|---|
+| `hell_creek` | humid lowland forest (broadleaf trees, conifers, palms) by a big river | the act 1 sources; no mountains, and no badlands: those are recent erosion |
+| `impact_winter` | the same forest dead under a dark sky | the act 2 sources |
+| `corral_bluffs` | palm-rich forest, the young Front Range behind | the act 3 sources |
+| `petm` | red-banded floodplain soils, palms, hazy ranges | the act 4 red beds |
+| `green_river` | the lake, wooded shores, mountains across it | the act 5 sources |
+| `oligocene` | open woodland and grass, wide pale sky | the act 6 sources; no badlands |
+| `miocene` / `ashfall` | savanna by a river / the same place under ash | the act 7 sources |
+| `ice_age` / `late_glacial` | snowy mountains over steppe / the ice shrunk, conifers back | the act 8 sources |
+| `prairie` | badlands buttes, shortgrass prairie, cumulus | today |
+
+How far a range stood from a given site, the weather and every colour are an artist's choice.
+
+- **Strip:** 256x48 px, tile rows 0-5. It must wrap at 256 px: the battle intro slides both
+  halves of the 512-px map. Use `Strip.noise()` for outlines (whole periods only) and
+  `Strip.set()`, which wraps x.
+- **Palette:** up to 13 scene colours plus two of ground, in bank 1. The player's platform is
+  redrawn in bank 0 to free it. Bank 0 slots 12-15 are the ground; bank 2 (entry walls) is untouched.
+- **Tiles:** 96 stock + up to 192 scenery + a few of ground; the limit is 640 and is checked.
+- **Readability:** keep the scene paler than the animals and the busy part above row 44; the
+  foe's feet and both health boxes sit in front of it.
 
 ## Era ground cover: undergrowth instead of grass (`gen_era_tiles.py`)
 
@@ -268,8 +303,16 @@ original (*Cries*, below).
    flatness, optional per-point `region` ramp for countershading, outline colours).
 2. Coverage: 4×4 supersampling per pixel; the nearest part covering half a pixel owns it.
 3. Shading: each part is a dome lit from the upper left, quantised into its ramp.
-   Nearer parts cast a 1-px shadow onto farther ones.
-4. Contours: a nearer part draws its `inner` colour where it overlaps a farther part.
+   Nearer parts cast a 1-px shadow onto farther ones. Where a part lies on another of the same
+   body and ramp (a haunch on a flank), its shading fades into the one below near the rim
+   (`BLEND`), so the body reads as one volume and not as plates. Animals only (`Model.blend`):
+   people and the bag use the same renderer and keep their crisp seams. Ramps get cooler shadows and
+   warmer lights in `color.enrich()`.
+   A **coat** (`raster.COATS`: `fur`, `shaggy`, `hide`, `scales`, `feathers`) then nudges the
+   light per pixel, at battle size only. It comes from the plan (`COAT_OF_PLAN` in
+   `core/build.py`); a spec's `coat=` overrides it (bison and *Bootherium* are `shaggy`).
+4. Contours: a nearer part draws its `inner` colour where it overlaps a farther part. Between
+   two joined parts of one ramp there is only a crease on the side away from the light.
 5. `details` paint eyes, mouths, fin rays, scutes, fur texture, toes.
 6. A 1-px outer outline in each part's `outline` colour; `post` draws over it (whiskers).
 
@@ -282,7 +325,7 @@ south/north frames come from the plan's `overworld()` at 1.25× that (`end_zoom`
 
 **Previews** (`--preview DIR`): `<name>_sheet.png` (front frames, back, shiny front
 and back, icons, at 1× and 3×), `<name>_front_x6.png`, `<name>_battle.png` (foe and
-player positions on the tall-grass BG, stock and impact-winter), `<name>_ow.png`
+player positions on the tall-grass BG, Hell Creek and impact winter), `<name>_ow.png`
 (the 6 overworld frames at 1× and 4×, and the creature beside the player on grass).
 
 ### Style guide (the quality bar for artist agents)
