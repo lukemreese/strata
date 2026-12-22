@@ -21,7 +21,9 @@ This file is short on purpose. Read all of it before any change. Details live in
    If you can't check it, write it as a question for the lead and leave the game text alone.
 6. Never run a generator while `make` or `make check` is running in the same worktree.
 7. Never skip, disable or loosen a test to make it pass.
-8. Never push, merge or delete a branch or worktree unless the person asked for it.
+8. Claude sessions may push any branch, `strata` included, without asking, once the checks under
+   "Done means" pass. Every other agent pushes only when asked. No agent force-pushes, moves a
+   tag, or deletes a branch or worktree it didn't create unless the person asked for it.
 
 ## The loop
 
