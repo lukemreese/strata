@@ -42,7 +42,7 @@ python3 tools/strata/gen_region_map.py
 python3 tools/strata/check.py
 # 4. build and test the ROM:
 make -j8
-make check -j8        # required: 0 FAILED. 18 KNOWN_FAILING and 9 EXPECT_FAILING are stock.
+make check -j8        # required: 0 FAILED. 19 KNOWN_FAILING and 9 EXPECT_FAILING are stock.
 # 5. in-game behaviour: scripted playtest (strata-autotest skill)
 make -j8 playtest && python3 tools/strata/playtest/run.py all --quiet
 ```

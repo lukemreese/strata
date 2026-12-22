@@ -36,7 +36,7 @@ five species shipped stale for that reason before `drift` existed.
 ## Build and test
 
 - `make -j16` builds `pokeemerald.gba` (use `-j6`..`-j8` when other agents build too).
-- `make check -j16` runs ~6000 tests. Required: **0 FAILED**. 18 KNOWN_FAILING, 9 EXPECT_FAILING
+- `make check -j16` runs ~6000 tests. Required: **0 FAILED**. 19 KNOWN_FAILING, 9 EXPECT_FAILING
   and one "Tests resume after CRASH" are stock. Filter with `TESTS='<name prefix>'`.
 - Strata tests: `test/lineage*.c`, `test/selection.c`, `test/strata_*.c`.
 - `test/strata_forecast.c` compares the rig forecast with the real load for generated teams. If

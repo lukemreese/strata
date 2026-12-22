@@ -174,8 +174,8 @@ connected edges and reports any trigger, sign or edge the player can't reach on 
 
 **Era variants of a map** reuse its layout with palette-only variants of its tilesets
 (`tools/strata/gen_tilesets.py`), so the place is recognizably the same while the era
-changes. Known gaps: battle backgrounds and the tall-grass overlay sprite keep
-their stock colours.
+changes. Battle backgrounds and the tall-grass overlay follow the era too, and each layer has
+its own battle scenery (docs/strata_art.md).
 
 **No gym badges**, so `B_OBEDIENCE_MECHANICS` is GEN_7: the player's own animals
 always obey (Gen 8+ rules would make anything caught above Lv 10 disobey forever).

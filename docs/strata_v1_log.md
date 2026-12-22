@@ -35,6 +35,8 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 - Art: a landscape behind every outdoor battle, and all 87 animals redrawn with blended bodies
   and coats (docs/strata_art.md).
 - CI has a playtest job; it has not run on GitHub yet (see above).
+- Green run: check.py all passed; make check 5672 passed, 0 failed, 19 known failing (one new,
+  from upstream), 9 expected failing, 419 to do, 6119 total; 31 scenario runs, all passed.
 
 ### 2026-12-20 (release)
 - Release build from clean (`make tidyrelease && make release`): `pokeemerald-release.gba`
