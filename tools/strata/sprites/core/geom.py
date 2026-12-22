@@ -156,3 +156,5 @@ class Model:
     before the outer outline; `post(cv)` runs after the outline."""
     def __init__(self, parts, ramps, details=None, post=None):
         self.parts, self.ramps, self.details, self.post = parts, ramps, details, post
+        self.blend = False  # shade joined parts as one body (raster.BLEND); build.py turns it on for animals
+        self.coat = None    # a key of raster.COATS; build.py sets it from the spec or plan

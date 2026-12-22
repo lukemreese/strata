@@ -114,10 +114,65 @@ def shade_normal(part, x, y, eps):
     return (-gx * k, -gy * k, z)
 
 
+# --- coats: grain that moves the edges between shades, so a flank reads as fur, hide,
+# scales or feathers instead of flat bands. Each returns about -1..1 for a screen pixel.
+
+
+def _hash(a, b):
+    v = (a * 374761393 + b * 668265263) & 0xFFFFFFFF
+    v = ((v ^ (v >> 13)) * 1274126177) & 0xFFFFFFFF
+    return ((v ^ (v >> 16)) & 0xFFFF) / 32767.5 - 1
+
+
+def _fur(px, py):
+    """Short strokes that lie back and down from the head."""
+    return _hash((px - py) // 1 + (py // 3) * 5, py // 3 + ((px + py) // 7) * 31)
+
+
+def _shaggy(px, py):
+    """Long hanging locks."""
+    return _hash(px + (py // 6) * 3, (py + (px * 5) % 6) // 6)
+
+
+def _hide(px, py):
+    """Broad, shallow folds of bare skin."""
+    fold = math.sin(px * 0.55 + math.sin(py * 0.45) * 1.6)
+    return 0.75 * fold + 0.35 * _hash(px // 2, py // 2)
+
+
+def _scales(px, py):
+    """A staggered lattice of small scales, each with a lit upper edge."""
+    row = py // 2
+    return 0.8 if (px + row * 2) % 4 < 2 and py % 2 == 0 else -0.5 if (px + row * 2) % 4 == 3 else 0.0
+
+
+def _feathers(px, py):
+    """Overlapping rows of contour feathers."""
+    row = (py + px // 3) // 3
+    return 0.7 if (py + px // 3) % 3 == 0 and (px + row * 2) % 5 < 3 else -0.35
+
+
+COATS = {"fur": (_fur, 0.085), "shaggy": (_shaggy, 0.12), "hide": (_hide, 0.06),
+         "scales": (_scales, 0.10), "feathers": (_feathers, 0.07)}
+BLEND = 0.55   # a part's shading fades into the part below it over this much of its dome
+
+
+def _light(part, x, y, eps, fs):
+    nx, ny, nz = shade_normal(part, x, y, eps)
+    return AMBIENT + DIFFUSE * max(0.0, nx * fs * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]) + part.light
+
+
+def _joined(a, b):
+    """Whether two overlapping parts are one body (a haunch on a flank), not two layers
+    (a horn on a head, a far leg behind a near one)."""
+    return a.normal is None and b.normal is None and a.light == b.light and a.shadow and b.shadow
+
+
 def render(model, size, scale, flip, origin, palette):
     cv = Canvas(size, scale, flip, palette, origin)
     parts = sorted(enumerate(model.parts), key=lambda p: -p[1].z)
     fs = -1 if flip else 1
+    grain, amp = COATS.get(model.coat, (None, 0)) if cv.big else (None, 0)
     # 1. coverage: each subsample belongs to the nearest part containing it. A pixel
     #    that is at least half covered goes to the nearest part owning half of it,
     #    else to the part owning most of its samples.
@@ -154,11 +209,20 @@ def render(model, size, scale, flip, origin, palette):
                 continue
             part = model.parts[i]
             x, y = cv.to_model(px + 0.5, py + 0.5)
-            nx, ny, nz = shade_normal(part, x, y, 0.35 / scale)
-            nx *= fs
-            light = AMBIENT + DIFFUSE * max(0.0, nx * LIGHT[0] + ny * LIGHT[1] + nz * LIGHT[2]) + part.light
+            eps = 0.35 / scale
+            light = _light(part, x, y, eps, fs)
             ramp = part.region(x, y) if part.region else part.ramp
             n = len(palette.index[ramp])
+            # near its rim a part takes on the light of the body it is joined to
+            q = part.shape.q(x, y)
+            if model.blend and q < BLEND and part.normal is None:
+                under = next((o for _, o in parts if o.z < part.z and _joined(part, o) and o.shape.q(x, y) > 0.12
+                              and (o.region(x, y) if o.region else o.ramp) == ramp), None)
+                if under:
+                    t = clamp(q / BLEND, 0, 1)
+                    light += (_light(under, x, y, eps, fs) - light) * (1 - t * t * (3 - 2 * t))
+            if grain and n > 2:
+                light += grain(px, py) * amp
             lvl = clamp(int(light * n), 0, n - 1)
             # cast shadow from a nearer part towards the upper left (light side)
             for dx, dy in ((0, -1), (-1, 0), (-1, -1), (0, -2)):
@@ -176,13 +240,24 @@ def render(model, size, scale, flip, origin, palette):
             i = cv.owner[py][px]
             if i < 0:
                 continue
+            hits = []
             for dx, dy in ((1, 0), (-1, 0), (0, 1), (0, -1)):
                 qx, qy = px + dx, py + dy
                 if cv.inside(qx, qy) and cv.owner[qy][qx] >= 0:
                     other = model.parts[cv.owner[qy][qx]]
                     if other.z > model.parts[i].z and other.line:
-                        lines.append((px, py, palette.get(other.inner)))
-                        break
+                        hits.append((dx, dy, other, palette.ramp_of.get(cv.idx[qy][qx], (None,))[0]))
+            if not hits:
+                continue
+            mine = palette.ramp_of.get(cv.idx[py][px], (None,))[0]
+            if model.blend and cv.big and all(_joined(o, model.parts[i]) and r == mine for _, _, o, r in hits):
+                # one coat over both: only the side away from the light gets a crease
+                if any(dy < 0 for _, dy, _, _ in hits):
+                    lines.append((px, py, palette.step(cv.idx[py][px], -2)))
+                elif any(dx < 0 for dx, _, _, _ in hits):
+                    lines.append((px, py, palette.step(cv.idx[py][px], -1)))
+            else:
+                lines.append((px, py, palette.get(hits[0][2].inner)))
     for px, py, c in lines:
         cv.idx[py][px] = c
     # 4. painted details

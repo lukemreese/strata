@@ -2,27 +2,63 @@
 
 // Era variants of the battle backgrounds and the grass field effects.
 
+static const u32 sBattleSceneTiles_HellCreek_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_HellCreek_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_HellCreek_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_Sand[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_Sand[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/sand_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_HellCreek_Sand[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/sand.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_Water[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_Water[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_HellCreek_Water[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/pond_water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_HellCreek_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_Rock[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_Rock[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/rock_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_HellCreek_Rock[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/rock.pal", ".gbapal");
+static const u32 sBattleSceneTiles_HellCreek_Plain[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_HellCreek_Plain[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_HellCreek_Plain[] = INCGFX_U16("graphics/battle_environment/strata/hell_creek/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_HellCreek[BATTLE_ENVIRONMENT_COUNT] =
 {
     [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvPal_HellCreek_TallGrass,
     [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvPal_HellCreek_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleEnvPal_HellCreek_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleEnvPal_HellCreek_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleEnvPal_HellCreek_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleEnvPal_HellCreek_Rock,
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_HellCreek_Plain,
+};
+
+static const u32 *const sBattleSceneTiles_HellCreek[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_HellCreek_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_HellCreek_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_HellCreek_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_HellCreek_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_HellCreek_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_HellCreek_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_HellCreek_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_HellCreek[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_HellCreek_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_HellCreek_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_HellCreek_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_HellCreek_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_HellCreek_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_HellCreek_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_HellCreek_Plain,
 };
 
 static const u16 sFieldEffectPal1_HellCreek[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_hell_creek.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_HellCreek = {sFieldEffectPal1_HellCreek, FLDEFF_PAL_TAG_GENERAL_1};
-
-static const u32 sBattleEnvTiles_HellCreek_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/tall_grass_tiles.png", ".4bpp.smol");
-static const u32 sBattleEnvTiles_HellCreek_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/long_grass_tiles.png", ".4bpp.smol");
-static const u32 *const sBattleEnvTiles_HellCreek[BATTLE_ENVIRONMENT_COUNT] =
-{
-    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvTiles_HellCreek_TallGrass,
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvTiles_HellCreek_LongGrass,
-};
 
 static const u32 sBattleEnvAnimTiles_HellCreek_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/tall_grass_anim_tiles.png", ".4bpp.smol");
 static const u32 sBattleEnvAnimTiles_HellCreek_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/hell_creek/long_grass_anim_tiles.png", ".4bpp.smol");
@@ -40,21 +76,36 @@ static const struct SpriteFrameImage sPicTable_LongGrass_HellCreek[] = { overwor
 static const struct StrataEraArt sStrataArt_HellCreek =
 {
     .battleEnvPalettes = sBattleEnvPals_HellCreek,
+    .battleEnvTiles = sBattleSceneTiles_HellCreek,
+    .battleEnvTilemaps = sBattleSceneMaps_HellCreek,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_HellCreek,
-    .battleEnvTiles = sBattleEnvTiles_HellCreek,
     .battleEnvAnimTiles = sBattleEnvAnimTiles_HellCreek,
     .tallGrassPics = sPicTable_TallGrass_HellCreek,
     .longGrassPics = sPicTable_LongGrass_HellCreek,
 };
 
+static const u32 sBattleSceneTiles_ImpactWinter_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_Sand[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_Sand[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_Sand[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_ImpactWinter_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_Water[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_Water[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_Water[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_Rock[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_Rock[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_Rock[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_ImpactWinter_Cave[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_ImpactWinter_Plain[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_ImpactWinter_Plain[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_ImpactWinter_Plain[] = INCGFX_U16("graphics/battle_environment/strata/impact_winter/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_ImpactWinter[BATTLE_ENVIRONMENT_COUNT] =
@@ -70,16 +121,30 @@ static const u16 *const sBattleEnvPals_ImpactWinter[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_ImpactWinter_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_ImpactWinter[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_ImpactWinter_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_ImpactWinter_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_ImpactWinter_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_ImpactWinter_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_ImpactWinter_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_ImpactWinter_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_ImpactWinter_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_ImpactWinter[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_ImpactWinter_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_ImpactWinter_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_ImpactWinter_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_ImpactWinter_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_ImpactWinter_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_ImpactWinter_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_ImpactWinter_Plain,
+};
+
 static const u16 sFieldEffectPal1_ImpactWinter[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_impact_winter.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_ImpactWinter = {sFieldEffectPal1_ImpactWinter, FLDEFF_PAL_TAG_GENERAL_1};
-
-static const u32 sBattleEnvTiles_ImpactWinter_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/tall_grass_tiles.png", ".4bpp.smol");
-static const u32 sBattleEnvTiles_ImpactWinter_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/long_grass_tiles.png", ".4bpp.smol");
-static const u32 *const sBattleEnvTiles_ImpactWinter[BATTLE_ENVIRONMENT_COUNT] =
-{
-    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvTiles_ImpactWinter_TallGrass,
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvTiles_ImpactWinter_LongGrass,
-};
 
 static const u32 sBattleEnvAnimTiles_ImpactWinter_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/tall_grass_anim_tiles.png", ".4bpp.smol");
 static const u32 sBattleEnvAnimTiles_ImpactWinter_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/impact_winter/long_grass_anim_tiles.png", ".4bpp.smol");
@@ -97,34 +162,71 @@ static const struct SpriteFrameImage sPicTable_LongGrass_ImpactWinter[] = { over
 static const struct StrataEraArt sStrataArt_ImpactWinter =
 {
     .battleEnvPalettes = sBattleEnvPals_ImpactWinter,
+    .battleEnvTiles = sBattleSceneTiles_ImpactWinter,
+    .battleEnvTilemaps = sBattleSceneMaps_ImpactWinter,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_ImpactWinter,
-    .battleEnvTiles = sBattleEnvTiles_ImpactWinter,
     .battleEnvAnimTiles = sBattleEnvAnimTiles_ImpactWinter,
     .tallGrassPics = sPicTable_TallGrass_ImpactWinter,
     .longGrassPics = sPicTable_LongGrass_ImpactWinter,
 };
 
+static const u32 sBattleSceneTiles_CorralBluffs_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_CorralBluffs_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_CorralBluffs_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_Sand[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_Sand[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/sand_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_CorralBluffs_Sand[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/sand.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_Water[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_Water[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_CorralBluffs_Water[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/pond_water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_CorralBluffs_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_Rock[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_Rock[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/rock_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_CorralBluffs_Rock[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/rock.pal", ".gbapal");
+static const u32 sBattleSceneTiles_CorralBluffs_Plain[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_CorralBluffs_Plain[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_CorralBluffs_Plain[] = INCGFX_U16("graphics/battle_environment/strata/corral_bluffs/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_CorralBluffs[BATTLE_ENVIRONMENT_COUNT] =
 {
     [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvPal_CorralBluffs_TallGrass,
     [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvPal_CorralBluffs_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleEnvPal_CorralBluffs_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleEnvPal_CorralBluffs_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleEnvPal_CorralBluffs_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleEnvPal_CorralBluffs_Rock,
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_CorralBluffs_Plain,
+};
+
+static const u32 *const sBattleSceneTiles_CorralBluffs[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_CorralBluffs_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_CorralBluffs_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_CorralBluffs_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_CorralBluffs_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_CorralBluffs_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_CorralBluffs_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_CorralBluffs_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_CorralBluffs[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_CorralBluffs_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_CorralBluffs_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_CorralBluffs_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_CorralBluffs_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_CorralBluffs_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_CorralBluffs_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_CorralBluffs_Plain,
 };
 
 static const u16 sFieldEffectPal1_CorralBluffs[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_corral_bluffs.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_CorralBluffs = {sFieldEffectPal1_CorralBluffs, FLDEFF_PAL_TAG_GENERAL_1};
-
-static const u32 sBattleEnvTiles_CorralBluffs_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/tall_grass_tiles.png", ".4bpp.smol");
-static const u32 sBattleEnvTiles_CorralBluffs_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/long_grass_tiles.png", ".4bpp.smol");
-static const u32 *const sBattleEnvTiles_CorralBluffs[BATTLE_ENVIRONMENT_COUNT] =
-{
-    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvTiles_CorralBluffs_TallGrass,
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvTiles_CorralBluffs_LongGrass,
-};
 
 static const u32 sBattleEnvAnimTiles_CorralBluffs_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/tall_grass_anim_tiles.png", ".4bpp.smol");
 static const u32 sBattleEnvAnimTiles_CorralBluffs_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/corral_bluffs/long_grass_anim_tiles.png", ".4bpp.smol");
@@ -142,21 +244,36 @@ static const struct SpriteFrameImage sPicTable_LongGrass_CorralBluffs[] = { over
 static const struct StrataEraArt sStrataArt_CorralBluffs =
 {
     .battleEnvPalettes = sBattleEnvPals_CorralBluffs,
+    .battleEnvTiles = sBattleSceneTiles_CorralBluffs,
+    .battleEnvTilemaps = sBattleSceneMaps_CorralBluffs,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_CorralBluffs,
-    .battleEnvTiles = sBattleEnvTiles_CorralBluffs,
     .battleEnvAnimTiles = sBattleEnvAnimTiles_CorralBluffs,
     .tallGrassPics = sPicTable_TallGrass_CorralBluffs,
     .longGrassPics = sPicTable_LongGrass_CorralBluffs,
 };
 
+static const u32 sBattleSceneTiles_Petm_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/petm/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/petm/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_Sand[] = INCGFX_U32("graphics/battle_environment/strata/petm/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_Sand[] = INCGFX_U32("graphics/battle_environment/strata/petm/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_Sand[] = INCGFX_U16("graphics/battle_environment/strata/petm/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_Petm_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/petm/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_Water[] = INCGFX_U32("graphics/battle_environment/strata/petm/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_Water[] = INCGFX_U32("graphics/battle_environment/strata/petm/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_Water[] = INCGFX_U16("graphics/battle_environment/strata/petm/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/petm/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/petm/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/petm/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_Rock[] = INCGFX_U32("graphics/battle_environment/strata/petm/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_Rock[] = INCGFX_U32("graphics/battle_environment/strata/petm/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_Rock[] = INCGFX_U16("graphics/battle_environment/strata/petm/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_Petm_Cave[] = INCGFX_U16("graphics/battle_environment/strata/petm/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Petm_Plain[] = INCGFX_U32("graphics/battle_environment/strata/petm/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Petm_Plain[] = INCGFX_U32("graphics/battle_environment/strata/petm/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Petm_Plain[] = INCGFX_U16("graphics/battle_environment/strata/petm/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_Petm[BATTLE_ENVIRONMENT_COUNT] =
@@ -172,16 +289,30 @@ static const u16 *const sBattleEnvPals_Petm[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_Petm_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_Petm[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_Petm_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_Petm_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_Petm_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_Petm_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_Petm_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_Petm_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_Petm_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_Petm[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_Petm_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_Petm_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_Petm_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_Petm_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_Petm_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_Petm_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_Petm_Plain,
+};
+
 static const u16 sFieldEffectPal1_Petm[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_petm.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_Petm = {sFieldEffectPal1_Petm, FLDEFF_PAL_TAG_GENERAL_1};
-
-static const u32 sBattleEnvTiles_Petm_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/tall_grass_tiles.png", ".4bpp.smol");
-static const u32 sBattleEnvTiles_Petm_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/long_grass_tiles.png", ".4bpp.smol");
-static const u32 *const sBattleEnvTiles_Petm[BATTLE_ENVIRONMENT_COUNT] =
-{
-    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvTiles_Petm_TallGrass,
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvTiles_Petm_LongGrass,
-};
 
 static const u32 sBattleEnvAnimTiles_Petm_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/tall_grass_anim_tiles.png", ".4bpp.smol");
 static const u32 sBattleEnvAnimTiles_Petm_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/petm/long_grass_anim_tiles.png", ".4bpp.smol");
@@ -199,34 +330,71 @@ static const struct SpriteFrameImage sPicTable_LongGrass_Petm[] = { overworld_as
 static const struct StrataEraArt sStrataArt_Petm =
 {
     .battleEnvPalettes = sBattleEnvPals_Petm,
+    .battleEnvTiles = sBattleSceneTiles_Petm,
+    .battleEnvTilemaps = sBattleSceneMaps_Petm,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_Petm,
-    .battleEnvTiles = sBattleEnvTiles_Petm,
     .battleEnvAnimTiles = sBattleEnvAnimTiles_Petm,
     .tallGrassPics = sPicTable_TallGrass_Petm,
     .longGrassPics = sPicTable_LongGrass_Petm,
 };
 
+static const u32 sBattleSceneTiles_GreenRiver_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_GreenRiver_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/green_river/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_GreenRiver_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/green_river/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_Sand[] = INCGFX_U32("graphics/battle_environment/strata/green_river/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_Sand[] = INCGFX_U32("graphics/battle_environment/strata/green_river/sand_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_GreenRiver_Sand[] = INCGFX_U16("graphics/battle_environment/strata/green_river/sand.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_Water[] = INCGFX_U32("graphics/battle_environment/strata/green_river/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_Water[] = INCGFX_U32("graphics/battle_environment/strata/green_river/water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_GreenRiver_Water[] = INCGFX_U16("graphics/battle_environment/strata/green_river/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/green_river/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/green_river/pond_water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_GreenRiver_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/green_river/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_Rock[] = INCGFX_U32("graphics/battle_environment/strata/green_river/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_Rock[] = INCGFX_U32("graphics/battle_environment/strata/green_river/rock_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_GreenRiver_Rock[] = INCGFX_U16("graphics/battle_environment/strata/green_river/rock.pal", ".gbapal");
+static const u32 sBattleSceneTiles_GreenRiver_Plain[] = INCGFX_U32("graphics/battle_environment/strata/green_river/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_GreenRiver_Plain[] = INCGFX_U32("graphics/battle_environment/strata/green_river/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_GreenRiver_Plain[] = INCGFX_U16("graphics/battle_environment/strata/green_river/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_GreenRiver[BATTLE_ENVIRONMENT_COUNT] =
 {
     [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvPal_GreenRiver_TallGrass,
     [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvPal_GreenRiver_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleEnvPal_GreenRiver_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleEnvPal_GreenRiver_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleEnvPal_GreenRiver_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleEnvPal_GreenRiver_Rock,
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_GreenRiver_Plain,
+};
+
+static const u32 *const sBattleSceneTiles_GreenRiver[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_GreenRiver_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_GreenRiver_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_GreenRiver_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_GreenRiver_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_GreenRiver_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_GreenRiver_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_GreenRiver_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_GreenRiver[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_GreenRiver_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_GreenRiver_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_GreenRiver_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_GreenRiver_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_GreenRiver_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_GreenRiver_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_GreenRiver_Plain,
 };
 
 static const u16 sFieldEffectPal1_GreenRiver[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_green_river.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_GreenRiver = {sFieldEffectPal1_GreenRiver, FLDEFF_PAL_TAG_GENERAL_1};
-
-static const u32 sBattleEnvTiles_GreenRiver_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/tall_grass_tiles.png", ".4bpp.smol");
-static const u32 sBattleEnvTiles_GreenRiver_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/long_grass_tiles.png", ".4bpp.smol");
-static const u32 *const sBattleEnvTiles_GreenRiver[BATTLE_ENVIRONMENT_COUNT] =
-{
-    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvTiles_GreenRiver_TallGrass,
-    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvTiles_GreenRiver_LongGrass,
-};
 
 static const u32 sBattleEnvAnimTiles_GreenRiver_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/tall_grass_anim_tiles.png", ".4bpp.smol");
 static const u32 sBattleEnvAnimTiles_GreenRiver_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/green_river/long_grass_anim_tiles.png", ".4bpp.smol");
@@ -244,21 +412,36 @@ static const struct SpriteFrameImage sPicTable_LongGrass_GreenRiver[] = { overwo
 static const struct StrataEraArt sStrataArt_GreenRiver =
 {
     .battleEnvPalettes = sBattleEnvPals_GreenRiver,
+    .battleEnvTiles = sBattleSceneTiles_GreenRiver,
+    .battleEnvTilemaps = sBattleSceneMaps_GreenRiver,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_GreenRiver,
-    .battleEnvTiles = sBattleEnvTiles_GreenRiver,
     .battleEnvAnimTiles = sBattleEnvAnimTiles_GreenRiver,
     .tallGrassPics = sPicTable_TallGrass_GreenRiver,
     .longGrassPics = sPicTable_LongGrass_GreenRiver,
 };
 
+static const u32 sBattleSceneTiles_Oligocene_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_Sand[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_Sand[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_Sand[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_Oligocene_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_Water[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_Water[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_Water[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_Rock[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_Rock[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_Rock[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_Oligocene_Cave[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Oligocene_Plain[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Oligocene_Plain[] = INCGFX_U32("graphics/battle_environment/strata/oligocene/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Oligocene_Plain[] = INCGFX_U16("graphics/battle_environment/strata/oligocene/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_Oligocene[BATTLE_ENVIRONMENT_COUNT] =
@@ -274,23 +457,61 @@ static const u16 *const sBattleEnvPals_Oligocene[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_Oligocene_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_Oligocene[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_Oligocene_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_Oligocene_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_Oligocene_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_Oligocene_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_Oligocene_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_Oligocene_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_Oligocene_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_Oligocene[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_Oligocene_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_Oligocene_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_Oligocene_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_Oligocene_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_Oligocene_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_Oligocene_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_Oligocene_Plain,
+};
+
 static const u16 sFieldEffectPal1_Oligocene[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_oligocene.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_Oligocene = {sFieldEffectPal1_Oligocene, FLDEFF_PAL_TAG_GENERAL_1};
 
 static const struct StrataEraArt sStrataArt_Oligocene =
 {
     .battleEnvPalettes = sBattleEnvPals_Oligocene,
+    .battleEnvTiles = sBattleSceneTiles_Oligocene,
+    .battleEnvTilemaps = sBattleSceneMaps_Oligocene,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_Oligocene,
 };
 
+static const u32 sBattleSceneTiles_IceAge_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_Sand[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_Sand[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_Sand[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_IceAge_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_Water[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_Water[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_Water[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_Rock[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_Rock[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_Rock[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_IceAge_Cave[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_IceAge_Plain[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_IceAge_Plain[] = INCGFX_U32("graphics/battle_environment/strata/ice_age/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_IceAge_Plain[] = INCGFX_U16("graphics/battle_environment/strata/ice_age/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_IceAge[BATTLE_ENVIRONMENT_COUNT] =
@@ -306,23 +527,61 @@ static const u16 *const sBattleEnvPals_IceAge[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_IceAge_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_IceAge[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_IceAge_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_IceAge_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_IceAge_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_IceAge_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_IceAge_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_IceAge_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_IceAge_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_IceAge[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_IceAge_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_IceAge_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_IceAge_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_IceAge_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_IceAge_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_IceAge_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_IceAge_Plain,
+};
+
 static const u16 sFieldEffectPal1_IceAge[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_ice_age.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_IceAge = {sFieldEffectPal1_IceAge, FLDEFF_PAL_TAG_GENERAL_1};
 
 static const struct StrataEraArt sStrataArt_IceAge =
 {
     .battleEnvPalettes = sBattleEnvPals_IceAge,
+    .battleEnvTiles = sBattleSceneTiles_IceAge,
+    .battleEnvTilemaps = sBattleSceneMaps_IceAge,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_IceAge,
 };
 
+static const u32 sBattleSceneTiles_Prairie_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/prairie/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/prairie/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/prairie/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/prairie/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/prairie/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/prairie/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_Sand[] = INCGFX_U32("graphics/battle_environment/strata/prairie/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_Sand[] = INCGFX_U32("graphics/battle_environment/strata/prairie/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_Sand[] = INCGFX_U16("graphics/battle_environment/strata/prairie/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_Prairie_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/prairie/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_Water[] = INCGFX_U32("graphics/battle_environment/strata/prairie/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_Water[] = INCGFX_U32("graphics/battle_environment/strata/prairie/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_Water[] = INCGFX_U16("graphics/battle_environment/strata/prairie/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/prairie/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/prairie/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/prairie/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_Rock[] = INCGFX_U32("graphics/battle_environment/strata/prairie/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_Rock[] = INCGFX_U32("graphics/battle_environment/strata/prairie/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_Rock[] = INCGFX_U16("graphics/battle_environment/strata/prairie/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_Prairie_Cave[] = INCGFX_U16("graphics/battle_environment/strata/prairie/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Prairie_Plain[] = INCGFX_U32("graphics/battle_environment/strata/prairie/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Prairie_Plain[] = INCGFX_U32("graphics/battle_environment/strata/prairie/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_Prairie_Plain[] = INCGFX_U16("graphics/battle_environment/strata/prairie/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_Prairie[BATTLE_ENVIRONMENT_COUNT] =
@@ -338,23 +597,61 @@ static const u16 *const sBattleEnvPals_Prairie[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_Prairie_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_Prairie[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_Prairie_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_Prairie_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_Prairie_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_Prairie_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_Prairie_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_Prairie_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_Prairie_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_Prairie[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_Prairie_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_Prairie_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_Prairie_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_Prairie_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_Prairie_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_Prairie_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_Prairie_Plain,
+};
+
 static const u16 sFieldEffectPal1_Prairie[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_prairie.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_Prairie = {sFieldEffectPal1_Prairie, FLDEFF_PAL_TAG_GENERAL_1};
 
 static const struct StrataEraArt sStrataArt_Prairie =
 {
     .battleEnvPalettes = sBattleEnvPals_Prairie,
+    .battleEnvTiles = sBattleSceneTiles_Prairie,
+    .battleEnvTilemaps = sBattleSceneMaps_Prairie,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_Prairie,
 };
 
+static const u32 sBattleSceneTiles_LateGlacial_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/tall_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/long_grass_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_Sand[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_Sand[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/sand_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_Sand[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/sand.pal", ".gbapal");
 static const u16 sBattleEnvPal_LateGlacial_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_Water[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_Water[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_Water[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/pond_water_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_Rock[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_Rock[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/rock_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_Rock[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/rock.pal", ".gbapal");
 static const u16 sBattleEnvPal_LateGlacial_Cave[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_LateGlacial_Plain[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_LateGlacial_Plain[] = INCGFX_U32("graphics/battle_environment/strata/late_glacial/plain_scene_map.bin", ".smolTM");
 static const u16 sBattleEnvPal_LateGlacial_Plain[] = INCGFX_U16("graphics/battle_environment/strata/late_glacial/plain.pal", ".gbapal");
 
 static const u16 *const sBattleEnvPals_LateGlacial[BATTLE_ENVIRONMENT_COUNT] =
@@ -370,13 +667,173 @@ static const u16 *const sBattleEnvPals_LateGlacial[BATTLE_ENVIRONMENT_COUNT] =
     [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_LateGlacial_Plain,
 };
 
+static const u32 *const sBattleSceneTiles_LateGlacial[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_LateGlacial_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_LateGlacial_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_LateGlacial_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_LateGlacial_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_LateGlacial_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_LateGlacial_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_LateGlacial_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_LateGlacial[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_LateGlacial_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_LateGlacial_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_LateGlacial_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_LateGlacial_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_LateGlacial_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_LateGlacial_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_LateGlacial_Plain,
+};
+
 static const u16 sFieldEffectPal1_LateGlacial[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_late_glacial.pal", ".gbapal");
 static const struct SpritePalette sFieldEffectSpritePal1_LateGlacial = {sFieldEffectPal1_LateGlacial, FLDEFF_PAL_TAG_GENERAL_1};
 
 static const struct StrataEraArt sStrataArt_LateGlacial =
 {
     .battleEnvPalettes = sBattleEnvPals_LateGlacial,
+    .battleEnvTiles = sBattleSceneTiles_LateGlacial,
+    .battleEnvTilemaps = sBattleSceneMaps_LateGlacial,
     .fieldEffectPal1 = &sFieldEffectSpritePal1_LateGlacial,
+};
+
+static const u32 sBattleSceneTiles_Miocene_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/miocene/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/miocene/tall_grass_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/miocene/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/miocene/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/miocene/long_grass_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/miocene/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_Sand[] = INCGFX_U32("graphics/battle_environment/strata/miocene/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_Sand[] = INCGFX_U32("graphics/battle_environment/strata/miocene/sand_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_Sand[] = INCGFX_U16("graphics/battle_environment/strata/miocene/sand.pal", ".gbapal");
+static const u16 sBattleEnvPal_Miocene_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/miocene/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_Water[] = INCGFX_U32("graphics/battle_environment/strata/miocene/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_Water[] = INCGFX_U32("graphics/battle_environment/strata/miocene/water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_Water[] = INCGFX_U16("graphics/battle_environment/strata/miocene/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/miocene/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/miocene/pond_water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/miocene/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_Rock[] = INCGFX_U32("graphics/battle_environment/strata/miocene/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_Rock[] = INCGFX_U32("graphics/battle_environment/strata/miocene/rock_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_Rock[] = INCGFX_U16("graphics/battle_environment/strata/miocene/rock.pal", ".gbapal");
+static const u16 sBattleEnvPal_Miocene_Cave[] = INCGFX_U16("graphics/battle_environment/strata/miocene/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Miocene_Plain[] = INCGFX_U32("graphics/battle_environment/strata/miocene/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Miocene_Plain[] = INCGFX_U32("graphics/battle_environment/strata/miocene/plain_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Miocene_Plain[] = INCGFX_U16("graphics/battle_environment/strata/miocene/plain.pal", ".gbapal");
+
+static const u16 *const sBattleEnvPals_Miocene[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvPal_Miocene_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvPal_Miocene_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleEnvPal_Miocene_Sand,
+    [BATTLE_ENVIRONMENT_UNDERWATER] = sBattleEnvPal_Miocene_Underwater,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleEnvPal_Miocene_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleEnvPal_Miocene_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleEnvPal_Miocene_Rock,
+    [BATTLE_ENVIRONMENT_CAVE] = sBattleEnvPal_Miocene_Cave,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_Miocene_Plain,
+};
+
+static const u32 *const sBattleSceneTiles_Miocene[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_Miocene_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_Miocene_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_Miocene_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_Miocene_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_Miocene_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_Miocene_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_Miocene_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_Miocene[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_Miocene_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_Miocene_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_Miocene_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_Miocene_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_Miocene_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_Miocene_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_Miocene_Plain,
+};
+
+static const u16 sFieldEffectPal1_Miocene[] = INCGFX_U16("graphics/field_effects/palettes/strata/general_1_miocene.pal", ".gbapal");
+static const struct SpritePalette sFieldEffectSpritePal1_Miocene = {sFieldEffectPal1_Miocene, FLDEFF_PAL_TAG_GENERAL_1};
+
+static const struct StrataEraArt sStrataArt_Miocene =
+{
+    .battleEnvPalettes = sBattleEnvPals_Miocene,
+    .battleEnvTiles = sBattleSceneTiles_Miocene,
+    .battleEnvTilemaps = sBattleSceneMaps_Miocene,
+    .fieldEffectPal1 = &sFieldEffectSpritePal1_Miocene,
+};
+
+static const u32 sBattleSceneTiles_Ashfall_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/tall_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_TallGrass[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/tall_grass_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_TallGrass[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/tall_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/long_grass_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_LongGrass[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/long_grass_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_LongGrass[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/long_grass.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_Sand[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/sand_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_Sand[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/sand_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_Sand[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/sand.pal", ".gbapal");
+static const u16 sBattleEnvPal_Ashfall_Underwater[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/underwater.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_Water[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_Water[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_Water[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/pond_water_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_PondWater[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/pond_water_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_PondWater[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/pond_water.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_Rock[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/rock_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_Rock[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/rock_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_Rock[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/rock.pal", ".gbapal");
+static const u16 sBattleEnvPal_Ashfall_Cave[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/cave.pal", ".gbapal");
+static const u32 sBattleSceneTiles_Ashfall_Plain[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/plain_scene_tiles.png", ".4bpp.smol");
+static const u32 sBattleSceneMap_Ashfall_Plain[] = INCGFX_U32("graphics/battle_environment/strata/ashfall/plain_scene_map.bin", ".smolTM");
+static const u16 sBattleEnvPal_Ashfall_Plain[] = INCGFX_U16("graphics/battle_environment/strata/ashfall/plain.pal", ".gbapal");
+
+static const u16 *const sBattleEnvPals_Ashfall[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleEnvPal_Ashfall_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleEnvPal_Ashfall_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleEnvPal_Ashfall_Sand,
+    [BATTLE_ENVIRONMENT_UNDERWATER] = sBattleEnvPal_Ashfall_Underwater,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleEnvPal_Ashfall_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleEnvPal_Ashfall_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleEnvPal_Ashfall_Rock,
+    [BATTLE_ENVIRONMENT_CAVE] = sBattleEnvPal_Ashfall_Cave,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleEnvPal_Ashfall_Plain,
+};
+
+static const u32 *const sBattleSceneTiles_Ashfall[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneTiles_Ashfall_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneTiles_Ashfall_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneTiles_Ashfall_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneTiles_Ashfall_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneTiles_Ashfall_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneTiles_Ashfall_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneTiles_Ashfall_Plain,
+};
+
+static const u32 *const sBattleSceneMaps_Ashfall[BATTLE_ENVIRONMENT_COUNT] =
+{
+    [BATTLE_ENVIRONMENT_GRASS] = sBattleSceneMap_Ashfall_TallGrass,
+    [BATTLE_ENVIRONMENT_LONG_GRASS] = sBattleSceneMap_Ashfall_LongGrass,
+    [BATTLE_ENVIRONMENT_SAND] = sBattleSceneMap_Ashfall_Sand,
+    [BATTLE_ENVIRONMENT_WATER] = sBattleSceneMap_Ashfall_Water,
+    [BATTLE_ENVIRONMENT_POND] = sBattleSceneMap_Ashfall_PondWater,
+    [BATTLE_ENVIRONMENT_MOUNTAIN] = sBattleSceneMap_Ashfall_Rock,
+    [BATTLE_ENVIRONMENT_PLAIN] = sBattleSceneMap_Ashfall_Plain,
+};
+
+static const struct StrataEraArt sStrataArt_Ashfall =
+{
+    .battleEnvPalettes = sBattleEnvPals_Ashfall,
+    .battleEnvTiles = sBattleSceneTiles_Ashfall,
+    .battleEnvTilemaps = sBattleSceneMaps_Ashfall,
 };
 
 static const struct StrataEraArt *const sStrataEraArt[ERA_COUNT] =
@@ -395,10 +852,14 @@ static const struct StrataEraArt *const sStrataEraArt[ERA_COUNT] =
 static const struct StrataMapArt sStrataMapArt[] =
 {
     { MAP_STRATA_COLBY, &sStrataArt_LateGlacial },
-    { MAP_STRATA_GRASSLAND, &sStrataArt_Oligocene },
-    { MAP_STRATA_NIOBRARA, &sStrataArt_Oligocene },
-    { MAP_STRATA_SAVANNA, &sStrataArt_Oligocene },
-    { MAP_STRATA_WATERHOLE, &sStrataArt_Oligocene },
+    { MAP_STRATA_GRASSLAND, &sStrataArt_Miocene },
+    { MAP_STRATA_NIOBRARA, &sStrataArt_Miocene },
+    { MAP_STRATA_SAVANNA, &sStrataArt_Miocene },
+    { MAP_STRATA_WATERHOLE, &sStrataArt_Miocene },
+    { MAP_STRATA_GRASSLAND_ASH, &sStrataArt_Ashfall },
+    { MAP_STRATA_NIOBRARA_ASH, &sStrataArt_Ashfall },
+    { MAP_STRATA_SAVANNA_ASH, &sStrataArt_Ashfall },
+    { MAP_STRATA_WATERHOLE_ASH, &sStrataArt_Ashfall },
     { MAP_STRATA_FIELD_CAMP, &sStrataArt_Prairie },
     { MAP_STRATA_BADLANDS, &sStrataArt_Prairie },
     { MAP_STRATA_JORDAN, &sStrataArt_Prairie },

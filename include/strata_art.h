@@ -14,6 +14,7 @@ const void *Strata_GetBattleEnvironmentPalette(u32 environment, const void *stoc
 // The battle environment's background tiles and entry-animation tiles: the era's own
 // (its undergrowth instead of grass, on the grass environments) or `stock`.
 const void *Strata_GetBattleEnvironmentTiles(u32 environment, const void *stock);
+const void *Strata_GetBattleEnvironmentTilemap(u32 environment, const void *stock);
 const void *Strata_GetBattleEnvironmentAnimTiles(u32 environment, const void *stock);
 
 // The era variant of a field-effect sprite palette (same tag), or `palette` itself.

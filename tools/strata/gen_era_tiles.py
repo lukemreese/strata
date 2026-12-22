@@ -955,7 +955,7 @@ def preview(outdir):
         panels = []
         for env in ("tall_grass", "long_grass"):
             bpal = read_pal(os.path.join(bgdir, f"{env}.pal"))
-            img = gt.render_battle_bg(env, bpal, 1, tiles=os.path.join(bgdir, f"{env}_tiles.png"))[:112]
+            img = gt.render_era_bg(key, env)[:112]
             panels += [r[:240] for r in img] + [[(255, 255, 255)] * 240] * 2
             # the entry wall over it, where the battle intro shows it
             w, h, anim = read_png(os.path.join(bgdir, f"{env}_anim_tiles.png"))
@@ -967,7 +967,7 @@ def preview(outdir):
                         img[112 - rows_n * 8 + y][x] = bpal[32 + v]
             panels += [r[:240] for r in img] + [[(255, 255, 255)] * 240] * 2
         plain = read_pal(os.path.join(bgdir, "plain.pal"))
-        img = gt.render_battle_bg("building", plain, 1)[:112]
+        img = gt.render_era_bg(key, "plain")[:112]
         panels += [r[:240] for r in img]
         big = [[c for c in r for _ in range(2)] for r in panels for _ in range(2)]
         path = os.path.join(outdir, f"battle_{key}.png")

@@ -128,7 +128,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 24),
         .backPicYOffset = 21,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(-1, 8, SHADOW_SIZE_M)
         FOOTPRINT(Protictis)
         OVERWORLD(
@@ -388,7 +388,7 @@
         .frontAnimFrames = sAnims_SingleFramePlaceHolder,
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 14,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(0, 4, SHADOW_SIZE_M)
         FOOTPRINT(Leptocyon)
         OVERWORLD(
@@ -663,7 +663,7 @@
         .backPicSize = MON_COORDS_SIZE(56, 56),
         .backPicYOffset = 5,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 1,
+        .iconPalIndex = 2,
         SHADOW(3, 12, SHADOW_SIZE_L)
         FOOTPRINT(Gastornis)
         OVERWORLD(
@@ -1069,7 +1069,7 @@
         .frontAnimId = ANIM_GROW_VIBRATE,
         .backPicSize = MON_COORDS_SIZE(56, 56),
         .backPicYOffset = 5,
-        .iconPalIndex = 2,
+        .iconPalIndex = 1,
         SHADOW(-2, 4, SHADOW_SIZE_L)
         FOOTPRINT(Chelydra)
         OVERWORLD(
@@ -1204,7 +1204,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 11,
         .backAnimId = BACK_ANIM_V_SHAKE_LOW,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(0, 0, SHADOW_SIZE_L)
         FOOTPRINT(Triceratops)
         OVERWORLD(
@@ -1478,7 +1478,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 13,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 0,
+        .iconPalIndex = 1,
         SHADOW(1, 7, SHADOW_SIZE_M)
         FOOTPRINT(Thescelosaur)
         OVERWORLD(
@@ -1618,7 +1618,7 @@
         .backPicSize = MON_COORDS_SIZE(56, 64),
         .backPicYOffset = 1,
         .backAnimId = BACK_ANIM_V_STRETCH,
-        .iconPalIndex = 0,
+        .iconPalIndex = 5,
         SHADOW(0, 18, SHADOW_SIZE_M)
         FOOTPRINT(Anzu)
         OVERWORLD(
@@ -1821,7 +1821,7 @@
         .backPicSize = MON_COORDS_SIZE(48, 56),
         .backPicYOffset = 6,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 2,
+        .iconPalIndex = 0,
         SHADOW(2, 8, SHADOW_SIZE_M)
         FOOTPRINT(Champsosaur)
         OVERWORLD(
@@ -2624,7 +2624,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 15,
         .backAnimId = BACK_ANIM_V_SHAKE_LOW,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         FOOTPRINT(Coryphodon)
         OVERWORLD(
             sPicTable_Coryphodon,
@@ -3047,7 +3047,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 12,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .iconPalIndex = 0,
+        .iconPalIndex = 1,
         SHADOW(2, 10, SHADOW_SIZE_XL_BATTLE_ONLY)
         FOOTPRINT(Uintatherium)
         OVERWORLD(
@@ -3114,7 +3114,7 @@
         .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 8,
         .backAnimId = BACK_ANIM_SHAKE_FLASH_YELLOW,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(-2, 13, SHADOW_SIZE_M)
         FOOTPRINT(Mesohippus)
         OVERWORLD(
@@ -3381,7 +3381,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 15,
         .backAnimId = BACK_ANIM_V_SHAKE_LOW,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(8, 7, SHADOW_SIZE_M)
         FOOTPRINT(Subhyracodon)
         OVERWORLD(
@@ -4112,7 +4112,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 56),
         .backPicYOffset = 8,
         .backAnimId = BACK_ANIM_V_SHAKE,
-        .iconPalIndex = 0,
+        .iconPalIndex = 1,
         SHADOW(1, 14, SHADOW_SIZE_L)
         FOOTPRINT(Arctodus)
         OVERWORLD(
@@ -4313,7 +4313,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 48),
         .backPicYOffset = 9,
         .backAnimId = BACK_ANIM_V_SHAKE_LOW,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(7, 7, SHADOW_SIZE_L)
         FOOTPRINT(Mammuthus)
         OVERWORLD(
@@ -4988,7 +4988,7 @@
         .backPicSize = MON_COORDS_SIZE(48, 48),
         .backPicYOffset = 11,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_LARGE,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(0, 3, SHADOW_SIZE_S)
         FOOTPRINT(Omomys)
         OVERWORLD(
@@ -5060,7 +5060,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 40),
         .backPicYOffset = 13,
         .backAnimId = BACK_ANIM_JOLT_RIGHT,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(3, -2, SHADOW_SIZE_M)
         FOOTPRINT(Hyrachyus)
         OVERWORLD(
@@ -5196,7 +5196,7 @@
         .backPicSize = MON_COORDS_SIZE(64, 32),
         .backPicYOffset = 16,
         .backAnimId = BACK_ANIM_H_SHAKE,
-        .iconPalIndex = 0,
+        .iconPalIndex = 2,
         SHADOW(-2, 6, SHADOW_SIZE_L)
         FOOTPRINT(Hyaenodon)
         OVERWORLD(
@@ -5829,7 +5829,7 @@
         .backPicSize = MON_COORDS_SIZE(56, 48),
         .backPicYOffset = 11,
         .backAnimId = BACK_ANIM_CONCAVE_ARC_SMALL,
-        .iconPalIndex = 0,
+        .iconPalIndex = 5,
         SHADOW(-2, 1, SHADOW_SIZE_S)
         FOOTPRINT(Centrocercus)
         OVERWORLD(

@@ -22,6 +22,23 @@ def shift_hue(rgb, deg, sat=1.0, val=1.0):
     return tuple(round(c * 255) for c in (r, g, b))
 
 
+def enrich(cols):
+    """Hue-shifts a shading ramp the way light does: shadows cooler and deeper, lights
+    warmer. Ramps of one or two colours (outlines, accents) stay as they are."""
+    if len(cols) < 3:
+        return cols
+    out = []
+    k = 0.35 if sum(cols[0]) > 330 else 1.0     # pale undersides: a hint only, or they turn pink
+    for i, (r, g, b) in enumerate(cols):
+        t = i / (len(cols) - 1) * 2 - 1       # -1 darkest .. 1 lightest
+        if t < 0:
+            r, g, b = r * (1 + 0.09 * k * t), g * (1 + 0.13 * k * t), b * (1 + 0.02 * k * t)
+        else:
+            r, g, b = r * (1 + 0.05 * t), g * (1 + 0.03 * t), b * (1 - 0.05 * t)
+        out.append(tuple(round(clamp(c, 0, 255)) for c in (r, g, b)))
+    return out
+
+
 class Palette:
     """Index 0 transparent, then every ramp in order (darkest first)."""
     def __init__(self, ramps):

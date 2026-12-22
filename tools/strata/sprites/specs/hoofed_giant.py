@@ -30,6 +30,7 @@ SPECS = {
     # tail. The head hangs low below the hump. Frame 2: head lowered to charge,
     # tail up. Variant: the rare pale "white buffalo" (leucistic).
     "bison": dict(
+        coat="shaggy",
         ramps={
             "outline": ramp("1c120c"),
             "fur": ramp("4a3020", "6e4a30", "8e6644", "a8825a"),
@@ -89,6 +90,7 @@ SPECS = {
     # horn bases fused across the top of the skull into a helmet, curving down.
     # Frame 2: head lowered to present the helmet. Variant: a paler, greyer coat.
     "bootherium": dict(
+        coat="shaggy",
         ramps={
             "outline": ramp("1a120c"),
             "fur": ramp("2a1c12", "44301e", "60462e", "7c6040"),
@@ -280,6 +282,7 @@ SPECS = {
     # pigs and peccaries. Frame 2: the very wide entelodont gape.
     # Variant: a rufous, wild-boar-like morph.
     "archaeothere": dict(
+        coat="fur",
         ramps={
             "outline": ramp("1a1210"),
             "fur": ramp("3a2a22", "5a4232", "7a5c46", "98785c"),

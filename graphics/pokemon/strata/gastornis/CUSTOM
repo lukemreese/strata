@@ -4,5 +4,5 @@
 .frontPicYOffset = 6,
 .backPicSize = MON_COORDS_SIZE(56, 56),
 .backPicYOffset = 5,
-.iconPalIndex = 1,
+.iconPalIndex = 2,
 @overworld SIZE_32x32 SHADOW_SIZE_M TRACKS_FOOT south+north+west

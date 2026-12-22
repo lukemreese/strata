@@ -12,6 +12,7 @@ struct StrataEraArt
     const struct SpritePalette *fieldEffectPal1; // replaces FLDEFF_PAL_TAG_GENERAL_1 (grass, ripples)
     const u32 *const *battleEnvTiles; // [BATTLE_ENVIRONMENT_COUNT], NULL entries keep stock
     const u32 *const *battleEnvAnimTiles; // the same for the entry animation
+    const u32 *const *battleEnvTilemaps; // the same for the tilemap (the scenery on the horizon)
     const struct SpriteFrameImage *tallGrassPics; // FLDEFFOBJ_TALL_GRASS frames, NULL keeps stock
     const struct SpriteFrameImage *longGrassPics; // FLDEFFOBJ_LONG_GRASS frames, NULL keeps stock
 };
@@ -56,6 +57,12 @@ const void *Strata_GetBattleEnvironmentTiles(u32 environment, const void *stock)
 {
     const struct StrataEraArt *art = GetEraArt();
     return art == NULL ? stock : FromEnvTable((const void *const *)art->battleEnvTiles, environment, stock);
+}
+
+const void *Strata_GetBattleEnvironmentTilemap(u32 environment, const void *stock)
+{
+    const struct StrataEraArt *art = GetEraArt();
+    return art == NULL ? stock : FromEnvTable((const void *const *)art->battleEnvTilemaps, environment, stock);
 }
 
 const void *Strata_GetBattleEnvironmentAnimTiles(u32 environment, const void *stock)

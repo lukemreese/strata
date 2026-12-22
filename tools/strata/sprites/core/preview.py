@@ -67,15 +67,14 @@ def species_previews(outdir, name, front, back, icon, normal, shiny, icon_colors
 
 def write_battle_mock(outdir, name, front, back, colors):
     """The creature as foe and as your mon on the tall-grass battle background,
-    stock (top) and impact-winter palette (bottom), at 2x. Positions follow
+    Hell Creek (top) and impact winter (bottom), at 2x. Positions follow
     Emerald's battler coords: foe (176, 40), player (72, 80), plus the pic Y
     offsets that gen_sprite writes to CUSTOM."""
     import gen_tilesets
     fb, bb = bbox(front), bbox(back)
-    stock = read_pal(os.path.join(ROOT, "graphics/battle_environment/tall_grass/palette.pal"))
     panels = []
-    for pal in (stock, gen_tilesets.transform_pal(stock, "impact_winter")):
-        img = [r[:240] for r in gen_tilesets.render_battle_bg("tall_grass", pal)[:160]]
+    for era in ("hell_creek", "impact_winter"):
+        img = [r[:240] for r in gen_tilesets.render_era_bg(era, "tall_grass")[:160]]
         for y in range(112, 160):
             img[y] = [(40, 48, 64)] * 240
         for pic, (cx, cy) in ((front, (176, 40 + 63 - fb[3])), (back, (72, 80 + 63 - bb[3]))):

@@ -56,14 +56,14 @@ TEST("Grass field effects in a recoloured era use that era's palette")
 }
 
 // The late-glacial Colby sub-layer shares the Ice Age's era but not its palette; Ashfall's clear
-// maps wear the Oligocene art (their tilesets) and its ash maps keep the stock art; the present-day
-// hub and the epilogue prairie share one set (gen_tilesets.py MAP_ART / ERA_ART).
+// maps have a savanna set with the Oligocene colours (their tilesets) and its ash maps an ashen
+// battle set with the stock field effects (their tilesets are stock); the present-day hub and the epilogue prairie share one set (gen_tilesets.py MAP_ART / ERA_ART).
 TEST("Per-map art wins over the era's: Colby, Ashfall clear and ash, the present-day maps")
 {
     const struct SpritePalette *stock = &gSpritePalette_GeneralFieldEffect1;
     const void *grass = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_GRASS].palette;
-    const struct SpritePalette *steppePal, *colbyPal, *whiteRiverPal, *prairiePal;
-    const void *steppeBg, *colbyBg, *whiteRiverBg, *prairieBg;
+    const struct SpritePalette *steppePal, *colbyPal, *whiteRiverPal, *prairiePal, *savannaPal;
+    const void *steppeBg, *colbyBg, *whiteRiverBg, *prairieBg, *savannaBg;
 
     SetMap(MAP_STRATA_STEPPE);
     EXPECT_EQ(Strata_GetMapEra(), ERA_TRAP_CAVE);
@@ -86,15 +86,21 @@ TEST("Per-map art wins over the era's: Colby, Ashfall clear and ash, the present
     whiteRiverPal = Strata_GetFieldEffectPalette(stock);
     whiteRiverBg = Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass);
     EXPECT(whiteRiverBg != grass);
-    SetMap(MAP_STRATA_GRASSLAND);       // Ashfall, clear: the same Oligocene set
+    SetMap(MAP_STRATA_GRASSLAND);       // Ashfall, clear: the savanna set
     EXPECT_EQ(Strata_GetMapEra(), ERA_ASHFALL);
-    EXPECT(Strata_GetFieldEffectPalette(stock) == whiteRiverPal);
-    EXPECT(Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass) == whiteRiverBg);
+    savannaPal = Strata_GetFieldEffectPalette(stock);
+    savannaBg = Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass);
+    EXPECT(savannaPal != stock);
+    EXPECT_EQ(memcmp(savannaPal->data, whiteRiverPal->data, PLTT_SIZE_4BPP), 0); // same tilesets, same colours
+    EXPECT(savannaBg != grass);
+    EXPECT(savannaBg != whiteRiverBg);
     SetMap(MAP_STRATA_SAVANNA);
-    EXPECT(Strata_GetFieldEffectPalette(stock) == whiteRiverPal);
-    SetMap(MAP_STRATA_GRASSLAND_ASH);   // Ashfall, ash: stock tiles, stock art
+    EXPECT(Strata_GetFieldEffectPalette(stock) == savannaPal);
+    EXPECT(Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass) == savannaBg);
+    SetMap(MAP_STRATA_GRASSLAND_ASH);   // Ashfall, ash: stock tiles and field effects, ashen battles
     EXPECT(Strata_GetFieldEffectPalette(stock) == stock);
-    EXPECT(Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass) == grass);
+    EXPECT(Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass) != grass);
+    EXPECT(Strata_GetBattleEnvironmentPalette(BATTLE_ENVIRONMENT_GRASS, grass) != savannaBg);
 
     SetMap(MAP_STRATA_PRAIRIE);
     prairiePal = Strata_GetFieldEffectPalette(stock);
@@ -119,7 +125,7 @@ TEST("Pre-grassland eras draw undergrowth in grass battles and field effects")
     const void *tiles = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_GRASS].background.tileset;
     const void *longTiles = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_LONG_GRASS].background.tileset;
     const void *anim = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_GRASS].entry.tileset;
-    const void *sand = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_SAND].background.tileset;
+    const void *sandAnim = gBattleEnvironmentInfo[BATTLE_ENVIRONMENT_SAND].entry.tileset;
     const struct SpriteFrameImage *stockPics = gFieldEffectObjectTemplatePointers[FLDEFFOBJ_TALL_GRASS]->images;
     const struct SpriteFrameImage *stockLong = gFieldEffectObjectTemplatePointers[FLDEFFOBJ_LONG_GRASS]->images;
     u32 i;
@@ -130,18 +136,55 @@ TEST("Pre-grassland eras draw undergrowth in grass battles and field effects")
         EXPECT(Strata_GetBattleEnvironmentTiles(BATTLE_ENVIRONMENT_GRASS, tiles) != tiles);
         EXPECT(Strata_GetBattleEnvironmentTiles(BATTLE_ENVIRONMENT_LONG_GRASS, longTiles) != longTiles);
         EXPECT(Strata_GetBattleEnvironmentAnimTiles(BATTLE_ENVIRONMENT_GRASS, anim) != anim);
-        EXPECT(Strata_GetBattleEnvironmentTiles(BATTLE_ENVIRONMENT_SAND, sand) == sand);
+        EXPECT(Strata_GetBattleEnvironmentAnimTiles(BATTLE_ENVIRONMENT_SAND, sandAnim) == sandAnim);
         EXPECT(Strata_GetFieldEffectImages(FLDEFFOBJ_TALL_GRASS, stockPics) != stockPics);
         EXPECT(Strata_GetFieldEffectImages(FLDEFFOBJ_LONG_GRASS, stockLong) != stockLong);
         EXPECT_EQ(Strata_GetFieldEffectImages(FLDEFFOBJ_TALL_GRASS, stockPics)->size, stockPics->size);
     }
 
     SetMap(MAP_STRATA_WHITE_RIVER);     // Oligocene: recoloured, still grass
-    EXPECT(Strata_GetBattleEnvironmentTiles(BATTLE_ENVIRONMENT_GRASS, tiles) == tiles);
+    EXPECT(Strata_GetBattleEnvironmentAnimTiles(BATTLE_ENVIRONMENT_GRASS, anim) == anim);
     EXPECT(Strata_GetFieldEffectImages(FLDEFFOBJ_TALL_GRASS, stockPics) == stockPics);
     SetMap(MAP_STRATA_PRAIRIE);
-    EXPECT(Strata_GetBattleEnvironmentTiles(BATTLE_ENVIRONMENT_GRASS, tiles) == tiles);
+    EXPECT(Strata_GetBattleEnvironmentAnimTiles(BATTLE_ENVIRONMENT_GRASS, anim) == anim);
     EXPECT(Strata_GetFieldEffectImages(FLDEFFOBJ_LONG_GRASS, stockLong) == stockLong);
+}
+
+// Every outdoor battle has its layer's landscape (tools/strata/gen_scenery.py). The tilemap
+// indexes that scene's own tiles and palette banks, so the three must come from one set; cave
+// and underwater battles have no horizon and keep the stock drawing.
+TEST("Outdoor battles in every era have their own scenery: tiles, tilemap and palette together")
+{
+    static const u8 scenic[] = {BATTLE_ENVIRONMENT_GRASS, BATTLE_ENVIRONMENT_LONG_GRASS, BATTLE_ENVIRONMENT_SAND,
+                                BATTLE_ENVIRONMENT_WATER, BATTLE_ENVIRONMENT_POND, BATTLE_ENVIRONMENT_MOUNTAIN,
+                                BATTLE_ENVIRONMENT_PLAIN};
+    static const u8 stock[] = {BATTLE_ENVIRONMENT_CAVE, BATTLE_ENVIRONMENT_UNDERWATER};
+    u32 map = 0, i;
+    PARAMETRIZE { map = MAP_STRATA_LEVEE; }
+    PARAMETRIZE { map = MAP_STRATA_LEVEE_WINTER; }
+    PARAMETRIZE { map = MAP_STRATA_PALM_FOREST; }
+    PARAMETRIZE { map = MAP_STRATA_RED_BEDS; }
+    PARAMETRIZE { map = MAP_STRATA_LAKE_FOREST; }
+    PARAMETRIZE { map = MAP_STRATA_WHITE_RIVER; }
+    PARAMETRIZE { map = MAP_STRATA_SAVANNA; }
+    PARAMETRIZE { map = MAP_STRATA_GRASSLAND_ASH; }
+    PARAMETRIZE { map = MAP_STRATA_STEPPE; }
+    PARAMETRIZE { map = MAP_STRATA_COLBY; }
+    PARAMETRIZE { map = MAP_STRATA_PRAIRIE; }
+    PARAMETRIZE { map = MAP_STRATA_FIELD_CAMP; }
+
+    SetMap(map);
+    for (i = 0; i < ARRAY_COUNT(scenic); i++)
+    {
+        EXPECT(Strata_GetBattleEnvironmentTiles(scenic[i], NULL) != NULL);
+        EXPECT(Strata_GetBattleEnvironmentTilemap(scenic[i], NULL) != NULL);
+        EXPECT(Strata_GetBattleEnvironmentPalette(scenic[i], NULL) != NULL);
+    }
+    for (i = 0; i < ARRAY_COUNT(stock); i++)
+    {
+        EXPECT(Strata_GetBattleEnvironmentTiles(stock[i], NULL) == NULL);
+        EXPECT(Strata_GetBattleEnvironmentTilemap(stock[i], NULL) == NULL);
+    }
 }
 
 // Own creature art (tools/strata/sprites, gen_sprite.py -> gen_species.py).

@@ -14,7 +14,7 @@ graphics/pokemon/strata/<folder>/
 import os
 import sys
 
-from .color import Palette, pigment_variant, icon_palette_fit
+from .color import Palette, enrich, pigment_variant, icon_palette_fit
 from .image import bbox, place, hcat, write_indexed_png, write_pal, coords_size
 from .paths import species_dir
 from .raster import render
@@ -41,28 +41,44 @@ def ow_defaults(mass):
     return 64, 56
 
 
+# Body covering of each plan (raster.COATS); a spec's `coat` overrides it.
+COAT_OF_PLAN = {
+    "small_mammal": "fur", "rodent_lagomorph": "fur", "primate": "fur", "bat": "fur", "canid": "fur",
+    "carnivoran": "fur", "equid": "fur", "ungulate": "fur", "hoofed_giant": "hide", "rhino_brontothere": "hide",
+    "proboscidean": "shaggy", "bird_ground": "feathers", "bird_flying": "feathers", "crane_raptor": "feathers",
+    "theropod": "scales", "ornithischian": "scales", "croc_champsosaur": "scales",
+}
+
+
 class Species:
     """A spec bound to its plan: parameters plus the view functions."""
     def __init__(self, folder, plan, spec, mass):
         self.folder, self.plan, self.spec, self.mass = folder, plan, spec, mass
         self.p = plan.params(spec)
         custom = spec.get("model")
+        self.coat = spec.get("coat", COAT_OF_PLAN.get(plan.name))
         self._side = (lambda p, phase=0, step=None: custom(p, phase, step)) if custom else plan.side
 
     def side(self, phase=0, step=None):
-        return self._side(self.p, phase, step)
+        return self._coated(self._side(self.p, phase, step))
+
+    def _coated(self, model):
+        model.coat, model.blend = self.coat, True
+        return model
 
     def back_model(self, phase=0):
-        return self.plan.back(self.p, phase) if self.plan.back else None
+        return self._coated(self.plan.back(self.p, phase)) if self.plan.back else None
 
     def ow_model(self, view, step):
         if view == "west" or not self.plan.overworld:
             return self.side(0, step)
-        return self.plan.overworld(self.p, view, step)
+        model = self.plan.overworld(self.p, view, step)
+        model.blend = True      # no coat: these views are too small for it
+        return model
 
     @property
     def palette(self):
-        return Palette(self.side(0).ramps)
+        return Palette({k: enrich(v) for k, v in self.side(0).ramps.items()})
 
 
 def render_battle(sp, pal):

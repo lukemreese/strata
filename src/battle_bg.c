@@ -878,7 +878,7 @@ static void LoadBattleEnvironmentGfx(u16 environment)
         environment = BATTLE_ENVIRONMENT_PLAIN;  // If higher than the number of entries in gBattleEnvironmentInfo, use the default.
     // Copy to bg3
     DecompressDataWithHeaderVram(Strata_GetBattleEnvironmentTiles(environment, gBattleEnvironmentInfo[environment].background.tileset), (void *)(BG_CHAR_ADDR(2)));
-    DecompressDataWithHeaderVram(gBattleEnvironmentInfo[environment].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+    DecompressDataWithHeaderVram(Strata_GetBattleEnvironmentTilemap(environment, gBattleEnvironmentInfo[environment].background.tilemap), (void *)(BG_SCREEN_ADDR(26)));
     LoadPalette(Strata_GetBattleEnvironmentPalette(environment, gBattleEnvironmentInfo[environment].palette), BG_PLTT_ID(2), 3 * PLTT_SIZE_4BPP);
 }
 
@@ -1342,7 +1342,7 @@ bool8 LoadChosenBattleElement(u8 caseId)
         DecompressDataWithHeaderVram(Strata_GetBattleEnvironmentTiles(GetBattleEnvironmentOverride(), gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tileset), (void *)(BG_CHAR_ADDR(2)));
         break;
     case 4:
-        DecompressDataWithHeaderVram(gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap, (void *)(BG_SCREEN_ADDR(26)));
+        DecompressDataWithHeaderVram(Strata_GetBattleEnvironmentTilemap(GetBattleEnvironmentOverride(), gBattleEnvironmentInfo[GetBattleEnvironmentOverride()].background.tilemap), (void *)(BG_SCREEN_ADDR(26)));
         break;
     case 5:
     {
