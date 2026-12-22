@@ -13,8 +13,7 @@ Newest first. The release note for each version is in `docs/` (v1.0: [docs/strat
   a big hunter moves in; keep walking and it settles. The field log on START says how it stands.
 - **Trackways:** a trail of prints in eight maps. Size gives the maker's height, stride its gait and
   speed, and you choose how to close in. Read it right and you find the animal.
-- **Saves:** the layout of a v1.0 save is unchanged; the new Codex entries, fossils and food webs are
-  stored after the old data.
+- **Saves:** v1.0 saves do not work with this version. Start a new game.
 - **Battle scenery:** every outdoor battle now has its layer's landscape behind it, from the
   Hell Creek forest to today's badlands, in place of the striped field. Ashfall's ash maps have
   their own, under falling ash.

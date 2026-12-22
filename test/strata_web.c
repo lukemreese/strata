@@ -234,10 +234,8 @@ TEST("Every food web line fits the field log")
     EXPECT(Web_GetLogText() == NULL);
 }
 
-TEST("Fossil slots past the save flags are kept in SaveBlock3")
+TEST("Recording a fossil marks that lineage only")
 {
-    s32 slot = Fossil_GetSlot(SPECIES_SMILODON);
-    EXPECT_GE(slot, STRATA_FOSSIL_FLAG_COUNT);
     Fossil_ClearAll();
     EXPECT(!Fossil_Has(SPECIES_SMILODON));
     Fossil_Set(SPECIES_SMILODON);

@@ -22,6 +22,12 @@ Items blocked on a decision by the lead are listed under "Waiting on the lead".
 
 ## Log
 
+### 2026-12-21 (save data simplified)
+- Old saves need not load any more (the lead), so the dex flags are whole again in SaveBlock1 and every
+  fossil slot is in SaveBlock3. Flags 0x493..0x4D2 are free.
+- check.py all passed; make check 5685 passed, 0 failed, 19 known failing, 9 expected failing, 419 to
+  do, 6132 total; 35 scenario runs, all passed.
+
 ### 2026-12-21 (151 animals, food webs, trackways)
 - 64 species (`roster/part4.py`), living food webs on 30 maps, trackways on 8 (design doc 7.10-7.12).
 - Balance: smaller act 4 animals gave less EXP, so TEAMs met Coryphodon at 27, not 28, one level short

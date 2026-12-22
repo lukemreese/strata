@@ -597,7 +597,7 @@ The player must always be able to see *what they are steering*.
 ### 3.5 Extinction feedback, Fossil Case, and Codex
 
 - ✅ **Fossil flags (F4):** when a party or PC animal is lost, its lineage's fossil flag is
-  set: `FLAG_STRATA_FOSSIL_BASE + slot`, slot = its row in the append-only
+  set (now a bit in SaveBlock3 `strataFossils`): slot = its row in the append-only
   `sStrataFossils` (`src/data/strata_fossils.h`, 52 rows, one per species in an extinction
   list). 64 flags reserved from the unused block 0x493.. (inside the saved flag array, so
   **no extra save space**). The era isn't stored: it is the filter that drops the species.

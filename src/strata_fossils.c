@@ -12,7 +12,7 @@
 
 // Fossils (outline §3.5, roadmap F4/S4). When the rig's extinction filter drops a party or PC
 // animal (src/lineage.c), its lineage is recorded here:
-// - a saved bit per lineage (slots 0-63: FLAG_STRATA_FOSSIL_BASE + slot; the rest: SaveBlock3),
+// - a saved bit per lineage (SaveBlock3 strataFossils),
 //   read by the Fossil Case and the
 //   Hall of Lost Lineages. The era is the filter that drops the species, so it isn't stored.
 // - the losses of the last jump (EWRAM), for the rig's loss list.
@@ -23,17 +23,11 @@ STATIC_ASSERT(ARRAY_COUNT(sStrataFossils) <= STRATA_FOSSIL_SLOT_COUNT, StrataFos
 
 static bool32 SlotIsSet(u32 slot)
 {
-    if (slot < STRATA_FOSSIL_FLAG_COUNT)
-        return FlagGet(FLAG_STRATA_FOSSIL_BASE + slot);
-    slot -= STRATA_FOSSIL_FLAG_COUNT;
     return (gSaveBlock3Ptr->strataFossils[slot / 8] >> (slot % 8)) & 1;
 }
 
 void Fossil_ClearAll(void)
 {
-    u32 i;
-    for (i = 0; i < STRATA_FOSSIL_FLAG_COUNT; i++)
-        FlagClear(FLAG_STRATA_FOSSIL_BASE + i);
     memset(gSaveBlock3Ptr->strataFossils, 0, sizeof(gSaveBlock3Ptr->strataFossils));
 }
 
@@ -60,12 +54,8 @@ bool32 Fossil_Has(enum Species species)
 void Fossil_Set(enum Species species)
 {
     s32 slot = Fossil_GetSlot(species);
-    if (slot < 0)
-        return;
-    if (slot < STRATA_FOSSIL_FLAG_COUNT)
-        FlagSet(FLAG_STRATA_FOSSIL_BASE + slot);
-    else
-        gSaveBlock3Ptr->strataFossils[(slot - STRATA_FOSSIL_FLAG_COUNT) / 8] |= 1 << ((slot - STRATA_FOSSIL_FLAG_COUNT) % 8);
+    if (slot >= 0)
+        gSaveBlock3Ptr->strataFossils[slot / 8] |= 1 << (slot % 8);
 }
 
 u32 Fossil_Count(void)

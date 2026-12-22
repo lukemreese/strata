@@ -487,8 +487,8 @@ party and the PC boxes.
   `src/lineage.c`, filters in `src/data/lineages.h`). Filters run after that era's
   descents, so a lineage that descends into a survivor escapes. If the party would
   be left empty, a PC survivor is brought out, or a small survivor joins.
-- Every lost lineage becomes a **fossil** (`src/strata_fossils.c`): a save flag per lineage
-  (`FLAG_STRATA_FOSSIL_BASE` + its row in `src/data/strata_fossils.h`), listed by the
+- Every lost lineage becomes a **fossil** (`src/strata_fossils.c`): a saved bit per lineage
+  (SaveBlock3 `strataFossils`, by its row in `src/data/strata_fossils.h`), listed by the
   **Fossil Case** key item and by the Hall of Lost Lineages plaques in the epilogue.
 - After a jump the rig lists every loss, one message each: who (team animals by nickname,
   PC animals counted per species) and why that filter took it (one reason per lineage).
@@ -837,9 +837,8 @@ who ignores it loses nothing.
 
 ### 7.12 What the save holds
 
-Old saves may break (AGENTS.md), so this is a description, not a rule. The dex flags sit in its middle, so species past the first
-1120 dex numbers keep theirs in SaveBlock3 (`GetDexFlagByte`), with fossil slots 64-127 and the
-webs. SaveBlock3 only grows at its end (`test/save.c`).
+Seen and caught flags are in SaveBlock1 (`dexSeen`, `dexCaught`). Fossil slots and food webs are in
+SaveBlock3 (`strataFossils`, `strataWebs`). Old saves may break; `test/save.c` holds the current sizes.
 
 ## 8. Scientific integrity rules
 

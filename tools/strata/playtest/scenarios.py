@@ -701,6 +701,23 @@ def pressure_chart_smoke(g, args):
     g.screenshot("team_menu_cursor")
 
 
+def fossil_bit(g, species):
+    """(address, mask) of a lineage's saved fossil bit."""
+    slot = fossil_slot(species)
+    base = g.read("gSaveBlock3Ptr", 4) + g.const("offsetof(struct SaveBlock3, strataFossils)")
+    return base + slot // 8, 1 << (slot % 8)
+
+
+def has_fossil(g, species):
+    addr, mask = fossil_bit(g, species)
+    return bool(g.read(addr, 1) & mask)
+
+
+def set_fossil(g, species):
+    addr, mask = fossil_bit(g, species)
+    g.write(addr, g.read(addr, 1) | mask)
+
+
 def fossil_slot(species):
     """Fossil slot of a species: its row in src/data/strata_fossils.h (append-only)."""
     import os
@@ -884,11 +901,10 @@ def extinction_smoke(g, args):
     party_after = g.party()
     g.log(f"party after {party_after}")
     g.check(len(party_after) == 2, f"two survivors left in the team ({len(party_after)})")
-    base = g.const("FLAG_STRATA_FOSSIL_BASE")
     for sp in ("SPECIES_TYRANNOSAUR", "SPECIES_TRICERATOPS", "SPECIES_ANZU", "SPECIES_AVISAURUS",
                "SPECIES_EDMONTOSAUR"):
-        g.check(g.flag(base + fossil_slot(sp)), f"fossil flag for {sp}")
-    g.check(not g.flag(base + fossil_slot("SPECIES_ANKYLOSAURUS")), "no fossil for a lineage never carried")
+        g.check(has_fossil(g, sp), f"fossil flag for {sp}")
+    g.check(not has_fossil(g, "SPECIES_ANKYLOSAURUS"), "no fossil for a lineage never carried")
     g.check(g.item_count("ITEM_FOSSIL_CASE") == 1, "the Fossil Case was given")
 
     # START -> BAG -> KEY ITEMS -> Fossil Case -> USE.
@@ -1047,7 +1063,7 @@ def colby_gate(g, args):
     g.check(not any("load yet. Each layer is chained" in m for m in msgs), "no gate once Colby is seen")
     g.expect_var("VAR_STRATA_STORY", 18)
     g.expect_var("VAR_STRATA_ERA", g.const("ERA_EPILOGUE"))
-    g.check(g.flag(f"FLAG_STRATA_FOSSIL_BASE + {fossil_slot('SPECIES_MAMMUTHUS')}"), "the mammoth is a fossil now")
+    g.check(has_fossil(g, "SPECIES_MAMMUTHUS"), "the mammoth is a fossil now")
     g.screenshot("today")
 
 
@@ -1062,10 +1078,12 @@ def ending_smoke(g, args):
              ("SPECIES_EQUUS", 100), ("SPECIES_CENTROCERCUS", 100), ("SPECIES_CANIS", 100)]
     lost =["SPECIES_TYRANNOSAUR", "SPECIES_TRICERATOPS", "SPECIES_TAENIOLABIS", "SPECIES_HYOPSODUS",
             "SPECIES_HYAENODON", "SPECIES_EPICYON", "SPECIES_MAMMUTHUS", "SPECIES_ARCTODUS"]
-    flags = [f"FLAG_STRATA_FOSSIL_BASE + {fossil_slot(sp)}" for sp in lost] + ["FLAG_STRATA_COLBY_SEEN"]
+    flags = ["FLAG_STRATA_COLBY_SEEN"]
     # VAR_STRATA_SUBPLOT (0x40DC, story lane S1) at its final value: Bea chose the consortium.
     g.quickstart("MAP_STRATA_INTERPRETIVE_1F", 15, 8, story=18, era="ERA_EPILOGUE", party=party,
                  items=[("ITEM_POKE_BALL", 5)], flags=flags, vars=[("0x40DC", 10)])
+    for sp in lost:
+        set_fossil(g, sp)
     g.give_mon("SPECIES_ANTILOCAPRA", 50)  # the TEAM is full: these go to the PC
     g.give_mon("SPECIES_MUSTELA", 50)
     g.give_mon("SPECIES_CANIS", 48)
@@ -1375,11 +1393,7 @@ def codex_set_dex(g, species, caught=True):
     bit = c(species.replace("SPECIES_", "NATIONAL_DEX_")) - 1
     fields = ["dexSeen"] + (["dexCaught"] if caught else [])
     for field in fields:
-        limit = c("NUM_DEX_FLAG_BYTES_SAVEBLOCK1")
-        if bit // 8 < limit:
-            addr = sb1 + c(f"__builtin_offsetof(struct SaveBlock1, {field})") + bit // 8
-        else:   # later species: SaveBlock3 (GetDexFlagByte, src/pokedex.c)
-            addr = g.read("gSaveBlock3Ptr", 4) + c(f"__builtin_offsetof(struct SaveBlock3, {field}Extra)") + bit // 8 - limit
+        addr = sb1 + c(f"__builtin_offsetof(struct SaveBlock1, {field})") + bit // 8
         value = g.read(addr, 1) | (1 << (bit % 8))
         g.runner.cmd(f"w8 {addr:x} {value:x}")
 

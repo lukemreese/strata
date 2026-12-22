@@ -58,8 +58,8 @@ Read `docs/strata_outline.md` (plan per act, §2) and `docs/strata_design.md` (a
   it re-enters the Ice Age). A gate that needs words but no hub-script change can put them in
   front of the layer name in `STR_VAR_1` (the station's "STRATA RIG: {STR_VAR_1}." box).
 - Fossils and Gentle Deep Time have their own section at the end of `strata_act_flags.h`
-  (`FLAG_STRATA_FOSSIL_BASE` 0x493 + 64 slots, `FLAG_STRATA_GENTLE_DEEP_TIME`), then the Ending
-  section (0x4DE..0x4E5, `FLAG_STRATA_ENDING_*`); 0x4D4..0x4DD are still free, inside the saved
+  (`FLAG_STRATA_GENTLE_DEEP_TIME`; the fossils are bits in SaveBlock3), then the Ending
+  section (0x4DE..0x4E5, `FLAG_STRATA_ENDING_*`); 0x493..0x4D2 and 0x4D4..0x4DD are free, inside the saved
   flag array: new flags there cost no save space. Scripts read fossils through specials
   (`Strata_BufferHallCase`, `Strata_PushFossilList`), not by flag name.
 - The ending (S3): Halvorsen's script in `StrataInterpretive1F` -> `Common_EventScript_SaveGame`

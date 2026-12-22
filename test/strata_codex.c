@@ -458,13 +458,10 @@ TEST("The EVIDENCE page reads genus, site, age, record, then the evidence")
 static void SetSeen(enum Species species, bool32 seen)
 {
     u32 bit = SpeciesToNationalPokedexNum(species) - 1;
-    u32 index = bit / 8;
-    u8 *byte = index < NUM_DEX_FLAG_BYTES_SAVEBLOCK1 ? &gSaveBlock1Ptr->dexSeen[index]
-             : &gSaveBlock3Ptr->dexSeenExtra[index - NUM_DEX_FLAG_BYTES_SAVEBLOCK1];
     if (seen)
-        *byte |= 1 << (bit % 8);
+        gSaveBlock1Ptr->dexSeen[bit / 8] |= 1 << (bit % 8);
     else
-        *byte &= ~(1 << (bit % 8));
+        gSaveBlock1Ptr->dexSeen[bit / 8] &= ~(1 << (bit % 8));
 }
 
 static void SetAllSeen(bool32 seen)

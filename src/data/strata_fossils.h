@@ -1,8 +1,7 @@
 // Fossil slots, Gentle Deep Time replacements and loss reasons (src/strata_fossils.c).
 //
-// APPEND ONLY: slot i is a saved bit (src/strata_fossils.c: slots 0-63 are save flags
-// FLAG_STRATA_FOSSIL_BASE + i, later ones are in SaveBlock3), so reordering or removing a
-// row reassigns old saves' fossils. Every species in an extinction list of src/data/lineages.h
+// Slot i is a saved bit (SaveBlock3 strataFossils): append rows, so slots keep their meaning
+// while a game is in progress. Every species in an extinction list of src/data/lineages.h
 // needs a row (test/strata_fossils.c checks it, and that slots fit STRATA_FOSSIL_SLOT_COUNT).
 //
 // reason: one or two short lines joined by \l, shown under the animal's name in the rig's loss

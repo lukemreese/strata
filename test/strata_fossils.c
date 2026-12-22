@@ -99,8 +99,8 @@ TEST("Every lineage an extinction filter drops has one fossil slot, and the slot
     }
     EXPECT_EQ(count, ARRAY_COUNT(sStrataFossils));
     EXPECT_LE(ARRAY_COUNT(sStrataFossils), STRATA_FOSSIL_SLOT_COUNT);
-    // The fossil and Gentle flags are inside the unused block 0x493..0x4E5 of flags.h.
-    EXPECT_GE(FLAG_STRATA_FOSSIL_BASE, 0x493);
+    // The Gentle flag is inside the unused block 0x493..0x4E5 of flags.h.
+    EXPECT_GE(FLAG_STRATA_GENTLE_DEEP_TIME, 0x493);
     EXPECT_LE(FLAG_STRATA_GENTLE_DEEP_TIME, 0x4E5);
 }
 
