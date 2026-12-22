@@ -57,6 +57,9 @@ description: Adding or changing Strata species and their art and cries — roste
   files and tests. If the new identity is extinct and the old one lived, it also needs an
   extinction-list entry and an **appended** `sStrataFossils` row (slots are saves) with a gentle
   relative, and any "lives on" text goes.
+- **On the map and in groups:** `roam=` in the roster overrides how an animal behaves in view
+  (default: from diet and mass). `group=(kind, basis, line)` in `evidence.py` makes it a herd or pack;
+  STRONG needs living behaviour or animals found dead together, with a source.
 - **Check claims at the source:** PBDB answers "where and when" directly:
   `paleobiodb.org/data1.2/occs/list.txt?base_name=<Genus>&show=loc,time`,
   `...?coll_re=<site>`. A fact-check note can be stale: "no record before the Pleistocene"

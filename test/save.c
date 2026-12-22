@@ -7,7 +7,7 @@
 // Please note that this simple check is not 100% foolproof, but should be able to catch most unintended shifts.
 #define T_SAVEBLOCK1_SIZE 15604 // Strata: dexSeen/dexCaught hold 151 species past the stock ones
 #define T_SAVEBLOCK2_SIZE 3884
-#define T_SAVEBLOCK3_SIZE 164 // Strata: fossil slots and food webs
+#define T_SAVEBLOCK3_SIZE 180 // Strata: fossil slots, food webs, contracts, the column
 #define T_POKEMONSTORAGE_SIZE 34144
 
 TEST("SaveBlock1 is backwards compatible")

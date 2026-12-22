@@ -13,6 +13,20 @@ Newest first. The release note for each version is in `docs/` (v1.0: [docs/strat
   a big hunter moves in; keep walking and it settles. The field log on START says how it stands.
 - **Trackways:** a trail of prints in eight maps. Size gives the maker's height, stride its gait and
   speed, and you choose how to close in. Read it right and you find the animal.
+- **Animals in view:** wild animals walk the maps. Hunters come at you, small ones bolt, the
+  biggest ignore you. Some still hide in the cover.
+- **Your lead walks with you.** Talk to it to see how it is doing. Fish and rays stay in their
+  capsules.
+- **Field notebook:** START > NOTES lists the animals of the map you're on and 18 field contracts,
+  two per act: tip a food web, shape a lineage, survey what is left.
+- **Herds and packs:** some animals are met two at a time. A herd closes ranks and a pack flanks,
+  until you drive one off. The Codex says how good the evidence for groups is.
+- **A second column:** after the ending, the rig can start the climb again with a colder or a
+  greener climate from White River on. Different ground counts double and some lost lineages last.
+  Your Codex comes along. It is a labelled what-if, not the record.
+- **Options:** AUTO-RUN, and CHALLENGE (relaxed, normal or strict). MOVES on the TEAM menu opens an
+  animal's moves, where it can relearn old ones.
+- **Fixed:** three open badland maps never showed their wild land animals. Now they do.
 - **Saves:** v1.0 saves do not work with this version. Start a new game.
 - **Battle scenery:** every outdoor battle now has its layer's landscape behind it, from the
   Hell Creek forest to today's badlands, in place of the striped field. Ashfall's ash maps have

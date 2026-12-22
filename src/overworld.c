@@ -63,6 +63,7 @@
 #include "sound.h"
 #include "sprite.h"
 #include "start_menu.h"
+#include "strata_column.h"
 #include "string_util.h"
 #include "task.h"
 #include "tileset_anims.h"
@@ -1941,15 +1942,17 @@ static bool8 RunFieldCallback(void)
 
 void CB2_NewGame(void)
 {
+    bool32 secondColumn;
+
     FieldClearVBlankHBlankCallbacks();
     StopMapMusic();
     ResetSafariZoneFlag_();
-    NewGameInitData();
+    secondColumn = Column_InitNewGame();
     ResetInitialPlayerAvatarState();
     PlayTimeCounter_Start();
     ScriptContext_Init();
     UnlockPlayerFieldControls();
-    if (IS_FRLG)
+    if (IS_FRLG || secondColumn)
         gFieldCallback = FieldCB_WarpExitFadeFromBlack;
     else
         gFieldCallback = ExecuteTruckSequence;

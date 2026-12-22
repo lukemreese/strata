@@ -22,7 +22,12 @@ StrataFieldStation_OnFrame:
 
 StrataFieldStation_EventScript_Intro::
 	lockall
+	@ A second climb (src/strata_column.c) starts here too, with its own opening.
+	special Strata_GetColumn
+	goto_if_eq VAR_RESULT, COLUMN_COLD, StrataFieldStation_EventScript_IntroCold
+	goto_if_eq VAR_RESULT, COLUMN_GREEN, StrataFieldStation_EventScript_IntroGreen
 	msgbox StrataFieldStation_Text_Welcome, MSGBOX_DEFAULT
+StrataFieldStation_EventScript_IntroChoose::
 	special ChooseStarter
 	@ The starter is a gift, not a find: the survey stipend starts counting after it.
 	special Strata_StipendBaseline
@@ -41,6 +46,14 @@ StrataFieldStation_EventScript_Intro::
 	msgbox StrataFieldStation_Text_Codex, MSGBOX_DEFAULT
 	releaseall
 	end
+
+StrataFieldStation_EventScript_IntroCold::
+	msgbox StrataFieldStation_Text_WelcomeCold, MSGBOX_DEFAULT
+	goto StrataFieldStation_EventScript_IntroChoose
+
+StrataFieldStation_EventScript_IntroGreen::
+	msgbox StrataFieldStation_Text_WelcomeGreen, MSGBOX_DEFAULT
+	goto StrataFieldStation_EventScript_IntroChoose
 
 StrataFieldStation_EventScript_Mentor::
 	lock
@@ -264,8 +277,83 @@ StrataFieldStation_EventScript_RigIdle::
 
 StrataFieldStation_EventScript_RigComplete::
 	msgbox StrataFieldStation_Text_RigComplete, MSGBOX_DEFAULT
-	releaseall
+	goto_if_unset FLAG_STRATA_ENDING_SEEN, StrataFieldStation_EventScript_RigCancel
+	@ After the ending: read a second column (src/strata_column.c).
+	msgbox StrataFieldStation_Text_SecondColumn, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StrataFieldStation_EventScript_RigCancel
+	setvar VAR_0x8004, COLUMN_COLD
+	msgbox StrataFieldStation_Text_ColumnCold, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, YES, StrataFieldStation_EventScript_ColumnConfirm
+	setvar VAR_0x8004, COLUMN_GREEN
+	msgbox StrataFieldStation_Text_ColumnGreen, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StrataFieldStation_EventScript_RigCancel
+StrataFieldStation_EventScript_ColumnConfirm::
+	msgbox StrataFieldStation_Text_ColumnConfirm, MSGBOX_YESNO
+	goto_if_eq VAR_RESULT, NO, StrataFieldStation_EventScript_RigCancel
+	closemessage
+	playse SE_M_EXPLOSION
+	fadescreen FADE_TO_BLACK
+	special Strata_StartColumn
+	waitstate
 	end
+
+StrataFieldStation_Text_SecondColumn:
+	.string "The rig can read a second column:\n"
+	.string "the same climb from Hell Creek, but\l"
+	.string "with a later climate of our choice.\p"
+	.string "It's a what-if, not the record.\n"
+	.string "Set one up?$"
+
+StrataFieldStation_Text_ColumnCold:
+	.string "COLD COLUMN: dry and cold from White\n"
+	.string "River on, and the ice age steppe\l"
+	.string "never breaks up.\p"
+	.string "Open ground counts double. Some ice\n"
+	.string "age giants last to today.\p"
+	.string "Read the COLD COLUMN?$"
+
+StrataFieldStation_Text_ColumnGreen:
+	.string "GREEN COLUMN: wet and wooded from\n"
+	.string "White River on. The grass never\l"
+	.string "takes over.\p"
+	.string "Forest and water count double. Some\n"
+	.string "browsers the record loses last on.\p"
+	.string "Read the GREEN COLUMN?$"
+
+StrataFieldStation_Text_ColumnConfirm:
+	.string "Your CODEX comes with you. Your\n"
+	.string "TEAM, PC, BAG and money stay with\l"
+	.string "the finished column.\p"
+	.string "Until you save, your old game is\n"
+	.string "still there. Start now?$"
+
+StrataFieldStation_Text_WelcomeCold:
+	.string "DR. HALVORSEN: A fresh column,\n"
+	.string "{PLAYER}. The same rock and the same\l"
+	.string "start: the last days of the\l"
+	.string "dinosaurs.\p"
+	.string "But from White River on, I've told\n"
+	.string "the rig to stay dry and cold.\p"
+	.string "What killed the ice age giants? Some\n"
+	.string "say the warming, some say people,\l"
+	.string "many say both. Here it never warms.\p"
+	.string "It won't prove anything. It will\n"
+	.string "show you what the question means.\p"
+	.string "Three specimens again. Choose one.$"
+
+StrataFieldStation_Text_WelcomeGreen:
+	.string "DR. HALVORSEN: A fresh column,\n"
+	.string "{PLAYER}. The same rock and the same\l"
+	.string "start: the last days of the\l"
+	.string "dinosaurs.\p"
+	.string "But from White River on, I've told\n"
+	.string "the rig to stay wet and green.\p"
+	.string "In the record, grass spreads and\n"
+	.string "many browsers go. How much was the\l"
+	.string "grass to blame? Here the woods stay.\p"
+	.string "It won't prove anything. It will\n"
+	.string "show you what the question means.\p"
+	.string "Three specimens again. Choose one.$"
 
 StrataFieldStation_EventScript_RigCancel::
 	releaseall

@@ -24,7 +24,7 @@ class RoamingTest(unittest.TestCase):
             if not (m.get("encounters") or {}).get("land_mons"):
                 continue
             mi = world.MapInfo(m["name"])
-            if sum(mi.behavior[t] in COVER for t in mi.reachable) < 30:
+            if sum(mi.behavior[t] in COVER for t in mi.reachable) < 20:
                 bare.add(m["id"])
         self.assertEqual(bare, listed)
 

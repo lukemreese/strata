@@ -7,6 +7,7 @@
 #include "pokemon.h"
 #include "selection.h"
 #include "strata_challenge.h"
+#include "strata_column.h"
 #include "strata_contracts.h"
 #include "strata_follow.h"
 #include "strata_forecast.h"
@@ -174,4 +175,25 @@ TEST("Follower: fish stay off land, and the lead's line shows its strongest pres
     before = Follow_GetText(&mon);
     Selection_AddPressure(&mon, PRESSURE_FOREST, 20);
     EXPECT_NE((u32)Follow_GetText(&mon), (u32)before);
+}
+
+TEST("Column: the record loses the mammoth, the cold column keeps it, and the green one keeps the browsers")
+{
+    gSaveBlock3Ptr->strataColumn = COLUMN_RECORD;
+    EXPECT(Lineage_IsExtinctInEra(SPECIES_MAMMUTHUS, ERA_EPILOGUE));
+    EXPECT(Lineage_IsExtinctInEra(SPECIES_HYPOHIPPUS, ERA_TRAP_CAVE));
+    EXPECT_EQ(Column_GetHabitatGain(PRESSURE_OPEN, ERA_ASHFALL), 1);
+    gSaveBlock3Ptr->strataColumn = COLUMN_COLD;
+    EXPECT(!Lineage_IsExtinctInEra(SPECIES_MAMMUTHUS, ERA_EPILOGUE));
+    EXPECT(Lineage_IsExtinctInEra(SPECIES_HYPOHIPPUS, ERA_TRAP_CAVE));
+    EXPECT(Lineage_IsExtinctInEra(SPECIES_TYRANNOSAUR, ERA_IMPACT_WINTER));
+    EXPECT_EQ(Column_GetHabitatGain(PRESSURE_OPEN, ERA_ASHFALL), 2);
+    EXPECT_EQ(Column_GetHabitatGain(PRESSURE_OPEN, ERA_GREEN_RIVER), 1);
+    gSaveBlock3Ptr->strataColumn = COLUMN_GREEN;
+    EXPECT(Lineage_IsExtinctInEra(SPECIES_MAMMUTHUS, ERA_EPILOGUE));
+    EXPECT(!Lineage_IsExtinctInEra(SPECIES_HYPOHIPPUS, ERA_TRAP_CAVE));
+    EXPECT_EQ(Column_GetHabitatGain(PRESSURE_FOREST, ERA_ASHFALL), 2);
+    EXPECT_EQ(Column_GetHeat(0, ERA_ASHFALL), 1);
+    EXPECT_EQ(Column_GetHeat(0, ERA_IMPACT_WINTER), 0);
+    gSaveBlock3Ptr->strataColumn = COLUMN_RECORD;
 }

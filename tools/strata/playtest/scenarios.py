@@ -160,7 +160,7 @@ def battle_smoke(g, args):
     # A pair of neighbouring grass tiles to pace on.
     gs = set(grass)
     a = next(t for t in grass if (t[0] + 1, t[1]) in gs)
-    quickstart_act(g, mi, a[0], a[1], level=5, encounters=True)
+    quickstart_act(g, mi, a[0], a[1], level=12, encounters=True)
     g.screenshot("in_grass")
     steps = 0
     while not g.st["inBattle"] and g.cb2() == "CB2_Overworld":
@@ -711,6 +711,48 @@ def notebook_contracts(g, args):
     g.check(g.money() == money + 500 and g.item_count("ITEM_GREAT_BALL") >= 4, "the pay arrives")
     g.press("B", 4, 10)
     g.wait_until(lambda: not g.st["fadeActive"] and g.cb2() == "CB2_Overworld", 600, "the field again")
+
+
+@scenario
+def second_column(g, args):
+    """After the ending, the rig starts a second column: the Codex comes along, the TEAM doesn't, and
+    Halvorsen's own opening leads to the starter choice."""
+    mi = world.MapInfo("StrataFieldStation")
+    g.quickstart(mi.id, 6, 10, story=18, era=9, party=[("SPECIES_BISON", 60)], items=[("ITEM_POTION", 5)],
+                 flags=["FLAG_STRATA_ENDING_SEEN"], vars=[("VAR_STRATA_SUBPLOT", "SUBPLOT_COUNT - 1")])
+    column = g.read("gSaveBlock3Ptr", 4) + g.const("offsetof(struct SaveBlock3, strataColumn)")
+    g.check(g.read(column, 1) == 0, "the first climb is the record")
+    def codex():
+        base = g.read("gSaveBlock1Ptr", 4) + g.const("offsetof(struct SaveBlock1, dexCaught)")
+        return [g.read(base + i, 1) for i in range(g.const("NUM_DEX_FLAG_BYTES"))]
+    before = codex()
+    g.check(any(before), "something is in the Codex before the climb")
+    g.run_script("StrataFieldStation_EventScript_RigComplete")
+    shots = 0
+    for _ in range(80):
+        if g.st["story"] == 0:
+            break
+        if g.text_waiting() or g.menu_open():
+            shots += 1
+            g.screenshot(f"rig_{shots:02d}")
+            g.press("A", 4, 12)
+        g.wait(10)
+    g.check(g.st["story"] == 0, "the climb starts over")
+    column = g.read("gSaveBlock3Ptr", 4) + g.const("offsetof(struct SaveBlock3, strataColumn)")
+    g.check(g.read(column, 1) == 1, "in the cold column")
+    after = codex()
+    g.check(all(a & b == b for a, b in zip(after, before)), "the Codex came along")
+    g.wait_until(lambda: g.text_waiting(), 900, "Halvorsen's opening")
+    g.screenshot("opening")
+    for _ in range(80):
+        if g.st["story"] == 1 and not g.st["scriptActive"]:
+            break
+        g.press("A", 4, 20)
+    g.check(g.st["story"] == 1, "the station's intro ran to the end")
+    party = g.party()
+    g.check(len(party) == 1, f"one new starter in the TEAM ({party})")
+    g.check(g.item_count("ITEM_POTION") == 0, "the old BAG stayed behind")
+    g.screenshot("started")
 
 
 @scenario
@@ -2649,7 +2691,7 @@ def field_views(g, args):
                     pass
             if not k:
                 g.screenshot(f"{who}_team_actions", advance=False)
-            for _ in range(2 + k):                # SUMMARY, LINEAGE, then the field moves in move order
+            for _ in range(3 + k):                # SUMMARY, LINEAGE, MOVES, then the field moves in move order
                 g.press("DOWN", 4, 4)
             g.press("A", 4, 30)
             g.screenshot(f"{who}_{move}_message", advance=False)

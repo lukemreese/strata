@@ -838,7 +838,50 @@ who ignores it loses nothing.
 ### 7.12 What the save holds
 
 Seen and caught flags are in SaveBlock1 (`dexSeen`, `dexCaught`). Fossil slots and food webs are in
-SaveBlock3 (`strataFossils`, `strataWebs`). Old saves may break; `test/save.c` holds the current sizes.
+SaveBlock3 (`strataFossils`, `strataWebs`), with the contracts (`strataContracts*`) and the column
+(`strataColumn`). AUTO-RUN and CHALLENGE are in SaveBlock2. Old saves may break; `test/save.c` holds the current sizes.
+
+### 7.13 Animals in view, and the lead (`src/wild_encounter_ow.c`, `src/strata_follow.c`)
+
+- The engine's overworld encounters are on (`WE_OW_ENCOUNTERS`). Steps in cover still meet hidden
+  animals, at 30% of the old rate (`WE_HIDDEN_ENCOUNTER_PERCENT`).
+- `roaming_behavior()` in `gen_species.py` picks each animal's behaviour from diet and mass:
+  carnivores of 15 kg and up come at the player, animals under 5 kg flee, plant-eaters of 400 kg and
+  up ignore the player, the rest watch. A roster entry can override it with `roam=`.
+- Animals stand on cover tiles. Maps with too little cover are in `sOpenGroundMaps`
+  (`src/strata_groups.c`), where they stand on bare ground; `tests/test_roaming.py` keeps that list right.
+- The lead walks behind the player unless it can't walk (`src/data/strata_swimmers.h`, generated).
+
+### 7.14 Notebook, contracts and challenge (`src/strata_notebook.c`, `src/strata_contracts.c`, `src/strata_challenge.c`)
+
+- START > NOTES: Left/Right switches between SEEN HERE and FIELD CONTRACTS.
+- 18 contracts, two per act (`src/data/strata_contracts.h`): a food web's balance, a selection
+  pressure, a descent, or a survey. None is needed for the story; no timers, no daily events.
+- CHALLENGE in OPTION: RELAXED puts scripted wild fights and trainers at 88% of their level. STRICT
+  caps the TEAM's level by act.
+
+### 7.15 Herds and packs (`src/strata_groups.c`)
+
+- `group=` in `roster/evidence.py` gives an animal's kind (HERD or PACK), its basis and the
+  Codex line. STRONG basis (living, or found dead together): 40% of meetings are with two. DEBATED
+  (dire wolf, *Smilodon*, *Acheroraptor* and others): 15%.
+- The second animal is the same species, three levels lower. While both stand, a herd takes 1/1.3
+  of the damage and a pack's attacks do 1.25x. Catching or driving one off ends it.
+- A player with one animal fit to fight never meets a group. Scripted pairs are not groups.
+
+### 7.16 A second column (`src/strata_column.c`)
+
+- After the ending, the rig at the Field Station offers the climb again. Only the Codex, the player's
+  name and look, and the options carry over. The old save stays until the player saves.
+- Both columns match the record up to Green River and part from White River on. COLD: open ground
+  counts double. GREEN: forest and water count double, and each tick adds heat.
+- Some losses are waived (`sSurvivors`). Cold keeps the mammoth, *Camelops*, *Bootherium*, the
+  American lion and the dire wolf at the end of the ice age. Green keeps the browsers *Hypohippus*,
+  *Aepycamelus*, tapirs and gomphotheres past Ashfall, and the mastodon and giant beaver to today.
+- These are guesses for the sake of the question, not findings: how much climate, habitat and people
+  each did is debated. The rig and Halvorsen both say it is a what-if. The survivors have no
+  descents or encounters of their own in the later acts; maps, signs and the epilogue still tell the
+  record's story.
 
 ## 8. Scientific integrity rules
 

@@ -75,6 +75,9 @@ checks, screenshots with map and position, emulator errors, warnings, crash PC/L
 | `q3_codex` / `q3_notes` | Review screenshots for the science text: EVIDENCE and LINEAGE of the species the fact-check changed, and the corrected field notes (a shot per box). Edit `Q3_SPECIES` / `Q3_NOTES` in `scenarios.py` to look at others |
 | `starter_run_mammal` / `_bird` / `_turtle` (`starter_runs` = all three; **not in `all`**, ~3 min each) | Q2 balance: one starter's line through all 29 bosses, set pieces and peer reviews in story order, each a quick-start with a TEAM at the EXP model's level; writes `fights.csv`/`fights.md`. Env: `STRATA_Q2_REPEAT=3`, `STRATA_Q2_ONLY=arlo,coryphodon`, `STRATA_Q2_KOS`, `STRATA_Q2_FINAL_LEVEL`, `STRATA_Q2_ANIM=1`. Then `python3 tools/strata/balance.py --playtest <out>` |
 | `starter_run_smoke` | The Q2 machinery on two fights (in `all`) |
+| `roaming` / `herds` | Animals on screen on nine maps, open ground included; walk and fight until a herd or pack comes, on two maps |
+| `notebook_contracts` / `options_smoke` / `moves_page` | START > NOTES and a contract; the OPTION list; MOVES on the TEAM menu |
+| `second_column` | The rig after the ending: the offer, the new climb at the station, what carries over |
 | `first_twenty` | R16: new game to the end of act 1 with **no debug help**: the real intro, Dale's three stakes, the rig, the Hell Creek layer, the tyrant (run from). Walks between maps with `travel()`; ~15 s |
 
 `g.write(addr, value, size)` pokes state a scenario can't reach quickly. Traps: `inBattle` is true before

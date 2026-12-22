@@ -283,6 +283,7 @@ struct SaveBlock3
     u32 strataContractsTaken;                        // a bit per row of gStrataContracts (src/strata_contracts.c)
     u32 strataContractsMet;
     u32 strataContractsFiled;
+    u8 strataColumn;                                 // COLUMN_*: which column is being climbed (src/strata_column.c)
 }; /* max size 1624 bytes */
 
 extern struct SaveBlock3 *gSaveBlock3Ptr;

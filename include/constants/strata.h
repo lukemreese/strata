@@ -77,6 +77,11 @@ enum StrataDiet
 #define RIG_NEXT      3 // Load the next layer: one-way, extinctions apply
 #define RIG_COMPLETE  4 // The present is loaded; nothing above it
 
+// The column being climbed (src/strata_column.c)
+#define COLUMN_RECORD 0 // what the rocks say
+#define COLUMN_COLD   1 // what if: dry and cold from White River on
+#define COLUMN_GREEN  2 // what if: wet and wooded from White River on
+
 #include "constants/strata_act_flags.h"
 
 #endif // GUARD_CONSTANTS_STRATA_H

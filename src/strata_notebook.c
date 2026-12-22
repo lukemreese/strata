@@ -14,6 +14,7 @@
 #include "scanline_effect.h"
 #include "sound.h"
 #include "sprite.h"
+#include "strata_column.h"
 #include "strata_contracts.h"
 #include "strata_forecast.h"
 #include "strata_notebook.h"
@@ -264,7 +265,9 @@ static void DrawContractsPage(void)
         filed += Contract_GetStatus(i) == CONTRACT_FILED;
     end = AppendInt(buffer, filed, FALSE);
     StringCopy(end, COMPOUND_STRING(" filed"));
-    DrawBand(COMPOUND_STRING("FIELD CONTRACTS"), buffer);
+    DrawBand(Column_Get() == COLUMN_COLD ? COMPOUND_STRING("CONTRACTS, cold column")
+           : Column_Get() == COLUMN_GREEN ? COMPOUND_STRING("CONTRACTS, green column")
+           : COMPOUND_STRING("FIELD CONTRACTS"), buffer);
 
     sNotebook->listedCount = 0;
     for (i = 0; i < Contract_GetCount() && sNotebook->listedCount < MAX_LISTED; i++)

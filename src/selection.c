@@ -9,6 +9,7 @@
 #include "pokemon.h"
 #include "selection.h"
 #include "strata_map.h"
+#include "strata_column.h"
 #include "constants/items.h"
 #include "constants/vars.h"
 
@@ -145,10 +146,11 @@ enum SelectionPressure Selection_GetHabitat(u32 metatileBehavior, bool32 onShore
 
 void Selection_ApplyTick(enum SelectionPressure habitat, u32 heat)
 {
-    u32 i;
+    u32 i, gain = Column_GetHabitatGain(habitat, VarGet(VAR_STRATA_ERA));
+
     for (i = 0; i < PARTY_SIZE; i++)
     {
-        Selection_AddPressure(&gParties[B_TRAINER_PLAYER][i], habitat, 1);
+        Selection_AddPressure(&gParties[B_TRAINER_PLAYER][i], habitat, gain);
         Selection_AddPressure(&gParties[B_TRAINER_PLAYER][i], PRESSURE_HEAT, heat);
     }
 }
@@ -166,7 +168,7 @@ void Selection_UpdateStepCounter(u16 metatileBehavior)
     onShore = !TestPlayerAvatarFlags(PLAYER_AVATAR_FLAG_SURFING | PLAYER_AVATAR_FLAG_UNDERWATER)
            && !MetatileBehavior_IsSurfableWaterOrUnderwater(metatileBehavior)
            && IsPlayerOnShore();
-    Selection_ApplyTick(Selection_GetHabitat(metatileBehavior, onShore), era < ERA_COUNT ? sEraHeat[era] : 0);
+    Selection_ApplyTick(Selection_GetHabitat(metatileBehavior, onShore), Column_GetHeat(era < ERA_COUNT ? sEraHeat[era] : 0, era));
 }
 
 // A party mon took prey. Only animal eaters count it, and knockouts alone can't

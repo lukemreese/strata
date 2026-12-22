@@ -6,6 +6,7 @@
 #include "pokemon_storage_system.h"
 #include "random.h"
 #include "selection.h"
+#include "strata_column.h"
 #include "strata_contracts.h"
 #include "strata_descent.h"
 #include "strata_fossils.h"
@@ -143,7 +144,7 @@ bool32 Lineage_IsExtinctInEra(enum Species species, enum StrataEra era)
 {
     const u16 *extinct = sEraExtinctions[era];
 
-    if (extinct == NULL)
+    if (extinct == NULL || Column_SparesInEra(species, era))
         return FALSE;
     for (; *extinct != SPECIES_NONE; extinct++)
     {
